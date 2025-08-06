@@ -1,0 +1,36 @@
+[00;35m#include <stdio.h>[m
+
+[00;35m#define MAXLINE 1024[m
+
+[00;32mint[m
+[00;32mmain[m [00;00m()[m
+[00;00m{[m
+  [00;32mint[m c[00;00m;[m
+  [00;32mchar[m buf[00;00m[[mMAXLINE[00;00m];[m
+  [00;32mint[m count [00;00m=[m [00;34m0[m[00;00m;[m
+
+  [00;33mwhile[m [00;00m(([mc [00;00m=[m [00;32mgetchar[m [00;00m()) !=[m EOF[00;00m)[m
+    [00;00m{[m
+      [00;34m// read chars till newline[m
+      [00;33mif[m [00;00m([mc [00;00m!=[m [00;31m'[m[00;35m\n[m[00;31m'[m [00;00m&&[m count [00;00m-[m [00;34m1[m [00;00m<[m MAXLINE[00;00m)[m
+	[00;00m{[m
+	  buf[00;00m[[mcount[00;00m++] =[m c[00;00m;[m
+	[00;00m}[m
+      [00;33melse[m
+	[00;00m{[m
+	  [00;34m// skip trailing whitespace[m
+	  [00;33mwhile[m [00;00m([mbuf[00;00m[[mcount [00;00m-[m [00;34m1[m[00;00m] ==[m [00;31m' '[m [00;00m||[m buf[00;00m[[mcount [00;00m-[m [00;34m1[m[00;00m] ==[m [00;31m'[m[00;35m\t[m[00;31m'[m[00;00m)[m
+	    [00;00m{[m
+	      count[00;00m--;[m
+	    [00;00m}[m
+	  [00;34m// add nl and \0[m
+	  buf[00;00m[[mcount[00;00m] =[m c[00;00m;[m
+	  buf[00;00m[[mcount [00;00m+[m [00;34m1[m[00;00m] =[m [00;34m0[m[00;00m;[m
+	  [00;33mif[m [00;00m([mcount [00;00m!=[m [00;34m0[m[00;00m)[m
+	    [00;00m{[m			[00;34m// after skipping all other whitespace is there something left besides the nl?[m
+	      [00;32mprintf[m [00;00m([m[00;31m"%s"[m[00;00m,[m buf[00;00m);[m
+	      count [00;00m=[m [00;34m0[m[00;00m;[m
+	    [00;00m}[m
+	[00;00m}[m
+    [00;00m}[m
+[00;00m}[m

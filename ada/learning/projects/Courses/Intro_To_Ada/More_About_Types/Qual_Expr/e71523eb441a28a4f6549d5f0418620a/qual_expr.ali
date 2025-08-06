@@ -1,0 +1,26 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U qual_expr%s		qual_expr.ads		ee2cd003 NE OO PK
+
+D qual_expr.ads		20240225201802 ee2cd003 qual_expr%s
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Types/Qual_Expr/e71523eb441a28a4f6549d5f0418620a/main.adc  20240225201802 00000000
+G a e
+G c Z s s [pointIP qual_expr 2 9 none]
+X 1 qual_expr.ads
+1K9*Qual_Expr 9l5 9e14
+2R9*Point 4e14 6r8 6r17
+3i7*A{integer}
+3i10*B{integer}
+6r4*P{2R9}
+8i4*A{integer}
+

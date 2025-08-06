@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/container_aggregates.rst",
+    "line_start": 21,
+    "line_end": 44,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO;\nwith Ada.Containers.Vectors;\nwith Ada.Containers.Ordered_Maps;\n\nprocedure Main is\n\n   package Int_Vectors is new Ada.Containers.Vectors\n     (Positive, Integer);\n\n   X : constant Int_Vectors.Vector := [1, 2, 3];\n\n   package Float_Maps is new Ada.Containers.Ordered_Maps\n     (Integer, Float);\n\n   Y : constant Float_Maps.Map := [-10 => 1.0, 0 => 2.5, 10 => 5.51];\nbegin\n   Ada.Text_IO.Put_Line (X'Image);\n   Ada.Text_IO.Put_Line (Y'Image);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Container_Aggregates_1",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "4813b51440fc89d17ff41f826fa7f9fcfef5ed2a42fa1a1d049998e9a3af1496e7dbefc29a60c67676117ed4b764cfa8adc06017b02c63f64d4c730cc3ff992d",
+    "text_hash_short": "dd1dd78890d4bf6c78b79d56abba332d"
+}

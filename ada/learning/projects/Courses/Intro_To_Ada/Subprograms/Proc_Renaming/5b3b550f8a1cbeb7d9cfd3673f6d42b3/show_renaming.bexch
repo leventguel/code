@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__show_renaming.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Proc_Renaming/5b3b550f8a1cbeb7d9cfd3673f6d42b3/main.gpr
+20240225201804 213389400d055731304397736715a2f8
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Proc_Renaming/5b3b550f8a1cbeb7d9cfd3673f6d42b3/a_procedure_with_very_long_name_that_cannot_be_changed.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Proc_Renaming/5b3b550f8a1cbeb7d9cfd3673f6d42b3/show_renaming.o
+[GENERATED SOURCE FILES]
+b__show_renaming.ads
+b__show_renaming.adb
+b__show_renaming.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Proc_Renaming/5b3b550f8a1cbeb7d9cfd3673f6d42b3/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Proc_Renaming/5b3b550f8a1cbeb7d9cfd3673f6d42b3/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

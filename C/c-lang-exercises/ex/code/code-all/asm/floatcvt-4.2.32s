@@ -1,0 +1,128 @@
+	.file	"floatcvt-4.2.c"
+	.text
+	.globl	fcvt
+	.type	fcvt, @function
+fcvt:
+.LFB0:
+	.cfi_startproc
+	subl	$20, %esp
+	.cfi_def_cfa_offset 24
+	movl	%ebx, 12(%esp)
+	movl	%esi, 16(%esp)
+	.cfi_offset 3, -12
+	.cfi_offset 6, -8
+	movl	28(%esp), %edx
+	movl	32(%esp), %eax
+	movl	36(%esp), %ecx
+	movss	(%edx), %xmm0
+	movl	(%ecx), %ebx
+	cvttsd2sil	(%eax), %esi
+	movl	%esi, (%ecx)
+	pxor	%xmm1, %xmm1
+	cvtsi2ssl	24(%esp), %xmm1
+	movss	%xmm1, (%edx)
+	pxor	%xmm1, %xmm1
+	cvtsi2sdl	%ebx, %xmm1
+	movsd	%xmm1, (%eax)
+	pxor	%xmm2, %xmm2
+	cvtss2sd	%xmm0, %xmm2
+	movsd	%xmm2, (%esp)
+	fldl	(%esp)
+	movl	12(%esp), %ebx
+	movl	16(%esp), %esi
+	addl	$20, %esp
+	.cfi_restore 6
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fcvt, .-fcvt
+	.globl	fcvt2
+	.type	fcvt2, @function
+fcvt2:
+.LFB1:
+	.cfi_startproc
+	subl	$20, %esp
+	.cfi_def_cfa_offset 24
+	movl	%ebx, 12(%esp)
+	movl	%esi, 16(%esp)
+	.cfi_offset 3, -12
+	.cfi_offset 6, -8
+	movl	24(%esp), %ecx
+	movl	28(%esp), %edx
+	movl	32(%esp), %eax
+	movl	(%ecx), %ebx
+	movss	(%edx), %xmm0
+	cvttsd2sil	(%eax), %esi
+	movl	%esi, (%ecx)
+	pxor	%xmm1, %xmm1
+	cvtsi2ssl	%ebx, %xmm1
+	movss	%xmm1, (%edx)
+	pxor	%xmm1, %xmm1
+	cvtsi2sdl	36(%esp), %xmm1
+	movsd	%xmm1, (%eax)
+	pxor	%xmm2, %xmm2
+	cvtss2sd	%xmm0, %xmm2
+	movsd	%xmm2, (%esp)
+	fldl	(%esp)
+	movl	12(%esp), %ebx
+	movl	16(%esp), %esi
+	addl	$20, %esp
+	.cfi_restore 6
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	fcvt2, .-fcvt2
+	.globl	mf2md
+	.type	mf2md, @function
+mf2md:
+.LFB2:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	pxor	%xmm0, %xmm0
+	cvtss2sd	(%eax), %xmm0
+	movl	8(%esp), %eax
+	movsd	%xmm0, (%eax)
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	mf2md, .-mf2md
+	.globl	f2d
+	.type	f2d, @function
+f2d:
+.LFB3:
+	.cfi_startproc
+	subl	$12, %esp
+	.cfi_def_cfa_offset 16
+	pxor	%xmm0, %xmm0
+	cvtss2sd	16(%esp), %xmm0
+	movsd	%xmm0, (%esp)
+	fldl	(%esp)
+	addl	$12, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	f2d, .-f2d
+	.globl	d2f
+	.type	d2f, @function
+d2f:
+.LFB4:
+	.cfi_startproc
+	subl	$12, %esp
+	.cfi_def_cfa_offset 16
+	pxor	%xmm0, %xmm0
+	cvtsd2ss	16(%esp), %xmm0
+	movss	%xmm0, 4(%esp)
+	flds	4(%esp)
+	addl	$12, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	d2f, .-d2f
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

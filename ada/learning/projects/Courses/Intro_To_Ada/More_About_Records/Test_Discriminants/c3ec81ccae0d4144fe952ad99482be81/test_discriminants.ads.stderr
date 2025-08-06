@@ -1,0 +1,3 @@
+test_discriminants.ads:6:08: error: unconstrained subtype not allowed (need initialization)
+test_discriminants.ads:6:08: error: provide initial value or explicit discriminant values
+test_discriminants.ads:6:08: error: or give default discriminant values for type "Point"

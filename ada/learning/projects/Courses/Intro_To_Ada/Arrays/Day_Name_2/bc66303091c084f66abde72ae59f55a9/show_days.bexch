@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__show_days.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Day_Name_2/bc66303091c084f66abde72ae59f55a9/main.gpr
+20240225201759 44fc9713343b30e3197c327cd81d1b19
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Day_Name_2/bc66303091c084f66abde72ae59f55a9/show_days.o
+[GENERATED SOURCE FILES]
+b__show_days.ads
+b__show_days.adb
+b__show_days.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Day_Name_2/bc66303091c084f66abde72ae59f55a9/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Day_Name_2/bc66303091c084f66abde72ae59f55a9/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

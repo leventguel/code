@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 3157,
+    "line_end": 3171,
+    "text": "!activation_states.ads\npackage Activation_States is\n\n   type Activation_State is (Unknown, Off, On)\n     with Integer_Literal =>\n            Integer_To_Activation_State;\n\n   function Integer_To_Activation_State\n     (S : String)\n      return Activation_State;\n\nend Activation_States;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.User-Defined_Literals.User_Defined_Literals",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "no"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": false,
+    "prove_it": false,
+    "source_files": [
+        "activation_states.ads"
+    ],
+    "project_filename": null,
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "1517aadb60eb3ff10f08cb368d9ef1789500e9f0a1014e32ad8947829039ad6683137b7148be12289930ee27cf5cd861922d86718854caf9c5b5bce2a60a91c5",
+    "text_hash_short": "67b6d96f049ab6cde962aefda96bffca"
+}

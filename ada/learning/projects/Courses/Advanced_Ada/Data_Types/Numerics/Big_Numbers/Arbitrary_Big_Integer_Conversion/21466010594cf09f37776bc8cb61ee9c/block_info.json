@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2290,
+    "line_end": 2329,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nprocedure Show_Arbitrary_Big_Integer_Conversion is\n\n   type Mod_32_Bit is mod 2 ** 32;\n\n   package Long_Long_Integer_Conversions is new\n     Signed_Conversions (Long_Long_Integer);\n   use Long_Long_Integer_Conversions;\n\n   package Mod_32_Bit_Conversions is new\n     Unsigned_Conversions (Mod_32_Bit);\n   use Mod_32_Bit_Conversions;\n\n   BI   : Big_Integer;\n   LLI  : Long_Long_Integer := 10000;\n   U_32 : Mod_32_Bit        := 2 ** 32 + 1;\n\nbegin\n   BI := To_Big_Integer (LLI);\n   Put_Line (\"BI:   \" & BI'Image);\n\n   LLI := From_Big_Integer (BI + 1);\n   Put_Line (\"LLI:  \" & LLI'Image);\n\n   BI := To_Big_Integer (U_32);\n   Put_Line (\"BI:   \" & BI'Image);\n\n   U_32 := From_Big_Integer (BI + 1);\n   Put_Line (\"U_32: \" & U_32'Image);\n\nend Show_Arbitrary_Big_Integer_Conversion;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Arbitrary_Big_Integer_Conversion",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_arbitrary_big_integer_conversion.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_arbitrary_big_integer_conversion.adb",
+    "text_hash": "9695bf2be12d99fbf81daf53e68d63602c3b1028ad1d6ff36633e7bd77581d622b0db3e493c8f738cd1205d53ad2569d937495db5c818e2d3cfc010adc9500d9",
+    "text_hash_short": "21466010594cf09f37776bc8cb61ee9c"
+}

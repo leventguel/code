@@ -1,0 +1,106 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -g
+A -gnatwe
+A -gnaty
+A -gnato
+A -g
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_ALLOCATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_LOCAL_ALLOCATORS
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+
+U values.operations%b	values-operations.adb	f8164182 NE OO PK
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W except%s		except.ads		except.ali
+W screen_output%s	screen_output.adb	screen_output.ali
+W stack%s		stack.adb		stack.ali
+W values%s		values.adb		values.ali
+
+U values.operations%s	values-operations.ads	b7582a21 EE NE OO PK
+W values%s		values.adb		values.ali
+
+D ada.ads		20210520051130 76789da1 ada%s
+D a-except.ads		20210520051127 946f3014 ada.exceptions%s
+D a-unccon.ads		20210520051129 0e9b276f ada.unchecked_conversion%s
+D except.ads		20221219122733 0f98304b except%s
+D interfac.ads		20210520051131 edec285f interfaces%s
+D i-c.ads		20210520051131 d9beded9 interfaces.c%s
+D matrix_binding.ads	20221219122733 37793d64 matrix_binding%s
+D screen_output.ads	20221219122733 4ad55ea7 screen_output%s
+D stack.ads		20221219122733 b0c2a3e5 stack%s
+D system.ads		20210520051134 a2da961d system%s
+D s-exctab.ads		20210520051131 54135002 system.exception_table%s
+D s-parame.ads		20210520051133 4752c4cb system.parameters%s
+D s-stalib.ads		20210520051133 472fbca8 system.standard_library%s
+D s-traent.ads		20210520051133 26a8d361 system.traceback_entries%s
+D values.ads		20221219122733 a30b796b values%s
+D values-operations.ads	20221219122733 1453534a values.operations%s
+D values-operations.adb	20221219122733 19cadfc1 values.operations%b
+G a e
+G c Z s b [read values__operations 10 13 none]
+G c Z s b [process values__operations 14 14 none]
+G r c none [process values__operations 14 14 none] [pop stack 18 13 none]
+G r c none [process values__operations 14 14 none] [push stack 14 14 none]
+G r c none [process values__operations 14 14 none] [alloc matrix_binding 8 13 none]
+G r c none [process values__operations 14 14 none] [set matrix_binding 11 14 none]
+G r c none [process values__operations 14 14 none] [Oadd matrix_binding 30 13 none]
+G r c none [process values__operations 14 14 none] [Omultiply matrix_binding 31 13 none]
+G r c none [process values__operations 14 14 none] [error_msg screen_output 13 14 none]
+X 4 except.ads
+3K9*Except 15e11 17|1w6 28r16 81r25 87r25 90r25
+11X4*User_Error 17|28r23 81r32 87r32 90r32
+X 7 matrix_binding.ads
+6M9*Matrix_Type<10|67M9> 17|41r18
+8V13*Alloc{6M9} 17|64s31
+11U14*Set 17|65s19 66s19 67s19 68s19
+30V14*"+"{6M9} 17|78s36
+31V14*"*"{6M9} 17|84s36
+X 8 screen_output.ads
+3K9*Screen_Output 26e18 17|2w6 101r10
+13U14*Error_Msg 17|101s24
+X 9 stack.ads
+6K9*Stack 36e10 17|3w6 37r21 38r21 49r19 53r19 57r19 61r19 67r40 68r40 69r19
+. 93r13
+14U14*Push 17|49s25 53s25 57s25 61s25 69s25 93s19
+18V13*Pop{15|8P9} 17|37s27 38s27 67s46 68s46
+X 10 system.ads
+67M9*Address
+X 15 values.ads
+6K9*Values 39e11 16|5r9 21r5 17|5r14 106r5
+8P9*Value 17|37r12 38r12
+25n24 Int{25E9} 17|45r15 49r55 53r55 57r55 61r55
+25n29 Matrix{25E9} 17|69r55 73r15 93r49
+27R9 Value_Info 35e14 17|49r35 53r35 57r35 61r35 69r35 93r29
+27e21*Kind{25E9} 17|44r15 49m47 53m47 57m47 61m47 69m47 93m41
+30i13*E{integer} 17|48r32 48r39 49m60 52r32 52r39 53m60 56r32 56r39 57m60
+. 60r32 60r39 61m60 65r43 66r43 67r50 68r50
+33m13*M{7|6M9} 17|69m63 78r34 78r41 84r34 84r41 93m57
+X 16 values-operations.ads
+5K16*Operations 15|6k9 16|19E9 21l12 21e22 17|5b21 106l12 106t22
+7E9*Operation 10r39 14r28 19c9 19e50 17|11r39 36r28
+10V13*Read{7E9} 10>19 17|11b13 30l8 30t12
+10a19 Op{string} 17|11b19 13r10 16r13 19r13 22r13 25r13
+14U14*Process 14>23 17|36b14 104l8 104t15
+14e23 Op{7E9} 17|36b23 46r18 76r18
+19n23 Add{7E9} 17|14r17 47r21 77r21
+19n28 Div{7E9} 17|23r17 51r21 80r21
+19n33 Mul{7E9} 17|20r17 55r21 83r21
+19n38 Sub{7E9} 17|17r17 59r21 86r21
+19n43 Matrix{7E9} 17|26r17 63r21 89r21
+X 17 values-operations.adb
+37p7 V2{15|8P9} 48r36 52r36 56r36 60r36 66r40 78r38 84r38
+38p7 V1{15|8P9} 44r12 48r29 52r29 56r29 60r29 65r40 78r31 84r31
+40i7 Result{integer} 48m19 49r65 52m19 53r65 56m19 57r65 60m19 61r65
+41m7 Result_M{7|6M9} 64m19 65r24 66r24 67r24 68r24 69r68 78m19 84m19 93r62
+

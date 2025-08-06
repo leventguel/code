@@ -1,0 +1,1787 @@
+%!PS-Adobe-1.0
+%%Creator: zonker.cs.berkeley.edu:johnb (John S. Boreczky,340 Davis,643-6228,)
+%%Title: stdin (ditroff)
+%%CreationDate: Tue Jan 21 14:05:01 1992
+%%EndComments
+% Start of psdit.pro -- prolog for ditroff translator
+% Copyright (c) 1985,1987 Adobe Systems Incorporated. All Rights Reserved. 
+% GOVERNMENT END USERS: See Notice file in TranScript library directory
+% -- probably /usr/lib/ps/Notice
+% RCS: $Header: psdit.pro,v 2.2 87/11/17 16:40:42 byron Rel $
+/$DITroff 140 dict def $DITroff begin
+/fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def
+/xi {0 72 11 mul translate 72 resolution div dup neg scale 0 0 moveto
+  /fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def F
+  /pagesave save def}def
+/PB{save /psv exch def currentpoint translate
+  resolution 72 div dup neg scale 0 0 moveto}def
+/PE{psv restore}def
+/m1 matrix def /m2 matrix def /m3 matrix def /oldmat matrix def
+/tan{dup sin exch cos div}bind def
+/point{resolution 72 div mul}bind def
+/dround	{transform round exch round exch itransform}bind def
+/xT{/devname exch def}def
+/xr{/mh exch def /my exch def /resolution exch def}def
+/xp{}def
+/xs{docsave restore end}def
+/xt{}def
+/xf{/fontname exch def /slotno exch def fontnames slotno get fontname eq not
+ {fonts slotno fontname findfont put fontnames slotno fontname put}if}def
+/xH{/fontheight exch def F}bind def
+/xS{/fontslant exch def F}bind def
+/s{/fontsize exch def /fontheight fontsize def F}bind def
+/f{/fontnum exch def F}bind def
+/F{fontheight 0 le {/fontheight fontsize def}if
+   fonts fontnum get fontsize point 0 0 fontheight point neg 0 0 m1 astore
+   fontslant 0 ne{1 0 fontslant tan 1 0 0 m2 astore m3 concatmatrix}if
+   makefont setfont .04 fontsize point mul 0 dround pop setlinewidth}bind def
+/X{exch currentpoint exch pop moveto show}bind def
+/N{3 1 roll moveto show}bind def
+/Y{exch currentpoint pop exch moveto show}bind def
+/S /show load def
+/ditpush{}def/ditpop{}def
+/AX{3 -1 roll currentpoint exch pop moveto 0 exch ashow}bind def
+/AN{4 2 roll moveto 0 exch ashow}bind def
+/AY{3 -1 roll currentpoint pop exch moveto 0 exch ashow}bind def
+/AS{0 exch ashow}bind def
+/MX{currentpoint exch pop moveto}bind def
+/MY{currentpoint pop exch moveto}bind def
+/MXY /moveto load def
+/cb{pop}def	% action on unknown char -- nothing for now
+/n{}def/w{}def
+/p{pop showpage pagesave restore /pagesave save def}def
+/abspoint{currentpoint exch pop add exch currentpoint pop add exch}def
+/dstroke{currentpoint stroke moveto}bind def
+/Dl{2 copy gsave rlineto stroke grestore rmoveto}bind def
+/arcellipse{oldmat currentmatrix pop
+ currentpoint translate 1 diamv diamh div scale /rad diamh 2 div def
+ rad 0 rad -180 180 arc oldmat setmatrix}def
+/Dc{gsave dup /diamv exch def /diamh exch def arcellipse dstroke 
+    grestore diamh 0 rmoveto}def
+/De{gsave /diamv exch def /diamh exch def arcellipse dstroke
+    grestore diamh 0 rmoveto}def
+/Da{currentpoint /by exch def /bx exch def /fy exch def /fx exch def
+   /cy exch def /cx exch def /rad cx cx mul cy cy mul add sqrt def
+   /ang1 cy neg cx neg atan def /ang2 fy fx atan def cx bx add cy by add
+   2 copy rad ang1 ang2 arcn stroke exch fx add exch fy add moveto}def
+/Barray 200 array def % 200 values in a wiggle
+/D~{mark}def
+/D~~{counttomark Barray exch 0 exch getinterval astore /Bcontrol exch def pop
+ /Blen Bcontrol length def Blen 4 ge Blen 2 mod 0 eq and
+ {Bcontrol 0 get Bcontrol 1 get abspoint /Ycont exch def /Xcont exch def
+  Bcontrol 0 2 copy get 2 mul put Bcontrol 1 2 copy get 2 mul put
+  Bcontrol Blen 2 sub 2 copy get 2 mul put
+  Bcontrol Blen 1 sub 2 copy get 2 mul put
+  /Ybi /Xbi currentpoint 3 1 roll def def 0 2 Blen 4 sub
+  {/i exch def
+   Bcontrol i get 3 div Bcontrol i 1 add get 3 div
+   Bcontrol i get 3 mul Bcontrol i 2 add get add 6 div
+   Bcontrol i 1 add get 3 mul Bcontrol i 3 add get add 6 div
+   /Xbi Xcont Bcontrol i 2 add get 2 div add def
+   /Ybi Ycont Bcontrol i 3 add get 2 div add def
+   /Xcont Xcont Bcontrol i 2 add get add def
+   /Ycont Ycont Bcontrol i 3 add get add def
+   Xbi currentpoint pop sub Ybi currentpoint exch pop sub rcurveto
+  }for dstroke}if}def
+end
+/ditstart{$DITroff begin
+ /nfonts 60 def			% NFONTS makedev/ditroff dependent!
+ /fonts[nfonts{0}repeat]def
+ /fontnames[nfonts{()}repeat]def
+/docsave save def
+}def
+
+% character outcalls
+/oc {/pswid exch def /cc exch def /name exch def
+   /ditwid pswid fontsize mul resolution mul 72000 div def
+   /ditsiz fontsize resolution mul 72 div def
+   ocprocs name known{ocprocs name get exec}{name cb}
+   ifelse}def
+/fractm [.65 0 0 .6 0 0] def
+/fraction
+ {/fden exch def /fnum exch def gsave /cf currentfont def
+  cf fractm makefont setfont 0 .3 dm 2 copy neg rmoveto
+  fnum show rmoveto currentfont cf setfont(\244)show setfont fden show 
+  grestore ditwid 0 rmoveto} def
+/oce {grestore ditwid 0 rmoveto}def
+/dm {ditsiz mul}def
+/ocprocs 50 dict def ocprocs begin
+(14){(1)(4)fraction}def
+(12){(1)(2)fraction}def
+(34){(3)(4)fraction}def
+(13){(1)(3)fraction}def
+(23){(2)(3)fraction}def
+(18){(1)(8)fraction}def
+(38){(3)(8)fraction}def
+(58){(5)(8)fraction}def
+(78){(7)(8)fraction}def
+(sr){gsave .05 dm .16 dm rmoveto(\326)show oce}def
+(is){gsave 0 .15 dm rmoveto(\362)show oce}def
+(->){gsave 0 .02 dm rmoveto(\256)show oce}def
+(<-){gsave 0 .02 dm rmoveto(\254)show oce}def
+(==){gsave 0 .05 dm rmoveto(\272)show oce}def
+end
+% DIThacks fonts for some special chars
+50 dict dup begin
+/FontType 3 def
+/FontName /DIThacks def
+/FontMatrix [.001 0.0 0.0 .001 0.0 0.0] def
+/FontBBox [-220 -280 900 900] def% a lie but ...
+/Encoding 256 array def
+0 1 255{Encoding exch /.notdef put}for
+Encoding
+ dup 8#040/space put %space
+ dup 8#110/rc put %right ceil
+ dup 8#111/lt put %left  top curl
+ dup 8#112/bv put %bold vert
+ dup 8#113/lk put %left  mid curl
+ dup 8#114/lb put %left  bot curl
+ dup 8#115/rt put %right top curl
+ dup 8#116/rk put %right mid curl
+ dup 8#117/rb put %right bot curl
+ dup 8#120/rf put %right floor
+ dup 8#121/lf put %left  floor
+ dup 8#122/lc put %left  ceil
+ dup 8#140/sq put %square
+ dup 8#141/bx put %box
+ dup 8#142/ci put %circle
+ dup 8#143/br put %box rule
+ dup 8#144/rn put %root extender
+ dup 8#145/vr put %vertical rule
+ dup 8#146/ob put %outline bullet
+ dup 8#147/bu put %bullet
+ dup 8#150/ru put %rule
+ dup 8#151/ul put %underline
+ pop
+/DITfd 100 dict def
+/BuildChar{0 begin
+ /cc exch def /fd exch def
+ /charname fd /Encoding get cc get def
+ /charwid fd /Metrics get charname get def
+ /charproc fd /CharProcs get charname get def
+ charwid 0 fd /FontBBox get aload pop setcachedevice
+ 40 setlinewidth
+ newpath 0 0 moveto gsave charproc grestore
+ end}def
+/BuildChar load 0 DITfd put
+%/UniqueID 5 def
+/CharProcs 50 dict def
+CharProcs begin
+/space{}def
+/.notdef{}def
+/ru{500 0 rls}def
+/rn{0 750 moveto 500 0 rls}def
+/vr{20 800 moveto 0 -770 rls}def
+/bv{20 800 moveto 0 -1000 rls}def
+/br{20 770 moveto 0 -1040 rls}def
+/ul{0 -250 moveto 500 0 rls}def
+/ob{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath stroke}def
+/bu{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath fill}def
+/sq{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath stroke}def
+/bx{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath fill}def
+/ci{355 333 rmoveto currentpoint newpath 333 0 360 arc
+    50 setlinewidth stroke}def
+
+/lt{20 -200 moveto 0 550 rlineto currx 800 2cx s4 add exch s4 a4p stroke}def
+/lb{20 800 moveto 0 -550 rlineto currx -200 2cx s4 add exch s4 a4p stroke}def
+/rt{20 -200 moveto 0 550 rlineto currx 800 2cx s4 sub exch s4 a4p stroke}def
+/rb{20 800 moveto 0 -500 rlineto currx -200 2cx s4 sub exch s4 a4p stroke}def
+/lk{20 800 moveto 20 300 -280 300 s4 arcto pop pop 1000 sub
+    currentpoint stroke moveto
+    20 300 4 2 roll s4 a4p 20 -200 lineto stroke}def
+/rk{20 800 moveto 20 300 320 300 s4 arcto pop pop 1000 sub
+    currentpoint stroke moveto
+    20 300 4 2 roll s4 a4p 20 -200 lineto stroke}def
+/lf{20 800 moveto 0 -1000 rlineto s4 0 rls}def
+/rf{20 800 moveto 0 -1000 rlineto s4 neg 0 rls}def
+/lc{20 -200 moveto 0 1000 rlineto s4 0 rls}def
+/rc{20 -200 moveto 0 1000 rlineto s4 neg 0 rls}def
+end
+
+/Metrics 50 dict def Metrics begin
+/.notdef 0 def
+/space 500 def
+/ru 500 def
+/br 0 def
+/lt 250 def
+/lb 250 def
+/rt 250 def
+/rb 250 def
+/lk 250 def
+/rk 250 def
+/rc 250 def
+/lc 250 def
+/rf 250 def
+/lf 250 def
+/bv 250 def
+/ob 350 def
+/bu 350 def
+/ci 750 def
+/bx 750 def
+/sq 750 def
+/rn 500 def
+/ul 500 def
+/vr 0 def
+end
+
+DITfd begin
+/s2 500 def /s4 250 def /s3 333 def
+/a4p{arcto pop pop pop pop}def
+/2cx{2 copy exch}def
+/rls{rlineto stroke}def
+/currx{currentpoint pop}def
+/dround{transform round exch round exch itransform} def
+end
+end
+/DIThacks exch definefont pop
+
+ditstart
+(psc)xT
+576 1 1 xr
+1(Times-Roman)xf 1 f
+2(Times-Italic)xf 2 f
+3(Times-Bold)xf 3 f
+4(Times-BoldItalic)xf 4 f
+5(Helvetica)xf 5 f
+6(Helvetica-Bold)xf 6 f
+7(Courier)xf 7 f
+8(Courier-Bold)xf 8 f
+9(Symbol)xf 9 f
+10(DIThacks)xf 10 f
+10 s
+1 f
+xi
+%%EndProlog
+
+%%Page: 1 1
+10 s 0 xH 0 xS 1 f
+3 f
+18 s
+1834 834(Function)N
+2422(Index)X
+1 f
+10 s
+576 1038(\(defdialog)N
+2 f
+926(name)X
+1 f
+1120(\()X
+2 f
+1147(arguments)X
+1 f
+1485(\))X
+1532(:4-69)X
+576 1128(\(defform)N
+2 f
+882(name)X
+1 f
+1076(\()X
+2 f
+1103(arguments)X
+1 f
+1441(\))X
+1488(:4-60)X
+576 1218(\(defframe)N
+2 f
+914(name)X
+1 f
+1108(\()X
+2 f
+1135(arguments)X
+1 f
+1473(\))X
+1520(:4-66)X
+576 1308(\(defpanel)N
+2 f
+900(name)X
+1 f
+1094(\()X
+2 f
+1121(arguments)X
+1 f
+1459(\))X
+1506(:4-72)X
+576 1398(\(deftool)N
+2 f
+850(tool-name)X
+1 f
+1195(\()X
+2 f
+1222(arguments)X
+1 f
+1560(\))X
+1607(:4-52)X
+576 1488(\(setf)N
+739(buttons\))X
+1021(:11-163)X
+576 1578(\(setf)N
+739(me-parent\))X
+1112(:13-176)X
+576 1668(\(setf)N
+739(portal-tuple-index\))X
+1365(:5-83)X
+576 1758(\(setf)N
+739(selection\))X
+1071(:15-238)X
+576 1848(\(setf)N
+739(value\))X
+960(:9-134,)X
+1209(9-135,)X
+1436(9-137)X
+576 2334(2d-rotate)N
+886(:15-220)X
+576 2424(2d-scale)N
+864(:15-220)X
+576 2514(2d-translate)N
+975(:15-220)X
+576 2604(2dv+!)N
+788(:15-231)X
+576 2694(2dv+)N
+761(:15-231)X
+576 2784(2dv-!)N
+770(:15-232)X
+576 2874(2dv-)N
+743(:15-232)X
+576 2964(2dv-copy)N
+899(:15-231)X
+576 3054(2dv-dot-product)N
+1117(:15-232)X
+576 3144(2dv-length)N
+943(:15-232)X
+576 3234(2dv-negate!)N
+980(:15-232)X
+576 3324(2dv-negate)N
+953(:15-232)X
+576 3414(2dv-normalize!)N
+1091(:15-232)X
+576 3504(2dv-normalize)N
+1064(:15-232)X
+576 3594(2dv-scale!)N
+931(:15-233)X
+576 3684(2dv-scale)N
+904(:15-233)X
+576 3774(2dv-zerop)N
+922(:15-233)X
+2 f
+576 4260(<resource-type>)N
+1 f
+1126(-attach)X
+1365(:3-30)X
+2 f
+576 4350(<resource-type>)N
+1 f
+1126(-detach)X
+1383(:3-30)X
+3 f
+14 s
+576 4620(A)N
+1 f
+10 s
+576 4800(activate-pop-up-menu)N
+1305(:13-179)X
+576 4890(activate-pull-down-menu)N
+1407(:13-179)X
+576 4980(active-image)N
+1011(:10-155)X
+576 5070(active-p)N
+855(:2-23)X
+576 5160(add-child)N
+899(:7-111)X
+576 5250(add-current)N
+967(:14-201)X
+576 5340(add-object)N
+935(:15-217)X
+576 5430 0.2024(add-viewer-recursively)AN
+1342(:15-217)X
+576 5520(add-viewer)N
+958(:15-217)X
+576 5610(all-\256elds-by-col)N
+1108(:14-204)X
+576 5700(all-\256elds-by-row)N
+1135(:14-204)X
+576 5790(alloc-2d)N
+859(:15-230)X
+2384 1038(append-to-\256le)N
+2854(:9-139)X
+2384 1128(attach-when-possible)N
+3086(:2-20)X
+2384 1218(attach)N
+2596(:2-20,)X
+2805(3-30)X
+2384 1308(attached-of)N
+2766(:2-20)X
+2384 1398(attached-p)N
+2739(:2-20,)X
+2948(3-30)X
+2384 1488(attribute-name)N
+2872(:1-6)X
+3 f
+14 s
+2384 1758(B)N
+1 f
+10 s
+2384 1938(background)N
+2783(:2-12,)X
+2992(3-38,)X
+3179(3-40)X
+2384 2028(base-height)N
+2774(:2-11)X
+2384 2118(base-size)N
+2699(:2-11)X
+2384 2208(base-width)N
+2756(:2-11)X
+2384 2298(bind-slot)N
+2688(:6-90)X
+2384 2388(bind-var)N
+2676(:6-90)X
+2384 2478(bind)N
+2546(:6-89)X
+2384 2568(bitmap-p)N
+2693(:12-170,)X
+2982(3-34)X
+2384 2658(blet)N
+2524(:6-88)X
+2384 2748(blue)N
+2542(:3-32)X
+2384 2838(border-attributes)N
+2939(:2-15)X
+2384 2928 0.2955(border-clear)AN
+2798(:8-129)X
+2384 3018(border-init)N
+2747(:8-129)X
+2384 3108(border-repaint)N
+2864(:8-129)X
+2384 3198(border-type)N
+2779(:2-15)X
+2384 3288(border-width)N
+2823(:2-15)X
+2384 3378(bring-back)N
+2752(:13-179)X
+2384 3468(buffer)N
+2601(:9-137)X
+2384 3558(button-p)N
+2675(:10-148)X
+2384 3648(button-pos)N
+2746(:11-163)X
+3 f
+14 s
+2384 3918(C)N
+1 f
+10 s
+2384 4098(call-dialog)N
+2747(:4-71)X
+2384 4188(call-frame)N
+2735(:4-68)X
+2384 4278(center-left-justi\256ed)N
+3019(:13-177)X
+2384 4368(changed-indices)N
+2926(:14-201)X
+2384 4458(children)N
+2667(:7-108)X
+2384 4548(circle-down)N
+2788(:2-26)X
+2384 4638(circle-up)N
+2690(:2-26)X
+2384 4728(cl-to-db-type)N
+2823(:5-82)X
+2384 4818(clean-event-mapping)N
+3082(:18-264)X
+2384 4908(clear-env)N
+2704(:5-77)X
+2384 4998(clear-region)N
+2793(:2-16)X
+2384 5088(clear)N
+2561(:2-16)X
+2384 5178(click-button-p)N
+2858(:10-154)X
+2384 5268(close-panel)N
+2770(:4-74)X
+2384 5358(close-portal)N
+2783(:5-82)X
+2384 5448(closed)N
+2609(:15-225)X
+2384 5538(col-index)N
+2707(:14-189)X
+2384 5628(col-title-matrix)N
+2889(:14-197,)X
+3178(14-210)X
+2384 5718(col-titles)N
+2684(:14-193,)X
+2973(14-210)X
+
+2 p
+%%Page: 2 2
+10 s 0 xH 0 xS 1 f
+12 s
+3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(col-width)N
+903(:14-213)X
+576 852(color)N
+761(:15-222,)X
+1050(15-224)X
+576 942(colormap)N
+899(:2-14,)X
+1108(3-32)X
+576 1032(cols)N
+725(:14-190,)X
+1014(14-210)X
+576 1122(column-widths)N
+1076(:14-185)X
+576 1212(column)N
+836(:9-138)X
+576 1302(columns)N
+867(:9-135,)X
+1116(9-138)X
+576 1392 0.1953(conceal-inferiors)AN
+1141(:2-26)X
+576 1482(conceal)N
+842(:2-22)X
+576 1572(concealed-of)N
+1012(:2-23)X
+576 1662(concealed-p)N
+985(:2-23)X
+576 1752(con\256gure)N
+899(:2-25)X
+576 1842(conform)N
+868(:7-109)X
+576 1932(copy-2d)N
+859(:15-231)X
+576 2022(copy-mark)N
+944(:9-139)X
+576 2112(copy)N
+752(:15-217)X
+576 2202 0.2333(current-database)AN
+1128(:5-82)X
+576 2292(current-dialog)N
+1051(:4-71)X
+576 2382(current-\256eld)N
+993(:14-200,)X
+1282(4-63)X
+576 2472(current-\256elds-by-col)N
+1256(:14-204)X
+576 2562(current-\256elds-by-row)N
+1283(:14-204)X
+576 2652(current-\256elds)N
+1024(:14-200)X
+576 2742 0.2812(current-frame)AN
+1039(:4-68)X
+576 2832(current-indices)N
+1078(:14-195,)X
+1367(14-209)X
+576 2922 0.2768(current-package)AN
+1115(:4-48)X
+576 3012(current-panel)N
+1025(:4-74)X
+576 3102(current-selection)N
+1136(:14-186)X
+576 3192(current-tool)N
+975(:4-58)X
+576 3282(current-tuple)N
+1011(:5-82)X
+576 3372(current-value)N
+1025(:14-200,)X
+1314(14-209)X
+576 3462(current-values)N
+1056(:14-200)X
+576 3552(cursor-mode)N
+1002(:9-138)X
+576 3642(cursor)N
+797(:2-25)X
+576 3732(curve-labels)N
+989(:16-249)X
+3 f
+14 s
+576 4002(D)N
+1 f
+10 s
+576 4182(data-cols)N
+886(:14-190,)X
+1175(14-191)X
+576 4272(data-rows)N
+913(:14-190,)X
+1202(14-191)X
+576 4362(data)N
+761(:10-148,)X
+1081(11-164,)X
+1379(14-184,)X
+1678(14-190,)X
+1977(14-209,)X
+576 4452(9-136)N
+576 4542(db-to-cl-type)N
+1015(:5-82)X
+576 4632(def<po-type>)N
+1034(:4-46)X
+576 4722(default)N
+819(:10-147)X
+576 4812(defdbclass)N
+935(:5-84)X
+576 4902(delete-child)N
+975(:7-111)X
+576 4992(delete-current)N
+1043(:14-201)X
+576 5082(delete-mark)N
+980(:9-139)X
+576 5172(delete-object)N
+1011(:15-217)X
+576 5262 0.1979(delete-viewer-recursively)AN
+1418(:15-218)X
+576 5352(delete-viewer)N
+1034(:15-218)X
+576 5442(depress)N
+837(:10-149)X
+576 5532(depth)N
+774(:3-38,)X
+983(3-39)X
+576 5622(deselect-image)N
+1078(:10-156)X
+576 5712(destroy)N
+832(:2-16)X
+2384 762(detach)N
+2614(:2-20,)X
+2823(3-30)X
+2384 852(detached-of)N
+2784(:2-21)X
+2384 942(detached-p)N
+2757(:2-21)X
+2384 1032(determine-class)N
+2908(:8-124)X
+2384 1122(dialog-p)N
+2671(:4-71)X
+2384 1212(dim-item)N
+2697(:10-155)X
+2384 1302(dim)N
+2528(:2-16)X
+2384 1392(dimmed-background)N
+3072(:2-13)X
+2384 1482(dimmed-foreground)N
+3050(:2-13)X
+2384 1572(dimmed)N
+2666(:2-12,)X
+2875(9-133)X
+2384 1662(display)N
+2635(:2-10,)X
+2844(3-36,)X
+3031(3-41,)X
+3218(3-43)X
+2384 1752(do-attach)N
+2703(:2-20,)X
+2912(3-30)X
+2384 1842(do-conceal)N
+2757(:2-22)X
+2384 1932(do-detach)N
+2721(:2-21,)X
+2930(3-30)X
+2384 2022(do-expose)N
+2734(:2-23)X
+2384 2112(do-make-invisible)N
+2987(:2-22)X
+2384 2202(do-make-uninvisible)N
+3067(:2-22)X
+2384 2292(do-pend)N
+2667(:2-21)X
+2384 2382(do-propagate)N
+2828(:6-99)X
+2384 2472(do-repaint)N
+2734(:2-17)X
+2384 2562(doc)N
+2520(:2-9)X
+2384 2652(domain)N
+2644(:16-248)X
+2384 2742(dopoints)N
+2679(:15-234)X
+2384 2832(down-func)N
+2752(:14-203)X
+2384 2922(drag-scroll-bar)N
+2882(:11-167)X
+2384 3012(drawn-border-width)N
+3051(:10-149)X
+2384 3102(duplicate-2d)N
+2805(:15-231)X
+3 f
+14 s
+2384 3372(E)N
+1 f
+10 s
+2384 3552(editable)N
+2658(:9-142)X
+2384 3642(enforce-constants)N
+2971(:5-78)X
+2384 3732(enumerate-col)N
+2864(:14-204)X
+2384 3822(enumerate-row)N
+2891(:14-204)X
+2384 3912(event-mask)N
+2774(:2-25)X
+2384 4002 0.2589(exclude-package)AN
+2945(:4-48)X
+2384 4092(expose-inferiors)N
+2926(:2-27)X
+2384 4182(expose)N
+2627(:2-23)X
+2384 4272(exposed-gadgets-of)N
+3033(:2-24)X
+2384 4362(exposed-of)N
+2761(:2-23)X
+2384 4452(exposed-p)N
+2734(:2-23)X
+3 f
+14 s
+2384 4722(F)N
+1 f
+10 s
+2384 4902(fetch-dbobject)N
+2868(:5-85)X
+2384 4992(fetch-tuples)N
+2783(:5-82)X
+2384 5082(\256eld-table)N
+2729(:14-197)X
+2384 5172(\256nd-po-named)N
+2876(:4-49)X
+2384 5262(\256nd-shape)N
+2738(:15-218)X
+2384 5352(\256x-location)N
+2773(:2-25)X
+2384 5442(\256x-region)N
+2720(:2-25)X
+2384 5532(\256x-size)N
+2640(:2-26)X
+2384 5622(\257ag)N
+2524(:10-148)X
+2384 5712(\257atten)N
+2604(:15-218)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-2)X
+
+3 p
+%%Page: 3 3
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(font-ascent)N
+953(:3-41)X
+576 852(font-descent)N
+993(:3-41)X
+576 942(font-height)N
+952(:3-41)X
+576 1032(font-path)N
+890(:3-42)X
+576 1122(font-width)N
+934(:3-41)X
+576 1212(font)N
+727(:14-185,)X
+1018(14-193,)X
+1287(14-213,)X
+1557(16-248,)X
+1827(2-13,)X
+2017(9-133,)X
+576 1302(9-141)N
+576 1392(fonts)N
+756(:15-223)X
+576 1482 0.3636(force-repack)AN
+1004(:7-111)X
+576 1572(foreground)N
+953(:2-13,)X
+1162(3-38,)X
+1349(3-40)X
+576 1662(form-p)N
+819(:4-63)X
+576 1752(frame-p)N
+851(:4-68)X
+576 1842(free-2d)N
+829(:15-231)X
+576 1932(free-nomad)N
+967(:14-197)X
+576 2022(func)N
+739(:10-148)X
+576 2112(function-name)N
+1064(:1-5)X
+3 f
+14 s
+576 2382(G)N
+1 f
+10 s
+576 2562(gadgets-of)N
+935(:2-24)X
+576 2652(geom-spec)N
+944(:2-11)X
+576 2742(get-)N
+2 f
+701(<resource-type>)X
+1 f
+1271(:3-31)X
+576 2832(get-default)N
+944(:18-262)X
+576 2922(gm-data)N
+859(:7-110)X
+576 3012(gm-matrix-init)N
+1067(:7-119)X
+576 3102(gm)N
+698(:7-109)X
+576 3192(goal)N
+734(:16-245)X
+576 3282(goto-frame)N
+953(:4-68)X
+576 3372(grab-mouse)N
+975(:2-27)X
+576 3462(gray-button-p)N
+1037(:10-150)X
+576 3552(gray-pop-button-p)N
+1184(:10-153)X
+576 3642(gray)N
+739(:10-150,)X
+1028(2-16)X
+576 3732(green)N
+775(:3-32)X
+576 3822(grid-lines)N
+903(:14-191)X
+3 f
+14 s
+576 4092(H)N
+1 f
+10 s
+576 4272(height-increment)N
+1144(:2-12)X
+576 4362(height)N
+806(:15-223,)X
+1105(15-226,)X
+1383(15-227,)X
+1661(2-11,)X
+1859(3-34,)X
+2057(3-35,)X
+576 4452(3-38,)N
+763(3-39,)X
+950(3-41)X
+576 4542(hide-menu-item)N
+1108(:13-176)X
+576 4632(high)N
+738(:16-243)X
+576 4722(hook-pt)N
+845(:15-225)X
+576 4812(horiz-just)N
+903(:12-170,)X
+1192(9-133)X
+576 4902(horiz-scroll-bar-p)N
+1163(:14-209)X
+576 4992(horiz-scroll-bar)N
+1096(:14-209)X
+576 5082(horizontal-scroll-step)N
+1282(:9-142)X
+3 f
+14 s
+576 5352(I)N
+1 f
+10 s
+576 5532(icon-name)N
+935(:2-28)X
+576 5622(icon)N
+734(:2-28)X
+576 5712(image)N
+792(:3-38,)X
+1001(3-40)X
+2384 762(inactive-image)N
+2881(:10-155)X
+2384 852(include-package)N
+2931(:4-49)X
+2384 942(increment-size)N
+2877(:2-12)X
+2384 1032(increment)N
+2725(:16-243)X
+2384 1122(insert-col)N
+2707(:14-205)X
+2384 1212(insert-mode)N
+2787(:9-142)X
+2384 1302(insert-row)N
+2734(:14-205)X
+2384 1392(inter-col-pad)N
+2819(:14-189)X
+2384 1482(inter-row-pad)N
+2846(:14-189)X
+2384 1572(invalid-p)N
+2693(:6-103)X
+2384 1662(invert-width)N
+2800(:10-150)X
+2384 1752(invert)N
+2591(:2-16,)X
+2800(9-141)X
+2384 1842(inverted-background)N
+3073(:2-13)X
+2384 1932(inverted-foreground)N
+3051(:2-13)X
+2384 2022(inverted)N
+2667(:10-150,)X
+2956(2-12)X
+2384 2112(invisible-of)N
+2773(:2-22)X
+2384 2202(invisible-p)N
+2746(:2-22)X
+2384 2292(items-font)N
+2733(:10-152)X
+2384 2382(items)N
+2577(:10-151,)X
+2866(10-155)X
+3 f
+14 s
+2384 2652(J)N
+1 f
+10 s
+2384 2832(just-repack)N
+2761(:7-111)X
+2384 2922(just)N
+2519(:15-223)X
+3 f
+14 s
+2384 3192(L)N
+1 f
+10 s
+2384 3372(label-attributes)N
+2885(:2-15)X
+2384 3462(label-clear)N
+2744(:8-131)X
+2384 3552(label-font)N
+2716(:2-15)X
+2384 3642(label-init)N
+2693(:8-131)X
+2384 3732(label-position)N
+2844(:2-14)X
+2384 3822(label-repaint)N
+2810(:8-131)X
+2384 3912(label-type)N
+2725(:2-14)X
+2384 4002(label-x)N
+2627(:2-14)X
+2384 4092(label-y)N
+2627(:2-14)X
+2384 4182(label)N
+2560(:2-14)X
+2384 4272(lazy-p)N
+2605(:6-104)X
+2384 4362(left-func)N
+2681(:10-153,)X
+2970(14-203)X
+2384 4452 0.2500(left-of-screen)AN
+2838(:9-138)X
+2384 4542(lexical-environment)N
+3050(:5-77)X
+2384 4632(lexical-parent)N
+2846(:2-10)X
+2384 4722(line-style)N
+2702(:15-224)X
+2384 4812(line-width)N
+2733(:15-224)X
+2384 4902(linestr-gravity-pt)N
+2947(:15-234)X
+2384 4992(linestr-normal)N
+2858(:15-234)X
+2384 5082(linestr-point)N
+2795(:15-235)X
+2384 5172(linestr-pt-normal)N
+2947(:15-235)X
+2384 5262(load-defaults)N
+2823(:18-264)X
+2384 5352(load-\256le)N
+2671(:9-139)X
+2384 5442(locate-window)N
+2881(:2-17)X
+2384 5532(location)N
+2662(:2-11)X
+2384 5622(lookup)N
+2626(:5-77)X
+2384 5712(low)N
+2524(:16-243)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-3)X
+
+4 p
+%%Page: 4 4
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(lower-left)N
+913(:15-223)X
+576 852(lower-limit)N
+956(:11-163)X
+576 942(lower)N
+779(:2-27)X
+3 f
+14 s
+576 1212(M)N
+1 f
+10 s
+576 1392(macro-name)N
+998(:1-5)X
+576 1482(make-2d-point)N
+1068(:15-230)X
+576 1572(make-2d-shape)N
+1087(:15-219)X
+576 1662(make-annotation)N
+1135(:15-221)X
+576 1752(make-box)N
+917(:15-226)X
+576 1842(make-browse-widget)N
+1274(:14-184)X
+576 1932(make-button-group)N
+1215(:10-154)X
+576 2022(make-button)N
+1001(:10-146)X
+576 2112(make-check-button)N
+1216(:10-157)X
+576 2202 0.2250(make-check-group)AN
+1199(:10-157)X
+576 2292 0.1776(make-class-event-map)AN
+1319(:18-264)X
+576 2382(make-click-button)N
+1184(:10-153)X
+576 2472 0.2167(make-col-current)AN
+1150(:14-205)X
+576 2562 0.1912(make-col-uncurrent)AN
+1230(:14-205)X
+576 2652(make-collection-gadget)N
+1354(:7-107)X
+576 2742(make-collection-widget)N
+1358(:7-108)X
+576 2832(make-color)N
+962(:3-33)X
+576 2922(make-colormap)N
+1100(:3-34)X
+576 3012(make-cursor)N
+998(:3-36)X
+576 3102 0.1731(make-dbobject-from-database)AN
+1560(:5-86)X
+576 3192(make-display)N
+1028(:3-43)X
+576 3282(make-entry-widget)N
+1207(:9-144)X
+576 3372(make-font)N
+926(:3-41)X
+576 3462(make-gadget)N
+1011(:8-123)X
+576 3552 0.2105(make-graphic-browser)AN
+1324(:15-237)X
+576 3642 0.1875(make-graphic-gadget)AN
+1279(:15-236)X
+576 3732(make-gray-button)N
+1171(:10-149)X
+576 3822(make-gray-pop-button)N
+1318(:10-152)X
+576 3912(make-gray)N
+940(:10-150)X
+576 4002(make-icon)N
+935(:3-40)X
+576 4092(make-image-gadget)N
+1234(:12-169)X
+576 4182(make-image)N
+993(:3-35)X
+576 4272(make-instance)N
+1060(:5-86)X
+576 4362(make-invisible)N
+1072(:2-22)X
+576 4452(make-label)N
+953(:8-130)X
+576 4542(make-list-box)N
+1041(:14-211)X
+576 4632(make-matrix-\256eld)N
+1175(:14-188)X
+576 4722(make-menu-bar)N
+1105(:13-173)X
+576 4812(make-menu-button)N
+1206(:13-178)X
+576 4902(make-menu-entry)N
+1167(:13-174)X
+576 4992(make-menu-pane)N
+1154(:13-177)X
+576 5082(make-meter-slider)N
+1185(:16-242)X
+576 5172(make-num-entry)N
+1131(:9-144)X
+576 5262(make-opaque-window)N
+1314(:2-28)X
+576 5352(make-plot-widget)N
+1166(:16-246)X
+576 5442(make-polygon)N
+1059(:15-225)X
+576 5532(make-pop-button)N
+1148(:10-151)X
+576 5622(make-portal)N
+984(:5-82)X
+576 5712(make-qual-widget)N
+1180(:16-245)X
+2384 762(make-radio-button)N
+3001(:10-156)X
+2384 852(make-radio-group)N
+2984(:10-156)X
+2384 942 0.2417(make-row-current)AN
+2985(:14-205)X
+2384 1032 0.2132(make-row-uncurrent)AN
+3065(:14-205)X
+2384 1122(make-screen)N
+2811(:3-43)X
+2384 1212(make-scroll-bar)N
+2913(:11-161)X
+2384 1302(make-scrolling-text-widget)N
+3277(:9-143)X
+2384 1392(make-segment)N
+2872(:15-221)X
+2384 1482(make-shape)N
+2788(:15-215)X
+2384 1572 0.1576(make-slot-lazy-for-class)AN
+3185(:6-103)X
+2384 1662 0.1538(make-slot-lazy-for-instance)AN
+3292(:6-103)X
+2384 1752 0.1250(make-slot-unlazy-for-subclass)AN
+3376(:6-104)X
+2384 1842(make-table-\256eld)N
+2930(:14-207)X
+2384 1932(make-text-gadget)N
+2966(:9-133)X
+2384 2022(make-text-widget)N
+2970(:9-142)X
+2384 2112(make-tile)N
+2707(:3-38)X
+2384 2202(make-ungray)N
+2828(:10-151)X
+2384 2292(make-uninvisible)N
+2960(:2-22)X
+2384 2382(make-widget)N
+2823(:8-124)X
+2384 2472(make-window)N
+2863(:2-8)X
+2384 2562(make-x-window)N
+2930(:2-24)X
+2384 2652(managed-of)N
+2788(:2-24)X
+2384 2742(managed-p)N
+2761(:2-24)X
+2384 2832(map-dc-to-wc)N
+2855(:15-228)X
+2384 2922(map-wc-to-dc)N
+2855(:15-228)X
+2384 3012(mapping)N
+2684(:15-227)X
+2384 3102(mark-font)N
+2725(:16-248)X
+2384 3192(mark-points)N
+2791(:16-249)X
+2384 3282(mark)N
+2569(:9-139)X
+2384 3372(mask)N
+2573(:10-148,)X
+2862(9-133)X
+2384 3462(matrix-\256eld)N
+2782(:14-209)X
+2384 3552(me-center)N
+2726(:13-176)X
+2384 3642(me-dimmed)N
+2791(:13-176)X
+2384 3732(me-font)N
+2658(:13-176)X
+2384 3822(me-left)N
+2636(:13-176)X
+2384 3912(me-right)N
+2680(:13-176)X
+2384 4002(menu-bar-p)N
+2779(:13-174)X
+2384 4092(menu-button-p)N
+2880(:13-179)X
+2384 4182(menu-entry-p)N
+2841(:13-176)X
+2384 4272(menu-pane-p)N
+2828(:13-178)X
+2384 4362(menu)N
+2582(:10-152,)X
+2871(13-178,)X
+3138(13-179)X
+2384 4452(meter-slider-p)N
+2859(:16-243)X
+2384 4542(method-name)N
+2845(:1-5)X
+2384 4632(mf-propagate-\256eld)N
+3006(:14-199)X
+2384 4722(mf-propagate)N
+2837(:14-199)X
+2384 4812(mf-scroll-down)N
+2903(:14-202)X
+2384 4902(mf-scroll-left)N
+2832(:14-203)X
+2384 4992(mf-scroll-right)N
+2876(:14-203)X
+2384 5082(mf-scroll-up)N
+2805(:14-202)X
+2384 5172(mf-selectable-widget)N
+3082(:2-9)X
+2384 5262(mf-sync-col)N
+2792(:14-199)X
+2384 5352(mf-sync-data)N
+2828(:14-199)X
+2384 5442(mf-sync-\256eld)N
+2836(:14-199)X
+2384 5532(mf-sync-row)N
+2819(:14-199)X
+2384 5622(middle-func)N
+2796(:10-153)X
+2384 5712(min-size)N
+2680(:7-110)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-4)X
+
+5 p
+%%Page: 5 5
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(move)N
+774(:2-16)X
+576 852(moved-func)N
+984(:11-164)X
+576 942(mref)N
+748(:14-198)X
+3 f
+14 s
+576 1212(N)N
+1 f
+10 s
+576 1392(name)N
+784(:15-216,)X
+1087(2-9,)X
+1249(3-32,)X
+1451(3-33,)X
+1653(3-34,)X
+1855(3-36,)X
+2057(3-38,)X
+576 1482(3-39,)N
+763(3-41,)X
+950(3-42)X
+576 1572(nearest-pt-to-linestr)N
+1229(:15-235)X
+576 1662(new)N
+730(:9-135,)X
+979(9-137)X
+576 1752(next-line-func)N
+1051(:11-165)X
+576 1842(next-page-func)N
+1083(:11-165)X
+576 1932(next-tuple)N
+921(:5-83)X
+576 2022(num-cells)N
+912(:13-178)X
+576 2112(number)N
+841(:3-43)X
+3 f
+14 s
+576 2382(O)N
+1 f
+10 s
+576 2562(old-attributes)N
+1023(:10-150)X
+576 2652(open-panel)N
+953(:4-74)X
+576 2742(orientation)N
+943(:10-155,)X
+1232(11-163,)X
+1499(14-212)X
+576 2832(over\257ow-increment)N
+1229(:14-191)X
+3 f
+14 s
+576 3102(P)N
+1 f
+10 s
+576 3282 0.2014(package-search-list)AN
+1217(:4-50)X
+576 3372(pad)N
+712(:14-212)X
+576 3462(paints)N
+787(:16-248)X
+576 3552(pan)N
+712(:15-228)X
+576 3642(panel-p)N
+837(:4-74)X
+576 3732(parent)N
+797(:2-10)X
+576 3822(pause-seconds)N
+1060(:10-147,)X
+1349(11-166)X
+576 3912(pend)N
+752(:2-21)X
+576 4002(pended-p)N
+895(:2-21)X
+576 4092(pending-of)N
+948(:2-21)X
+576 4182(pending-p)N
+921(:2-21)X
+576 4272(pixel)N
+756(:3-32)X
+576 4362(pop-button-p)N
+1014(:10-152)X
+576 4452(ppi)N
+698(:5-86)X
+576 4542(ppu)N
+716(:15-229)X
+576 4632(press-func)N
+931(:10-147)X
+576 4722(prev-line-func)N
+1056(:11-166)X
+576 4812 0.2692(prev-page-func)AN
+1088(:11-166)X
+576 4902(previous-tuple)N
+1059(:5-83)X
+576 4992(primary-screen)N
+1083(:3-43)X
+576 5082(pt)N
+658(:2-17)X
+576 5172(ptab)N
+734(:13-177)X
+576 5262(pushed)N
+823(:10-147)X
+576 5352(put-\256le)N
+827(:9-140)X
+576 5442(put)N
+698(:9-137)X
+3 f
+14 s
+576 5712(Q)N
+1 f
+10 s
+2384 762(qual-widget-p)N
+2854(:16-246)X
+2384 852(query-region)N
+2819(:2-26)X
+3 f
+14 s
+2384 1122(R)N
+1 f
+10 s
+2384 1302(raise)N
+2556(:2-27)X
+2384 1392(range)N
+2583(:16-248)X
+2384 1482 0.3500(recache-map)AN
+2816(:15-229)X
+2384 1572(red)N
+2507(:3-32)X
+2384 1662(region)N
+2609(:2-11)X
+2384 1752(related-p)N
+2690(:2-27)X
+2384 1842(relax-constants)N
+2890(:5-78)X
+2384 1932 0.2955(release-func)AN
+2798(:10-147)X
+2384 2022 0.1538(reload-picasso-object-named)AN
+3332(:4-50)X
+2384 2112(repack-\257ag)N
+2766(:7-110)X
+2384 2202(repack-off)N
+2740(:7-112)X
+2384 2292(repack-on)N
+2726(:7-112)X
+2384 2382(repack)N
+2619(:7-111)X
+2384 2472(repaint-\257ag)N
+2774(:2-14)X
+2384 2562(repaint-region)N
+2859(:2-17)X
+2384 2652(repaint-x)N
+2694(:8-124)X
+2384 2742(repaint-y)N
+2694(:8-124)X
+2384 2832(repaint)N
+2627(:2-17)X
+2384 2922(res)N
+2502(:2-10,)X
+2715(3-32,)X
+2906(3-33,)X
+3097(3-34,)X
+3289(3-36,)X
+3481(3-38,)X
+3673(3-39,)X
+3865(3-41,)X
+2384 3012(3-42,)N
+2571(3-43)X
+2384 3102(reshape)N
+2650(:2-16)X
+2384 3192(resize-hint)N
+2743(:2-12)X
+2384 3282(resize)N
+2592(:2-17)X
+2384 3372(result)N
+2582(:16-245)X
+2384 3462(ret-dialog)N
+2716(:4-71)X
+2384 3552(ret-form)N
+2672(:4-63)X
+2384 3642(ret-frame)N
+2704(:4-68)X
+2384 3732(ret-tool)N
+2640(:4-58)X
+2384 3822(return-func)N
+2766(:14-196,)X
+3055(9-144)X
+2384 3912(rewind-portal)N
+2841(:5-83)X
+2384 4002(right-func)N
+2725(:10-153,)X
+3014(14-203)X
+2384 4092(root)N
+2533(:3-43)X
+2384 4182(row-height)N
+2756(:14-213)X
+2384 4272(row-title-matrix)N
+2916(:14-197,)X
+3205(14-210)X
+2384 4362(row-titles)N
+2711(:14-193,)X
+3000(14-210)X
+2384 4452(row)N
+2529(:9-139)X
+2384 4542 0.1562(rows-changed-function)AN
+3149(:9-136)X
+2384 4632(rows)N
+2560(:14-190,)X
+2849(14-210,)X
+3116(9-135,)X
+3343(9-138)X
+2384 4722(run-dialog)N
+2738(:4-71)X
+2384 4812(run-frame)N
+2726(:4-68)X
+2384 4902(run-panel)N
+2712(:4-74)X
+2384 4992(run-tool-named)N
+2903(:4-58)X
+2384 5082(run-tool)N
+2662(:4-58)X
+3 f
+14 s
+2384 5352(S)N
+1 f
+10 s
+2384 5532(save-\256le)N
+2676(:9-140)X
+2384 5622(screen)N
+2610(:2-10,)X
+2819(3-34)X
+2384 5712(scroll-bar)N
+2712(:9-143)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-5)X
+
+6 p
+%%Page: 6 6
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(scroll-right-at)N
+1037(:9-142)X
+576 852 0.3036(search-backward)AN
+1142(:9-140)X
+576 942 0.3077(search-forward)AN
+1084(:9-140)X
+576 1032(select-func)N
+949(:14-196,)X
+1238(14-209)X
+576 1122(select-image)N
+1002(:10-157)X
+576 1212(selection)N
+881(:14-185,)X
+1170(14-194)X
+576 1302(self-adjusting)N
+1032(:9-133)X
+576 1392 0.2321(server-x-offset)AN
+1070(:2-26)X
+576 1482 0.2321(server-y-offset)AN
+1070(:2-26)X
+576 1572 0.1562(set-color-recursively)AN
+1261(:15-237)X
+576 1662(set-lower-left)N
+1029(:15-229)X
+576 1752(set-me-parent)N
+1038(:13-176)X
+576 1842(set-trigger)N
+926(:6-100)X
+576 1932(set-upper-right)N
+1073(:15-229)X
+576 2022(set-visibility-recursively)N
+1379(:15-237)X
+576 2112(set-world)N
+899(:15-229)X
+576 2202(setf)N
+712(return-func)X
+1094(:9-144)X
+576 2292 0.2188(setf-current-database)AN
+1271(:5-83)X
+576 2382(show-menu-item)N
+1139(:13-176)X
+576 2472(size)N
+721(:2-11)X
+576 2562(slider-location)N
+1059(:11-164)X
+576 2652(slider-size)N
+926(:11-164)X
+576 2742(slot-type)N
+876(:5-86)X
+576 2832(slot-value)N
+912(:5-86)X
+576 2922(sort-keys)N
+890(:14-184)X
+576 3012(src-height)N
+917(:12-170)X
+576 3102(src-width)N
+899(:12-170)X
+576 3192(src-x)N
+757(:12-170)X
+576 3282(src-y)N
+757(:12-170)X
+576 3372(status)N
+778(:2-9)X
+576 3462(store-dbobject)N
+1055(:5-86)X
+576 3552(sub-objs)N
+867(:15-216)X
+576 3642(synth-p)N
+836(:8-126)X
+576 3732(synths)N
+800(:13-178)X
+3 f
+14 s
+576 4002(T)N
+1 f
+10 s
+576 4182(tab-step)N
+850(:9-143)X
+576 4272(tearable)N
+851(:13-178)X
+576 4362(text-widget)N
+961(:9-143)X
+576 4452(text)N
+716(:15-223)X
+576 4542(title-font)N
+876(:14-185)X
+576 4632(title)N
+720(:14-213)X
+576 4722(tool-p)N
+787(:4-58)X
+576 4812(top-of-screen)N
+1025(:9-138)X
+3 f
+14 s
+576 5082(U)N
+1 f
+10 s
+576 5262(unbind-fast)N
+961(:6-97)X
+576 5352(unbind-slot)N
+960(:6-97)X
+576 5442(unbind-var)N
+948(:6-97)X
+576 5532(uncurrent-\256elds-by-col)N
+1336(:14-204)X
+576 5622(uncurrent-\256elds-by-row)N
+1363(:14-204)X
+576 5712(ungrab-mouse)N
+1055(:2-27)X
+2384 762(uniform-rows)N
+2845(:14-203)X
+2384 852(unmark)N
+2649(:9-139)X
+2384 942(unpend)N
+2640(:2-21)X
+2384 1032(unselect-func)N
+2837(:14-196)X
+2384 1122(up-func)N
+2654(:14-203)X
+2384 1212(update-\257ag)N
+2765(:16-243,)X
+3054(16-247)X
+2384 1302(update-value)N
+2819(:10-155)X
+2384 1392(upper-limit)N
+2764(:11-164)X
+3 f
+14 s
+2384 1662(V)N
+1 f
+10 s
+2384 1842(value)N
+2601(:10-148,)X
+2913(12-171,)X
+3203(14-210,)X
+3494(14-212,)X
+3785(16-243,)X
+2384 1932(16-247,)N
+2651(2-9,)X
+2798(5-77,)X
+2985(9-134,)X
+3212(9-135,)X
+3439(9-137)X
+2384 2022(vert-just)N
+2671(:12-170,)X
+2960(9-134)X
+2384 2112(vert-scroll-bar-p)N
+2931(:14-209)X
+2384 2202(vert-scroll-bar)N
+2864(:14-209)X
+2384 2292(vertical-p)N
+2712(:11-167)X
+2384 2382(vertical-scroll-step)N
+3006(:9-143)X
+2384 2472(vertical)N
+2645(:10-155)X
+2384 2562(viewable-p)N
+2761(:2-24)X
+2384 2652(viewers)N
+2654(:15-216)X
+2384 2742(visible-cols.)N
+2793(:14-210)X
+2384 2832(visible-cols)N
+2773(:14-197)X
+2384 2922(visible-rows.)N
+2820(:14-210)X
+2384 3012(visible-rows)N
+2800(:14-197)X
+2384 3102(visual)N
+2595(:3-33)X
+3 f
+14 s
+2384 3372(W)N
+1 f
+10 s
+2384 3552(warp-mouse-if)N
+2877(:2-27)X
+2384 3642(warp-mouse)N
+2801(:2-27)X
+2384 3732(width-height-ratio)N
+2987(:2-12)X
+2384 3822(width-increment)N
+2934(:2-12)X
+2384 3912(width)N
+2599(:15-223,)X
+2901(15-226,)X
+3182(15-227,)X
+3463(2-11,)X
+3664(3-34,)X
+3865(3-38,)X
+2384 4002(3-39,)N
+2571(3-41)X
+3 f
+14 s
+2384 4272(X)N
+1 f
+10 s
+2384 4452(x-axis)N
+2600(:16-249)X
+2384 4542(x-increment)N
+2792(:16-249)X
+2384 4632(x-label)N
+2627(:16-247)X
+2384 4722(x-offset)N
+2654(:2-10)X
+2384 4812(x-pad)N
+2587(:16-248)X
+2384 4902(xmax)N
+2582(:15-227)X
+2384 4992(xmin)N
+2568(:15-227)X
+3 f
+14 s
+2384 5262(Y)N
+1 f
+10 s
+2384 5442(y-axis)N
+2600(:16-249)X
+2384 5532(y-increment)N
+2792(:16-249)X
+2384 5622(y-label)N
+2627(:16-248)X
+2384 5712(y-offset)N
+2654(:2-10)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-6)X
+
+7 p
+%%Page: 7 7
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+1 f
+10 s
+576 762(y-pad)N
+779(:16-248)X
+576 852(ymax)N
+774(:15-227)X
+576 942(ymin)N
+760(:15-227)X
+3 f
+14 s
+576 1212(Z)N
+1 f
+10 s
+576 1392(zoom-extent)N
+997(:15-237)X
+576 1482(zoom-factor)N
+989(:15-230)X
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-7)X
+
+8 p
+%%Page: 8 8
+12 s 0 xH 0 xS 3 f
+3406 492(Function)N
+3798(Index)X
+18 s
+576 834(Line)N
+892(4324)X
+1216(--)X
+1348(Illegal)X
+1768(nested)X
+2196(keep)X
+9 f
+2520(|)X
+2525(|)X
+3 f
+2554(k)X
+1 f
+10 s
+596 1452(:-)N
+3 f
+12 s
+600 6048(Reference)N
+1036(Manual)X
+3718(Index-8)X
+
+8 p
+%%Trailer
+xt
+
+xs

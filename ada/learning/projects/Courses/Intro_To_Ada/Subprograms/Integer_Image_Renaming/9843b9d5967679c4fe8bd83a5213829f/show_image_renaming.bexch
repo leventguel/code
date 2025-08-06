@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__show_image_renaming.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Integer_Image_Renaming/9843b9d5967679c4fe8bd83a5213829f/main.gpr
+20240225201804 03f252a3850a42e13b6ce65c797a31f8
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Integer_Image_Renaming/9843b9d5967679c4fe8bd83a5213829f/show_image_renaming.o
+[GENERATED SOURCE FILES]
+b__show_image_renaming.ads
+b__show_image_renaming.adb
+b__show_image_renaming.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Integer_Image_Renaming/9843b9d5967679c4fe8bd83a5213829f/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Integer_Image_Renaming/9843b9d5967679c4fe8bd83a5213829f/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

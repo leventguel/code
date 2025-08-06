@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/control_flow/expressions.rst",
+    "line_start": 1128,
+    "line_end": 1157,
+    "text": "!show_reduction_expression.adb\nwith Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Show_Reduction_Expression is\n   type Integer_Array is\n     array (Positive range <>) of Integer;\n\n   A : Integer_Array (1 .. 3);\n   I : Long_Integer;\n\n   function Accumulate\n     (Accumulator : Long_Integer;\n      Value       : Integer)\n      return Long_Integer is\n   begin\n      return Accumulator + Long_Integer (Value);\n   end Accumulate;\n\nbegin\n   A := [2, 3, 4];\n   I := A'Reduce (Accumulate, 0);\n\n   Put_Line (\"A = \"\n             & A'Image);\n   Put_Line (\"I = \"\n             & I'Image);\nend Show_Reduction_Expression;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Control_Flow.Expressions.Reduction_Expressions.Custom_Reducer_Function",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnatX",
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_reduction_expression.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_reduction_expression.adb",
+    "text_hash": "1f618748dbbfbfb99893f29f47011c02e1ac02f1812224c454a4fa4c5f9d2965633bfb46554a803f42272d3e152c863c1ec4d000ade7a2f6ffb6613a55beaa12",
+    "text_hash_short": "ee5d5bb2b151ef7552d752c7e452127d"
+}

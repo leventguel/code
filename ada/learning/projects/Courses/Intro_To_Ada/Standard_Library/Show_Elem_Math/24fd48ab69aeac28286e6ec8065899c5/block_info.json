@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/standard_library_numerics.rst",
+    "line_start": 171,
+    "line_end": 235,
+    "text": "with Ada.Text_IO;  use Ada.Text_IO;\nwith Ada.Numerics; use Ada.Numerics;\n\nwith Ada.Numerics.Complex_Types;\nuse  Ada.Numerics.Complex_Types;\n\nwith Ada.Numerics.Complex_Elementary_Functions;\nuse  Ada.Numerics.Complex_Elementary_Functions;\n\nwith Ada.Text_IO.Complex_IO;\n\nprocedure Show_Elem_Math is\n\n   package C_IO is new\n     Ada.Text_IO.Complex_IO (Complex_Types);\n   use C_IO;\n\n   X, Y  : Complex;\n   R, Th : Float;\nbegin\n   X := (2.0, -1.0);\n   Y := (3.0,  4.0);\n\n   Put (X);\n   Put (\" * \");\n   Put (Y);\n   Put (\" is \");\n   Put (X * Y);\n   New_Line;\n   New_Line;\n\n   R  := 3.0;\n   Th := Pi / 2.0;\n   X  := Compose_From_Polar (R, Th);\n   --  Alternatively:\n   --  X := R * Exp ((0.0, Th));\n   --  X := R * e ** Complex'(0.0, Th);\n\n   Put (\"Polar form:    \"\n        & Float'Image (R)  & \" * e**(i * \"\n        & Float'Image (Th) & \")\");\n   New_Line;\n\n   Put (\"Modulus     of \");\n   Put (X);\n   Put (\" is \");\n   Put (Float'Image (abs (X)));\n   New_Line;\n\n   Put (\"Argument    of \");\n   Put (X);\n   Put (\" is \");\n   Put (Float'Image (Argument (X)));\n   New_Line;\n   New_Line;\n\n   Put (\"Sqrt        of \");\n   Put (X);\n   Put (\" is \");\n   Put (Sqrt (X));\n   New_Line;\nend Show_Elem_Math;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Standard_Library.Show_Elem_Math",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_elem_math.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_elem_math.adb",
+    "text_hash": "a71e45a34c70bdc9c170e8e0859cd29c6dd7ec7882a17661c6f8e81cde13f0a64d6b2bc075d45b725d5f0c506e8d4d0e1821bd184be6b93d71049a809fd6a1c9",
+    "text_hash_short": "24fd48ab69aeac28286e6ec8065899c5"
+}

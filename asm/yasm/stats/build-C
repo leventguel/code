@@ -1,0 +1,4 @@
+rm -f *.o *.lst main
+gcc -g -Wall -c main.c
+yasm -g dwarf2 -f elf64 stats.asm -l stats.lst
+gcc -g -o main main.o stats.o

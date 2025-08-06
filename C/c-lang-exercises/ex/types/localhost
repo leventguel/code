@@ -1,0 +1,3 @@
+time="2024-04-23T13:00:48+02:00" level=error msg="Error loading /media/inline/sdcard/code/c-lang-exercises/ex/types/config.toml, open /media/inline/sdcard/code/c-lang-exercises/ex/types/config.toml: no such file or directory" prefix=localhost
+time="2024-04-23T13:00:48+02:00" level=error msg="If you update Vuls and get this error, there may be incompatible changes in config.toml" prefix=localhost
+time="2024-04-23T13:00:48+02:00" level=error msg="Please check README: https://github.com/future-architect/vuls#configuration" prefix=localhost

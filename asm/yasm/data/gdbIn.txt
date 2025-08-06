@@ -1,0 +1,44 @@
+;; This buffer is for text that is not saved, and for Lisp evaluation.
+;; To create a file, visit it with C-x C-f and enter text in its buffer.
+
+#------------------------------------
+# Debugger Input Script
+#------------------------------------
+echo \n\n
+break main
+run
+set pagination off
+set logging file out.txt
+set logging overwrite
+set logging enabled on
+set prompt
+echo ------------------------------------ \n
+echo display variables \n
+echo \n
+p/a &a
+p/a &b
+p/a &c
+p/a &d
+p/a &e
+p/a &f
+p/a &g
+p/a &h
+p/a &i
+echo \n
+x/dd &a
+x/f &b
+x/10dd &c
+x/2h &d
+echo x= \n
+x/b &e
+echo x= \n
+x/xb &e
+x/db &f
+x/12cb &f
+x/s &f
+x/d &g
+x/d &h
+x/b &i
+echo \n \n
+set logging enabled off
+quit

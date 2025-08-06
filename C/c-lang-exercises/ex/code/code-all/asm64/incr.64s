@@ -1,0 +1,171 @@
+	.file	"incr.c"
+	.text
+	.p2align 4
+	.globl	simple
+	.type	simple, @function
+simple:
+.LFB27:
+	.cfi_startproc
+	endbr64
+	movl	(%rdi), %eax
+	addl	%esi, %eax
+	movl	%eax, (%rdi)
+	ret
+	.cfi_endproc
+.LFE27:
+	.size	simple, .-simple
+	.p2align 4
+	.globl	simple_l
+	.type	simple_l, @function
+simple_l:
+.LFB28:
+	.cfi_startproc
+	endbr64
+	movq	(%rdi), %rax
+	addq	%rsi, %rax
+	movq	%rax, (%rdi)
+	ret
+	.cfi_endproc
+.LFE28:
+	.size	simple_l, .-simple_l
+	.p2align 4
+	.globl	call_simple
+	.type	call_simple, @function
+call_simple:
+.LFB29:
+	.cfi_startproc
+	endbr64
+	movl	$98, %eax
+	ret
+	.cfi_endproc
+.LFE29:
+	.size	call_simple, .-call_simple
+	.p2align 4
+	.globl	call_simple_l
+	.type	call_simple_l, @function
+call_simple_l:
+.LFB30:
+	.cfi_startproc
+	endbr64
+	movq	gval1(%rip), %rax
+	addq	$12, %rax
+	movq	%rax, gval1(%rip)
+	addq	gval2(%rip), %rax
+	ret
+	.cfi_endproc
+.LFE30:
+	.size	call_simple_l, .-call_simple_l
+	.p2align 4
+	.globl	post_incr
+	.type	post_incr, @function
+post_incr:
+.LFB31:
+	.cfi_startproc
+	endbr64
+	movl	(%rdi), %eax
+	addl	%eax, %esi
+	movl	%esi, (%rdi)
+	ret
+	.cfi_endproc
+.LFE31:
+	.size	post_incr, .-post_incr
+	.p2align 4
+	.globl	post_incr_l
+	.type	post_incr_l, @function
+post_incr_l:
+.LFB32:
+	.cfi_startproc
+	endbr64
+	movq	(%rdi), %rax
+	addq	%rax, %rsi
+	movq	%rsi, (%rdi)
+	ret
+	.cfi_endproc
+.LFE32:
+	.size	post_incr_l, .-post_incr_l
+	.section	.text.startup,"ax",@progbits
+	.p2align 4
+	.globl	main
+	.type	main, @function
+main:
+.LFB34:
+	.cfi_startproc
+	endbr64
+	pushq	%r12
+	.cfi_def_cfa_offset 16
+	.cfi_offset 12, -16
+	pushq	%rbp
+	.cfi_def_cfa_offset 24
+	.cfi_offset 6, -24
+	leaq	val_l(%rip), %rbp
+	pushq	%rbx
+	.cfi_def_cfa_offset 32
+	.cfi_offset 3, -32
+	leaq	val(%rip), %rbx
+	leaq	2048(%rbx), %r12
+	.p2align 4,,10
+	.p2align 3
+.L9:
+	call	rand@PLT
+	addq	$4, %rbx
+	addq	$8, %rbp
+	movl	%eax, -4(%rbx)
+	cltq
+	movq	%rax, -8(%rbp)
+	cmpq	%r12, %rbx
+	jne	.L9
+	popq	%rbx
+	.cfi_def_cfa_offset 24
+	xorl	%eax, %eax
+	popq	%rbp
+	.cfi_def_cfa_offset 16
+	popq	%r12
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE34:
+	.size	main, .-main
+	.globl	val_l
+	.bss
+	.align 32
+	.type	val_l, @object
+	.size	val_l, 4096
+val_l:
+	.zero	4096
+	.globl	val
+	.align 32
+	.type	val, @object
+	.size	val, 2048
+val:
+	.zero	2048
+	.globl	gval2
+	.data
+	.align 8
+	.type	gval2, @object
+	.size	gval2, 8
+gval2:
+	.quad	763
+	.globl	gval1
+	.align 8
+	.type	gval1, @object
+	.size	gval1, 8
+gval1:
+	.quad	567
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

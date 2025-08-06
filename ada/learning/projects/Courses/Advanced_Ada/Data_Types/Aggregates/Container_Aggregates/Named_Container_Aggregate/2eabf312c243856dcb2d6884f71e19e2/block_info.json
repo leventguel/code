@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 99,
+    "line_end": 139,
+    "text": "pragma Ada_2022;\n\nwith Ada.Containers.Vectors;\nwith Ada.Containers.Indefinite_Hashed_Maps;\nwith Ada.Strings.Hash;\n\nprocedure Show_Named_Container_Aggregate is\n\n   package Float_Vec is new\n     Ada.Containers.Vectors (Positive, Float);\n\n   package Float_Hashed_Maps is new\n     Ada.Containers.Indefinite_Hashed_Maps\n       (Key_Type        => String,\n        Element_Type    => Float,\n        Hash            => Ada.Strings.Hash,\n        Equivalent_Keys => \"=\");\n\n   --  Named container aggregate\n   --  using an index\n   Indexed_Named_V : constant Float_Vec.Vector :=\n                       [1 => 1.0,\n                        2 => 2.0,\n                        3 => 3.0];\n\n   --  Named container aggregate\n   --  using a key\n   Keyed_Named_V : constant\n     Float_Hashed_Maps.Map :=\n       [\"Key_1\" => 1.0,\n        \"Key_2\" => 2.0,\n        \"Key_3\" => 3.0];\n\n   pragma Unreferenced (Indexed_Named_V,\n                        Keyed_Named_V);\nbegin\n   null;\nend Show_Named_Container_Aggregate;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Container_Aggregates.Named_Container_Aggregate",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_named_container_aggregate.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_named_container_aggregate.adb",
+    "text_hash": "a8273a1afad9d9dd2afd3959dc2ea78c550f8f0d02fc45ce52b3c73af4abf1bedc98f3a5d3525e0036e5f3dcc31a7683f4d35106ae1beb5d061b8e47f35bc959",
+    "text_hash_short": "2eabf312c243856dcb2d6884f71e19e2"
+}

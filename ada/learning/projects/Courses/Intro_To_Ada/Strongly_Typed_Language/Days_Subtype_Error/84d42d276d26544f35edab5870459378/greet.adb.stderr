@@ -1,0 +1,2 @@
+greet.adb:17:15: warning: value not in range of type "Weekend_Days" defined at line 8 [enabled by default]
+greet.adb:17:15: warning: Constraint_Error will be raised at run time [enabled by default]

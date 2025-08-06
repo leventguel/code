@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1317,
+    "line_end": 1338,
+    "text": "pragma Ada_2012;\n\nwith Points; use Points;\n\nprocedure Show_Array_Aggregates is\n   P : Point_3D;\nbegin\n   --  Positional component association\n   P := (0, 1, 2);\n\n   Display (P);\n\n   --  Named component association\n   P := (1 => 3,\n         2 => 4,\n         3 => 5);\n\n   Display (P);\nend Show_Array_Aggregates;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_aggregates.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_aggregates.adb",
+    "text_hash": "50093d328d5f5b8586c440a748526793ab794d3fa08a36d28928ae565c8cabcf80c0331f8206ffd181b1697b07b4e8b6a8ee4922bdbab38d9ad9473185149a4e",
+    "text_hash_short": "3d9f1fda006f1d566ae2743240568879"
+}

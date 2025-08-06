@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__array_attributes_example.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Array_Attributes_Example/95cc407c8aadd936e050fe3505e8fb46/main.gpr
+20240225201759 03e7055595ef4c03aed66b85fdb748d5
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Array_Attributes_Example/95cc407c8aadd936e050fe3505e8fb46/array_attributes_example.o
+[GENERATED SOURCE FILES]
+b__array_attributes_example.ads
+b__array_attributes_example.adb
+b__array_attributes_example.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Array_Attributes_Example/95cc407c8aadd936e050fe3505e8fb46/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Array_Attributes_Example/95cc407c8aadd936e050fe3505e8fb46/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

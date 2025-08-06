@@ -1,0 +1,528 @@
+	.file	"list.c"
+	.text
+	.globl	new_ele
+	.type	new_ele, @function
+new_ele:
+.LFB39:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	$8, (%esp)
+	call	malloc@PLT
+	movl	32(%esp), %edx
+	movl	%edx, (%eax)
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE39:
+	.size	new_ele, .-new_ele
+	.globl	val
+	.type	val, @function
+val:
+.LFB40:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L5
+	movl	(%eax), %eax
+	ret
+.L5:
+	movl	$0, %eax
+	ret
+	.cfi_endproc
+.LFE40:
+	.size	val, .-val
+	.globl	next
+	.type	next, @function
+next:
+.LFB41:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L6
+	movl	4(%eax), %eax
+.L6:
+	ret
+	.cfi_endproc
+.LFE41:
+	.size	next, .-next
+	.globl	is_null
+	.type	is_null, @function
+is_null:
+.LFB42:
+	.cfi_startproc
+	cmpl	$0, 4(%esp)
+	sete	%al
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE42:
+	.size	is_null, .-is_null
+	.globl	sum_list_rec
+	.type	sum_list_rec, @function
+sum_list_rec:
+.LFB43:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %ebx
+	movl	$0, %eax
+	testl	%ebx, %ebx
+	je	.L10
+	movl	4(%ebx), %eax
+	movl	%eax, (%esp)
+	call	sum_list_rec
+	addl	(%ebx), %eax
+.L10:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE43:
+	.size	sum_list_rec, .-sum_list_rec
+	.globl	dsum_list_rec
+	.type	dsum_list_rec, @function
+dsum_list_rec:
+.LFB44:
+	.cfi_startproc
+	subl	$44, %esp
+	.cfi_def_cfa_offset 48
+	movl	%ebx, 40(%esp)
+	.cfi_offset 3, -8
+	movl	48(%esp), %ebx
+	testl	%ebx, %ebx
+	je	.L16
+	movl	4(%ebx), %eax
+	movl	%eax, (%esp)
+	call	dsum_list_rec
+	fstpl	24(%esp)
+	pxor	%xmm0, %xmm0
+	cvtsi2sdl	(%ebx), %xmm0
+	addsd	24(%esp), %xmm0
+	movsd	%xmm0, 24(%esp)
+.L14:
+	fldl	24(%esp)
+	movl	40(%esp), %ebx
+	addl	$44, %esp
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L16:
+	.cfi_restore_state
+	pxor	%xmm2, %xmm2
+	movsd	%xmm2, 24(%esp)
+	jmp	.L14
+	.cfi_endproc
+.LFE44:
+	.size	dsum_list_rec, .-dsum_list_rec
+	.globl	diff_list_rec
+	.type	diff_list_rec, @function
+diff_list_rec:
+.LFB45:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %ebx
+	movl	$0, %eax
+	testl	%ebx, %ebx
+	je	.L18
+	movl	4(%ebx), %eax
+	movl	%eax, (%esp)
+	call	diff_list_rec
+	movl	%eax, %edx
+	movl	(%ebx), %eax
+	subl	%edx, %eax
+.L18:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE45:
+	.size	diff_list_rec, .-diff_list_rec
+	.globl	diff_list_rec_helper
+	.type	diff_list_rec_helper, @function
+diff_list_rec_helper:
+.LFB46:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %edx
+	movl	$0, %eax
+	testl	%edx, %edx
+	je	.L22
+	movl	36(%esp), %ebx
+	imull	(%edx), %ebx
+	movl	36(%esp), %eax
+	negl	%eax
+	movl	%eax, 4(%esp)
+	movl	4(%edx), %eax
+	movl	%eax, (%esp)
+	call	diff_list_rec_helper
+	addl	%ebx, %eax
+.L22:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE46:
+	.size	diff_list_rec_helper, .-diff_list_rec_helper
+	.globl	diff_list_rec2
+	.type	diff_list_rec2, @function
+diff_list_rec2:
+.LFB47:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	$1, 4(%esp)
+	movl	32(%esp), %eax
+	movl	%eax, (%esp)
+	call	diff_list_rec_helper
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE47:
+	.size	diff_list_rec2, .-diff_list_rec2
+	.globl	diff_list_iter1
+	.type	diff_list_iter1, @function
+diff_list_iter1:
+.LFB48:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %eax
+	testl	%eax, %eax
+	je	.L31
+	movl	$0, %ecx
+	movl	$1, %edx
+.L30:
+	movl	%edx, %ebx
+	imull	(%eax), %ebx
+	addl	%ebx, %ecx
+	negl	%edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	jne	.L30
+.L28:
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L31:
+	.cfi_restore_state
+	movl	$0, %ecx
+	jmp	.L28
+	.cfi_endproc
+.LFE48:
+	.size	diff_list_iter1, .-diff_list_iter1
+	.globl	sum_list_rec_abs
+	.type	sum_list_rec_abs, @function
+sum_list_rec_abs:
+.LFB49:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %ebx
+	movl	$0, %eax
+	testl	%ebx, %ebx
+	jne	.L38
+.L34:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L38:
+	.cfi_restore_state
+	movl	4(%ebx), %eax
+	movl	%eax, (%esp)
+	call	sum_list_rec_abs
+	addl	(%ebx), %eax
+	jmp	.L34
+	.cfi_endproc
+.LFE49:
+	.size	sum_list_rec_abs, .-sum_list_rec_abs
+	.globl	sum_list_tail
+	.type	sum_list_tail, @function
+sum_list_tail:
+.LFB50:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	32(%esp), %ecx
+	movl	36(%esp), %edx
+	movl	%edx, %eax
+	testl	%ecx, %ecx
+	je	.L39
+	addl	(%ecx), %edx
+	movl	%edx, 4(%esp)
+	movl	4(%ecx), %eax
+	movl	%eax, (%esp)
+	call	sum_list_tail
+.L39:
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE50:
+	.size	sum_list_tail, .-sum_list_tail
+	.globl	sum_list_tail_call
+	.type	sum_list_tail_call, @function
+sum_list_tail_call:
+.LFB51:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	$0, 4(%esp)
+	movl	32(%esp), %eax
+	movl	%eax, (%esp)
+	call	sum_list_tail
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE51:
+	.size	sum_list_tail_call, .-sum_list_tail_call
+	.globl	sum_list_iter
+	.type	sum_list_iter, @function
+sum_list_iter:
+.LFB52:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L48
+	movl	$0, %edx
+.L47:
+	addl	(%eax), %edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	jne	.L47
+.L45:
+	movl	%edx, %eax
+	ret
+.L48:
+	movl	$0, %edx
+	jmp	.L45
+	.cfi_endproc
+.LFE52:
+	.size	sum_list_iter, .-sum_list_iter
+	.globl	sum_list_iter_abs
+	.type	sum_list_iter_abs, @function
+sum_list_iter_abs:
+.LFB53:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L53
+	movl	$0, %edx
+.L52:
+	addl	(%eax), %edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	jne	.L52
+	jmp	.L50
+.L53:
+	movl	$0, %edx
+.L50:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE53:
+	.size	sum_list_iter_abs, .-sum_list_iter_abs
+	.globl	sum_list_iter_expand
+	.type	sum_list_iter_expand, @function
+sum_list_iter_expand:
+.LFB54:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L58
+	movl	$0, %edx
+.L57:
+	addl	(%eax), %edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	jne	.L57
+.L55:
+	movl	%edx, %eax
+	ret
+.L58:
+	movl	$0, %edx
+	jmp	.L55
+	.cfi_endproc
+.LFE54:
+	.size	sum_list_iter_expand, .-sum_list_iter_expand
+	.globl	max
+	.type	max, @function
+max:
+.LFB55:
+	.cfi_startproc
+	movl	8(%esp), %eax
+	movl	4(%esp), %edx
+	cmpl	%edx, %eax
+	cmovl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE55:
+	.size	max, .-max
+	.globl	max_list_rec
+	.type	max_list_rec, @function
+max_list_rec:
+.LFB56:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %ebx
+	testl	%ebx, %ebx
+	je	.L63
+	movl	4(%ebx), %eax
+	movl	%eax, (%esp)
+	call	max_list_rec
+	movl	(%ebx), %edx
+	cmpl	%edx, %eax
+	cmovl	%edx, %eax
+.L61:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L63:
+	.cfi_restore_state
+	movl	$-2147483648, %eax
+	jmp	.L61
+	.cfi_endproc
+.LFE56:
+	.size	max_list_rec, .-max_list_rec
+	.globl	max_list_tail
+	.type	max_list_tail, @function
+max_list_tail:
+.LFB57:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	32(%esp), %ecx
+	movl	36(%esp), %edx
+	movl	%edx, %eax
+	testl	%ecx, %ecx
+	je	.L65
+	movl	(%ecx), %eax
+	cmpl	%eax, %edx
+	cmovl	%eax, %edx
+	movl	%edx, 4(%esp)
+	movl	4(%ecx), %eax
+	movl	%eax, (%esp)
+	call	max_list_tail
+.L65:
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE57:
+	.size	max_list_tail, .-max_list_tail
+	.globl	max_list_tail_call
+	.type	max_list_tail_call, @function
+max_list_tail_call:
+.LFB58:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	$-2147483648, 4(%esp)
+	movl	32(%esp), %eax
+	movl	%eax, (%esp)
+	call	max_list_tail
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE58:
+	.size	max_list_tail_call, .-max_list_tail_call
+	.globl	sum_list_iter2
+	.type	sum_list_iter2, @function
+sum_list_iter2:
+.LFB59:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L74
+	movl	(%eax), %edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	je	.L71
+.L73:
+	addl	(%eax), %edx
+	movl	4(%eax), %eax
+	testl	%eax, %eax
+	jne	.L73
+.L71:
+	movl	%edx, %eax
+	ret
+.L74:
+	movl	$0, %edx
+	jmp	.L71
+	.cfi_endproc
+.LFE59:
+	.size	sum_list_iter2, .-sum_list_iter2
+	.globl	sum_list_itail
+	.type	sum_list_itail, @function
+sum_list_itail:
+.LFB60:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	testl	%eax, %eax
+	je	.L77
+.L78:
+	movl	%eax, %ecx
+	movl	4(%eax), %eax
+	addl	(%ecx), %edx
+	testl	%eax, %eax
+	jne	.L78
+.L77:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE60:
+	.size	sum_list_itail, .-sum_list_itail
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB65:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE65:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

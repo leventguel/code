@@ -1,0 +1,9 @@
+1717164381: 3: Dmalloc version '5.5.2' from 'http://dmalloc.com/'
+1717164381: 3: flags = 0x4e48503, logfile 'logfile'
+1717164381: 3: interval = 100, addr = 0, seen # = 0, limit = 0
+1717164381: 3: threads enabled, lock-on = 0, lock-init = 2
+1717164381: 3: starting time = 1717164381
+1717164381: 3: process pid = 12810
+1717164381: 3:   error details: finding address in heap
+1717164381: 3:   pointer '0x7f14653b9f88' from 'caesar.c:28' prev access 'unknown'
+1717164381: 3: ERROR: free: tried to free previously freed pointer (err 61)

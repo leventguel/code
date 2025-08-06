@@ -1,0 +1,12 @@
+Called fun with xp = 0xffffcca8
+  ip     = 0xffffcc74, *ip    = 0xffffcca8, **ip   = 2
+  ip+1   = 0xffffcc78, ip[1]  =  0x56559008, *ip[1] = 15
+  &s.v   = 0xffffcc70, s.v    = 'a'
+  &up->v =  0x5655b1b0, up->v  = 'b'
+  f      =  0x565561bd
+Called fun with xp = 0xffffcca8
+  ip     = 0xffffcc34, *ip    = 0xffffcca8, **ip   = 1
+  ip+1   = 0xffffcc38, ip[1]  =  0x56559008, *ip[1] = 15
+  &s.v   = 0xffffcc30, s.v    = 'a'
+  &up->v =  0x5655b1c0, up->v  = 'b'
+  f      =  0x565561bd

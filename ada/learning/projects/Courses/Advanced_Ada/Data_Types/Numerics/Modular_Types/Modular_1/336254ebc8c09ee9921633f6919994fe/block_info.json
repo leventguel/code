@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 38,
+    "line_end": 49,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\n\nwith Num_Types;   use Num_Types;\n\nprocedure Show_Modular is\n   Modulus_Value : constant := Modular'Modulus;\nbegin\n   Put_Line (Modulus_Value'Image);\nend Show_Modular;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Modular_Types.Modular_1",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_modular.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_modular.adb",
+    "text_hash": "69c28173491af7784e4c907accbe92e1e0368eccf2b99207b5c050fef5220fa6e85e59892092c9d864907d39461b625e8cba52dd02c5c3545bcebe805580ecea",
+    "text_hash_short": "336254ebc8c09ee9921633f6919994fe"
+}

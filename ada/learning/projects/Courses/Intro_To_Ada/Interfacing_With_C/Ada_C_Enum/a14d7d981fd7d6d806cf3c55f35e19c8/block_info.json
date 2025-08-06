@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/interfacing_with_c.rst",
+    "line_start": 39,
+    "line_end": 49,
+    "text": "procedure Show_C_Enum is\n\n   type C_Enum is (A, B, C)\n     with Convention => C;\n   --  Use C convention for C_Enum\nbegin\n   null;\nend Show_C_Enum;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Interfacing_With_C.Ada_C_Enum",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "no"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": false,
+    "prove_it": false,
+    "source_files": [
+        "show_c_enum.adb"
+    ],
+    "project_filename": null,
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "b14de62eaab9340985ebe3d67054ae3dfe54bcc8959d15903eb36c82832b7ba6ec8d3a9f6387ad17e3f2d8eb78f2447a2690d2e58ecfc3319f38786eff9f0d80",
+    "text_hash_short": "a14d7d981fd7d6d806cf3c55f35e19c8"
+}

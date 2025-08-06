@@ -1,0 +1,2 @@
+illegal_example.adb:14:33: error: expected type "Miles" defined at line 6
+illegal_example.adb:14:33: error: found type "Meters" defined at line 5

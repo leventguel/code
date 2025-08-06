@@ -1,0 +1,341 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P ZX
+
+RN
+RV NO_EXCEPTIONS
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U sample.form_demo.aux%b  sample-form_demo-aux.adb  96b55252 NE OO PK
+W ada%s			ada.ads			ada.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.latin_1%s  a-chlat1.ads	a-chlat1.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W sample%s		sample.adb		sample.ali
+W sample.explanation%s	sample-explanation.adb	sample-explanation.ali
+W sample.form_demo%s	sample-form_demo.adb	sample-form_demo.ali
+W sample.helpers%s	sample-helpers.adb	sample-helpers.ali
+W sample.keyboard_handler%s  sample-keyboard_handler.adb  sample-keyboard_handler.ali
+W sample.manifest%s	sample-manifest.ads	sample-manifest.ali
+
+U sample.form_demo.aux%s  sample-form_demo-aux.ads  662cf731 EE NE OO PK
+W sample.form_demo%s	sample-form_demo.adb	sample-form_demo.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.forms%s  terminal_interface-curses-forms.adb  terminal_interface-curses-forms.ali
+W terminal_interface.curses.panels%s  terminal_interface-curses-panels.adb  terminal_interface-curses-panels.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D sample.ads		20200202233434 bd2c0779 sample%s
+D sample-explanation.ads  20200202233434 7883ef84 sample.explanation%s
+D sample-form_demo.ads	20200202233434 de425645 sample.form_demo%s
+D sample-form_demo-aux.ads  20200202233434 0389c44d sample.form_demo.aux%s
+D sample-form_demo-aux.adb  20200202233434 ac58d971 sample.form_demo.aux%b
+D sample-helpers.ads	20200202233434 f14bffc4 sample.helpers%s
+D sample-keyboard_handler.ads  20200202233434 8206b64f sample.keyboard_handler%s
+D sample-manifest.ads	20200202233434 54ef9450 sample.manifest%s
+D system.ads		20231029155739 a2da961d system%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-forms.ads  20240520203433 29d1e06e terminal_interface.curses.forms%s
+D terminal_interface-curses-panels.ads  20240520203433 45cbc913 terminal_interface.curses.panels%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+G a e
+G c Z s b [geometry sample__form_demo__aux 48 14 none]
+G c Z s b [create sample__form_demo__aux 56 13 none]
+G c Z s b [destroy sample__form_demo__aux 63 14 none]
+G c Z s b [get_request sample__form_demo__aux 68 13 none]
+G c Z s b [make sample__form_demo__aux 74 13 none]
+G c Z s b [make sample__form_demo__aux 79 13 none]
+G c Z s b [default_driver sample__form_demo__aux 86 13 none]
+G c Z s b [count_active sample__form_demo__aux 90 13 none]
+G r c none [geometry sample__form_demo__aux 48 14 none] [scale terminal_interface__curses__forms 529 14 none]
+G r c none [geometry sample__form_demo__aux 48 14 none] [columns terminal_interface__curses 554 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [scale terminal_interface__curses__forms 529 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [columns terminal_interface__curses 554 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [create terminal_interface__curses 740 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_meta_mode terminal_interface__curses 1075 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_keypad_mode terminal_interface__curses 1081 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_background terminal_interface__curses 1279 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_character_attributes terminal_interface__curses 988 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [derived_window terminal_interface__curses 775 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [box terminal_interface__curses 891 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_window terminal_interface__curses__forms 507 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [set_sub_window terminal_interface__curses__forms 518 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [window_title sample__helpers 49 14 none]
+G r c none [create sample__form_demo__aux 56 13 none] [create terminal_interface__curses__panels 67 13 none]
+G r c none [create sample__form_demo__aux 56 13 none] [post terminal_interface__curses__forms 674 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [get_window terminal_interface__curses__forms 513 13 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [get_sub_window terminal_interface__curses__forms 524 13 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [post terminal_interface__curses__forms 674 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [delete terminal_interface__curses__panels 139 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [set_window terminal_interface__curses__forms 507 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [set_sub_window terminal_interface__curses__forms 518 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [delete terminal_interface__curses 759 14 none]
+G r c none [destroy sample__form_demo__aux 63 14 none] [update_panels terminal_interface__curses__panels 92 14 none]
+G r c none [get_request sample__form_demo__aux 68 13 none] [get_window terminal_interface__curses__forms 513 13 none]
+G r c none [get_request sample__form_demo__aux 68 13 none] [top terminal_interface__curses__panels 82 14 none]
+G r c none [get_request sample__form_demo__aux 68 13 none] [get_key sample__keyboard_handler 50 13 none]
+G r c none [get_request sample__form_demo__aux 68 13 none] [explain_context sample__explanation 51 14 none]
+G r c none [get_request sample__form_demo__aux 68 13 none] [explain sample__explanation 48 14 none]
+G r c none [make sample__form_demo__aux 74 13 none] [create terminal_interface__curses__forms 295 13 none]
+G r c none [make sample__form_demo__aux 74 13 none] [set_buffer terminal_interface__curses__forms 356 14 none]
+G r c none [make sample__form_demo__aux 74 13 none] [switch_options terminal_interface__curses__forms 405 14 none]
+G r c none [make sample__form_demo__aux 74 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [make sample__form_demo__aux 74 13 none] [set_background terminal_interface__curses__forms 448 14 none]
+G r c none [make sample__form_demo__aux 79 13 none] [create terminal_interface__curses__forms 295 13 none]
+G r c none [make sample__form_demo__aux 79 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [make sample__form_demo__aux 79 13 none] [set_foreground terminal_interface__curses__forms 428 14 none]
+G r c none [make sample__form_demo__aux 79 13 none] [set_background terminal_interface__curses__forms 448 14 none]
+G r c none [default_driver sample__form_demo__aux 86 13 none] [driver terminal_interface__curses__forms 713 13 none]
+G r c none [count_active sample__form_demo__aux 90 13 none] [field_count terminal_interface__curses__forms 609 13 none]
+G r c none [count_active sample__form_demo__aux 90 13 none] [fields terminal_interface__curses__forms 603 13 none]
+G r c none [count_active sample__form_demo__aux 90 13 none] [get_options terminal_interface__curses__forms 413 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 12|43r6 43r34
+X 2 a-charac.ads
+16K13*Characters 18e19 12|43r10 43r38
+X 3 a-chlat1.ads
+18K24*Latin_1 296e27 12|43w21 43r49
+26e4*SOH{character} 12|170r21
+27e4*STX{character} 12|161r21
+29e4*EOT{character} 12|165r21
+30e4*ENQ{character} 12|171r21
+31e4*ACK{character} 12|160r21
+32e4*BEL{character} 12|178r21
+33e4*BS{character} 12|176r21
+34e4*HT{character} 12|173r21
+35e4*LF{character} 12|184r26
+36e4*VT{character} 12|179r21
+37e4*FF{character} 12|162r21
+38e4*CR{character} 12|184r21
+39e4*SO{character} 12|181r21
+40e4*SI{character} 12|174r21
+42e4*DLE{character} 12|182r21
+44e4*DC2{character} 12|163r21
+46e4*DC4{character} 12|168r21
+47e4*NAK{character} 12|164r21
+48e4*SYN{character} 12|175r21
+49e4*ETB{character} 12|167r21
+50e4*CAN{character} 12|158r21
+51e4*EM{character} 12|177r21
+X 8 sample.ads
+42K9*Sample 44e11 11|46r9 93r5 12|45r6 45r27 46r6 46r26 47r6 47r35 48r6 48r30
+. 50r14 264r5
+X 9 sample-explanation.ads
+46K16*Explanation 60e23 12|48w13 48r37
+48U14*Explain 12|140s46
+51U14*Explain_Context 12|139s46
+X 10 sample-form_demo.ads
+42K16*Form_Demo 8|42k9 10|46e21 11|46r16 93r12 12|50r21 264r12
+X 11 sample-form_demo-aux.ads
+46K26*Aux 10|42k16 11|93l22 93e25 12|50b31 264l22 264t25
+48U14*Geometry 48>24 49<24 50<24 51<24 52<24 12|52b14 67l8 67t16 81s7
+48m24 F{24|53M9} 12|52b24 59r14
+49i24 L{23|62I12} 12|53b24 59m17 61m7 61r12
+50i24 C{23|64I12} 12|54b24 59m20 62m7 62r12 65r23
+51i24 Y{23|59I9} 12|55b24 66m7
+52i24 X{23|60I9} 12|56b24 65m7
+56V13*Create{25|49M9} 56>21 57>21 58>21 59>21 12|69b13 107l8 107t14
+56m21 F{24|53M9} 12|69b21 81r17 99r19 100r23 105r13
+57a21 Title{string} 12|70b21 101r10 102r27
+58i21 Lin{23|59I9} 12|71b21 82r30
+59i21 Col{23|60I9} 12|72b21 82r35
+63U14*Destroy 63>23 64=23 12|109b14 124l8 124t15
+63m23 F{24|53M9} 12|109b23 114r24 115r28 116r13 119r19 120r23
+64m23 P{25|49M9} 12|110b23 118m15
+68V13*Get_Request{23|67I9} 68>26 69>26 70>26 12|126b13 196l8 196t19
+68m26 F{24|53M9} 12|126b26 130r43
+69m26 P{25|49M9} 12|127b26 134r12
+70b26 Handle_CRLF{boolean} 12|128b26 185r22
+74V13*Make{24|52M9} 74>19 75>19 76>19 12|198b13 212l8 212t12
+74i19 Top{23|59I9} 12|198b19 205r31
+75i19 Left{23|60I9} 12|199b19 205r36
+76a19 Text{string} 12|200b19 203r50 206r27
+79V13*Make{24|52M9} 79>20 80>20 81>20 82>20 83>20 12|214b13 229l8 229t12
+79i20 Height{23|62I12} 12|214b20 220r42
+80i20 Width{23|64I12} 12|215b20 220r50
+81i20 Top{23|59I9} 12|216b20 220r57
+82i20 Left{23|60I9} 12|217b20 220r62
+83i20 Off_Screen{natural} 12|218b20 220r68
+86V13*Default_Driver{boolean} 86>29 87>29 88>29 12|231b13 245l8 245t22
+86m29 F{24|53M9} 12|231b29 240r21
+87i29 K{23|67I9} 12|232b29 239r10 239r44
+88m29 P{25|49M9} 12|233b29 236r10
+90V13*Count_Active{natural} 90>27 12|247b13 262l8 262t20
+90m27 F{24|53M9} 12|247b27 251r44 255r34
+X 12 sample-form_demo-aux.adb
+74m7 W{23|56M9} 82m7 83r22 84r24 86r33 90r43 93r17 95r28 98r12 99r22 102r24
+. 104r25
+74m10 S{23|56M9} 95m7 96r22 97r24 100r26
+75i7 L{23|62I12} 81m20 82r24 95r31
+76i7 C{23|64I12} 81m23 82r27 95r38
+77i7 Y{23|59I9} 81m26
+78i7 X{23|60I9} 81m29
+79m7 Pan{25|49M9} 104m7 106r14
+112m7 W{23|56M9} 114m7 117r14 122m15 122r15
+112m10 S{23|56M9} 115m7 121m15 121r15
+130m7 W{23|56M9} 136r24
+131i7 K{23|72I12} 136m10 137r13 138r18 153r53 155r16 156r34 188r29 190r38
+. 193r20
+132e7 Ch{character} 156m13 157r18
+202m7 Fld{24|52M9} 205m7 206r19 207r23 209r33 211r14
+203i7 C{23|64I12} 205r28
+220m7 Fld{24|52M9} 223r33 224r33 226r26 228r14
+249i7 N{natural} 257m16 257r21 261r14
+250r7 O{24|63R9} 255m41 256r16
+251i7 H{natural} 253r10 254r24
+254i14 I{integer} 255r37
+X 13 sample-helpers.ads
+47K16*Helpers 12|46w13 46r33 13|55e19
+49U14*Window_Title 12|102s10
+X 14 sample-keyboard_handler.ads
+48K16*Keyboard_Handler 12|47w13 47r42 14|56e28
+50V13*Get_Key{23|72I12} 12|136s15
+X 15 sample-manifest.ads
+44K16*Manifest 12|45w13 45r34 15|68e20
+46i4*QUIT{23|383I12} 12|143r53 158r35 239r48
+50i4*HELP_CODE{23|77I12} 12|139r21
+52i4*EXPLAIN_CODE{23|77I12} 12|140r21
+54i4*QUIT_CODE{23|77I12} 12|143r21
+58i4*Default_Colors{23|412I12} 12|88r43 91r45 209r47
+62i4*Form_Fore_Color{23|412I12} 12|223r47
+63i4*Form_Back_Color{23|412I12} 12|224r47
+X 20 s-stoele.ads
+104M9*Integer_Address
+X 22 terminal_interface.ads
+43K9*Terminal_Interface 11|42r6 42r38 43r6 43r45 44r6 44r45 22|48e23
+X 23 terminal_interface-curses.ads
+48K28*Curses 11|42w25 42r57 43r25 43r64 44r25 44r64 23|2103e30
+56M9*Window<20|104M9> 12|74r14 112r14 130r21
+57m4*Null_Window{56M9} 12|119r22 120r26
+59I9*Line_Position<integer> 11|51r33 58r29 74r33 81r34 12|55r33 71r29 77r11
+. 198r33 216r34
+60I9*Column_Position<integer> 11|52r33 59r29 75r33 82r34 12|56r33 72r29 78r11
+. 199r33 217r34
+62I12*Line_Count{59I9} 11|49r33 79r34 12|53r33 75r11 214r34
+64I12*Column_Count{60I9} 11|50r33 80r34 12|54r33 76r11 203r20 203r36 215r34
+67I9*Key_Code<integer> 11|70r64 87r33 12|128r64 232r33
+72I12*Real_Key_Code{67I9} 12|131r12
+77I12*Special_Key_Code{72I12} 12|137r18
+81I12*Normal_Key_Code{72I12} 12|155r21
+97i4*Key_Cursor_Down=97:59{77I12} 12|144r21
+100i4*Key_Cursor_Up=100:59{77I12} 12|145r21
+103i4*Key_Cursor_Left=103:59{77I12} 12|146r21
+106i4*Key_Cursor_Right=106:59{77I12} 12|147r21
+107i4*Key_Home{77I12} 12|141r21
+109i4*Key_Backspace{77I12} 12|150r21
+178i4*Key_Clear_Screen=178:59{77I12} 12|151r21
+184i4*Key_Clear_End_Of_Line=184:59{77I12} 12|152r21
+193i4*Key_Next_Page=193:59{77I12} 12|148r21
+196i4*Key_Previous_Page=196:59{77I12} 12|149r21
+250i4*Key_End{77I12} 12|142r21
+383I12*User_Key_Code{67I9} 12|239r15
+410I9*Color_Pair<short_integer>
+412I12*Redefinable_Color_Pair{410I9}
+422b10*Reverse_Video{boolean} 12|226m32
+486r4*Normal_Video{418R9} 12|89r43 92r45
+490r10*Attr{418R9} 12|89m34
+491i10*Color{410I9} 12|88m34
+492e10*Ch{character} 12|87m34
+554V13*Columns{64I12} 12|65s13
+750V13*New_Window=755:14{56M9} 12|82s12
+759U14*Delete 12|121s7 122s7
+775V13*Derived_Window{56M9} 12|95s12
+891U14*Box 12|98s7
+988U14*Set_Character_Attributes 12|90s10
+989m7 Win{56M9} 12|90r36
+990r7 Attr{418R9} 12|92r36
+991i7 Color{410I9} 12|91r36
+1075U14*Set_Meta_Mode 12|83s7 96s7
+1081U14*Set_KeyPad_Mode 12|84s7 97s7
+1245U14*Erase 12|93s10 117s7
+1279U14*Set_Background 12|86s10
+1280m7 Win{56M9} 12|86r26
+1281r7 Ch{488R9} 12|87r26
+1897V13*Has_Colors{boolean} 12|85s10 208s10 222s10
+X 24 terminal_interface-curses-forms.ads
+46K35*Forms 11|44w32 44r71 24|782e36
+52M9*Field<20|104M9> 11|76r48 83r55 12|200r48 202r13 218r55 220r22
+53M9*Form<20|104M9> 11|48r29 56r29 63r27 68r40 86r33 90r31 12|52r29 69r29
+. 109r27 126r40 231r33 247r31
+63R9*Field_Option_Set 12|250r11 24|75e17
+66b10*Active{boolean} 12|207m29 256r18
+144I12*Form_Request_Code{23|67I9}
+147i4*F_Next_Page{144I12} 12|148r53
+148i4*F_Previous_Page{144I12} 12|149r53
+152i4*F_Next_Field{144I12} 12|160r35
+153i4*F_Previous_Field{144I12} 12|161r35
+154i4*F_First_Field{144I12} 12|141r53
+155i4*F_Last_Field{144I12} 12|142r53
+160i4*F_Left_Field{144I12} 12|162r35
+161i4*F_Right_Field{144I12} 12|163r35
+162i4*F_Up_Field{144I12} 12|164r35
+163i4*F_Down_Field{144I12} 12|165r35
+165i4*F_Next_Char{144I12} 12|147r53
+166i4*F_Previous_Char{144I12} 12|146r53
+169i4*F_Next_Word{144I12} 12|167r35
+170i4*F_Previous_Word{144I12} 12|168r35
+171i4*F_Begin_Field{144I12} 12|170r35
+172i4*F_End_Field{144I12} 12|171r35
+177i4*F_Up_Char{144I12} 12|145r53
+178i4*F_Down_Char{144I12} 12|144r53
+180i4*F_New_Line{144I12} 12|186r29
+181i4*F_Insert_Char{144I12} 12|173r35
+182i4*F_Insert_Line{144I12} 12|174r35
+183i4*F_Delete_Char{144I12} 12|175r35
+184i4*F_Delete_Previous{144I12} 12|150r53 176r35
+185i4*F_Delete_Line{144I12} 12|177r35
+186i4*F_Delete_Word{144I12} 12|178r35
+188i4*F_Clear_EOF{144I12} 12|152r53 179r35
+189i4*F_Clear_Field{144I12} 12|151r53
+209i4*F_Validate_Field{144I12} 12|240r24
+210i4*F_Next_Choice{144I12} 12|181r35
+211i4*F_Previous_Choice{144I12} 12|182r35
+306V13*New_Field=312:45{52M9} 12|205s14 220s31
+356U14*Set_Buffer 12|206s7
+405U14*Switch_Options 12|207s7
+413U14*Get_Options 12|255s13
+428U14*Set_Foreground 12|223s10
+429m7 Fld{52M9} 12|223r26
+431i7 Color{23|410I9} 12|223r38
+448U14*Set_Background 12|209s10 224s10 226s10
+449m7 Fld{52M9} 12|209r26 224r26
+451i7 Color{23|410I9} 12|209r38 224r38
+507U14*Set_Window 12|99s7 119s7
+513V13*Get_Window{23|56M9} 12|114s12 130s31
+518U14*Set_Sub_Window 12|100s7 120s7
+524V13*Get_Sub_Window{23|56M9} 12|115s12
+529U14*Scale 12|59s7
+603V13*Fields{52M9} 12|255s26
+609V13*Field_Count{natural} 12|251s31
+674U14*Post 12|105s7 116s7
+707n27*Form_Ok{707E9} 12|240r44
+713V13*Driver{707E9} 12|240s13
+X 25 terminal_interface-curses-panels.ads
+45K35*Panels 11|43w32 43r71 25|147e37
+49M9*Panel<20|104M9> 11|59r53 64r34 69r40 88r33 12|72r53 79r13 110r34 127r40
+. 233r33
+54m4*Null_Panel{49M9} 12|236r14
+60X4*Panel_Exception 12|237r16
+72V13*New_Panel=72:59{49M9} 12|104s14
+82U14*Top 12|134s7
+92U14*Update_Panels 12|123s7
+139U14*Delete 12|118s7
+

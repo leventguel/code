@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__greet.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Days/853b5c1576961c7c20d4306275122364/main.gpr
+20240225201804 e852f007b926bed1c5ae5ad62784f075
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Days/853b5c1576961c7c20d4306275122364/greet.o
+[GENERATED SOURCE FILES]
+b__greet.ads
+b__greet.adb
+b__greet.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Days/853b5c1576961c7c20d4306275122364/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Days/853b5c1576961c7c20d4306275122364/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

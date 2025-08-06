@@ -1,0 +1,8 @@
+nasm -felf64 -o hello_nasm.o hello.asm
+ld -o hello_nasm hello_nasm.o
+
+nasm -felf64 -o hello2_nasm.o hello2.asm
+ld -o hello2_nasm hello2_nasm.o
+
+nasm -felf32 -o hello32_nasm.o hello32.asm
+ld -melf_i386 -o hello32_nasm hello32_nasm.o

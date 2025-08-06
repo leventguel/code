@@ -1,0 +1,74 @@
+	.file	"fun64.c"
+	.text
+	.globl	fun_c
+	.type	fun_c, @function
+fun_c:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movl	$8, %eax
+	movl	$0, %edx
+	movabsq	$72340172838076673, %rsi
+.L2:
+	movq	%rdi, %rcx
+	andq	%rsi, %rcx
+	addq	%rcx, %rdx
+	shrq	%rdi
+	subl	$1, %eax
+	jne	.L2
+	movq	%rdx, %rax
+	sarq	$32, %rax
+	addq	%rdx, %rax
+	movq	%rax, %rdx
+	sarq	$16, %rdx
+	addq	%rax, %rdx
+	movq	%rdx, %rax
+	sarq	$8, %rax
+	addq	%rdx, %rax
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fun_c, .-fun_c
+	.globl	test_fun_c
+	.type	test_fun_c, @function
+test_fun_c:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	movl	$0, %ecx
+	movl	$0, %edx
+	movl	$1, %esi
+.L5:
+	movl	%esi, %eax
+	sall	%cl, %eax
+	cltq
+	andq	%rdi, %rax
+	cmpq	$1, %rax
+	sbbq	$-1, %rdx
+	addl	$1, %ecx
+	cmpl	$64, %ecx
+	jne	.L5
+	movq	%rdx, %rax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	test_fun_c, .-test_fun_c
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

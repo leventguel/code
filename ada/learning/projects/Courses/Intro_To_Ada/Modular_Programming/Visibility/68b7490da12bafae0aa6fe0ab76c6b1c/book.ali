@@ -1,0 +1,35 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_SECONDARY_STACK
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U book%b		book.adb		a703bcb4 NE OO PK
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+U book%s		book.ads		2750d336 EE NE OO PK
+
+D book.ads		20240225201801 2750d336 book%s
+D book.adb		20240225201801 80536f82 book%b
+D system.ads		20240202205717 426dafb8 system%s
+D s-parame.ads		20240202205717 d494a4a6 system.parameters%s
+D s-secsta.ads		20240202205717 578279f5 system.secondary_stack%s
+D s-stoele.ads		20240202205717 ab5468e4 system.storage_elements%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/68b7490da12bafae0aa6fe0ab76c6b1c/main.adc  20240225201801 00000000
+G a e
+G c Z s b [get_title book 6 13 none]
+G c Z s b [get_author book 8 13 none]
+X 1 book.ads
+1K9*Book 10l5 10e9 2|1b14 16l5 16t9
+3a4*Title{string} 2|8r14
+6V13*Get_Title{string} 2|6b13 9l8 9t17
+8V13*Get_Author{string} 2|11b13 14l8 14t18
+X 2 book.adb
+3a4 Author{string} 13r14
+

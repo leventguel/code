@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1355,
+    "line_end": 1393,
+    "text": "package Integer_Arrays is\n\n   type Integer_Array is\n     array (Positive range <>) of Integer;\n\n   procedure Display (A : Integer_Array);\n\nend Integer_Arrays;\n\npragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\npackage body Integer_Arrays is\n\n   procedure Display (A : Integer_Array) is\n   begin\n      Put_Line (\"Length = \"\n                & A'Length'Image);\n\n      Put_Line (\"(\");\n      for I in A'Range loop\n         Put (\"  \"\n              & I'Image\n              & \" => \"\n              & A (I)'Image);\n         if I /= A'Last then\n            Put_Line (\",\");\n         else\n            New_Line;\n         end if;\n      end loop;\n      Put_Line (\")\");\n   end Display;\n\nend Integer_Arrays;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates_2",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "integer_arrays.ads",
+        "integer_arrays.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "45c6e2c4b8fce5dbb1d308e578235d7f3576b79b7fab8d24d7710a48d229eaf2e98f5b07fcc8a74a00713515debde7f738f5240c8850b78efd1d50826523fc9f",
+    "text_hash_short": "412ebe9de1dfb9157f5379d31162554d"
+}

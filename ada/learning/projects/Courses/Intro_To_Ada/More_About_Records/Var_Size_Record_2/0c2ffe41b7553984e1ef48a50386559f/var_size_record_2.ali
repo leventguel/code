@@ -1,0 +1,27 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U var_size_record_2%s	var_size_record_2.ads	ee357c52 NE OO PK
+
+D system.ads		20240202205717 426dafb8 system%s
+D var_size_record_2.ads	20240225201801 ee357c52 var_size_record_2%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Var_Size_Record_2/0c2ffe41b7553984e1ef48a50386559f/main.adc  20240225201801 00000000
+G a e
+G c Z s s [items_arrayIP var_size_record_2 2 10 none]
+G c Z s s [growable_stackIP var_size_record_2 5 10 none]
+X 2 var_size_record_2.ads
+1K9*Var_Size_Record_2 15l5 15e22
+2A10*Items_Array(integer)<integer> 10r16
+5R10*Growable_Stack 5d26 12e15
+5i26*Max_Len{natural} 10r34
+10a8*Items{2A10}
+11i8*Len{natural}
+

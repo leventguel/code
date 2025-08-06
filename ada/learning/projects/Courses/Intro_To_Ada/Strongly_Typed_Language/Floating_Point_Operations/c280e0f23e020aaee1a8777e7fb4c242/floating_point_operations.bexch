@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__floating_point_operations.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Operations/c280e0f23e020aaee1a8777e7fb4c242/main.gpr
+20240225201803 a2166f355ee9b62a5388f4744ba90bb7
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Operations/c280e0f23e020aaee1a8777e7fb4c242/floating_point_operations.o
+[GENERATED SOURCE FILES]
+b__floating_point_operations.ads
+b__floating_point_operations.adb
+b__floating_point_operations.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Operations/c280e0f23e020aaee1a8777e7fb4c242/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Operations/c280e0f23e020aaee1a8777e7fb4c242/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

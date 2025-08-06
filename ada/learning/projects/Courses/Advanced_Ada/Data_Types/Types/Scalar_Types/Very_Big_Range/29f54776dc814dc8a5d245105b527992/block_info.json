@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 369,
+    "line_end": 377,
+    "text": "package Int_Def is\n\n   type Too_Big_To_Fail is\n     range -2 ** 255 .. 2 ** 255 - 1;\n\nend Int_Def;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.Scalar_Types.Very_Big_Range",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-expect-compile-error"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "int_def.ads"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "737b4c9413550b3e532047bf838a5f7ffe5ac73abf15200d54c35e81a97b215effad95677d12ec34101e21b04318dfaa74c8fa2d0003fead894315cfad880f0c",
+    "text_hash_short": "29f54776dc814dc8a5d245105b527992"
+}

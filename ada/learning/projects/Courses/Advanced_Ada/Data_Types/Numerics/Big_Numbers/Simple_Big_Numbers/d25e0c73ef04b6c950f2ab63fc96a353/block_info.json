@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2032,
+    "line_end": 2060,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nwith Ada.Numerics.Big_Numbers.Big_Reals;\nuse  Ada.Numerics.Big_Numbers.Big_Reals;\n\nprocedure Show_Simple_Big_Numbers is\n   BI : Big_Integer;\n   BR : Big_Real;\nbegin\n   BI := 12345678901234567890;\n   BR := 2.0 ** 1234;\n\n   Put_Line (\"BI: \" & BI'Image);\n   Put_Line (\"BR: \" & BR'Image);\n\n   BI := BI + 1;\n   BR := BR + 1.0;\n\n   Put_Line (\"BI: \" & BI'Image);\n   Put_Line (\"BR: \" & BR'Image);\nend Show_Simple_Big_Numbers;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Simple_Big_Numbers",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_simple_big_numbers.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_simple_big_numbers.adb",
+    "text_hash": "4e1e37b1b457eb0b8013fd47fb3504dfcce12270121624352a4eb08b758efd5319ff53ddc6fefe7ce4c2809cd8a4478a23dc41d97980863e775608912fd23d16",
+    "text_hash_short": "d25e0c73ef04b6c950f2ab63fc96a353"
+}

@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__greet.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Greet_5/21448a1007a07ec9d434880628625c3f/main.gpr
+20240225201759 075fafd66d484d5602709e4e3c14b6c3
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Greet_5/21448a1007a07ec9d434880628625c3f/greet.o
+[GENERATED SOURCE FILES]
+b__greet.ads
+b__greet.adb
+b__greet.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Greet_5/21448a1007a07ec9d434880628625c3f/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Greet_5/21448a1007a07ec9d434880628625c3f/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

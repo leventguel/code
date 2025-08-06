@@ -1,0 +1,409 @@
+	.file	"array.c"
+	.text
+	.globl	get_value
+	.type	get_value, @function
+get_value:
+.LFB16:
+	.cfi_startproc
+	movl	8(%esp), %eax
+	leal	(%eax,%eax,2), %eax
+	sall	$2, %eax
+	addl	4(%esp), %eax
+	movl	12(%esp), %edx
+	movl	(%eax,%edx,4), %eax
+	ret
+	.cfi_endproc
+.LFE16:
+	.size	get_value, .-get_value
+	.globl	get_value2
+	.type	get_value2, @function
+get_value2:
+.LFB17:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	movl	(%eax,%edx,4), %eax
+	movl	12(%esp), %edx
+	movl	(%eax,%edx,4), %eax
+	ret
+	.cfi_endproc
+.LFE17:
+	.size	get_value2, .-get_value2
+	.globl	new_fix_matrix
+	.type	new_fix_matrix, @function
+new_fix_matrix:
+.LFB18:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$20, %esp
+	.cfi_def_cfa_offset 28
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	pushl	$1024
+	.cfi_def_cfa_offset 32
+	call	malloc@PLT
+	addl	$24, %esp
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE18:
+	.size	new_fix_matrix, .-new_fix_matrix
+	.globl	fix_prod_ele
+	.type	fix_prod_ele, @function
+fix_prod_ele:
+.LFB19:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	20(%esp), %ecx
+	sall	$6, %ecx
+	addl	12(%esp), %ecx
+	movl	24(%esp), %eax
+	sall	$2, %eax
+	addl	16(%esp), %eax
+	leal	1024(%eax), %esi
+	movl	$0, %ebx
+.L6:
+	movl	(%ecx), %edx
+	imull	(%eax), %edx
+	addl	%edx, %ebx
+	addl	$4, %ecx
+	addl	$64, %eax
+	cmpl	%esi, %eax
+	jne	.L6
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE19:
+	.size	fix_prod_ele, .-fix_prod_ele
+	.globl	fix_prod_ele_opt
+	.type	fix_prod_ele_opt, @function
+fix_prod_ele_opt:
+.LFB20:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	24(%esp), %eax
+	sall	$2, %eax
+	addl	16(%esp), %eax
+	movl	20(%esp), %ecx
+	sall	$6, %ecx
+	addl	12(%esp), %ecx
+	leal	1024(%eax), %esi
+	movl	$0, %ebx
+.L10:
+	movl	(%ecx), %edx
+	imull	(%eax), %edx
+	addl	%edx, %ebx
+	addl	$64, %eax
+	addl	$4, %ecx
+	cmpl	%esi, %eax
+	jne	.L10
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE20:
+	.size	fix_prod_ele_opt, .-fix_prod_ele_opt
+	.globl	fix_set_diag
+	.type	fix_set_diag, @function
+fix_set_diag:
+.LFB21:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	8(%esp), %ecx
+	movl	%edx, %eax
+	addl	$1088, %edx
+.L14:
+	movl	%ecx, (%eax)
+	addl	$68, %eax
+	cmpl	%edx, %eax
+	jne	.L14
+	ret
+	.cfi_endproc
+.LFE21:
+	.size	fix_set_diag, .-fix_set_diag
+	.globl	fix_set_diag_opt
+	.type	fix_set_diag_opt, @function
+fix_set_diag_opt:
+.LFB22:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	8(%esp), %ecx
+	movl	%edx, %eax
+	addl	$1088, %edx
+.L17:
+	movl	%ecx, (%eax)
+	addl	$68, %eax
+	cmpl	%edx, %eax
+	jne	.L17
+	ret
+	.cfi_endproc
+.LFE22:
+	.size	fix_set_diag_opt, .-fix_set_diag_opt
+	.globl	fix_ele
+	.type	fix_ele, @function
+fix_ele:
+.LFB23:
+	.cfi_startproc
+	movl	8(%esp), %eax
+	sall	$6, %eax
+	addl	4(%esp), %eax
+	movl	12(%esp), %edx
+	movl	(%eax,%edx,4), %eax
+	ret
+	.cfi_endproc
+.LFE23:
+	.size	fix_ele, .-fix_ele
+	.globl	new_var_matrix
+	.type	new_var_matrix, @function
+new_var_matrix:
+.LFB24:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$20, %esp
+	.cfi_def_cfa_offset 28
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	28(%esp), %eax
+	imull	%eax, %eax
+	sall	$2, %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 32
+	call	malloc@PLT
+	addl	$24, %esp
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE24:
+	.size	new_var_matrix, .-new_var_matrix
+	.globl	var_ele
+	.type	var_ele, @function
+var_ele:
+.LFB25:
+	.cfi_startproc
+	movl	12(%esp), %eax
+	imull	4(%esp), %eax
+	addl	16(%esp), %eax
+	sall	$2, %eax
+	addl	8(%esp), %eax
+	movl	(%eax), %eax
+	ret
+	.cfi_endproc
+.LFE25:
+	.size	var_ele, .-var_ele
+	.globl	pvar_ele
+	.type	pvar_ele, @function
+pvar_ele:
+.LFB26:
+	.cfi_startproc
+	movl	12(%esp), %eax
+	imull	4(%esp), %eax
+	addl	16(%esp), %eax
+	sall	$2, %eax
+	addl	8(%esp), %eax
+	movl	(%eax), %eax
+	ret
+	.cfi_endproc
+.LFE26:
+	.size	pvar_ele, .-pvar_ele
+	.globl	var_prod_ele
+	.type	var_prod_ele, @function
+var_prod_ele:
+.LFB27:
+	.cfi_startproc
+	pushl	%ebp
+	.cfi_def_cfa_offset 8
+	.cfi_offset 5, -8
+	pushl	%edi
+	.cfi_def_cfa_offset 12
+	.cfi_offset 7, -12
+	pushl	%esi
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	pushl	%ebx
+	.cfi_def_cfa_offset 20
+	.cfi_offset 3, -20
+	movl	20(%esp), %esi
+	testl	%esi, %esi
+	jle	.L27
+	movl	%esi, %edx
+	imull	32(%esp), %edx
+	movl	24(%esp), %eax
+	leal	(%eax,%edx,4), %ebp
+	leal	0(,%esi,4), %edi
+	movl	28(%esp), %eax
+	movl	36(%esp), %edx
+	leal	(%eax,%edx,4), %ecx
+	movl	$0, %ebx
+	movl	$0, %eax
+.L26:
+	movl	0(%ebp,%eax,4), %edx
+	imull	(%ecx), %edx
+	addl	%edx, %ebx
+	addl	$1, %eax
+	addl	%edi, %ecx
+	cmpl	%eax, %esi
+	jne	.L26
+.L24:
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 16
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 12
+	popl	%edi
+	.cfi_restore 7
+	.cfi_def_cfa_offset 8
+	popl	%ebp
+	.cfi_restore 5
+	.cfi_def_cfa_offset 4
+	ret
+.L27:
+	.cfi_restore_state
+	movl	$0, %ebx
+	jmp	.L24
+	.cfi_endproc
+.LFE27:
+	.size	var_prod_ele, .-var_prod_ele
+	.globl	var_prod_ele_opt
+	.type	var_prod_ele_opt, @function
+var_prod_ele_opt:
+.LFB28:
+	.cfi_startproc
+	pushl	%edi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 7, -8
+	pushl	%esi
+	.cfi_def_cfa_offset 12
+	.cfi_offset 6, -12
+	pushl	%ebx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movl	16(%esp), %edx
+	movl	20(%esp), %ebx
+	movl	%edx, %edi
+	imull	28(%esp), %edi
+	movl	32(%esp), %eax
+	leal	0(,%eax,4), %ecx
+	addl	24(%esp), %ecx
+	testl	%edx, %edx
+	jle	.L33
+	leal	0(,%edx,4), %esi
+	leal	(%ebx,%edi,4), %eax
+	addl	%edi, %edx
+	leal	(%ebx,%edx,4), %edi
+	movl	$0, %ebx
+.L32:
+	movl	(%eax), %edx
+	imull	(%ecx), %edx
+	addl	%edx, %ebx
+	addl	%esi, %ecx
+	addl	$4, %eax
+	cmpl	%edi, %eax
+	jne	.L32
+.L30:
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 12
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 8
+	popl	%edi
+	.cfi_restore 7
+	.cfi_def_cfa_offset 4
+	ret
+.L33:
+	.cfi_restore_state
+	movl	$0, %ebx
+	jmp	.L30
+	.cfi_endproc
+.LFE28:
+	.size	var_prod_ele_opt, .-var_prod_ele_opt
+	.globl	B
+	.section	.data.rel.local,"aw"
+	.align 4
+	.type	B, @object
+	.size	B, 16
+B:
+	.long	row0
+	.long	row1
+	.long	row2
+	.long	row3
+	.globl	row3
+	.bss
+	.align 4
+	.type	row3, @object
+	.size	row3, 12
+row3:
+	.zero	12
+	.globl	row2
+	.align 4
+	.type	row2, @object
+	.size	row2, 12
+row2:
+	.zero	12
+	.globl	row1
+	.align 4
+	.type	row1, @object
+	.size	row1, 12
+row1:
+	.zero	12
+	.globl	row0
+	.align 4
+	.type	row0, @object
+	.size	row0, 12
+row0:
+	.zero	12
+	.globl	A
+	.align 32
+	.type	A, @object
+	.size	A, 60
+A:
+	.zero	60
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB30:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE30:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

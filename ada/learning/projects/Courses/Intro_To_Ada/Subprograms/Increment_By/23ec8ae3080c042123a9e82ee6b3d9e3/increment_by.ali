@@ -1,0 +1,26 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U increment_by%b	increment_by.adb	94ff2409 NE OO SU
+
+U increment_by%s	increment_by.ads	912f03e4 EE NE OO SU
+
+D increment_by.ads	20240225201804 912f03e4 increment_by%s
+D increment_by.adb	20240225201804 05d027ed increment_by%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/23ec8ae3080c042123a9e82ee6b3d9e3/main.adc  20240225201804 00000000
+G a e
+G c Z s b [increment_by standard 1 10 none]
+X 1 increment_by.ads
+1V10*Increment_By{integer} 2>4 3>4 2|1b10 6l5 6t17
+2i4 I{integer} 2|2b4 5r11
+3i4 Incr{integer} 2|3b4 5r15
+

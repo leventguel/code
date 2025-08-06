@@ -1,0 +1,188 @@
+	.file	"compiler-eg.c"
+	.text
+	.globl	sum_abs
+	.type	sum_abs, @function
+sum_abs:
+.LFB0:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %eax
+	movl	16(%esp), %edx
+	leal	(%eax,%edx,4), %esi
+	cmpl	%esi, %eax
+	jnb	.L4
+	movl	$0, %ebx
+.L3:
+	addl	$4, %eax
+	movl	-4(%eax), %ecx
+	movl	%ecx, %edx
+	negl	%edx
+	cmovs	%ecx, %edx
+	addl	%edx, %ebx
+	cmpl	%eax, %esi
+	ja	.L3
+.L1:
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L4:
+	.cfi_restore_state
+	movl	$0, %ebx
+	jmp	.L1
+	.cfi_endproc
+.LFE0:
+	.size	sum_abs, .-sum_abs
+	.globl	find_max
+	.type	find_max, @function
+find_max:
+.LFB1:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	testl	%edx, %edx
+	jle	.L10
+	movl	%ecx, %eax
+	leal	(%ecx,%edx,4), %ebx
+	movl	$-2147483648, %edx
+.L9:
+	movl	(%eax), %ecx
+	cmpl	%ecx, %edx
+	cmovl	%ecx, %edx
+	addl	$4, %eax
+	cmpl	%ebx, %eax
+	jne	.L9
+.L7:
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L10:
+	.cfi_restore_state
+	movl	$-2147483648, %edx
+	jmp	.L7
+	.cfi_endproc
+.LFE1:
+	.size	find_max, .-find_max
+	.globl	find_maxp
+	.type	find_maxp, @function
+find_maxp:
+.LFB2:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %eax
+	movl	12(%esp), %edx
+	leal	(%eax,%edx,4), %ebx
+	cmpl	%ebx, %eax
+	jnb	.L16
+	movl	$-2147483648, %edx
+.L15:
+	addl	$4, %eax
+	movl	-4(%eax), %ecx
+	cmpl	%ecx, %edx
+	cmovl	%ecx, %edx
+	cmpl	%eax, %ebx
+	ja	.L15
+.L13:
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L16:
+	.cfi_restore_state
+	movl	$-2147483648, %edx
+	jmp	.L13
+	.cfi_endproc
+.LFE2:
+	.size	find_maxp, .-find_maxp
+	.globl	find_maxl
+	.type	find_maxl, @function
+find_maxl:
+.LFB3:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ebx
+	movl	12(%esp), %eax
+	testl	%eax, %eax
+	je	.L22
+	movl	$-2147483648, %edx
+.L21:
+	subl	$1, %eax
+	movl	(%ebx,%eax,4), %ecx
+	cmpl	%ecx, %edx
+	cmovl	%ecx, %edx
+	testl	%eax, %eax
+	jne	.L21
+.L19:
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L22:
+	.cfi_restore_state
+	movl	$-2147483648, %edx
+	jmp	.L19
+	.cfi_endproc
+.LFE3:
+	.size	find_maxl, .-find_maxl
+	.globl	raise_pwr2
+	.type	raise_pwr2, @function
+raise_pwr2:
+.LFB4:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	testl	%edx, %edx
+	je	.L28
+	movl	$1, %ebx
+.L27:
+	movl	%edx, %eax
+	andl	$1, %eax
+	negl	%eax
+	andl	%ecx, %eax
+	imull	%eax, %ebx
+	addl	%ecx, %ecx
+	shrl	%edx
+	jne	.L27
+.L25:
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L28:
+	.cfi_restore_state
+	movl	$1, %ebx
+	jmp	.L25
+	.cfi_endproc
+.LFE4:
+	.size	raise_pwr2, .-raise_pwr2
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/array_aggregates.rst",
+    "line_start": 22,
+    "line_end": 38,
+    "text": "pragma Ada_2022;\npragma Extensions_Allowed (On);\n\npackage Show_Square_Brackets is\n\n   type Integer_Array is array (Positive range <>) of Integer;\n\n   Old_Style_Empty : Integer_Array := (1 .. 0 => <>);\n   New_Style_Empty : Integer_Array := [];\n\n   Old_Style_One_Item : Integer_Array := (1 => 5);\n   New_Style_One_Item : Integer_Array := [5];\n\nend Show_Square_Brackets;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Square_Brackets",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_square_brackets.ads"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "08ec2998be43a7f4dd5053cbb6a8392faaa78538a804e6d8f5363b491d95704aca5bf8fd4d432502151d824429c54c259000cd730a18a84ce98a0fa9c215fca1",
+    "text_hash_short": "fb4638717d4a12c1dae8e646705ddf17"
+}

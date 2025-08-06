@@ -1,0 +1,410 @@
+.Ltext0:
+write_read:
+	endbr64
+	leal	-1(%rdx), %ecx
+	testl	%edx, %edx
+	je	.L1
+	movl	$0, %eax
+.L3:
+	movl	%eax, (%rsi)
+	movl	(%rdi), %eax
+	addl	$1, %eax
+	subl	$1, %ecx
+	cmpl	$-1, %ecx
+	jne	.L3
+.L1:
+	ret
+
+array_copy:
+	endbr64
+	testl	%edx, %edx
+	jle	.L5
+	movl	%edx, %edx
+	movl	$0, %eax
+.L7:
+	movl	(%rdi,%rax,4), %ecx
+	movl	%ecx, (%rsi,%rax,4)
+	addq	$1, %rax
+	cmpq	%rdx, %rax
+	jne	.L7
+.L5:
+	ret
+
+array_clear:
+	endbr64
+	testl	%edx, %edx
+	jle	.L9
+	movq	%rsi, %rax
+	leal	-1(%rdx), %edx
+	leaq	4(%rsi,%rdx,4), %rdx
+.L11:
+	movl	$0, (%rax)
+	addq	$4, %rax
+	cmpq	%rdx, %rax
+	jne	.L11
+.L9:
+	ret
+
+array_copy_2:
+	endbr64
+	movq	%rdi, %rcx
+	leal	-1(%rdx), %r8d
+	testl	%r8d, %r8d
+	jle	.L18
+	movl	$0, %eax
+.L15:
+	movl	(%rcx,%rax,4), %edi
+	movl	%edi, (%rsi,%rax,4)
+	movl	4(%rcx,%rax,4), %edi
+	movl	%edi, 4(%rsi,%rax,4)
+	addq	$2, %rax
+	cmpl	%eax, %r8d
+	jg	.L15
+	leal	-2(%rdx), %eax
+	shrl	%eax
+	leal	2(%rax,%rax), %eax
+.L14:
+	cmpl	%eax, %edx
+	jle	.L13
+	cltq
+.L17:
+	movl	(%rcx,%rax,4), %edi
+	movl	%edi, (%rsi,%rax,4)
+	addq	$1, %rax
+	cmpl	%eax, %edx
+	jg	.L17
+.L13:
+	ret
+
+.L18:
+	movl	$0, %eax
+	jmp	.L14
+array_clear_2:
+	endbr64
+	cmpl	$1, %edx
+	jle	.L25
+	movq	%rsi, %rax
+	leal	-2(%rdx), %edi
+	shrl	%edi
+	movl	%edi, %ecx
+	leaq	8(%rsi,%rcx,8), %rcx
+.L23:
+	movl	$0, (%rax)
+	movl	$0, 4(%rax)
+	addq	$8, %rax
+	cmpq	%rcx, %rax
+	jne	.L23
+	leal	2(%rdi,%rdi), %eax
+.L22:
+	cmpl	%eax, %edx
+	jle	.L21
+	movslq	%eax, %rcx
+	movl	$0, (%rsi,%rcx,4)
+	addl	$1, %eax
+	cmpl	%eax, %edx
+	jle	.L21
+	cltq
+	movl	$0, (%rsi,%rax,4)
+.L21:
+	ret
+
+.L25:
+	movl	$0, %eax
+	jmp	.L22
+array_copy_4:
+	endbr64
+	movq	%rdi, %r8
+	movq	%rsi, %r9
+	movl	%edx, %edi
+	cmpl	$3, %edx
+	jle	.L32
+	movq	%r8, %rax
+	movq	%rsi, %rdx
+	leal	-4(%rdi), %r10d
+	shrl	$2, %r10d
+	movl	%r10d, %ecx
+	salq	$4, %rcx
+	leaq	16(%r8,%rcx), %rsi
+.L29:
+	movl	(%rax), %ecx
+	movl	%ecx, (%rdx)
+	movl	4(%rax), %ecx
+	movl	%ecx, 4(%rdx)
+	movl	8(%rax), %ecx
+	movl	%ecx, 8(%rdx)
+	movl	12(%rax), %ecx
+	movl	%ecx, 12(%rdx)
+	addq	$16, %rax
+	addq	$16, %rdx
+	cmpq	%rsi, %rax
+	jne	.L29
+	leal	4(,%r10,4), %eax
+.L28:
+	cmpl	%eax, %edi
+	jle	.L27
+	cltq
+.L31:
+	movl	(%r8,%rax,4), %edx
+	movl	%edx, (%r9,%rax,4)
+	addq	$1, %rax
+	cmpl	%eax, %edi
+	jg	.L31
+.L27:
+	ret
+
+.L32:
+	movl	$0, %eax
+	jmp	.L28
+array_clear_3:
+	endbr64
+	leal	-2(%rdx), %edi
+	testl	%edi, %edi
+	jle	.L40
+	movq	%rsi, %rax
+	movl	$0, %ecx
+.L37:
+	movl	$0, (%rax)
+	movl	$0, 4(%rax)
+	movl	$0, 8(%rax)
+	addl	$3, %ecx
+	addq	$12, %rax
+	cmpl	%ecx, %edi
+	jg	.L37
+.L36:
+	cmpl	%ecx, %edx
+	jle	.L35
+	movslq	%ecx, %rcx
+.L39:
+	movl	$0, (%rsi,%rcx,4)
+	addq	$1, %rcx
+	cmpl	%ecx, %edx
+	jg	.L39
+.L35:
+	ret
+
+.L40:
+	movl	$0, %ecx
+	jmp	.L36
+array_clear_4:
+	endbr64
+	cmpl	$3, %edx
+	jle	.L48
+	movq	%rsi, %rax
+	leal	-4(%rdx), %edi
+	shrl	$2, %edi
+	movl	%edi, %ecx
+	salq	$4, %rcx
+	leaq	16(%rsi,%rcx), %rcx
+.L45:
+	movl	$0, (%rax)
+	movl	$0, 4(%rax)
+	movl	$0, 8(%rax)
+	movl	$0, 12(%rax)
+	addq	$16, %rax
+	cmpq	%rcx, %rax
+	jne	.L45
+	leal	4(,%rdi,4), %eax
+.L44:
+	cmpl	%eax, %edx
+	jle	.L43
+	cltq
+.L47:
+	movl	$0, (%rsi,%rax,4)
+	addq	$1, %rax
+	cmpl	%eax, %edx
+	jg	.L47
+.L43:
+	ret
+
+.L48:
+	movl	$0, %eax
+	jmp	.L44
+test2a:
+	endbr64
+	subq	$8, %rsp
+	movl	%edi, %edx
+	movslq	idx(%rip), %rcx
+	leaq	data(%rip), %rdi
+	movq	%rdi, %rsi
+	leaq	copier(%rip), %rax
+	call	*(%rax,%rcx,8)
+	addq	$8, %rsp
+	ret
+
+test2b:
+	endbr64
+	subq	$8, %rsp
+	movl	%edi, %edx
+	movslq	idx(%rip), %rcx
+	leaq	4+data(%rip), %rsi
+	leaq	-4(%rsi), %rdi
+	leaq	copier(%rip), %rax
+	call	*(%rax,%rcx,8)
+	addq	$8, %rsp
+	ret
+
+test2c:
+	endbr64
+	subq	$8, %rsp
+	movl	%edi, %edx
+	movslq	idx(%rip), %rcx
+	leaq	data(%rip), %rsi
+	leaq	4(%rsi), %rdi
+	leaq	copier(%rip), %rax
+	call	*(%rax,%rcx,8)
+	addq	$8, %rsp
+	ret
+
+test2d:
+	endbr64
+	subq	$8, %rsp
+	movl	%edi, %edx
+	movslq	idx(%rip), %rcx
+	leaq	data2(%rip), %rsi
+	leaq	data(%rip), %rdi
+	leaq	copier(%rip), %rax
+	call	*(%rax,%rcx,8)
+	addq	$8, %rsp
+	ret
+
+mem_clear:
+	endbr64
+	subq	$8, %rsp
+	movq	%rsi, %rdi
+	movslq	%edx, %rdx
+	salq	$2, %rdx
+	movl	$0, %esi
+	call	memset@PLT
+	addq	$8, %rsp
+	ret
+
+run_test:
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movl	%edi, %ebp
+	movslq	%esi, %rbx
+	leaq	case_descr(%rip), %rax
+	movq	(%rax,%rbx,8), %rcx
+	movslq	%edi, %rdx
+	leaq	test_descr(%rip), %rax
+	movq	(%rax,%rdx,8), %rdx
+	leaq	.LC0(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%ebp, idx(%rip)
+	leaq	case_fun(%rip), %rax
+	movq	(%rax,%rbx,8), %rdi
+	movl	$1024, %esi
+	call	find_cpe@PLT
+	leaq	.LC1(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+copy_array:
+	endbr64
+	testl	%edx, %edx
+	jle	.L63
+	movl	%edx, %edx
+	movl	$0, %eax
+.L65:
+	movl	(%rdi,%rax,4), %ecx
+	movl	%ecx, (%rsi,%rax,4)
+	addq	$1, %rax
+	cmpq	%rdx, %rax
+	jne	.L65
+.L63:
+	ret
+
+clear_array:
+	endbr64
+	testl	%esi, %esi
+	jle	.L67
+	movq	%rdi, %rax
+	leal	-1(%rsi), %edx
+	leaq	4(%rdi,%rdx,4), %rdx
+.L69:
+	movl	$0, (%rax)
+	addq	$4, %rax
+	cmpq	%rdx, %rax
+	jne	.L69
+.L67:
+	ret
+
+clear_array_4:
+	endbr64
+	cmpl	$3, %esi
+	jle	.L71
+	movq	%rdi, %rax
+	subl	$4, %esi
+	shrl	$2, %esi
+	movl	%esi, %esi
+	salq	$4, %rsi
+	leaq	16(%rdi,%rsi), %rdx
+.L73:
+	movl	$0, (%rax)
+	movl	$0, 4(%rax)
+	movl	$0, 8(%rax)
+	movl	$0, 12(%rax)
+	addq	$16, %rax
+	cmpq	%rax, %rdx
+	jne	.L73
+.L71:
+	ret
+
+main:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movl	$0, %ebp
+	jmp	.L76
+.L81:
+	addl	$1, %ebp
+	cmpl	$9, %ebp
+	je	.L78
+.L76:
+	movl	$0, %ebx
+.L77:
+	movl	%ebx, %esi
+	movl	%ebp, %edi
+	call	run_test
+	addl	$1, %ebx
+	cmpl	$4, %ebx
+	jne	.L77
+	jmp	.L81
+.L78:
+	movl	$0, %eax
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+case_descr:
+case_fun:
+idx:
+test_descr:
+copier:
+data2:
+data:
+.Letext0:
+.Ldebug_info0:
+.Ldebug_abbrev0:
+.Ldebug_loc2:
+.Ldebug_loc0:
+.Ldebug_loc3:
+.Ldebug_ranges0:
+.Ldebug_ranges2:
+.Ldebug_ranges3:
+.Ldebug_line0:
+0:
+1:
+2:
+3:
+4:

@@ -1,0 +1,413 @@
+	.file	"fun.c"
+	.text
+	.globl	test_fun_a
+	.type	test_fun_a, @function
+test_fun_a:
+.LFB0:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$0, %eax
+	movl	$0, %ecx
+	movl	$1, %ebx
+.L2:
+	movl	%ebx, %edx
+	sall	%cl, %edx
+	testl	%esi, %edx
+	setne	%dl
+	movzbl	%dl, %edx
+	xorl	%edx, %eax
+	addl	$1, %ecx
+	cmpl	$32, %ecx
+	jne	.L2
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	test_fun_a, .-test_fun_a
+	.globl	fun_a
+	.type	fun_a, @function
+fun_a:
+.LFB1:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	testl	%edx, %edx
+	je	.L8
+	movl	$0, %eax
+.L7:
+	xorl	%edx, %eax
+	shrl	%edx
+	jne	.L7
+.L6:
+	andl	$1, %eax
+	ret
+.L8:
+	movl	$0, %eax
+	jmp	.L6
+	.cfi_endproc
+.LFE1:
+	.size	fun_a, .-fun_a
+	.globl	fun_b
+	.type	fun_b, @function
+fun_b:
+.LFB2:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	$32, %edx
+	movl	$0, %eax
+.L11:
+	addl	%eax, %eax
+	movl	%ecx, %ebx
+	andl	$1, %ebx
+	orl	%ebx, %eax
+	shrl	%ecx
+	subl	$1, %edx
+	jne	.L11
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	fun_b, .-fun_b
+	.globl	test_fun_b
+	.type	test_fun_b, @function
+test_fun_b:
+.LFB3:
+	.cfi_startproc
+	pushl	%ebp
+	.cfi_def_cfa_offset 8
+	.cfi_offset 5, -8
+	pushl	%edi
+	.cfi_def_cfa_offset 12
+	.cfi_offset 7, -12
+	pushl	%esi
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	pushl	%ebx
+	.cfi_def_cfa_offset 20
+	.cfi_offset 3, -20
+	subl	$4, %esp
+	.cfi_def_cfa_offset 24
+	movl	24(%esp), %ebp
+	movl	$0, (%esp)
+	movl	$0, %eax
+	movl	$31, %edi
+	movl	$1, %edx
+	jmp	.L16
+.L15:
+	addl	$1, %eax
+	cmpl	$32, %eax
+	je	.L19
+.L16:
+	movl	%edi, %ebx
+	subl	%eax, %ebx
+	movl	%edx, %esi
+	movl	%eax, %ecx
+	sall	%cl, %esi
+	testl	%ebp, %esi
+	je	.L15
+	movl	%edx, %esi
+	movl	%ebx, %ecx
+	sall	%cl, %esi
+	orl	%esi, (%esp)
+	jmp	.L15
+.L19:
+	movl	(%esp), %eax
+	addl	$4, %esp
+	.cfi_def_cfa_offset 20
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 16
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 12
+	popl	%edi
+	.cfi_restore 7
+	.cfi_def_cfa_offset 8
+	popl	%ebp
+	.cfi_restore 5
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	test_fun_b, .-test_fun_b
+	.globl	fun_c
+	.type	fun_c, @function
+fun_c:
+.LFB4:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %edx
+	movl	$8, %eax
+	movl	$0, %ecx
+.L21:
+	movl	%edx, %ebx
+	andl	$16843009, %ebx
+	addl	%ebx, %ecx
+	shrl	%edx
+	subl	$1, %eax
+	jne	.L21
+	movl	%ecx, %edx
+	sarl	$16, %edx
+	addl	%ecx, %edx
+	movl	%edx, %eax
+	sarl	$8, %eax
+	addl	%edx, %eax
+	movzbl	%al, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	fun_c, .-fun_c
+	.globl	test_fun_c
+	.type	test_fun_c, @function
+test_fun_c:
+.LFB5:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$0, %edx
+	movl	$0, %ecx
+	movl	$1, %ebx
+.L25:
+	movl	%ebx, %eax
+	sall	%cl, %eax
+	andl	%esi, %eax
+	cmpl	$1, %eax
+	sbbl	$-1, %edx
+	addl	$1, %ecx
+	cmpl	$32, %ecx
+	jne	.L25
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	test_fun_c, .-test_fun_c
+	.globl	test_count_p
+	.type	test_count_p, @function
+test_count_p:
+.LFB6:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$0, %edx
+	movl	$0, %ecx
+	movl	$1, %ebx
+.L29:
+	movl	%ebx, %eax
+	sall	%cl, %eax
+	andl	%esi, %eax
+	cmpl	$1, %eax
+	sbbl	$-1, %edx
+	addl	$1, %ecx
+	cmpl	$32, %ecx
+	jne	.L29
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	test_count_p, .-test_count_p
+	.globl	count_p
+	.type	count_p, @function
+count_p:
+.LFB7:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L35
+	movl	$0, %edx
+.L34:
+	movl	%eax, %ecx
+	shrl	$31, %ecx
+	addl	%ecx, %edx
+	addl	%eax, %eax
+	jne	.L34
+.L32:
+	movl	%edx, %eax
+	ret
+.L35:
+	movl	$0, %edx
+	jmp	.L32
+	.cfi_endproc
+.LFE7:
+	.size	count_p, .-count_p
+	.globl	count_q
+	.type	count_q, @function
+count_q:
+.LFB8:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$32, %edx
+	movl	$-2147483648, %eax
+	movl	$0, %ecx
+.L38:
+	movl	%esi, %ebx
+	andl	%eax, %ebx
+	cmpl	$1, %ebx
+	sbbl	$-1, %ecx
+	shrl	%eax
+	subl	$1, %edx
+	jne	.L38
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE8:
+	.size	count_q, .-count_q
+	.globl	test_count_q
+	.type	test_count_q, @function
+test_count_q:
+.LFB9:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$0, %edx
+	movl	$0, %ecx
+	movl	$1, %ebx
+.L42:
+	movl	%ebx, %eax
+	sall	%cl, %eax
+	andl	%esi, %eax
+	cmpl	$1, %eax
+	sbbl	$-1, %edx
+	addl	$1, %ecx
+	cmpl	$32, %ecx
+	jne	.L42
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE9:
+	.size	test_count_q, .-test_count_q
+	.globl	count_r
+	.type	count_r, @function
+count_r:
+.LFB10:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$32, %edx
+	movl	$1, %eax
+	movl	$0, %ecx
+.L47:
+	movl	%esi, %ebx
+	andl	%eax, %ebx
+	cmpl	$1, %ebx
+	sbbl	$-1, %ecx
+	addl	%eax, %eax
+	subl	$1, %edx
+	jne	.L47
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE10:
+	.size	count_r, .-count_r
+	.globl	test_count_r
+	.type	test_count_r, @function
+test_count_r:
+.LFB11:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	movl	12(%esp), %esi
+	movl	$0, %edx
+	movl	$0, %ecx
+	movl	$1, %ebx
+.L51:
+	movl	%ebx, %eax
+	sall	%cl, %eax
+	andl	%esi, %eax
+	cmpl	$1, %eax
+	sbbl	$-1, %edx
+	addl	$1, %ecx
+	cmpl	$32, %ecx
+	jne	.L51
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE11:
+	.size	test_count_r, .-test_count_r
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

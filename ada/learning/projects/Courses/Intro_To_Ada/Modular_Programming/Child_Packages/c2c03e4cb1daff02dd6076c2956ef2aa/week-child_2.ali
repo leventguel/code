@@ -1,0 +1,36 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_SECONDARY_STACK
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U week.child_2%b	week-child_2.adb	363cc49d NE OO PK
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+W week%s		week.ads		week.ali
+
+U week.child_2%s	week-child_2.ads	92cb15d0 EE NE OO PK
+W week%s		week.ads		week.ali
+
+D system.ads		20240202205717 426dafb8 system%s
+D s-parame.ads		20240202205717 d494a4a6 system.parameters%s
+D s-secsta.ads		20240202205717 578279f5 system.secondary_stack%s
+D s-stoele.ads		20240202205717 ab5468e4 system.storage_elements%s
+D week.ads		20240225201801 f5cb684c week%s
+D week-child_2.ads	20240225201801 67007d9c week.child_2%s
+D week-child_2.adb	20240225201801 513cb901 week.child_2%b
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/c2c03e4cb1daff02dd6076c2956ef2aa/main.adc  20240225201801 00000000
+G a e
+G c Z s b [get_last_of_week week__child_2 3 13 none]
+X 5 week.ads
+1K9*Week 11e9 6|1r9 5r5 7|1r14 8r5
+9a4*Sun{string} 7|5r14
+X 6 week-child_2.ads
+1K14*Child_2 5|1k9 6|5l10 5e17 7|1b19 8l10 8t17
+3V13*Get_Last_Of_Week{string} 7|3b13 6l8 6t24
+

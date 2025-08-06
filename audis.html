@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengenlehre und Mengenlogik</title>
+    <style> * {margin:0; padding:0;} body {font-family: Arial, sans-serif;} h1 {color: #333;}  .auto-liste {margin-top: 20px;}
+        .auto-item {margin-bottom: 10px;} select {margin: 10px 0;}
+    </style>
+</head>
+<body>
+    <h1>Mengenlehre und Mengenlogik: Auswahl von Autos</h1>
+    <label for="filter">Filter auswählen:</label>
+    <select id="filter">
+        <option value="audi">Audis</option>
+        <option value="ab2019">Baujahr ab 2019</option>
+        <option value="bmw">BMWs</option>
+        <option value="mercedes">Mercedes</option>
+    </select>
+    <div id="auto-liste" class="auto-liste"></div>
+    <script>
+        // Beispiel-Daten: Eine Liste von Autos (Menge aller Autos)
+        const autos = [
+            { marke: 'Audi', modell: 'A4', baujahr: 2018 },
+            { marke: 'BMW', modell: 'X5', baujahr: 2020 },
+            { marke: 'Audi', modell: 'Q7', baujahr: 2021 },
+            { marke: 'Mercedes', modell: 'C-Class', baujahr: 2019 },
+            { marke: 'Audi', modell: 'A3', baujahr: 2017 },
+            { marke: 'Volkswagen', modell: 'Golf', baujahr: 2022 }
+        ];
+        // Funktion zur Filterung der Autos basierend auf der Auswahl
+        function filterAutos(filter) {
+            let filteredAutos = [];
+            if (filter === 'audi') {
+                // Bedingung: auto ∈ autos ∧ auto.marke = 'Audi'
+                filteredAutos = autos.filter(auto => auto.marke === 'Audi');
+            } else if (filter === 'ab2019') {
+                // Bedingung: auto ∈ autos ∧ auto.baujahr ≥ 2019
+                filteredAutos = autos.filter(auto => auto.baujahr >= 2019);
+            } else if (filter === 'bmw') {
+                // Bedingung: auto ∈ autos ∧ auto.marke = 'BMW'
+                filteredAutos = autos.filter(auto => auto.marke === 'BMW');
+            } else if (filter === 'mercedes') {
+                // Bedingung: auto ∈ autos ∧ auto.marke = 'Mercedes'
+                filteredAutos = autos.filter(auto => auto.marke === 'Mercedes');
+            }
+            return filteredAutos;
+        }
+        // Funktion zur Aktualisierung der Anzeige basierend auf dem Filter
+        function updateAutoListe() {
+            const filter = document.getElementById('filter').value;
+            const filteredAutos = filterAutos(filter);
+            const autoListe = document.getElementById('auto-liste');
+            autoListe.innerHTML = ''; // Vorherige Liste leeren
+            filteredAutos.forEach(auto => {
+                const autoItem = document.createElement('div');
+                autoItem.classList.add('auto-item');
+                autoItem.textContent = `${auto.marke} ${auto.modell} (${auto.baujahr})`;
+                autoListe.appendChild(autoItem);
+            });
+        }
+        // Event Listener für das Dropdown-Menü
+        document.getElementById('filter').addEventListener('change', updateAutoListe);
+        // Initiale Anzeige
+        updateAutoListe();
+    </script>
+</body>
+</html>

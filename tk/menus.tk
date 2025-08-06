@@ -1,0 +1,18 @@
+#!/usr/bin/env wish
+package require Tk
+proc m+ {head name {cmd ""}} {
+   if {![winfo exists .m.m$head]} {
+        .m add cascade -label $head -menu [menu .m.m$head -tearoff 0]
+   }
+   if [regexp ^-+$ $name] {
+           .m.m$head add separator
+   } else {.m.m$head add command -label $name -comm $cmd}
+}
+
+. configure -menu [menu .m]
+m+ File Open {.t insert end "opened\n"}
+m+ File Save {.t insert end "saved\n"}
+m+ File -----
+m+ File Exit exit
+m+ Edit Cut ...
+pack [text .t -wrap word] -fill both -expand 1

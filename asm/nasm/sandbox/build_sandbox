@@ -1,0 +1,2 @@
+nasm -f elf64 -g -F stabs sandbox.asm -l sandbox.lst
+ld -o sandbox sandbox.o

@@ -1,0 +1,3 @@
+rm -f *.o *.lst cmdLine
+yasm -g dwarf2 -f elf64 cmdLine.asm -l cmdLine.lst
+gcc -g -no-pie -o cmdLine cmdLine.o

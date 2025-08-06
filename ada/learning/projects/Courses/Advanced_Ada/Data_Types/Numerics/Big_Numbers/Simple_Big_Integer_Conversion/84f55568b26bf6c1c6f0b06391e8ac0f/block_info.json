@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2266,
+    "line_end": 2285,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nprocedure Show_Simple_Big_Integer_Conversion is\n   BI : Big_Integer;\n   I  : Integer := 10000;\nbegin\n   BI := To_Big_Integer (I);\n   Put_Line (\"BI: \" & BI'Image);\n\n   I := To_Integer (BI + 1);\n   Put_Line (\"I:  \" & I'Image);\nend Show_Simple_Big_Integer_Conversion;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Simple_Big_Integer_Conversion",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_simple_big_integer_conversion.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_simple_big_integer_conversion.adb",
+    "text_hash": "67cc983b1e54fa5f2a15db05865b4b39760727e0c452376dd3cef86f7aa07b56d264022b332c2f15d5e4bdd9f8fea10ba9d8171cdb358345fa5e0b8eb041d37d",
+    "text_hash_short": "84f55568b26bf6c1c6f0b06391e8ac0f"
+}

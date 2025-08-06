@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Locations >
+  <Project >
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project />
+      <vfs_file>/home/inline/data/home/inline/code/ada/demo/demo.gpr</vfs_file>
+    </file_marker>
+    <file_marker current="true" column=" 1" line=" 1" >
+      <vfs_project>/home/inline/data/home/inline/code/ada/demo/demo.gpr</vfs_project>
+      <vfs_file>/home/inline/data/home/inline/code/ada/demo/common/sdc.adb</vfs_file>
+    </file_marker>
+  </Project>
+</Locations>

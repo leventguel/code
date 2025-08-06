@@ -1,0 +1,2 @@
+main.adb:6:11: error: expected type "Standard.Float"
+main.adb:6:11: error: found type "Standard.Integer"

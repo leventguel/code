@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/strings.rst",
+    "line_start": 1354,
+    "line_end": 1409,
+    "text": "pragma Ada_2022;\n\nwith Ada.Strings.Text_Buffers;\n\npackage Custom_Numerics is\n\n   type Float_Integer is record\n     F : Float;\n     I : Integer;\n   end record\n     with Dynamic_Predicate =>\n            Integer (Float_Integer.F) =\n              Float_Integer.I,\n          Put_Image         => Put_Float_Integer;\n   --     ^ Custom version of Put_Image\n\n   use Ada.Strings.Text_Buffers;\n\n   procedure Put_Float_Integer\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        Float_Integer);\n\nend Custom_Numerics;\n\npackage body Custom_Numerics is\n\n   procedure Put_Float_Integer\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        Float_Integer) is\n   begin\n      --  Call Wide_Wide_Put with customized\n      --  information\n      Buffer.Wide_Wide_Put\n        (\"(F : \"  & Arg.F'Wide_Wide_Image & \", \"\n         & \"I : \" & Arg.I'Wide_Wide_Image & \")\");\n   end Put_Float_Integer;\n\nend Custom_Numerics;\n\npragma Ada_2022;\n\nwith Ada.Text_IO;     use Ada.Text_IO;\n\nwith Custom_Numerics; use Custom_Numerics;\n\nprocedure Show_Put_Image is\n   V : Float_Integer;\nbegin\n   V := (F => 100.2,\n         I => 100);\n   Put_Line (\"V = \"\n             & V'Image);\nend Show_Put_Image;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Strings.Put_Image.Put_Image_Custom_Numerics",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "custom_numerics.ads",
+        "custom_numerics.adb",
+        "show_put_image.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_put_image.adb",
+    "text_hash": "9830a7a1be77bcf83a7562944afd2a34bc5a40f7d8884246c2880575a62e1a648463afc129bcee34698f158457cb3c63949495fbf5fd7b786319422963ed8fc7",
+    "text_hash_short": "4fc7849ac98c0fb8cd0b93479301d504"
+}

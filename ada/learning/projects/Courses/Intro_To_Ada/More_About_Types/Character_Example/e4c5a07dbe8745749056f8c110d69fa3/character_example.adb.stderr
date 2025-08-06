@@ -1,0 +1,5 @@
+character_example.adb:20:09: error: expected type "Standard.Character"
+character_example.adb:20:09: error: found type universal integer
+character_example.adb:29:09: error: expected type "My_Char" defined at line 4
+character_example.adb:29:09: error: found type "Standard.Character"
+character_example.adb:33:09: error: character not defined for type "My_Char" defined at line 4

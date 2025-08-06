@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__month_example.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Month_Example/420bb8faa36d0efd3d071c76c2033d21/main.gpr
+20240225201759 1d1491450eb57f5afeef3698a179a956
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Month_Example/420bb8faa36d0efd3d071c76c2033d21/month_example.o
+[GENERATED SOURCE FILES]
+b__month_example.ads
+b__month_example.adb
+b__month_example.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Month_Example/420bb8faa36d0efd3d071c76c2033d21/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Month_Example/420bb8faa36d0efd3d071c76c2033d21/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

@@ -1,0 +1,161 @@
+	.file	"incr.c"
+	.text
+	.globl	simple
+	.type	simple, @function
+simple:
+.LFB39:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %eax
+	addl	(%rdi), %eax
+	movl	%eax, (%rdi)
+	ret
+	.cfi_endproc
+.LFE39:
+	.size	simple, .-simple
+	.globl	simple_l
+	.type	simple_l, @function
+simple_l:
+.LFB40:
+	.cfi_startproc
+	endbr64
+	movq	%rsi, %rax
+	addq	(%rdi), %rax
+	movq	%rax, (%rdi)
+	ret
+	.cfi_endproc
+.LFE40:
+	.size	simple_l, .-simple_l
+	.globl	call_simple
+	.type	call_simple, @function
+call_simple:
+.LFB41:
+	.cfi_startproc
+	endbr64
+	movl	$98, %eax
+	ret
+	.cfi_endproc
+.LFE41:
+	.size	call_simple, .-call_simple
+	.globl	call_simple_l
+	.type	call_simple_l, @function
+call_simple_l:
+.LFB42:
+	.cfi_startproc
+	endbr64
+	movq	gval1(%rip), %rax
+	addq	$12, %rax
+	movq	%rax, gval1(%rip)
+	addq	gval2(%rip), %rax
+	ret
+	.cfi_endproc
+.LFE42:
+	.size	call_simple_l, .-call_simple_l
+	.globl	post_incr
+	.type	post_incr, @function
+post_incr:
+.LFB43:
+	.cfi_startproc
+	endbr64
+	movl	(%rdi), %eax
+	addl	%eax, %esi
+	movl	%esi, (%rdi)
+	ret
+	.cfi_endproc
+.LFE43:
+	.size	post_incr, .-post_incr
+	.globl	post_incr_l
+	.type	post_incr_l, @function
+post_incr_l:
+.LFB44:
+	.cfi_startproc
+	endbr64
+	movq	(%rdi), %rax
+	addq	%rax, %rsi
+	movq	%rsi, (%rdi)
+	ret
+	.cfi_endproc
+.LFE44:
+	.size	post_incr_l, .-post_incr_l
+	.globl	main
+	.type	main, @function
+main:
+.LFB46:
+	.cfi_startproc
+	endbr64
+	pushq	%r12
+	.cfi_def_cfa_offset 16
+	.cfi_offset 12, -16
+	pushq	%rbp
+	.cfi_def_cfa_offset 24
+	.cfi_offset 6, -24
+	pushq	%rbx
+	.cfi_def_cfa_offset 32
+	.cfi_offset 3, -32
+	leaq	val(%rip), %rbx
+	leaq	val_l(%rip), %rbp
+	leaq	2048(%rbx), %r12
+.L8:
+	call	random@PLT
+	movl	%eax, (%rbx)
+	cltq
+	movq	%rax, 0(%rbp)
+	addq	$4, %rbx
+	addq	$8, %rbp
+	cmpq	%r12, %rbx
+	jne	.L8
+	movl	$0, %eax
+	popq	%rbx
+	.cfi_def_cfa_offset 24
+	popq	%rbp
+	.cfi_def_cfa_offset 16
+	popq	%r12
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE46:
+	.size	main, .-main
+	.globl	val_l
+	.bss
+	.align 32
+	.type	val_l, @object
+	.size	val_l, 4096
+val_l:
+	.zero	4096
+	.globl	val
+	.align 32
+	.type	val, @object
+	.size	val, 2048
+val:
+	.zero	2048
+	.globl	gval2
+	.data
+	.align 8
+	.type	gval2, @object
+	.size	gval2, 8
+gval2:
+	.quad	763
+	.globl	gval1
+	.align 8
+	.type	gval1, @object
+	.size	gval1, 8
+gval1:
+	.quad	567
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

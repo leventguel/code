@@ -1,0 +1,28 @@
+V "GNAT Lib v2021"
+A -O2
+A -gnatg
+A -g
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U system.exceptions%s	s-except.ads		fc140986 EE OL PR PK
+W system%s		system.ads		system.ali
+Z system.exception_table%s  s-exctab.adb	s-exctab.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D system.ads		20231029155739 a2da961d system%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-except.ads		20231029155739 5ece9f9b system.exceptions%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+G a e
+X 3 system.ads
+37K9*System 154e11 5|34r9 46r5
+X 5 s-except.ads
+34K16*Exceptions 3|37k9 5|41E4 46l12 46e22
+41X4 Foreign_Exception 42r25
+

@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/control_flow/expressions.rst",
+    "line_start": 748,
+    "line_end": 761,
+    "text": "pragma Ada_2022;\n\npackage P is\n\n   function Max (A, B : Integer) return Integer is\n     (declare\n         Bigger_A : constant Boolean := (A >= B);\n      begin\n         (if Bigger_A then A else B));\n\nend P;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Control_Flow.Expressions.Declare_Expressions.Simple_Declare_Expression",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "p.ads"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "159dae6ba019daf0d349c55c5d721fef5224404e5c15e606cd22efcae3ee9ead35f49fc95b1530db80c2a1c04c473909a71e2a97c168a16558683b3163d6dd73",
+    "text_hash_short": "5da80e76393645d6eb1cb8cfe88e190a"
+}

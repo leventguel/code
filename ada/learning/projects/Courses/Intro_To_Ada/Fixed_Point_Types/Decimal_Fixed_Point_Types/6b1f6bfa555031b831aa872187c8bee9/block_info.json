@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/fixed_point_types.rst",
+    "line_start": 43,
+    "line_end": 66,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Decimal_Fixed_Point_Types is\n   type T3_D3 is delta 10.0 ** (-3) digits 3;\n   type T6_D3 is delta 10.0 ** (-3) digits 6;\nbegin\n   Put_Line (\"The delta    value of T3_D3 is \"\n             & T3_D3'Image (T3_D3'Delta));\n   Put_Line (\"The minimum  value of T3_D3 is \"\n             & T3_D3'Image (T3_D3'First));\n   Put_Line (\"The maximum  value of T3_D3 is \"\n             & T3_D3'Image (T3_D3'Last));\n   New_Line;\n\n   Put_Line (\"The delta    value of T6_D3 is \"\n             & T6_D3'Image (T6_D3'Delta));\n   Put_Line (\"The minimum  value of T6_D3 is \"\n             & T6_D3'Image (T6_D3'First));\n   Put_Line (\"The maximum  value of T6_D3 is \"\n             & T6_D3'Image (T6_D3'Last));\nend Decimal_Fixed_Point_Types;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Fixed_Point_Types.Decimal_Fixed_Point_Types",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "decimal_fixed_point_types.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "decimal_fixed_point_types.adb",
+    "text_hash": "987d9f0c94963721c2659963f181d5ad6af767da4c6ab7f8272a2b2b2379bdfd30e38fa23857c8a9de69a1d5b88c90ed279b45548eddd3058620d06cfcb3e5d7",
+    "text_hash_short": "6b1f6bfa555031b831aa872187c8bee9"
+}

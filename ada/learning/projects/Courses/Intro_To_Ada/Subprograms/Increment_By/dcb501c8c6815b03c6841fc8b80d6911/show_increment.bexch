@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__show_increment.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/dcb501c8c6815b03c6841fc8b80d6911/main.gpr
+20240225201804 89e9d4509566c13bd466f7add86d13f5
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/dcb501c8c6815b03c6841fc8b80d6911/increment_by.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/dcb501c8c6815b03c6841fc8b80d6911/show_increment.o
+[GENERATED SOURCE FILES]
+b__show_increment.ads
+b__show_increment.adb
+b__show_increment.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/dcb501c8c6815b03c6841fc8b80d6911/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Increment_By/dcb501c8c6815b03c6841fc8b80d6911/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

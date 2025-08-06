@@ -1,0 +1,26 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U mutually_recursive_subprograms%b  mutually_recursive_subprograms.adb  931dc6e7 NE OO SU
+
+D mutually_recursive_subprograms.adb  20240225201804 931dc6e7 mutually_recursive_subprograms%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Mutually_Recursive_Subprograms/5ee030cdecc6c4aea8916cbb763e8526/main.adc  20240225201804 00000000
+G a e
+G c Z b b [mutually_recursive_subprograms standard 1 11 none]
+X 1 mutually_recursive_subprograms.adb
+1U11*Mutually_Recursive_Subprograms 1b11 22l5 22t35
+2U15 Compute_A 2>26 8s11 13b15 19l9 19t18 21s4
+2i26 V{natural} 13b26 15r11 16r22
+5U15 Compute_B 5b15 5>26 11l9 11t18 16s11
+5i26 V{natural} 7r11 8r22
+

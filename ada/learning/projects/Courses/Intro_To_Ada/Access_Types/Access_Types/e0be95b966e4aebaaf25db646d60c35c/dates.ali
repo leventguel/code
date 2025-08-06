@@ -1,0 +1,40 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+
+U dates%s		dates.ads		5c5b2f3d NE OO PK
+
+D dates.ads		20240225201759 5c5b2f3d dates%s
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Access_Types/Access_Types/e0be95b966e4aebaaf25db646d60c35c/main.adc  20240225201759 00000000
+G a e
+G c Z s s [dateIP dates 7 9 none]
+X 1 dates.ads
+1K9*Dates 12l5 12e10
+2E9*Months 5e35 9r15
+3n7*January{2E9}
+3n16*February{2E9}
+3n26*March{2E9}
+3n33*April{2E9}
+4n7*May{2E9}
+4n12*June{2E9}
+4n18*July{2E9}
+4n24*August{2E9}
+4n32*September{2E9}
+5n7*October{2E9}
+5n16*November{2E9}
+5n26*December{2E9}
+7R9*Date 11e14
+8i7*Day{integer}
+9e7*Month{2E9}
+10i7*Year{integer}
+

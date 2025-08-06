@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__conv.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Imperial_Metric_Func/661737fa9f130ac3070210bbf6f08214/main.gpr
+20240225201804 98c7be930fd949ec5d4faa6866996c18
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Imperial_Metric_Func/661737fa9f130ac3070210bbf6f08214/conv.o
+[GENERATED SOURCE FILES]
+b__conv.ads
+b__conv.adb
+b__conv.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Imperial_Metric_Func/661737fa9f130ac3070210bbf6f08214/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Imperial_Metric_Func/661737fa9f130ac3070210bbf6f08214/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

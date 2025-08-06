@@ -1,0 +1,31 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U operations%b		operations.adb		d392a391 NE OO PK
+
+U operations%s		operations.ads		923700a8 EE NE OO PK
+
+D operations.ads	20240225201801 923700a8 operations%s
+D operations.adb	20240225201801 41a5a339 operations%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Operations/2adfb64e825605c74fecf6c9d45c8437/main.adc  20240225201801 00000000
+G a e
+G c Z s b [increment_by operations 4 13 none]
+G c Z s b [get_increment_value operations 8 13 none]
+X 1 operations.ads
+1K9*Operations 10l5 10e15 2|1b14 21l5 21t15
+4V13*Increment_By{integer} 5>7 6>7 2|5b13 14l8 14t20
+5i7 I{integer} 2|6b7 13r14
+6i7 Incr{integer} 2|7b7 9r10 10r28
+8V13*Get_Increment_Value{integer} 2|16b13 19l8 19t27
+X 2 operations.adb
+3i4 Last_Increment{integer} 10m10 13r18 18r14
+

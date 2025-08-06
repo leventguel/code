@@ -1,0 +1,11 @@
+Name: LightedPushButton.class
+Java-Bean: True
+
+Name: LightBulb.class
+Java-Bean: True
+
+Name: VetoSwitch.class
+Java-Bean: True
+
+Name: ButtonPanel.class
+Java-Bean: True

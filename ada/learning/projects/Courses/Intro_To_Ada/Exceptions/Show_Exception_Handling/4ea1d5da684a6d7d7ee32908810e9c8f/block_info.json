@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/exceptions.rst",
+    "line_start": 75,
+    "line_end": 95,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\nwith Ada.Exceptions;  use Ada.Exceptions;\n\nprocedure Open_File is\n   File : File_Type;\nbegin\n   --  Block (sequence of statements)\n   begin\n      Open (File, In_File, \"input.txt\");\n   exception\n      when E : Name_Error =>\n      --       ^ Exception to be handled\n         Put (\"Cannot open input file : \");\n         Put_Line (Exception_Message (E));\n         raise;\n         --  Reraise current occurence\n   end;\nend Open_File;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Exceptions.Show_Exception_Handling",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-run-expect-failure"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "open_file.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "open_file.adb",
+    "text_hash": "99a0b6a60a27a2300c38b3a531c703e847e2e1be572ebdfdaa6372587c73ca739cab00f24428276d48b487bcc5472126572cc403dc34dde06998b224c1fcece2",
+    "text_hash_short": "4ea1d5da684a6d7d7ee32908810e9c8f"
+}

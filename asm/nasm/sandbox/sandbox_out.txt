@@ -1,0 +1,13 @@
+(gdb) ------------------------------------ 
+display variables 
+
+$1 = 0x0
+0x0000000000401001 in _start ()
+$2 = 0x0
+0x0000000000401006 in _start ()
+$3 = 0x5a595857
+Single stepping until exit from function _start,
+which has no line number information.
+[Inferior 1 (process 11429) exited normally]
+
+ 

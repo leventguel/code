@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="iso-8859-15"?>
+<!ELEMENT frame (title, font, fgcolor, bgcolor)>
+
+<!-- Fenstertitel -->
+<!ELEMENT title (#PCDATA)>
+
+<!-- Schriftart -->
+<!ELEMENT font (#PCDATA) >
+<!ATTLIST font size CDATA "12">
+
+<!-- Vordergrundfarbe -->
+<!ELEMENT fgcolor (#PCDATA)>
+
+<!-- Hintergrundfarbe -->
+<!ELEMENT bgcolor (#PCDATA)>

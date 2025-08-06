@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/fixed_point_types.rst",
+    "line_start": 79,
+    "line_end": 102,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Decimal_Fixed_Point_Smaller is\n   type T3_D3 is delta 10.0 ** (-3) digits 3;\n   type T6_D6 is delta 10.0 ** (-6) digits 6;\n   A : T3_D3 := T3_D3'Delta;\n   B : T3_D3 := 0.5;\n   C : T6_D6;\nbegin\n   Put_Line (\"The value of A     is \"\n             & T3_D3'Image (A));\n\n   A := A * B;\n   Put_Line (\"The value of A * B is \"\n             & T3_D3'Image (A));\n\n   A := T3_D3'Delta;\n   C := A * B;\n   Put_Line (\"The value of A * B is \"\n             & T6_D6'Image (C));\nend Decimal_Fixed_Point_Smaller;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Fixed_Point_Types.Decimal_Fixed_Point_Smaller",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "decimal_fixed_point_smaller.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "decimal_fixed_point_smaller.adb",
+    "text_hash": "9f0dc717bc98a311604220d7744b2b999fe352f140baf59842f990f27e47a29fffa276074b964b572ee34c67eb0f8babe91185d3aed24ef02a53809fe571620e",
+    "text_hash_short": "6b0242caa4a79f9b3447a304002e6a3b"
+}

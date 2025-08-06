@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__custom_fixed_point_range.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Custom_Fixed_Point_Range/a3e6c549cb1070aa285857ae8813de27/main.gpr
+20240225201800 534233954c38b7f1112d7cc2be62e13e
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Custom_Fixed_Point_Range/a3e6c549cb1070aa285857ae8813de27/custom_fixed_point_range.o
+[GENERATED SOURCE FILES]
+b__custom_fixed_point_range.ads
+b__custom_fixed_point_range.adb
+b__custom_fixed_point_range.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Custom_Fixed_Point_Range/a3e6c549cb1070aa285857ae8813de27/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Custom_Fixed_Point_Range/a3e6c549cb1070aa285857ae8813de27/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

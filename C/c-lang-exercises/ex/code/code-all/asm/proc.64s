@@ -1,0 +1,437 @@
+	.file	"proc.c"
+	.text
+	.globl	proc
+	.type	proc, @function
+proc:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movq	16(%rsp), %rax
+	addq	%rdi, (%rsi)
+	addl	%edx, (%rcx)
+	addw	%r8w, (%r9)
+	movl	8(%rsp), %edx
+	addb	%dl, (%rax)
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	proc, .-proc
+	.globl	call_proc
+	.type	call_proc, @function
+call_proc:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	movq	$-12, %rax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	call_proc, .-call_proc
+	.globl	rproc
+	.type	rproc, @function
+rproc:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	pushq	%r14
+	.cfi_def_cfa_offset 16
+	.cfi_offset 14, -16
+	pushq	%r13
+	.cfi_def_cfa_offset 24
+	.cfi_offset 13, -24
+	pushq	%r12
+	.cfi_def_cfa_offset 32
+	.cfi_offset 12, -32
+	pushq	%rbp
+	.cfi_def_cfa_offset 40
+	.cfi_offset 6, -40
+	pushq	%rbx
+	.cfi_def_cfa_offset 48
+	.cfi_offset 3, -48
+	subq	$32, %rsp
+	.cfi_def_cfa_offset 80
+	movq	%fs:40, %rax
+	movq	%rax, 24(%rsp)
+	xorl	%eax, %eax
+	movq	(%rsi), %rax
+	leaq	(%rax,%rdi), %rbp
+	movq	%rbp, 8(%rsp)
+	movq	%rdi, %rbx
+	subq	%rax, %rbx
+	movq	%rbx, 16(%rsp)
+	testq	%rbp, %rbp
+	jne	.L7
+.L3:
+	movq	24(%rsp), %rax
+	subq	%fs:40, %rax
+	jne	.L8
+	movq	%rbp, %rax
+	addq	$32, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 48
+	popq	%rbx
+	.cfi_def_cfa_offset 40
+	popq	%rbp
+	.cfi_def_cfa_offset 32
+	popq	%r12
+	.cfi_def_cfa_offset 24
+	popq	%r13
+	.cfi_def_cfa_offset 16
+	popq	%r14
+	.cfi_def_cfa_offset 8
+	ret
+.L7:
+	.cfi_restore_state
+	leaq	8(%rsp), %r14
+	movq	%r14, %rsi
+	movq	%rbp, %rdi
+	call	rproc
+	movq	%rax, %r12
+	leaq	16(%rsp), %r13
+	movq	%r13, %rsi
+	movq	%rbx, %rdi
+	call	rproc
+	imulq	%rax, %r12
+	movq	%r14, %rsi
+	movq	%rbx, %rdi
+	call	rproc
+	imulq	%rax, %r12
+	movq	%r13, %rsi
+	movq	%rbp, %rdi
+	call	rproc
+	movq	%r12, %rbp
+	imulq	%rax, %rbp
+	jmp	.L3
+.L8:
+	call	__stack_chk_fail@PLT
+	.cfi_endproc
+.LFE2:
+	.size	rproc, .-rproc
+	.globl	rfact
+	.type	rfact, @function
+rfact:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+	testq	%rdi, %rdi
+	jg	.L16
+	ret
+.L16:
+	pushq	%rbx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movq	%rdi, %rbx
+	leaq	-1(%rdi), %rdi
+	call	rfact
+	imulq	%rbx, %rax
+	popq	%rbx
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	rfact, .-rfact
+	.globl	sfact_helper
+	.type	sfact_helper, @function
+sfact_helper:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	pushq	%rbx
+	.cfi_def_cfa_offset 24
+	.cfi_offset 3, -24
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 48
+	movq	%rsi, %rbp
+	movq	%fs:40, %rax
+	movq	%rax, 8(%rsp)
+	xorl	%eax, %eax
+	cmpq	$1, %rdi
+	jg	.L18
+	movq	$1, (%rsi)
+.L17:
+	movq	8(%rsp), %rax
+	subq	%fs:40, %rax
+	jne	.L22
+	addq	$24, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 24
+	popq	%rbx
+	.cfi_def_cfa_offset 16
+	popq	%rbp
+	.cfi_def_cfa_offset 8
+	ret
+.L18:
+	.cfi_restore_state
+	movq	%rdi, %rbx
+	movq	%rsp, %rsi
+	leaq	-1(%rdi), %rdi
+	call	sfact_helper
+	imulq	(%rsp), %rbx
+	movq	%rbx, 0(%rbp)
+	jmp	.L17
+.L22:
+	call	__stack_chk_fail@PLT
+	.cfi_endproc
+.LFE4:
+	.size	sfact_helper, .-sfact_helper
+	.globl	sfact
+	.type	sfact, @function
+sfact:
+.LFB5:
+	.cfi_startproc
+	endbr64
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 32
+	movq	%fs:40, %rax
+	movq	%rax, 8(%rsp)
+	xorl	%eax, %eax
+	movq	%rsp, %rsi
+	call	sfact_helper
+	movq	(%rsp), %rax
+	movq	8(%rsp), %rdx
+	subq	%fs:40, %rdx
+	jne	.L26
+	addq	$24, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 8
+	ret
+.L26:
+	.cfi_restore_state
+	call	__stack_chk_fail@PLT
+	.cfi_endproc
+.LFE5:
+	.size	sfact, .-sfact
+	.globl	pwr
+	.type	pwr, @function
+pwr:
+.LFB6:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+	testl	%esi, %esi
+	jne	.L34
+	ret
+.L34:
+	pushq	%rbx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movl	%esi, %ebx
+	leal	-1(%rsi), %esi
+	call	pwr
+	movq	%rax, %rdx
+	movslq	%ebx, %rax
+	imulq	%rdx, %rax
+	popq	%rbx
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	pwr, .-pwr
+	.globl	pwr_dc
+	.type	pwr_dc, @function
+pwr_dc:
+.LFB7:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+	testl	%esi, %esi
+	je	.L40
+	pushq	%r13
+	.cfi_def_cfa_offset 16
+	.cfi_offset 13, -16
+	pushq	%r12
+	.cfi_def_cfa_offset 24
+	.cfi_offset 12, -24
+	pushq	%rbp
+	.cfi_def_cfa_offset 32
+	.cfi_offset 6, -32
+	pushq	%rbx
+	.cfi_def_cfa_offset 40
+	.cfi_offset 3, -40
+	subq	$8, %rsp
+	.cfi_def_cfa_offset 48
+	movq	%rdi, %r12
+	movl	%esi, %ebx
+	movq	%rdi, %rax
+	cmpl	$1, %esi
+	jne	.L43
+.L35:
+	addq	$8, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 40
+	popq	%rbx
+	.cfi_def_cfa_offset 32
+	popq	%rbp
+	.cfi_def_cfa_offset 24
+	popq	%r12
+	.cfi_def_cfa_offset 16
+	popq	%r13
+	.cfi_def_cfa_offset 8
+	ret
+.L43:
+	.cfi_restore_state
+	movl	%esi, %r13d
+	shrl	$31, %r13d
+	addl	%esi, %r13d
+	sarl	%r13d
+	movl	%r13d, %esi
+	call	pwr_dc
+	movq	%rax, %rbp
+	subl	%r13d, %ebx
+	movl	%ebx, %esi
+	movq	%r12, %rdi
+	call	pwr_dc
+	imulq	%rbp, %rax
+	jmp	.L35
+.L40:
+	.cfi_def_cfa_offset 8
+	.cfi_restore 3
+	.cfi_restore 6
+	.cfi_restore 12
+	.cfi_restore 13
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	pwr_dc, .-pwr_dc
+	.globl	multi_fact
+	.type	multi_fact, @function
+multi_fact:
+.LFB8:
+	.cfi_startproc
+	endbr64
+	pushq	%r15
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+	pushq	%r14
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	pushq	%r13
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	pushq	%r12
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	pushq	%rbp
+	.cfi_def_cfa_offset 48
+	.cfi_offset 6, -48
+	pushq	%rbx
+	.cfi_def_cfa_offset 56
+	.cfi_offset 3, -56
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 80
+	movq	%rsi, %r12
+	movq	%rdx, %r13
+	movq	%rcx, %rbx
+	movq	%r8, %r14
+	movq	%r9, %r15
+	testq	%rdi, %rdi
+	jg	.L45
+	leaq	(%rsi,%rdx), %rax
+	addq	%rcx, %rax
+	addq	%r8, %rax
+	addq	%r9, %rax
+.L44:
+	addq	$24, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 56
+	popq	%rbx
+	.cfi_def_cfa_offset 48
+	popq	%rbp
+	.cfi_def_cfa_offset 40
+	popq	%r12
+	.cfi_def_cfa_offset 32
+	popq	%r13
+	.cfi_def_cfa_offset 24
+	popq	%r14
+	.cfi_def_cfa_offset 16
+	popq	%r15
+	.cfi_def_cfa_offset 8
+	ret
+.L45:
+	.cfi_restore_state
+	movq	%rdi, %rbp
+	leaq	-1(%rdi), %rdi
+	call	multi_fact
+	movq	%rax, (%rsp)
+	leaq	-1(%r12), %rsi
+	movq	%r15, %r9
+	movq	%r14, %r8
+	movq	%rbx, %rcx
+	movq	%r13, %rdx
+	movq	%rbp, %rdi
+	call	multi_fact
+	addq	(%rsp), %rax
+	movq	%rax, (%rsp)
+	leaq	-1(%r13), %rdx
+	movq	%r15, %r9
+	movq	%r14, %r8
+	movq	%rbx, %rcx
+	movq	%r12, %rsi
+	movq	%rbp, %rdi
+	call	multi_fact
+	movq	%rax, 8(%rsp)
+	leaq	-1(%rbx), %rcx
+	movq	%r15, %r9
+	movq	%r14, %r8
+	movq	%r13, %rdx
+	movq	%r12, %rsi
+	movq	%rbp, %rdi
+	call	multi_fact
+	addq	8(%rsp), %rax
+	addq	(%rsp), %rax
+	jmp	.L44
+	.cfi_endproc
+.LFE8:
+	.size	multi_fact, .-multi_fact
+	.globl	local_array
+	.type	local_array, @function
+local_array:
+.LFB9:
+	.cfi_startproc
+	endbr64
+	subq	$56, %rsp
+	.cfi_def_cfa_offset 64
+	movq	%fs:40, %rax
+	movq	%rax, 40(%rsp)
+	xorl	%eax, %eax
+	movq	$2, (%rsp)
+	movq	$3, 8(%rsp)
+	movq	$5, 16(%rsp)
+	movq	$7, 24(%rsp)
+	andl	$3, %edi
+	movq	(%rsp,%rdi,8), %rax
+	movq	40(%rsp), %rdx
+	subq	%fs:40, %rdx
+	jne	.L51
+	addq	$56, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 8
+	ret
+.L51:
+	.cfi_restore_state
+	call	__stack_chk_fail@PLT
+	.cfi_endproc
+.LFE9:
+	.size	local_array, .-local_array
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

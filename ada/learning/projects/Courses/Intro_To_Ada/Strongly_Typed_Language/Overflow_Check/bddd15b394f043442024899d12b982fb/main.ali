@@ -1,0 +1,24 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U main%b		main.adb		de7bed80 NE OO SU
+
+D main.adb		20240225201803 de7bed80 main%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Overflow_Check/bddd15b394f043442024899d12b982fb/main.adc  20240225201803 00000000
+G a e
+G c Z b b [main standard 1 11 none]
+X 1 main.adb
+1U11*Main 1b11 8l5 8t9
+2i4 A{integer} 5r9
+3i4 B{integer} 5m4
+

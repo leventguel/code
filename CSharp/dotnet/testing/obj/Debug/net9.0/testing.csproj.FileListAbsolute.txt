@@ -1,0 +1,14 @@
+Y:\shared\code\CSharp\dotnet\testing\bin\Debug\net9.0\testing.exe
+Y:\shared\code\CSharp\dotnet\testing\bin\Debug\net9.0\testing.deps.json
+Y:\shared\code\CSharp\dotnet\testing\bin\Debug\net9.0\testing.runtimeconfig.json
+Y:\shared\code\CSharp\dotnet\testing\bin\Debug\net9.0\testing.dll
+Y:\shared\code\CSharp\dotnet\testing\bin\Debug\net9.0\testing.pdb
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.GeneratedMSBuildEditorConfig.editorconfig
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.AssemblyInfoInputs.cache
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.AssemblyInfo.cs
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.csproj.CoreCompileInputs.cache
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.dll
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\refint\testing.dll
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.pdb
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\testing.genruntimeconfig.cache
+Y:\shared\code\CSharp\dotnet\testing\obj\Debug\net9.0\ref\testing.dll

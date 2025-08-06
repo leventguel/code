@@ -1,0 +1,2395 @@
+%!
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+% FrameMaker PostScript Prolog 2.0, for use with FrameMaker 2.0
+% Copyright (c) 1986,87,89 by Frame Technology, Inc.  All rights reserved.
+%
+% Known Problems:
+%	Due to bugs in Transcript, the 'PS-Adobe-' is omitted from line 1
+/FMversion (2.0) def 
+% Set up Color vs. Black-and-White
+	/FMPrintInColor systemdict /colorimage known def
+% Uncomment this line to force b&w on color printer
+%   /FMPrintInColor false def
+/FrameDict 190 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+% The readline in 23.0 doesn't recognize cr's as nl's on AppleTalk
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+% Some PS machines read past the CR, so keep the following 3 lines together!
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	setpapername
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMDEFINEFONT { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	2 index exch 
+	definefont exch 
+	scalefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} bind def
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray} def
+		/Ledger {ledgertray} def
+		/Legal {legaltray} def
+		/Statement {statementtray} def
+		/Executive {executivetray} def
+		/A3 {a3tray} def
+		/A4 {a4tray} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray} def
+		/B5 {b5tray} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall
+	Encoding StandardEncoding eq 
+	{
+		/Encoding DiacriticEncoding def
+	}if
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+/X { 
+	fillprocs exch get exec
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+/U { 
+	grestore
+	gsave
+	} bind def
+/F { 
+	FMfonts exch get
+	setfont
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/dx FMLOCAL
+	/dy FMLOCAL
+	/dl FMLOCAL
+	/t FMLOCAL
+	/t2 FMLOCAL
+	/Cos FMLOCAL
+	/Sin FMLOCAL
+	/r FMLOCAL
+/W { 
+	dnormalize
+	/dy exch def
+	/dx exch def
+	normalize
+	/y  exch def
+	/x  exch def
+	/dl dx dx mul dy dy mul add sqrt def
+	dl 0.0 gt {
+		/t currentlinewidth def
+		savematrix
+		/Cos dx dl div def
+		/Sin dy dl div def
+		/r [Cos Sin Sin neg Cos 0.0 0.0] def
+		/t2 t 2.5 mul 3.5 max def
+		newpath
+		x y translate
+		r concat
+		0.0 0.0 moveto
+		dl t 2.7 mul sub 0.0 rlineto
+		stroke
+		restorematrix
+		x dx add y dy add translate
+		r concat
+		t 0.67 mul setlinewidth
+		t 1.61 mul neg  0.0 translate
+		0.0 0.0 moveto
+		t2 1.7 mul neg  t2 2.0 div     moveto
+		0.0 0.0 lineto
+		t2 1.7 mul neg  t2 2.0 div neg lineto
+		stroke
+		t setlinewidth
+		restorematrix
+		} if
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+%%EndProlog
+%%BeginSetup
+(2.0) FMVERSION
+1 1 612 792 0 1 10 FMDOCUMENT
+/fillprocs 32 array def
+fillprocs 0 { 0.000000 grayness } put
+fillprocs 1 { 0.100000 grayness } put
+fillprocs 2 { 0.300000 grayness } put
+fillprocs 3 { 0.500000 grayness } put
+fillprocs 4 { 0.700000 grayness } put
+fillprocs 5 { 0.900000 grayness } put
+fillprocs 6 { 0.970000 grayness } put
+fillprocs 7 { 1.000000 grayness } put
+fillprocs 8 {<0f87c3e1f0783c1e> 8 1 setpattern } put
+fillprocs 9 {<0f1e3c78f0e1c387> 8 1 setpattern } put
+fillprocs 10 {<cccccccccccccccc> 8 1 setpattern } put
+fillprocs 11 {<ffff0000ffff0000> 8 1 setpattern } put
+fillprocs 12 {<8142241818244281> 8 1 setpattern } put
+fillprocs 13 {<8040201008040201> 8 1 setpattern } put
+fillprocs 14 {<03060c183060c081> 8 1 setpattern } put
+fillprocs 15 {} put
+fillprocs 16 { 1.000000 grayness } put
+fillprocs 17 { 0.900000 grayness } put
+fillprocs 18 { 0.700000 grayness } put
+fillprocs 19 { 0.500000 grayness } put
+fillprocs 20 { 0.300000 grayness } put
+fillprocs 21 { 0.100000 grayness } put
+fillprocs 22 { 0.030000 grayness } put
+fillprocs 23 { 0.000000 grayness } put
+fillprocs 24 {<f0783c1e0f87c3e1> 8 1 setpattern } put
+fillprocs 25 {<f0e1c3870f1e3c78> 8 1 setpattern } put
+fillprocs 26 {<3333333333333333> 8 1 setpattern } put
+fillprocs 27 {<0000ffff0000ffff> 8 1 setpattern } put
+fillprocs 28 {<7ebddbe7e7dbbd7e> 8 1 setpattern } put
+fillprocs 29 {<7fbfdfeff7fbfdfe> 8 1 setpattern } put
+fillprocs 30 {<fcf9f3e7cf9f3f7e> 8 1 setpattern } put
+fillprocs 31 {} put
+%%EndSetup
+0 10 /Times-Roman FMDEFINEFONT
+1 12 /Times-Bold FMDEFINEFONT
+2 10 /Times-Italic FMDEFINEFONT
+3 10 /Times-Bold FMDEFINEFONT
+4 8 /Times-Bold FMDEFINEFONT
+%%Page: "8" 8
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+1.15 (able source of advice on future research directions in user) 56.69 728.64 P
+1.11 (interface toolkits. Finally, we\325d like to thank John Ouster-) 56.69 717.64 P
+0.15 (hout, who designed the sX and Tk systems for his input and) 56.69 706.64 P
+(added perspective.) 56.69 695.64 T
+1 F
+(Refer) 149.3 671.49 T
+(ences) 177.72 671.49 T
+0 F
+([1]) 56.69 652.01 T
+-0.24 (P) 85.04 652.01 P
+-0.24 (. S. Barth, \322An Object-Oriented Approach to Graph-) 89.49 652.01 P
+-0.44 (ical Interfaces\323, ) 85.04 641.01 P
+2 F
+-0.44 (ACM T) 149.92 641.01 P
+-0.44 (ransactions on Graphics) 178.08 641.01 P
+0 F
+-0.44 (, ) 276.03 641.01 P
+2 F
+-0.44 (5) 280.59 641.01 P
+0 F
+-0.44 (, 2,) 285.59 641.01 P
+(April 1986.) 85.04 630.01 T
+([2]) 56.69 617.19 T
+0.62 0.01 (B. S. Becker and L. A. Rowe, \322HIP: A Hypermedia) 85.04 617.19 B
+0.62 0.01 (Extension of the ) 85.04 606.19 B
+3 F
+0.62 0.01 (P) 155.07 606.19 B
+4 F
+0.5 0.01 (ICASSO) 161.18 606.19 B
+0 F
+0.62 0.01 ( Application Framework\323,) 191 606.19 B
+0.13 (to appear in ) 85.04 595.19 P
+2 F
+0.13 (Pr) 135.1 595.19 P
+0.13 (oc. NIST Advanced Information Inter-) 144.73 595.19 P
+(faces: Making Data Accessible 1991) 85.04 584.19 T
+0 F
+(.) 231.6 584.19 T
+([3]) 56.69 571.38 T
+0.16 (D. Giuse, \322KR: Constraint-Based Knowledge Repre-) 85.04 571.38 P
+0.12 (sentation\323 in ) 85.04 560.38 P
+2 F
+0.12 (The Garnet T) 138.57 560.38 P
+0.12 (oolkit Refer) 191.74 560.38 P
+0.12 (ence Manuals:) 238.4 560.38 P
+-0.56 (Support for Highly-Interactive, Graphical User Inter-) 85.04 549.38 P
+0.6 (faces in Lisp) 85.04 538.38 P
+0 F
+0.6 ( \050B. Myers et. al., ed.\051. CMU T) 136.77 538.38 P
+0.6 (echnical) 264.34 538.38 P
+(Report CS-90-1) 85.04 527.38 T
+(17, March 1990.) 148.24 527.38 T
+([4]) 56.69 514.56 T
+-0.21 (S. Keene, ) 85.04 514.56 P
+2 F
+-0.21 (Object-Oriented Pr) 125.69 514.56 P
+-0.21 (ogramming in Common) 203.11 514.56 P
+(Lisp) 85.04 503.56 T
+0 F
+(, Addison-W) 102.26 503.56 T
+(esley) 153.09 503.56 T
+(, 1988. ) 172.98 503.56 T
+([5]) 56.69 490.75 T
+-0.5 (J. A. Konstan and L. A. Rowe, \322Developing a GUIDE) 85.04 490.75 P
+0.62 0.09 (Using Object-Oriented Programming\323, ) 85.04 479.75 B
+2 F
+0.62 0.09 (Pr) 248.37 479.75 B
+0.62 0.09 (oc. OOP-) 258.17 479.75 B
+(SLA \32491) 85.04 468.75 T
+0 F
+(, Phoenix, AZ, Oct. 1991.) 117.52 468.75 T
+([6]) 56.69 455.93 T
+-0.56 (M. A. Linton, \322Composing User Interfaces with Inter-) 85.04 455.93 P
+(V) 85.04 444.93 T
+(iews\323,) 91.66 444.93 T
+2 F
+( IEEE Computer) 116.91 444.93 T
+0 F
+(, Feb. 1989. ) 183.13 444.93 T
+([7]) 56.69 432.11 T
+0.19 (B. Myers, et. al., ) 85.04 432.11 P
+2 F
+0.19 (The Garnet T) 154.93 432.11 P
+0.19 (oolkit Refer) 208.25 432.11 P
+0.19 (ence Man-) 254.99 432.11 P
+0.13 (uals: Support for Highly Interactive, Graphical User) 85.04 421.11 P
+0.62 0.19 (Interfaces in Lisp) 85.04 410.11 B
+0 F
+0.62 0.19 (, T) 159.63 410.11 B
+0.62 0.19 (echnical Report CMU-CS-89-) 171.22 410.11 B
+(196, Pittsbur) 85.04 399.11 T
+(gh, P) 135.95 399.11 T
+(A, Nov) 155.58 399.11 T
+(. 1989. ) 184.35 399.11 T
+([8]) 56.69 386.3 T
+(Next Corporation.) 85.04 386.3 T
+([9]) 56.69 373.48 T
+0.62 (J. K. Ousterhout, \322An X1) 85.04 373.48 P
+0.62 (1 T) 189.04 373.48 P
+0.62 (oolkit Based on the T) 202.56 373.48 P
+0.62 (cl) 290.42 373.48 P
+0.62 0.03 (Language\323,) 85.04 362.48 B
+2 F
+0.62 0.03 ( USENIX Confer) 131.7 362.48 B
+0.62 0.03 (ence) 200.21 362.48 B
+0 F
+0.62 0.03 ( ) 218.65 362.48 B
+2 F
+0.62 0.03 (Pr) 221.8 362.48 B
+0.62 0.03 (oceedings) 231.49 362.48 B
+0 F
+0.62 0.03 (, W) 271.75 362.48 B
+0.62 0.03 (in-) 286.5 362.48 B
+(ter 1991.) 85.04 351.48 T
+([10]) 56.69 338.67 T
+0.62 0.16 (J. K. Ousterhout, \322T) 85.04 338.67 B
+0.62 0.16 (cl: An Embeddable Command) 170.46 338.67 B
+0.62 0.03 (Language\323, ) 85.04 327.67 B
+2 F
+0.62 0.03 (USENIX Confer) 134.86 327.67 B
+0.62 0.03 (ence) 200.21 327.67 B
+0 F
+0.62 0.03 ( ) 218.65 327.67 B
+2 F
+0.62 0.03 (Pr) 221.8 327.67 B
+0.62 0.03 (oceedings) 231.49 327.67 B
+0 F
+0.62 0.03 (, W) 271.75 327.67 B
+0.62 0.03 (in-) 286.5 327.67 B
+(ter 1990.) 85.04 316.67 T
+([1) 56.69 303.85 T
+(1]) 64.65 303.85 T
+0.62 0.08 (A. Palay) 85.04 303.85 B
+0.62 0.08 (, et. al., ) 120.06 303.85 B
+2 F
+0.62 0.08 (The Andr) 154.73 303.85 B
+0.62 0.08 (ew T) 193.09 303.85 B
+0.62 0.08 (oolkit--An Overview) 212.27 303.85 B
+0 F
+0.62 0.08 (,) 295.06 303.85 B
+0.62 0.25 (Information T) 85.04 292.85 B
+0.62 0.25 (echnology Center) 144.61 292.85 B
+0.62 0.25 (, Carnegie-Mellon) 219.68 292.85 B
+(University) 85.04 281.85 T
+(, Pittsbur) 126.59 281.85 T
+(gh, P) 162.51 281.85 T
+(A.) 182.14 281.85 T
+([12]) 56.69 269.04 T
+-0.21 (R. Rao and S. W) 85.04 269.04 P
+-0.21 (allace, \322The X T) 150.59 269.04 P
+-0.21 (oolkit: The Standard) 215.88 269.04 P
+0.33 (T) 85.04 258.04 P
+0.33 (oolkit for X V) 90.45 258.04 P
+0.33 (ersion 1) 147.25 258.04 P
+0.33 (1\323,) 179.13 258.04 P
+2 F
+0.33 ( USENIX Confer) 191.07 258.04 P
+0.33 (ence Pr) 258.55 258.04 P
+0.33 (o-) 289.31 258.04 P
+(ceedings) 85.04 247.04 T
+0 F
+(, Summer 1987.) 120.01 247.04 T
+([13]) 56.69 234.22 T
+0.62 0.06 (C. Rose, et. al., ) 85.04 234.22 B
+2 F
+0.62 0.06 (Inside Macintosh) 152.15 234.22 B
+0 F
+0.62 0.06 (, Addison-W) 222.82 234.22 B
+0.62 0.06 (esley) 274.9 234.22 B
+0.62 0.06 (,) 295.08 234.22 B
+(Reading Mass., 1988.) 85.04 223.22 T
+([14]) 56.69 210.41 T
+0.46 (L. A. Rowe, et. al., ) 85.04 210.41 P
+2 F
+0.46 (Berkeley IC-CIM Resear) 165.9 210.41 P
+0.46 (ch) 265.81 210.41 P
+0 F
+0.46 ( \050vid-) 275.25 210.41 P
+0.62 0.09 (eotape\051, University of California, Berkeley) 85.04 199.41 B
+0.62 0.09 (, August) 262.48 199.41 B
+(1991. ) 85.04 188.41 T
+([15]) 56.69 175.59 T
+0.44 (L. A. Rowe, J. A. Konstan, et. al. \322This Picasso Ap-) 85.04 175.59 P
+0.33 (plication Framework\323, ) 85.04 164.59 P
+2 F
+0.33 (Pr) 178.7 164.59 P
+0.33 (oc. UIST \32491) 188.32 164.59 P
+0 F
+0.33 (, Hilton Head,) 240.34 164.59 P
+(S.C., November 1991.) 85.04 153.59 T
+([16]) 56.69 140.77 T
+0.62 0.12 (C. Rubin, ) 85.04 140.77 B
+2 F
+0.62 0.12 (The Macintosh Bible Guide to System 7) 128.59 140.77 B
+0 F
+0.62 0.12 (,) 295.02 140.77 B
+(Goldstein & Blair) 85.04 129.77 T
+(, Berkeley) 156.27 129.77 T
+(, CA, 1991.) 196.7 129.77 T
+([17]) 56.69 116.96 T
+0.62 0.01 (R. W) 85.04 116.96 B
+0.62 0.01 (. Scheif) 105.88 116.96 B
+0.62 0.01 (ler and J. Gettys, \322The X W) 136.55 116.96 B
+0.62 0.01 (indow Sys-) 251.69 116.96 B
+(tem\323, ) 85.04 105.96 T
+2 F
+(ACM T) 109.47 105.96 T
+(rans. on Graphics, 5) 138.07 105.96 T
+0 F
+(, 2 \050Apr) 220.52 105.96 T
+(. 1986\051. ) 251.34 105.96 T
+([18]) 56.69 93.14 T
+0.62 0.13 (G. L. Steele, ) 85.04 93.14 B
+2 F
+0.62 0.13 (Common Lisp The Language, Second) 141.43 93.14 B
+(Edition) 85.04 82.14 T
+0 F
+(, Digital Press, 1990.) 114.47 82.14 T
+([19]) 56.69 69.33 T
+0.62 0.4 (B. Zorn, et. al., \322MultiProcessing Extensions in) 85.04 69.33 B
+(SPUR Lisp\323, ) 85.04 58.33 T
+2 F
+(IEEE Softwar) 139.74 58.33 T
+(e, 6) 194.62 58.33 T
+0 F
+(, 4, July 1989.) 209.05 58.33 T
+314.36 54.99 552.76 735.31 R
+7 X
+V
+FMENDPAGE
+%%EndPage: "8" 7
+2 10 /Courier FMDEFINEFONT
+%%Page: "7" 7
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 735.31 R
+7 X
+0 K
+V
+1 F
+0 X
+(Inter) 56.69 727.31 T
+(-Application Communication) 82.23 727.31 T
+0 F
+-0.2 (The best-used innovation provided by windowing systems is) 56.69 709.45 P
+-0.06 (the opportunity for a user to run multiple applications on the) 56.69 698.45 P
+1.03 (same screen. This power should lead to a large number of) 56.69 687.45 P
+0.28 (smaller specialized applications just as the Unix shell led to) 56.69 676.45 P
+0.71 (specialized data filters. At present, the obstacle to this pro-) 56.69 665.45 P
+(gression is a lack of communication among applications. ) 56.69 654.45 T
+1.23 (Current window systems and toolkits support very limited) 56.69 641.26 P
+3.95 (inter-application communication. Most window systems) 56.69 630.26 P
+0.12 (support a clipboard or cut buffer that can be shared between) 56.69 619.26 P
+2.46 (applications \050e.g., the Macintosh Toolbox [13] or the X) 56.69 608.26 P
+2.06 (Window System [17]\051. Apple has further specified inter-) 56.69 597.26 P
+1.94 (application communications with a publish and subscribe) 56.69 586.26 P
+2.1 (mechanism in System 7 for the Macintosh [16]. The Tk) 56.69 575.26 P
+0.94 (toolkit uses the Tcl [10] ) 56.69 564.26 P
+2 F
+2.26 (send) 159.4 564.26 P
+0 F
+0.94 ( mechanism to implement a) 183.38 564.26 P
+0.06 (form of remote procedure call using the X window server to) 56.69 553.26 P
+4.4 (pass messages. While this mechanism is powerful, it) 56.69 542.26 P
+1.07 (requires defining an extensive interface to applications via) 56.69 531.27 P
+0.81 (the Tcl language. We plan instead to extend the event sys-) 56.69 520.27 P
+0.71 (tem to support inter-application events. These events could) 56.69 509.27 P
+(be used for both communications and synchronization.) 56.69 498.27 T
+0 (We divide inter-application communication into several cat-) 56.69 485.08 P
+0.92 (egories. First, we distinguish between applications running) 56.69 474.08 P
+0.61 (on the same machine in the same toolkit and those running) 56.69 463.08 P
+1.53 (on different machines or in different toolkits. Second, we) 56.69 452.08 P
+2.22 (distinguish between low-level communications \050including) 56.69 441.08 P
+3.94 (data propagation and synchronization\051 and higher-level) 56.69 430.08 P
+2.29 (communications \050the content of which is defined by the) 56.69 419.08 P
+(toolkit or application writer\051. ) 56.69 408.08 T
+0.03 (Applications running on the same machine in the same tool-) 56.69 394.89 P
+1.36 (kit can be run under a single event processor. The toolkit) 56.69 383.89 P
+0.53 (core we have proposed easily allows the event processor to) 56.69 372.89 P
+0.28 (handle messages from sockets \050or other input channels\051 and) 56.69 361.89 P
+0 (use these to spawn new event consumers and producers. For) 56.69 350.89 P
+0.38 (this case, all communication is provided through the shared) 56.69 339.89 P
+(event processor. ) 56.69 328.89 T
+2.26 (Applications which cannot share an event processor still) 56.69 315.7 P
+1.27 (communicate using events. The event dispatcher can have) 56.69 304.7 P
+0.5 (non-local entries in the dispatch table \050which will be set up) 56.69 293.7 P
+0.31 (by the applications that want to communicate\051. All commu-) 56.69 282.7 P
+0.22 (nication is in the form of events passed from one dispatcher) 56.69 271.7 P
+-0.12 (to another \050the form and medium of transport is immaterial\051.) 56.69 260.7 P
+0.12 (Indeed, a protocol should be defined to pass events between) 56.69 249.7 P
+2.78 (the event processors of different programming language) 56.69 238.7 P
+(implementations of the toolkit core. ) 56.69 227.7 T
+2.6 (Many of these events will be routine. Data propagation) 56.69 214.51 P
+3.12 (events, for instance, can be sent to share data updates) 56.69 203.51 P
+1.31 (between applications. For practical purposes, these can be) 56.69 192.51 P
+1.59 (sent in a synchronized or non-synchronized fashion. Syn-) 56.69 181.51 P
+0.72 (chronization is performed using two-phase synchronization) 56.69 170.51 P
+0.35 (events among the affected event processors \050with the initia-) 56.69 159.51 P
+2.04 (tor being in control\051. Higher-level events will be sent to) 56.69 148.51 P
+1.31 (advertised handler names and can contain any meaningful) 56.69 137.51 P
+0.5 (data that can be passed between machines \050i.e., no memory) 56.69 126.51 P
+(pointers\051. ) 56.69 115.51 T
+0.49 (We recognize that no toolkit can, by merely providing sup-) 56.69 102.33 P
+2.17 (port for inter-application communication, induce a major) 56.69 91.33 P
+0.79 (change towards cooperating applications. The key problem) 56.69 80.33 P
+0.48 (is that existing applications and new applications written in) 56.69 69.33 P
+1.56 (other toolkits cannot take advantage of these features. To) 56.69 58.33 P
+314.36 54.99 552.76 735.31 R
+7 X
+V
+0 X
+1.01 (help overcome this obstacle, we plan to include a transla-) 314.36 728.64 P
+1.1 (tion option for non-local events. This will allow outgoing) 314.36 717.64 P
+-0.14 (events to be translated to formats used by other systems and) 314.36 706.64 P
+1.41 (incoming events to be received from other systems to be) 314.36 695.64 P
+2.62 (converted to our format. While this is still no panacea) 314.36 684.64 P
+1.1 (\050since few systems have any such communication ability\051) 314.36 673.64 P
+0.24 (we expect this translation feature to become more useful in) 314.36 662.64 P
+1.54 (the future and to serve as a model for programming-lan-) 314.36 651.64 P
+(guage independent events.) 314.36 640.64 T
+1 F
+(Status and Plans for Futur) 314.36 618.12 T
+(e W) 450.75 618.12 T
+(ork) 470.41 618.12 T
+0 F
+0.36 (Many of the ideas presented in this paper are extensions of) 314.36 600.26 P
+3.16 (ideas prototyped in the Picasso toolkit and application) 314.36 589.26 P
+3 (framework. Specifically, Picasso has a rather extensive) 314.36 578.26 P
+2.44 (implementation of data propagation and a high-function) 314.36 567.26 P
+0.05 (though low-performance version of geometry management.) 314.36 556.26 P
+0.42 (Part of the motivation behind this proposal is the difficulty) 314.36 545.26 P
+0.55 (we faced developing Picasso and the desire to attain better) 314.36 534.27 P
+1.23 (performance by incorporating parallelism in the core. We) 314.36 523.27 P
+0.37 (also found that we were regularly extending our event pro-) 314.36 512.27 P
+1.14 (cessor to handle new event types \050most notably messages) 314.36 501.27 P
+0.39 (from equipment monitors [14]\051 and special dispatching sit-) 314.36 490.27 P
+(uations \050for dialogs and menus\051. ) 314.36 479.27 T
+0.28 (Other researchers have faced these same issues. Data prop-) 314.36 466.08 P
+0.63 (agation \050in the form of a constraint network\051 is an integral) 314.36 455.08 P
+0.06 (part of the Garnet toolkit. The Andrew toolkit implemented) 314.36 444.08 P
+2.71 (tree-dispatched events to handle form-related behaviors.) 314.36 433.08 P
+3.72 (The X Toolkit [12] specifies that geometry managers) 314.36 422.08 P
+0.37 (should be defined for different layout strategies and the Tk) 314.36 411.08 P
+0.54 (toolkit supports interprocess communication through send-) 314.36 400.08 P
+-0.01 (ing Tcl commands. Each of these implementations is some-) 314.36 389.08 P
+1.04 (what successful, but each is implemented in its own way,) 314.36 378.08 P
+2.25 (and none of these features can be easily made to work) 314.36 367.08 P
+(together. ) 314.36 356.08 T
+-0.13 (We are proposing, therefore, to start at a very low level. We) 314.36 342.89 P
+1 (are building this toolkit core starting with abstractions for) 314.36 331.89 P
+0.72 (event processing in a parallel environment \050which we also) 314.36 320.89 P
+1.87 (plan to implement using threads on a uniprocessor\051. We) 314.36 309.89 P
+2.6 (will then add the abstractions for data propagation and) 314.36 298.89 P
+0.98 (geometry management and build a small toolkit on top of) 314.36 287.89 P
+2.42 (this to tune the core. Finally, we will add in the more) 314.36 276.89 P
+1.38 (advanced event-processing features for modal interaction,) 314.36 265.89 P
+2.54 (form behaviors, and interprocess communication. Along) 314.36 254.89 P
+0.18 (the way, we will continue to develop a toolkit on top of the) 314.36 243.89 P
+1 (core, and expect it to serve not only for writing programs) 314.36 232.89 P
+(but also as a model for other toolkit writers using this core.) 314.36 221.89 T
+1.41 (Our initial implementation will be in Common Lisp both) 314.36 208.7 P
+1.82 (because of out experience developing user interface sys-) 314.36 197.7 P
+1.66 (tems in that environment and because of the support the) 314.36 186.7 P
+2.01 (Common Lisp Object System provides. Once this initial) 314.36 175.7 P
+1.41 (version is complete we will examine the results to deter-) 314.36 164.7 P
+(mine whether a C++ version is appropriate.) 314.36 153.7 T
+1 F
+(Acknowledgments) 314.36 131.18 T
+0 F
+1.1 (We would like to thank many people without whose sup-) 314.36 113.33 P
+0.7 (port this work would not be possible. We especially thank) 314.36 102.33 P
+0.86 (the entire Picasso development group and our initial users) 314.36 91.33 P
+0.37 (for feedback on these ideas and insights into implementing) 314.36 80.33 P
+1.26 (them. We\325d specifically like to that Brian Smith who not) 314.36 69.33 P
+0.08 (only designed much of Picasso but also has been an invalu-) 314.36 58.33 P
+FMENDPAGE
+%%EndPage: "7" 6
+%%Page: "6" 6
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+3.05 (choosing. Certain operations are inherently modal \050e.g.,) 56.69 728.64 P
+1.67 (menu operations\051, however, and others require immediate) 56.69 717.64 P
+1.83 (attention \050e.g., dialogs and alerters\051 and therefore impose) 56.69 706.64 P
+0.8 (some modality by locking out other operations. User inter-) 56.69 695.64 P
+0.77 (face toolkits generally provide a separate event handler for) 56.69 684.64 P
+0.69 (handling menus and dialogs that only accept certain events) 56.69 673.64 P
+1.22 (\050namely those that the menu or dialog can use\051 and reject) 56.69 662.64 P
+0.5 (any others either silently or with a warning bell or flash. In) 56.69 651.64 P
+0.43 (the extreme, other windows are not even allowed to repaint) 56.69 640.64 P
+2.25 (their contents until the user has finished a modal action) 56.69 629.64 P
+1.38 (\050though fortunately many toolkits and applications explic-) 56.69 618.64 P
+1.05 (itly allow repaint events to be processed\051. We believe that) 56.69 607.64 P
+-0.07 (this type of all-or-nothing event processing is inadequate for) 56.69 596.64 P
+0.24 (many applications. This section describes a system to better) 56.69 585.64 P
+(support modal interactions. ) 56.69 574.64 T
+-0.05 (The essence of the modality problem is captured by the con-) 56.69 561.58 P
+0.34 (firmation request dialog box. This dialog, which is asking a) 56.69 550.58 P
+0.04 (user to confirm an operation before continuing, clearly must) 56.69 539.58 P
+0.1 (prevent further conflicting operations from being performed) 56.69 528.58 P
+1.44 (until the user replies. For instance, if the user is asked to) 56.69 517.58 P
+-0.03 (confirm an irreversible operation on an editor, it is clear that) 56.69 506.58 P
+-0.03 (the user should not be allowed to further edit until that oper-) 56.69 495.58 P
+(ation is completed or aborted.) 56.69 484.58 T
+-0.11 (The conventional solution is to direct all events to the dialog) 56.69 471.52 P
+0 (which can then ignore the events unrelated to its own opera-) 56.69 460.52 P
+1.14 (tion. This solution solves the immediate problem but does) 56.69 449.52 P
+0.4 (not allow the user to continue to work in other windows, to) 56.69 438.52 P
+0.23 (see the entire contents of the window affected by the opera-) 56.69 427.52 P
+1.11 (tion, or even to consult the help system to learn about the) 56.69 416.52 P
+0.75 (operation being confirmed! Ignoring all unrelated events is) 56.69 405.52 P
+-0.15 (clearly a poor design. To help solve this we will support dia-) 56.69 394.52 P
+0.22 (logs and other modal interactors that can specify changes in) 56.69 383.52 P
+0.37 (the event dispatch tables, and accordingly be able to handle) 56.69 372.52 P
+1.63 (or discard certain events while allowing others to be dis-) 56.69 361.52 P
+(patched normally. ) 56.69 350.52 T
+2.59 (These changes can be systematically implemented using) 56.69 337.45 P
+0.83 (two levels of dispatch override. At the coarse level, events) 56.69 326.45 P
+0.41 (of specified types can be delayed, handled, or discarded for) 56.69 315.45 P
+1.3 (a top-level window and all of its descendents. At the fine) 56.69 304.45 P
+0.39 (level, a specific event for any window can be delayed, han-) 56.69 293.45 P
+0.62 (dled, or discarded. In practice, we expect the coarse granu-) 56.69 282.45 P
+1.66 (larity to suffice for most applications \050since most dialogs) 56.69 271.45 P
+1.53 (and other modal interactors lock out entire windows\051 and) 56.69 260.45 P
+1.94 (the fine granularity to be used when a modal interaction) 56.69 249.45 P
+1.07 (merely is temporarily disabling a single control or widget.) 56.69 238.45 P
+0.36 (Since the event types are specified as well, dialogs can per-) 56.69 227.45 P
+5.46 (mit repainting \050and perhaps even asynchronous data) 56.69 216.45 P
+(updates\051 while restricting other operations. ) 56.69 205.45 T
+2.03 (The implementation of modality support is accomplished) 56.69 192.39 P
+1.63 (using the event system. Dialogs, menus, and other modal) 56.69 181.39 P
+2.51 (interactors can create alternate event-dispatch tables that) 56.69 170.39 P
+0.56 (reside in the event processor. The dialog, for instance, then) 56.69 159.39 P
+0.83 (sends an event to the dispatcher that activates the alternate) 56.69 148.39 P
+-0.17 (table\050s\051 when it is called and one that deactivates them when) 56.69 137.39 P
+2.61 (it returns. To combine this with window-system actions) 56.69 126.39 P
+0.53 (\050such as grabbing a mouse\051, the dialog can send a synchro-) 56.69 115.39 P
+0.22 (nized event pair to the event processor and the window sys-) 56.69 104.39 P
+0.52 (tem. The event processor is responsible for maintaining the) 56.69 93.39 P
+1.6 (integrity of the dispatch tables and only allows modifica-) 56.69 82.39 P
+(tions of the types listed above. ) 56.69 71.39 T
+2.92 (The toolkit writer, then, can provide any semantics for) 56.69 58.33 P
+314.36 54.99 552.76 735.31 R
+7 X
+V
+0 X
+3.01 (which actions are disallowed by a particular dialog or) 314.36 728.64 P
+0.42 (menu, or he can design a toolkit that leaves the decision to) 314.36 717.64 P
+0.92 (the application writer. In either case, the toolkit no longer) 314.36 706.64 P
+0.17 (requires custom event loops or other irregularities that con-) 314.36 695.64 P
+1.69 (strain its function and complicate its design. In addition,) 314.36 684.64 P
+0.43 (activities not affected by the modality can continue to exe-) 314.36 673.64 P
+(cute in parallel.) 314.36 662.64 T
+1 F
+(Form Behaviors) 314.36 639.69 T
+0 F
+0.03 (Form behaviors, including tabbing among fields and direct-) 314.36 621.41 P
+0.4 (ing keyboard input to the currently selected field, are valu-) 314.36 610.41 P
+0.2 (able for designing high-quality user interfaces. At the same) 314.36 599.41 P
+0.48 (time, these form behaviors are often difficult to implement) 314.36 588.41 P
+-0.09 (because toolkits pass through the event processing structure) 314.36 577.41 P
+0.17 (of the window system rather than defining abstractions that) 314.36 566.41 P
+1.15 (are appropriate for applications. Since form behaviors are) 314.36 555.41 P
+-0.16 (naturally supported in the event processor, we believe that a) 314.36 544.41 P
+(toolkit core should provide them to the toolkit writer.) 314.36 533.41 T
+2.57 (There are many ways of implementing form behaviors.) 314.36 519.79 P
+0.58 (Widgets could be modified to recognize focus and tabbing) 314.36 508.79 P
+0.18 (characters. Higher-level windows could intercept all events) 314.36 497.79 P
+-0.16 (and redispatch them to the appropriate child. We reject both) 314.36 486.79 P
+0.18 (of these techniques because they impose too great a burden) 314.36 475.79 P
+0.86 (on the toolkit writer. Instead, we believe that form behav-) 314.36 464.79 P
+0.15 (iors should be implemented by providing event dispatching) 314.36 453.79 P
+0.52 (semantics that allow an event to be offered to several win-) 314.36 442.79 P
+-0.21 (dows in succession until the appropriate recipient accepts it.) 314.36 431.79 P
+4.16 (Specifically, we propose an event dispatching system) 314.36 418.17 P
+2 (where a list of windows can request any specific event.) 314.36 407.17 P
+0.46 (When the event comes in, the highest level \050most removed) 314.36 396.17 P
+0.24 (from the window to which the event is directed\051 window is) 314.36 385.17 P
+1.66 (offered the event. It can process the event, discard it, or) 314.36 374.17 P
+0.5 (allow it to be passed on. In processing an event, a window) 314.36 363.17 P
+(can also redispatch it to another window for handling. ) 314.36 352.17 T
+1.2 (This dispatch system is similar to method combination in) 314.36 338.56 P
+0.03 (CLOS \050using the least-specific-first combination type\051. It is) 314.36 327.56 P
+0.78 (particularly useful for implementing control-keys that per-) 314.36 316.56 P
+0.15 (form actions far removed from the input window. This sys-) 314.36 305.56 P
+1.58 (tem is similar to the event model in the Andrew Toolkit) 314.36 294.56 P
+2.31 ([11], though we propose to follow the window tree for) 314.36 283.56 P
+1.21 (event dispatching rather than create a different tree struc-) 314.36 272.56 P
+0.28 (ture. The benefits Andrew derives from that separate struc-) 314.36 261.56 P
+1.72 (ture \050e.g., allowing a scroll bar to receive events for the) 314.36 250.56 P
+0.49 (window it scrolls\051 can be achieved by having controls reg-) 314.36 239.56 P
+(ister for events through the nearest common ancestor. ) 314.36 228.56 T
+2.22 (Because of the performance-critical nature of event dis-) 314.36 214.94 P
+1.2 (patching, these operations must be efficient. Accordingly,) 314.36 203.94 P
+0.75 (we will cache the list of handlers to be offered each event) 314.36 192.94 P
+0.74 (\050which will typically be just one handler\051 and plan to pro-) 314.36 181.94 P
+0.93 (vide opportunities for handlers to declare their intent with) 314.36 170.94 P
+(specific events.) 314.36 159.94 T
+1.49 (In keeping with the nature of this toolkit core, no policy) 314.36 146.33 P
+2.49 (decisions are implemented in this form support system.) 314.36 135.33 P
+0.52 (Indeed, it might well be that this support is used solely for) 314.36 124.33 P
+0.88 (key shortcuts and not for field focus or tabbing at all. We) 314.36 113.33 P
+0.86 (are already examining other models of interaction that are) 314.36 102.33 P
+-0.01 (more easily implemented using event distribution lists \050par-) 314.36 91.33 P
+0.13 (ticularly hypermedia [2]\051. And, of course, since the support) 314.36 80.33 P
+0.35 (is based on event dispatching any use will benefit from the) 314.36 69.33 P
+(general concurrency and synchronization of the toolkit.) 314.36 58.33 T
+FMENDPAGE
+%%EndPage: "6" 5
+%%Page: "5" 5
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+0.9 (actions so a window that changes its request automatically) 56.69 728.64 P
+7.16 (generates the appropriate event. Similarly, \322request) 56.69 717.64 P
+0.71 (changed\323 events are translated into calls on the layout rou-) 56.69 706.64 P
+(tines in the geometry manager.) 56.69 695.64 T
+0.21 (The final feature of this geometry management support sys-) 56.69 681.59 P
+0.16 (tem is a tree-walk evaluation system that guarantees a mini-) 56.69 670.59 P
+6.98 (mum amount of layout computation. At geometry) 56.69 659.59 P
+2.31 (management time--typically when the user should notice) 56.69 648.59 P
+0.05 (any changes--if any geometry management events are pend-) 56.69 637.59 P
+0.49 (ing then the geometry management process is performed in) 56.69 626.59 P
+(two steps. First, working from the leaves of the window tree) 56.69 615.59 T
+0.94 (towards the root, each geometry manager that has pending) 56.69 604.59 P
+-0.25 (events calculates the size it wishes to request from its parent.) 56.69 593.59 P
+2.31 (Second, starting from the root down to the leaves, each) 56.69 582.59 P
+1.78 (geometry manager that has either a new size or has new) 56.69 571.59 P
+0.86 (events performs a layout of its children. Since this process) 56.69 560.59 P
+0.74 (works down the tree, each geometry manager is assured of) 56.69 549.59 P
+0.14 (receiving any response to its new request before performing) 56.69 538.59 P
+0.65 (the layout. In addition, this evaluation order creates a great) 56.69 527.59 P
+-0.15 (deal of concurrency since siblings can be processed in paral-) 56.69 516.59 P
+(lel in each phase. ) 56.69 505.59 T
+0.14 (A prototype geometry management system based on an ear-) 56.69 491.54 P
+0.89 (lier version of these concepts was implemented in the Pic-) 56.69 480.54 P
+0.1 (asso system. Our experiences with that systems showed that) 56.69 469.54 P
+1.67 (geometry managers were quite easy to define \050since only) 56.69 458.54 P
+-0.11 (two functions needed to be specified\051 but they were not easy) 56.69 447.54 P
+0.2 (to refine or to optimize. This earlier system lacked the eval-) 56.69 436.54 P
+2.26 (uation ordering, which accounts for much of the perfor-) 56.69 425.54 P
+0.8 (mance problem, but there are still cases where incremental) 56.69 414.54 P
+1.51 (performance tuning is desirable. As a result, we also will) 56.69 403.54 P
+0.65 (provide event-processing hooks for the geometry managers) 56.69 392.54 P
+-0.16 (that permit the identification of low-computation cases \050e.g.,) 56.69 381.54 P
+0.46 (size change with no child changes, only one child changed,) 56.69 370.54 P
+1.08 (etc.\051. These special-purpose algorithms can be used when-) 56.69 359.54 P
+0 (ever the event queue for a geometry manager satisfies a par-) 56.69 348.54 P
+(ticular predicate. ) 56.69 337.54 T
+-0.2 (In practice, then, writing a geometry manager involves spec-) 56.69 323.48 P
+1.04 (ifying two algorithms and observing the quality and speed) 56.69 312.48 P
+1.05 (of the layout. The geometry manager can be optimized by) 56.69 301.48 P
+1.95 (adding caches or special-purpose algorithms for common) 56.69 290.48 P
+-0.12 (cases. Throughout this process, the windows being managed) 56.69 279.48 P
+1.19 (need not change at all, since their communication is via a) 56.69 268.48 P
+1.58 (specified common protocol. The support system will pro-) 56.69 257.48 P
+3.21 (vide processing that takes advantage of the parallelism) 56.69 246.48 P
+(inherent in a window tree with localized dependencies.) 56.69 235.48 T
+1 F
+(Data Pr) 56.69 212.1 T
+(opagation) 96.78 212.1 T
+0 F
+0.71 (Data propagation is the process of assuring that changes in) 56.69 193.38 P
+0.11 (data values are reflected in both the displays of those values) 56.69 182.38 P
+0.16 (and other related values. For example, in an application that) 56.69 171.38 P
+3.09 (displays shapes both graphically and textually \050e.g., by) 56.69 160.38 P
+0.94 (showing their location and size numerically\051, a user action) 56.69 149.38 P
+2.07 (that changes the width of a shape \050either numerically or) 56.69 138.38 P
+1.46 (graphically\051 should cause the other display to change and) 56.69 127.38 P
+0.32 (should change the underlying shape representation. While a) 56.69 116.38 P
+1.43 (few user interface toolkits \050including Garnet [3][7], Grow) 56.69 105.38 P
+1.99 ([1], and Picasso[15]\051 have implemented data propagation) 56.69 94.38 P
+0.19 (systems, these systems are hard to implement and are there-) 56.69 83.38 P
+(fore missing from most toolkits. ) 56.69 72.38 T
+1.21 (The support for data propagation must be defined at three) 56.69 58.33 P
+314.36 54.99 552.76 735.31 R
+7 X
+V
+0 X
+0.43 (levels. First, there is the definition of the propagation rules) 314.36 728.64 P
+1.24 (themselves \050including what data changes trigger propaga-) 314.36 717.64 P
+0.98 (tion and what values should be updated\051. Second, there is) 314.36 706.64 P
+4.26 (the mechanism for identifying that a data value has) 314.36 695.64 P
+2.53 (changed. Third, there is an internal system for actually) 314.36 684.64 P
+(propagating the data changes. ) 314.36 673.64 T
+-0.01 (The definition of propagation rules is a problem that should) 314.36 659.59 P
+0.57 (be left to the toolkit designer. Each toolkit will have a dif-) 314.36 648.59 P
+0.27 (ferent concept of the proper role of propagation. Some will) 314.36 637.59 P
+0.92 (choose to use it only for internal implementations of such) 314.36 626.59 P
+1.83 (data consistencies as synchronizing a scroll bar with the) 314.36 615.59 P
+0.77 (region it scrolls. Others will provide it only as an external) 314.36 604.59 P
+-0.12 (resource for user applications. Many, we hope, will use it in) 314.36 593.59 P
+0.95 (both ways. In a the Picasso propagation system written in) 314.36 582.59 P
+0.74 (Common Lisp [18], propagations are defined using syntax) 314.36 571.59 P
+0.07 (similar to the Lisp ) 314.36 560.59 P
+2 F
+0.17 (setf) 390.17 560.59 P
+0 F
+0.07 ( and ) 414.15 560.59 P
+2 F
+0.17 (let) 433.73 560.59 P
+0 F
+0.07 ( special forms. The prop-) 451.71 560.59 P
+1.76 (agation system is by application programs and to imple-) 314.36 549.59 P
+-0.2 (ment the application framework \050e.g., for parameter passing) 314.36 538.59 P
+(and some inter-window communications\051 [5].) 314.36 527.59 T
+0.03 (The identification of changed data values is a programming) 314.36 513.54 P
+0.51 (language specific problem. We intend to provide appropri-) 314.36 502.54 P
+-0 (ate mechanisms for each language as we provide the toolkit) 314.36 491.54 P
+1.23 (core. For Common Lisp, the language for our first proto-) 314.36 480.54 P
+0.58 (type, we have chosen to define propagating values as slots) 314.36 469.54 P
+1.86 (in Common Lisp Object System objects [4]. CLOS pro-) 314.36 458.54 P
+0.5 (vides efficient ways detect the change of a slot and to take) 314.36 447.54 P
+-0.04 (actions based on that change. For other languages we might) 314.36 436.54 P
+0.06 (find it necessary to use a data-value setting function similar) 314.36 425.54 P
+0.02 (to that used in Garnet \050which is written in Lisp but does not) 314.36 414.54 P
+0.25 (use CLOS objects\051. For each language, it will be clear how) 314.36 403.54 P
+0.1 (to change a data value so as to trigger propagation and how) 314.36 392.54 P
+0.17 (to change a data value clandestinely \050a feature occasionally) 314.36 381.54 P
+(needed by toolkit implementers\051. ) 314.36 370.54 T
+0.59 (The internal propagation system itself will be event-based.) 314.36 356.48 P
+0.09 (Indeed, data changes will generate events and a data propa-) 314.36 345.48 P
+0.44 (gation processor will handle these events in a transactional) 314.36 334.48 P
+3.23 (fashion. This evaluation mechanism will prevent loops) 314.36 323.48 P
+1.7 (\050which are not adequately prevented in Picasso\051 and can) 314.36 312.48 P
+1.63 (lead to more efficient data updates. Since this handler is) 314.36 301.48 P
+0.34 (provided in the base system, toolkit implementers need not) 314.36 290.48 P
+3 (worry about synchronizing data propagation with other) 314.36 279.48 P
+1.06 (parts of the toolkit--that will be taken care of by the base) 314.36 268.48 P
+0.86 (system. In addition, while the actual data updates must be) 314.36 257.48 P
+1.45 (executed as a critical section, the precomputation of data) 314.36 246.48 P
+(changes can be done in parallel.) 314.36 235.48 T
+1.19 (The toolkit implementer, therefore, can use data propaga-) 314.36 221.43 P
+1.69 (tions directly merely by making calls on this part of the) 314.36 210.43 P
+0.06 (toolkit core. The propagation system can be made available) 314.36 199.43 P
+0.93 (to application writers by defining a syntax appropriate for) 314.36 188.43 P
+0.73 (propagation rules. To simplify this task, we will provide a) 314.36 177.43 P
+0.51 (simple syntax for each programming language. The propa-) 314.36 166.43 P
+1.24 (gation system exploits concurrency by precomputing data) 314.36 155.43 P
+0.44 (changes in parallel with other execution but maintains cor-) 314.36 144.43 P
+1.7 (rectness by locking out other activity when actually per-) 314.36 133.43 P
+(forming the updates.) 314.36 122.43 T
+1 F
+(Handling Modality) 314.36 99.04 T
+0 F
+1.02 (The power of window-based applications is the flexibility) 314.36 80.33 P
+2.36 (they offer users. Users are normally permitted to select) 314.36 69.33 P
+2.83 (operations and perform them in an order of their own) 314.36 58.33 P
+FMENDPAGE
+%%EndPage: "5" 4
+%%Page: "4" 4
+612 792 0 FMBEGINPAGE
+56.69 317.2 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+-0.08 (such as being placed to one side of another window or being) 56.69 728.64 P
+0.98 (arranged before another window. For example, a text win-) 56.69 717.64 P
+1.23 (dow might request that its height be a multiple of its font) 56.69 706.64 P
+0.5 (height \050for a whole number of lines\051 while a video window) 56.69 695.64 P
+0.03 (might need to be exactly 640 by 480 pixels because of hard-) 56.69 684.64 P
+(ware constraints. ) 56.69 673.64 T
+0.9 (Layout algorithms compute a layout given the present lay-) 56.69 660.22 P
+1.16 (out of a window \050if any\051, the size of the window, and the) 56.69 649.22 P
+0.56 (requests from all subwindows. Many layout strategies have) 56.69 638.22 P
+3.52 (been used in graphical toolkits including perpendicular) 56.69 627.22 P
+1.57 (packing around a cavity \050e.g., Tk\051, \322rubber sheet\323 layout,) 56.69 616.22 P
+0.94 (boxes and glue layout \050e.g., Interviews [6]\051, matrix layout,) 56.69 605.22 P
+0.44 (stack layout \050e.g., for icon palates\051, and edge-displacement/) 56.69 594.22 P
+1.53 (stretch constraints \050e.g., Picasso [15] and Next [8]\051. Even) 56.69 583.22 P
+2.58 (layouts that look identical may behave differently when) 56.69 572.22 P
+2.15 (resized. For instance, figure 2 shows how two geometry) 56.69 561.22 P
+0.36 (managers might resize subwindows when the main window) 56.69 550.22 P
+1.83 (is enlarged. The rubber sheet geometry manager expands) 56.69 539.22 P
+3.06 (each window equally \050as if the windows were literally) 56.69 528.22 P
+0.28 (stretched on a rubber sheet\051 while the cavity pack geometry) 56.69 517.22 P
+1.81 (manager maximizes the amount of space allocated to the) 56.69 506.22 P
+(main window.) 56.69 495.22 T
+0.99 (The toolkit core provides a geometry management support) 56.69 481.8 P
+1.84 (system that allows any layout algorithm to be supported.) 56.69 470.8 P
+0.48 (Indeed, although the examples assume that parent windows) 56.69 459.8 P
+1.77 (are responsible for managing their children, we intend to) 56.69 448.8 P
+1.39 (support systems where children have control of their own) 56.69 437.8 P
+-0.2 (sizes and locations or where the geometry management hier-) 56.69 426.8 P
+(archy is separate from the window tree.) 56.69 415.8 T
+0.63 (There are three essential features in this geometry manage-) 56.69 402.38 P
+(ment support system. ) 56.69 391.38 T
+(\245) 77.95 377.95 T
+4.26 (Each window being managed must com-) 92.13 377.95 P
+-0.21 (pletely specify a request that is independent of) 92.13 366.95 P
+(its present location or size) 92.13 355.95 T
+(\245) 77.95 342.53 T
+1.06 (Each layout algorithm is broken into at least) 92.13 342.53 P
+-0.1 (two components--one that makes a request for) 92.13 331.53 P
+1.81 (size to the parent and one that lays out the) 92.13 320.53 P
+314.36 317.2 552.76 735.31 R
+7 X
+V
+0 X
+(children given the window\325s size allocation.) 349.8 728.64 T
+(\245) 335.62 715.22 T
+-0.13 (The geometry management processing is per-) 349.8 715.22 P
+0.12 (formed in a tree-walk fashion that guarantees) 349.8 704.22 P
+1.51 (that each layout is performed the minimum) 349.8 693.22 P
+(number of times. ) 349.8 682.22 T
+1.97 (The rest of this section describes these three features in) 314.36 668.8 P
+1.42 (detail and describes the process of implementing specific) 314.36 657.8 P
+0.86 (geometry management policies on top of this support sys-) 314.36 646.8 P
+(tem.) 314.36 635.8 T
+1.9 (The proposed system defines a behavior for manageable) 314.36 622.37 P
+1.46 (objects. These manageable objects have the property that) 314.36 611.37 P
+2.22 (they request space in a parent window. All manageable) 314.36 600.37 P
+0.9 (objects request space in the same way so that they can be) 314.36 589.37 P
+0.39 (managed by whichever layout algorithm the specific appli-) 314.36 578.37 P
+0.35 (cation writer deems appropriate. This request includes spe-) 314.36 567.37 P
+6.48 (cific requests for a location \050which may be left) 314.36 556.37 P
+1.34 (unspecified\051, a desired size, functions to compute accept-) 314.36 545.37 P
+0.15 (able sizes and locations, and algorithm-specific data. These) 314.36 534.37 P
+0.37 (request items are sufficient to provide all the information a) 314.36 523.37 P
+1.76 (layout algorithm needs to correctly position and size the) 314.36 512.38 P
+(window.) 314.36 501.38 T
+0.92 (Layout behavior is defined in an object called a geometry) 314.36 487.95 P
+1.38 (manager. This geometry manager includes the algorithms) 314.36 476.95 P
+0.87 (needed to perform layout operations--one that calculates a) 314.36 465.95 P
+0.63 (size request and one that assigns sizes and positions to the) 314.36 454.95 P
+0.65 (windows it manages--and the data structures that the algo-) 314.36 443.95 P
+(rithms require.) 314.36 432.95 T
+2.71 (Simple, event-based communication occurs between the) 314.36 419.53 P
+3.79 (geometry manager and the manageable windows. The) 314.36 408.53 P
+1.49 (geometry managers accept events such as \322hello\323 from a) 314.36 397.53 P
+3.43 (new child, \322request changed\323 from a child, and \322size) 314.36 386.53 P
+-0.16 (changed\323 from a parent while generating \322request changed\323) 314.36 375.53 P
+2.02 (messages for its parent geometry manager. The children) 314.36 364.53 P
+1.25 (generate \322request changed,\323 \322hello,\323 and \322goodbye\323 mes-) 314.36 353.53 P
+1.66 (sages while accepting \322size changed\323 messages from the) 314.36 342.53 P
+0.75 (parent geometry manager. The toolkit core provides trans-) 314.36 331.53 P
+1.82 (lations between these events and specified functions and) 314.36 320.53 P
+56.69 47.91 552.76 303.02 C
+56.69 47.91 552.76 303.02 R
+7 X
+0 K
+V
+74.41 83.34 166.53 175.47 R
+V
+1 H
+2 Z
+0 X
+N
+137.44 160.11 161.69 170.35 5.12 RR
+7 X
+V
+0 X
+N
+137.44 144.76 161.69 154.99 5.12 RR
+7 X
+V
+0 X
+N
+137.44 114.05 161.69 124.28 5.12 RR
+7 X
+V
+0 X
+N
+137.44 129.4 161.69 139.64 5.12 RR
+7 X
+V
+0 X
+N
+79.26 114.05 127.75 170.35 18 RR
+7 X
+V
+0 X
+N
+79.26 88.46 161.69 108.93 R
+7 X
+V
+0 X
+N
+103.5 88.46 147.14 108.93 R
+7 X
+V
+0 X
+N
+118.05 88.46 132.59 108.93 R
+7 X
+V
+0 X
+N
+209.05 132.95 364.96 281.76 R
+7 X
+V
+0 X
+N
+315.73 256.96 356.75 273.5 8.27 RR
+7 X
+V
+0 X
+N
+315.73 232.16 356.75 248.69 8.27 RR
+7 X
+V
+0 X
+N
+315.73 182.55 356.75 199.09 8.27 RR
+7 X
+V
+0 X
+N
+315.73 207.36 356.75 223.89 8.27 RR
+7 X
+V
+0 X
+N
+217.26 182.55 299.31 273.5 18 RR
+7 X
+V
+0 X
+N
+217.26 141.22 356.75 174.29 R
+7 X
+V
+0 X
+N
+258.29 141.22 332.14 174.29 R
+7 X
+V
+0 X
+N
+282.9 141.22 307.52 174.29 R
+7 X
+V
+0 X
+N
+379.13 132.95 535.04 281.76 R
+7 X
+V
+0 X
+N
+387.34 168.38 499.61 273.5 18 RR
+7 X
+V
+0 X
+N
+387.34 141.22 526.83 161.29 R
+7 X
+V
+0 X
+N
+428.37 141.22 502.21 161.29 R
+7 X
+V
+0 X
+N
+452.98 141.22 477.6 161.29 R
+7 X
+V
+0 X
+N
+0 F
+(Original Layout) 81.5 196.72 T
+(Rubber Sheet) 264.77 111.96 T
+506.69 260.5 530.94 270.74 5.12 RR
+7 X
+V
+0 X
+N
+506.69 168.38 530.94 178.61 5.12 RR
+7 X
+V
+0 X
+N
+506.69 199.09 530.94 209.32 5.12 RR
+7 X
+V
+0 X
+N
+506.69 229.8 530.94 240.03 5.12 RR
+7 X
+V
+0 X
+N
+(Cavity Pack) 440.39 111.96 T
+189.15 165.27 199.57 166.57 195.49 156.9 3 L
+3 H
+0 Z
+N
+173.62 147.12 200.37 167.17 2 L
+2 Z
+N
+173.62 90.43 400.39 90.43 2 L
+N
+395.14 113.77 400.39 122.86 405.64 113.77 3 L
+0 Z
+N
+400.39 90.43 400.39 123.86 2 L
+2 Z
+N
+56.69 62.08 552.76 76.25 R
+7 X
+V
+0 X
+(Figure 2. Examples of Different Geometry Management Layout Algorithms) 152.75 69.59 T
+552.76 54.99 56.69 54.99 2 L
+2 H
+N
+0 0 612 792 C
+56.69 295.94 552.76 295.94 2 L
+2 H
+2 Z
+0 X
+0 K
+N
+FMENDPAGE
+%%EndPage: "4" 3
+%%Page: "3" 3
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+1.08 (separate redraw processor, a toolkit can assure that simple) 56.69 728.64 P
+0.28 (redraw operations \050where no data has changed, e.g., when a) 56.69 717.64 P
+-0.07 (window is exposed because an occluding window is moved\051) 56.69 706.64 P
+-0.22 (can be processed by a single redraw handler rather than indi-) 56.69 695.64 P
+0.42 (vidually by each window. This redraw handler, which must) 56.69 684.64 P
+0.86 (have access to a copy of the desired image, can more effi-) 56.69 673.64 P
+0.24 (ciently repaint screen regions that overlap several windows.) 56.69 662.64 P
+2.59 (Similarly, a single data handler can assure that all data) 56.69 651.64 P
+2.64 (change operations occur atomically. If several displayed) 56.69 640.64 P
+-0.2 (objects change in response to a change in data, this data han-) 56.69 629.64 P
+0.08 (dler can assure that they are displayed with either all the old) 56.69 618.64 P
+1.28 (values or all the new values. Current systems, such as Tk) 56.69 607.64 P
+-0.25 ([9], implement this type of transaction system by delaying in) 56.69 596.64 P
+1.88 (hopes of receiving all data changes before redrawing the) 56.69 585.64 P
+0.8 (display. The data handler approach allows explicit transac-) 56.69 574.64 P
+(tion control events to be processed. ) 56.69 563.64 T
+0.03 (This general design does not address issues of event priority) 56.69 550.02 P
+0.52 (or order of processing. These decisions are deliberately left) 56.69 539.02 P
+1.33 (open to the toolkit writer. When defining event types, the) 56.69 528.02 P
+1.78 (toolkit designer may specify any processing style desired) 56.69 517.02 P
+0.18 (\050including looking ahead for other related events\051. The rela-) 56.69 506.02 P
+-0.17 (tive priorities of different event types is also specified by the) 56.69 495.02 P
+(designer.) 56.69 484.02 T
+1.67 (This event processing model is a configurable, extensible) 56.69 470.41 P
+1.31 (abstraction for communicating among parts of an applica-) 56.69 459.41 P
+2.39 (tion. The next section describes how this architecture is) 56.69 448.41 P
+-0.08 (implemented on a parallel processor. The following sections) 56.69 437.41 P
+1.28 (show how it is used to implement geometry management,) 56.69 426.41 P
+0.8 (data propagation, partial modes, form behaviors, and inter-) 56.69 415.41 P
+(application communication. ) 56.69 404.41 T
+1 F
+(Deriving Parallelism fr) 56.69 381.46 T
+(om Event Pr) 174.4 381.46 T
+(ocessing) 238.8 381.46 T
+0 F
+-0.11 (The event processing model shown in figure 1 consists of an) 56.69 363.17 P
+-0.06 (event processor that receives events from various event gen-) 56.69 352.17 P
+-0.24 (erators and dispatches them to various event consumers.This) 56.69 341.17 P
+0.47 (model can be implemented to allow for the concurrent exe-) 56.69 330.17 P
+-0.21 (cution of the event generators, the event processor itself, and) 56.69 319.17 P
+0.2 (the event consumers with synchronization being handled by) 56.69 308.17 P
+(the event system.) 56.69 297.17 T
+1.18 (At the simplest level it is easy to find concurrency in any) 56.69 283.56 P
+-0.15 (event-based system. Each event generator can \050and probably) 56.69 272.56 P
+0.06 (should\051 run in parallel since blocks in a single event genera-) 56.69 261.56 P
+1.35 (tor should not prevent other events from being processed.) 56.69 250.56 P
+0.6 (Sequentiality could be re-established at the event processor) 56.69 239.56 P
+2.64 (by carefully reading the event queues in an appropriate) 56.69 228.56 P
+0.64 (order \050perhaps via timestamp\051. The asynchronous nature of) 56.69 217.56 P
+0 (event generation assures, however, that any nondeterminacy) 56.69 206.56 P
+2.99 (across different event queues could have occurred in a) 56.69 195.56 P
+(sequential system as well. ) 56.69 184.56 T
+1.15 (While concurrent event generators are simple, they do not) 56.69 170.94 P
+2.4 (yield a large performance gain. In typical user interface) 56.69 159.94 P
+0.73 (applications, the packaging of events consumes only a tiny) 56.69 148.94 P
+0.06 (fraction of the time spent processing the events and the hard) 56.69 137.94 P
+0.63 (work involved in event generation is performed in separate) 56.69 126.94 P
+0.04 (processes \050e.g., the window, database, or equipment server\051.) 56.69 115.94 P
+1.25 (We expect event packaging overhead to remain small and) 56.69 104.94 P
+1.94 (therefore assert that for parallel implementations to yield) 56.69 93.94 P
+1.3 (substantial performance benefits there must be parallelism) 56.69 82.94 P
+(in the event consumers. ) 56.69 71.94 T
+1.74 (In many applications the potential parallelism is obvious.) 56.69 58.33 P
+314.36 54.99 552.76 735.31 R
+7 X
+V
+0 X
+0.59 (An application with multiple windows \050accessing different) 314.36 728.64 P
+0.12 (data\051 can easily process events in different windows in par-) 314.36 717.64 P
+2.01 (allel. Requests to repaint windows, as mentioned above,) 314.36 706.64 P
+1.01 (can also be handled in parallel with other operations. The) 314.36 695.64 P
+0.22 (limits of such parallelism are not nearly as obvious. A sim-) 314.36 684.64 P
+0.39 (ple example where concurrent execution is wrong involves) 314.36 673.64 P
+-0.08 (dialog boxes. Most toolkit designers wish to impose modal-) 314.36 662.64 P
+0.06 (ity with dialog boxes and therefore must prevent other win-) 314.36 651.64 P
+0.31 (dows from receiving and processing some events while the) 314.36 640.64 P
+-0.08 (dialog is active. Whether the scope of the dialog is an entire) 314.36 629.64 P
+2.03 (application or the window from which it was called \050or) 314.36 618.64 P
+(some other scope\051 is left, or course, to the toolkit designer. ) 314.36 607.64 T
+0.61 (This issue is addressed by allowing event consumers to be) 314.36 593.59 P
+2.05 (executed in parallel while providing the toolkit designer) 314.36 582.59 P
+1.2 (with ways to limit that concurrency. One way of limiting) 314.36 571.59 P
+2.65 (concurrency is the synchronization event. This event is) 314.36 560.59 P
+0.89 (intended to be dispatched to several consumers at once. It) 314.36 549.59 P
+2.09 (may contain other events that indicate the actions to be) 314.36 538.59 P
+-0 (taken when processing \050including wait for another synchro-) 314.36 527.59 P
+2.73 (nization event\051. The dispatcher guarantees that no con-) 314.36 516.59 P
+1.42 (sumer will receive the synchronization event until all are) 314.36 505.59 P
+1.66 (ready to process it and that no consumer being synchro-) 314.36 494.59 P
+1.04 (nized will receive another event until it has processed the) 314.36 483.59 P
+0.11 (synchronization event. An example of using a synchroniza-) 314.36 472.59 P
+0.74 (tion event might be changing a major mode in an applica-) 314.36 461.59 P
+0.6 (tion. It is important that all parts of the application change) 314.36 450.59 P
+0.3 (the mode at the same time to ensure that the user perceives) 314.36 439.59 P
+0.73 (a single mode change and that user inputs are consistently) 314.36 428.59 P
+(interpreted. ) 314.36 417.59 T
+-0.15 (Another form of controlling concurrency involves changing) 314.36 403.54 P
+2.98 (the event dispatch tables. The event processor is table) 314.36 392.54 P
+1.85 (driven and therefore can be instructed to change its dis-) 314.36 381.54 P
+0.98 (patching strategy by providing an alternate dispatch table.) 314.36 370.54 P
+-0.04 (A modal menu or dialog box might provide a dispatch table) 314.36 359.54 P
+0.52 (that redirects all user inputs to itself. An application moni-) 314.36 348.54 P
+1.74 (tor might provide a dispatch table that directs a copy of) 314.36 337.54 P
+0.32 (each event to a log and another copy to the usual recipient.) 314.36 326.54 P
+1.07 (Since the timing of swapping dispatch tables is critical, it) 314.36 315.54 P
+0.14 (becomes essential for the event processor to act as an event) 314.36 304.54 P
+2.81 (recipient as well. It can receive synchronization events) 314.36 293.54 P
+0.91 (which it uses to control the timing of event dispatch table) 314.36 282.54 P
+(changes.) 314.36 271.54 T
+4.32 (The remaining concurrency control primitives involve) 314.36 257.48 P
+-0.13 (locks and interprocess communications. We plan to provide) 314.36 246.48 P
+0.67 (both simple locks and higher level mailboxes \050in the spirit) 314.36 235.48 P
+(of SPUR Lisp [19]\051 to support other synchronization. ) 314.36 224.48 T
+1 F
+(Geometry Management) 314.36 201.1 T
+0 F
+1.02 (Geometry management is the assignment of positions and) 314.36 182.38 P
+0.47 (sizes to windows within an application. Most toolkits have) 314.36 171.38 P
+0.58 (accepted the idea that windows should only make requests) 314.36 160.38 P
+0.92 (for sizes and locations and that a higher-level window \050or) 314.36 149.38 P
+1.45 (its agent, a geometry manager\051 should be responsible for) 314.36 138.38 P
+1.11 (the actual layout. This process is generally recursive with) 314.36 127.38 P
+0.55 (the higher-level window requesting a new space allocation) 314.36 116.38 P
+(for itself from above.) 314.36 105.38 T
+0.72 (Geometry management can be divided into two parts: lay-) 314.36 91.33 P
+3.14 (out algorithms and window requests. Window requests) 314.36 80.33 P
+0.46 (specify the desired size and location for a window, accept-) 314.36 69.33 P
+2.41 (able size ranges and ratios, and layout-specific requests) 314.36 58.33 P
+FMENDPAGE
+%%EndPage: "3" 2
+2 9 /Courier FMDEFINEFONT
+3 10 /Helvetica FMDEFINEFONT
+%%Page: "2" 2
+612 792 0 FMBEGINPAGE
+56.69 380.98 297.64 735.31 R
+7 X
+0 K
+V
+0 F
+0 X
+0.14 (buttons. Since this is the case, our fifth goal is to provide an) 56.69 728.64 P
+(event processor that supports form behaviors.) 56.69 717.64 T
+0.39 (Graphical programs share resources and often data. Even at) 56.69 704.25 P
+3.33 (the simplest level, two different programs compete for) 56.69 693.25 P
+-0.24 (screen space and for colors \050on color-mapped displays\051. Bet-) 56.69 682.25 P
+-0.07 (ter coordinated applications may recognize that they are dis-) 56.69 671.25 P
+2.75 (playing the same data or that they are sharing window) 56.69 660.25 P
+-0.14 (system resources. At present, there is very little communica-) 56.69 649.25 P
+0.12 (tion among applications. Our final goal, therefore, is to sup-) 56.69 638.25 P
+(port communication between applications.) 56.69 627.25 T
+0.83 (The next section presents a model of event processing that) 56.69 613.86 P
+-0.24 (the foundation on which these features are implemented. We) 56.69 602.86 P
+0.15 (then discuss our design for using event processing to satisfy) 56.69 591.86 P
+-0.17 (each of these goals. Finally, we discuss related work and our) 56.69 580.86 P
+(plans to implement this design.) 56.69 569.86 T
+1 F
+(Event Pr) 56.69 547.14 T
+(ocessing) 102.11 547.14 T
+0 F
+0.84 (The core of most graphical user interfaces is an event pro-) 56.69 529.09 P
+(cessing loop. At its simplest, this loop reduces to:) 56.69 518.09 T
+2 F
+(event ev;) 77.95 505.36 T
+(while \050true\051) 77.95 495.36 T
+({ev = get-next-event\050\051;) 148.82 495.36 T
+( dispatch\050ev\051; }) 148.82 485.36 T
+0 F
+0.86 (In most toolkits, the dispatch involves looking up the win-) 56.69 472.31 P
+0.36 (dow in which an event occurred and the type of event \050e.g.,) 56.69 461.31 P
+-0.21 (button click or control-key press\051 and calling the appropriate) 56.69 450.31 P
+0.05 (handler procedure. When windows are created, they register) 56.69 439.31 P
+2.13 (handlers for the events they want to receive. In general,) 56.69 428.31 P
+1.29 (events that are ignored by a window can be handled by a) 56.69 417.31 P
+2.45 (parent window instead. Some toolkits provide additional) 56.69 406.31 P
+2.82 (event types \050such as timer events or program-generated) 56.69 395.31 P
+(events\051 which are similarly dispatched to windows. ) 56.69 384.31 T
+314.36 380.98 552.76 735.31 R
+7 X
+V
+0 X
+1.78 (We propose to extend this model of event processing to) 314.36 728.64 P
+1.05 (incorporate an extensible event type and a wider range of) 314.36 717.64 P
+1.94 (event recipients. The remainder of this section describes) 314.36 706.64 P
+(this event processing model in more detail.) 314.36 695.64 T
+0.74 (It is convenient to break a user-interface system into three) 314.36 679.86 P
+-0.18 (parts: event generators, event consumers, and the event pro-) 314.36 668.86 P
+1.8 (cessor. Event generators include window system servers,) 314.36 657.86 P
+-0.16 (software and hardware timers and signals, database alerters,) 314.36 646.86 P
+0.62 (equipment monitors and alarms, and any other software or) 314.36 635.86 P
+1.66 (hardware that can generate asynchronous requests. Event) 314.36 624.86 P
+2.95 (consumers include windows \050and toolkit widgets\051, data) 314.36 613.86 P
+0.91 (variables \050that respond to database requests\051, and process-) 314.36 602.86 P
+0.24 (ing agents \050e.g., redraw processor\051. Many entities in a tool-) 314.36 591.86 P
+0.27 (kit are both generators and consumers \050e.g., a window may) 314.36 580.86 P
+0.68 (be an event generator when it signals a geometry manage-) 314.36 569.86 P
+0.31 (ment request to change size and a consumer when process-) 314.36 558.86 P
+0.02 (ing the requests of its child windows\051. The role of the event) 314.36 547.86 P
+0.92 (processor is to collect events from the generators and dis-) 314.36 536.86 P
+(patch them to the consumers. ) 314.36 525.86 T
+0.68 (Figure 1 illustrates the architecture of a user interface sys-) 314.36 510.09 P
+-0.22 (tem. Queues of events connect the event generators with the) 314.36 499.09 P
+4.87 (processor and the processor with the consumers. In) 314.36 488.09 P
+0.55 (between, event processing includes determining the recipi-) 314.36 477.09 P
+1.63 (ents of each event \050this architecture allows for broadcast) 314.36 466.09 P
+2.63 (events as well as single and multiple recipient events\051,) 314.36 455.09 P
+0.07 (event consolidation \050distributing multiple events as a single) 314.36 444.09 P
+2.26 (composite event\051, and synchronization and control. This) 314.36 433.09 P
+-0 (processing is table driven and new event types and dispatch) 314.36 422.09 P
+(rules can be added at any time. ) 314.36 411.09 T
+0.44 (The illustration also shows a process architecture not com-) 314.36 395.31 P
+1.38 (monly used for user interface applications. By defining a) 314.36 384.31 P
+56.69 47.91 545.67 366.8 C
+56.69 47.91 545.67 366.8 R
+7 X
+0 K
+V
+90 450 42.52 77.95 294.09 232.16 G
+0.5 H
+2 Z
+0 X
+90 450 42.52 77.95 294.09 232.16 A
+3 F
+( Event) 279.93 246.56 T
+(Processor) 271.6 232.39 T
+414.57 267.59 527.95 310.11 18 RR
+7 X
+V
+0 X
+N
+414.57 210.9 527.95 253.42 18 RR
+7 X
+V
+0 X
+N
+414.57 154.2 527.95 196.72 18 RR
+7 X
+V
+0 X
+N
+7 X
+90 450 3.54 3.54 471.26 143.58 G
+1 H
+0 X
+90 450 3.54 3.54 471.26 143.58 A
+7 X
+90 450 3.54 3.54 471.26 129.4 G
+0 X
+90 450 3.54 3.54 471.26 129.4 A
+7 X
+90 450 3.54 3.54 471.26 115.23 G
+0 X
+90 450 3.54 3.54 471.26 115.23 A
+(Event Generators) 432.1 331.6 T
+(X Window Server) 432.66 291.12 T
+(Equipment Monitor) 429.32 232.16 T
+(Timers) 455.99 175.47 T
+390.72 291.55 414.57 288.85 392.91 278.5 391.82 285.02 4 Y
+V
+353.38 271.98 329.53 274.68 351.18 285.03 352.28 278.51 4 Y
+V
+392.8 285.19 351.29 278.34 2 L
+4 H
+0 Z
+N
+391.5 238.77 414.57 232.16 391.5 225.54 391.5 232.16 4 Y
+V
+359.68 225.54 336.61 232.16 359.68 238.77 359.68 232.16 4 Y
+V
+392.5 232.16 358.68 232.16 2 L
+N
+393.84 187.59 414.56 175.47 390.57 174.77 392.2 181.18 4 Y
+V
+350.24 184.61 329.52 196.73 353.51 197.43 351.87 191.02 4 Y
+V
+393.18 180.92 350.91 191.27 2 L
+N
+7 X
+90 450 3.54 3.54 375.59 157.75 G
+1 H
+2 Z
+0 X
+90 450 3.54 3.54 375.59 157.75 A
+7 X
+90 450 3.54 3.54 375.59 143.58 G
+0 X
+90 450 3.54 3.54 375.59 143.58 A
+7 X
+90 450 3.54 3.54 375.59 129.4 G
+0 X
+90 450 3.54 3.54 375.59 129.4 A
+(Event) 359.27 316.3 T
+(Queues) 354.55 305.3 T
+88.58 267.59 201.97 310.11 18 RR
+7 X
+V
+0.5 H
+0 X
+N
+88.58 210.9 201.97 253.42 18 RR
+7 X
+V
+0 X
+N
+88.58 154.2 201.97 196.72 18 RR
+7 X
+V
+0 X
+N
+7 X
+90 450 3.54 3.54 145.28 143.58 G
+1 H
+0 X
+90 450 3.54 3.54 145.28 143.58 A
+7 X
+90 450 3.54 3.54 145.28 129.4 G
+0 X
+90 450 3.54 3.54 145.28 129.4 A
+7 X
+90 450 3.54 3.54 145.28 115.23 G
+0 X
+90 450 3.54 3.54 145.28 115.23 A
+(Event Consumers) 105.56 331.6 T
+(Editor Window) 113.06 291.12 T
+(Data Handler) 115.84 232.16 T
+(Redraw Processor) 104.18 175.47 T
+(Event) 217.54 317.2 T
+(Queues) 212.81 306.2 T
+222.68 276.74 201.96 288.85 225.95 289.55 224.32 283.14 4 Y
+3 X
+V
+237.94 286.8 258.66 274.68 234.67 273.98 236.3 280.39 4 Y
+V
+223.35 283.39 237.28 280.14 2 L
+0 X
+V
+4 H
+0 Z
+3 X
+N
+225.74 228.9 201.97 232.16 223.86 241.99 224.8 235.44 4 Y
+V
+227.79 242.51 251.57 239.25 229.68 229.41 228.74 235.96 4 Y
+V
+223.81 235.3 229.73 236.1 2 L
+N
+225.25 181.27 201.96 175.47 218.64 192.73 221.95 187 4 Y
+V
+228.28 198.02 251.57 203.82 234.89 186.56 231.59 192.29 4 Y
+V
+221.08 186.5 232.46 192.78 2 L
+N
+1 H
+2 Z
+0 X
+90 450 3.54 3.54 233.86 157.75 A
+90 450 3.54 3.54 233.86 143.58 A
+90 450 3.54 3.54 233.86 129.4 A
+83.39 291.85 88.58 288.85 83.39 285.85 3 L
+0 Z
+10 X
+N
+88.58 288.85 74.41 288.85 2 L
+2 Z
+N
+83.39 235.16 88.58 232.16 83.39 229.16 3 L
+0 Z
+N
+88.58 232.16 74.41 232.16 2 L
+2 Z
+N
+83.39 178.47 88.58 175.47 83.39 172.47 3 L
+0 Z
+N
+88.58 175.47 74.41 175.47 2 L
+2 Z
+N
+74.41 288.85 74.41 97.51 2 L
+11 X
+N
+74.41 97.51 435.83 97.51 2 L
+10 X
+N
+435.83 97.51 435.83 132.95 2 L
+11 X
+N
+332.06 168.3 322.43 175.47 334.39 174.49 333.23 171.4 4 Y
+8 X
+V
+435.83 132.95 332.3 171.75 2 L
+9 X
+V
+8 X
+N
+0 X
+(Events generated by consumers) 194.88 104.6 T
+56.69 69.17 545.67 76.25 R
+7 X
+V
+0 F
+0 X
+(Figure 1. Event Processing Model) 233.03 69.59 T
+0 0 612 792 C
+56.69 359.72 545.67 359.72 2 L
+2 H
+2 Z
+0 X
+0 K
+N
+545.67 54.99 56.69 54.99 2 L
+N
+FMENDPAGE
+%%EndPage: "2" 1
+2 18 /Times-Bold FMDEFINEFONT
+3 12 /Times-Italic FMDEFINEFONT
+%%Page: "1" 1
+612 792 0 FMBEGINPAGE
+56.69 54.99 297.64 565.23 R
+7 X
+0 K
+V
+1 F
+0 X
+(Abstract) 56.69 557.23 T
+0 F
+0.16 (This paper presents a design for an event-processing core to) 56.69 538.65 P
+0.43 (be used for constructing user interface toolkits. This core is) 56.69 527.65 P
+1.39 (designed to support concurrent execution on shared-mem-) 56.69 516.65 P
+2.96 (ory multiprocessors and provides support for traditional) 56.69 505.65 P
+0 (event dispatching, geometry management, data propagation,) 56.69 494.65 P
+1.76 (modal event processing, form behaviors, and interprocess) 56.69 483.65 P
+-0.04 (communication. The core is policy-free, allowing the toolkit) 56.69 472.65 P
+-0.15 (designer to set both the programmer interface and the toolkit) 56.69 461.65 P
+(policies while benefiting from concurrent execution.) 56.69 450.65 T
+1 F
+(Keywords) 56.69 427.4 T
+0 F
+0.74 (User Interface Toolkits, Parallel Processing, Data Propaga-) 56.69 408.82 P
+1.39 (tion, Geometry Management, Inter-Application Communi-) 56.69 397.82 P
+(cation, Event Processing) 56.69 386.82 T
+1 F
+(Intr) 56.69 363.57 T
+(oduction) 77.13 363.57 T
+0 F
+(Building graphical user interface toolkits is hard. ) 56.69 344.99 T
+-0.05 (This paper presents the design of a toolkit core that provides) 56.69 317.16 P
+0.72 (support for many of the more difficult parts of toolkit con-) 56.69 306.16 P
+1.42 (struction. This design is presently being implemented and) 56.69 295.16 P
+-0.22 (we will soon proceed to build a graphical user interface tool-) 56.69 284.16 P
+0.19 (kit using it. The rest of this section discusses the difficulties) 56.69 273.16 P
+2.31 (facing toolkit writers and the solutions we plan to offer) 56.69 262.16 P
+(them.) 56.69 251.16 T
+0.21 (Graphical user interfaces, by their nature, must be high-per-) 56.69 237.24 P
+1.91 (formance. As the complexity of interfaces increases with) 56.69 226.24 P
+0.39 (greater use of larger displays and color and the inclusion of) 56.69 215.24 P
+-0.19 (multimedia data, it is becoming even more essential to attain) 56.69 204.24 P
+0.64 (high performance to provide a responsive interface. Shared) 56.69 193.24 P
+3.52 (memory multiprocessors are now available for desktop) 56.69 182.24 P
+-0.03 (workstations and we expect them to become even more eco-) 56.69 171.24 P
+-0.12 (nomical in the coming years. Programming in parallel is dif-) 56.69 160.24 P
+-0.12 (ficult, however, and introduces potential race conditions and) 56.69 149.24 P
+0.04 (deadlocks that render an application useless or harmful. Our) 56.69 138.24 P
+-0.23 (first goal, therefore, is to provide a core for toolkits that does) 56.69 127.24 P
+1.08 (not require the toolkit-writer to write parallel code to reap) 56.69 116.24 P
+(the benefits of concurrency.) 56.69 105.24 T
+2.12 (Within toolkits, one of the more complicated features to) 56.69 91.33 P
+0.05 (implement is the layout and sizing of windows within a par-) 56.69 80.33 P
+5.14 (ent. This problem, known as geometry management,) 56.69 69.33 P
+1.63 (becomes more difficult to solve as new display types are) 56.69 58.33 P
+314.36 54.99 552.76 565.23 R
+7 X
+V
+0 X
+1.69 (created \050e.g., video that can only be displayed in certain) 314.36 558.56 P
+3.6 (sized windows\051. Geometry management is primarily a) 314.36 547.53 P
+-0.09 (problem in communication among the windows being man-) 314.36 536.5 P
+3.05 (aged and the agent allocating space among them. The) 314.36 525.47 P
+1.7 (geometry management policies are neatly isolated within) 314.36 514.44 P
+0.49 (the algorithms defined by this agent. Our second goal is to) 314.36 503.41 P
+1.26 (provide complete support for implementing any policy of) 314.36 492.38 P
+0.96 (geometry management by providing abstractions for com-) 314.36 481.35 P
+1.66 (munication between windows and geometry management) 314.36 470.32 P
+(agents. ) 314.36 459.29 T
+0.39 (Graphical applications tend to display multiple views upon) 314.36 443.29 P
+-0.12 (data. A major part of writing such applications is ensuring a) 314.36 432.26 P
+1.5 (consistent display of data. In addition, many applications) 314.36 421.23 P
+-0.09 (use values that are computed from other data in the applica-) 314.36 410.2 P
+2.3 (tion \050such as graphics that are computed from a list of) 314.36 399.17 P
+1.45 (objects\051. Both of these types of data management can be) 314.36 388.14 P
+1.73 (more easily handled using a system of data propagation.) 314.36 377.11 P
+1.04 (Our third goal, therefore, is to provide a data propagation) 314.36 366.08 P
+1.66 (and constraint system that can be used both for building) 314.36 355.05 P
+(toolkits and for building applications on top of toolkits.) 314.36 344.02 T
+-0.25 (Many toolkit applications have a sequential feel because the) 314.36 328.02 P
+1.41 (toolkit is unable to process any additional events when a) 314.36 316.99 P
+1.63 (dialog window is active. This leads to a particularly bad) 314.36 305.96 P
+2.85 (interface when the dialog is prompting for information) 314.36 294.93 P
+1.38 (which should be derived from the other windows \050e.g., a) 314.36 283.9 P
+0.08 (dialog in a mail program asking for the recipient often does) 314.36 272.87 P
+0.65 (not allow the user to view the incoming mail to search for) 314.36 261.84 P
+1.51 (the recipient\325s address\051. While some of these cases are a) 314.36 250.81 P
+0.22 (result of poor application design, many more are due to the) 314.36 239.78 P
+0.15 (difficulty in implementing partial modes \050states where only) 314.36 228.75 P
+0.83 (certain operations are valid\051 in the underlying toolkit. Our) 314.36 217.72 P
+0.63 (fourth goal, therefore, is to provide support for a model of) 314.36 206.69 P
+0.41 (event processing that simplifies specifying and implement-) 314.36 195.66 P
+(ing these partial modes.) 314.36 184.63 T
+0.86 (Computer applications were at one time visually based on) 314.36 168.63 P
+0.44 (the paper forms they were meant to replace. Even many of) 314.36 157.6 P
+0.87 (the earliest full-screen applications supported form behav-) 314.36 146.57 P
+0.23 (iors including focusing keyboard input and support for tab-) 314.36 135.54 P
+1.2 (bing among fields. More recent mouse-based applications) 314.36 124.51 P
+-0.13 (have often sacrificed this form of interaction for the simpler) 314.36 113.48 P
+0.34 (\322type at the mouse\323 protocol. Many users express a prefer-) 314.36 102.45 P
+1.77 (ence for form-like applications because they can use the) 314.36 91.42 P
+0.35 (application without moving their hands from the keyboard.) 314.36 80.39 P
+3.05 (Indeed, many popular applications have extended form) 314.36 69.36 P
+0.55 (behaviors to support keyboard selection among menus and) 314.36 58.33 P
+56.69 565.23 552.76 735.31 R
+7 X
+V
+2 F
+0 X
+(The Design of a Policy-Fr) 143.42 723.31 T
+(ee, Parallel Cor) 338.97 723.31 T
+(e) 458.05 723.31 T
+(for Graphical User Interface T) 161.65 699.31 T
+(oolkits) 396.82 699.31 T
+3 F
+(Joseph A. Konstan and Lawr) 203.01 667.31 T
+(ence A. Rowe) 341.5 667.31 T
+(Computer Science Division) 239.1 653.31 T
+(University of California) 247.08 639.31 T
+(Berkeley) 239.59 625.31 T
+(, California 94720) 280.89 625.31 T
+(konstan@cs.berkeley) 178 606.31 T
+(.edu and r) 279.3 606.31 T
+(owe@cs.berkeley) 327.82 606.31 T
+(.edu) 411.13 606.31 T
+FMENDPAGE
+%%EndPage: "1" 0
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 8 -1
+%%DocumentFonts: Times-Roman
+%%+ Times-Bold
+%%+ Times-Italic
+%%+ Courier
+%%+ Helvetica

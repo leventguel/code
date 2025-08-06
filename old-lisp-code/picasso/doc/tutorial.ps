@@ -1,0 +1,2119 @@
+%!
+%%BoundingBox: (atend)
+%%Pages: (atend)
+%%DocumentFonts: (atend)
+%%EndComments
+%
+% FrameMaker PostScript Prolog 3.0, for use with FrameMaker 3.0
+% Copyright (c) 1986,87,89,90,91 by Frame Technology Corporation.
+% All rights reserved.
+%
+% Known Problems:
+%	Due to bugs in Transcript, the 'PS-Adobe-' is omitted from line 1
+/FMversion (3.0) def 
+% Set up Color vs. Black-and-White
+	/FMPrintInColor systemdict /colorimage known
+		systemdict /currentcolortransfer known or def
+% Uncomment this line to force b&w on color printer
+%   /FMPrintInColor false def
+/FrameDict 195 dict def 
+systemdict /errordict known not {/errordict 10 dict def
+		errordict /rangecheck {stop} put} if
+% The readline in 23.0 doesn't recognize cr's as nl's on AppleTalk
+FrameDict /tmprangecheck errordict /rangecheck get put 
+errordict /rangecheck {FrameDict /bug true put} put 
+FrameDict /bug false put 
+mark 
+% Some PS machines read past the CR, so keep the following 3 lines together!
+currentfile 5 string readline
+00
+0000000000
+cleartomark 
+errordict /rangecheck FrameDict /tmprangecheck get put 
+FrameDict /bug get { 
+	/readline {
+		/gstring exch def
+		/gfile exch def
+		/gindex 0 def
+		{
+			gfile read pop 
+			dup 10 eq {exit} if 
+			dup 13 eq {exit} if 
+			gstring exch gindex exch put 
+			/gindex gindex 1 add def 
+		} loop
+		pop 
+		gstring 0 gindex getinterval true 
+		} def
+	} if
+/FMVERSION {
+	FMversion ne {
+		/Times-Roman findfont 18 scalefont setfont
+		100 100 moveto
+		(FrameMaker version does not match postscript_prolog!)
+		dup =
+		show showpage
+		} if
+	} def 
+/FMLOCAL {
+	FrameDict begin
+	0 def 
+	end 
+	} def 
+	/gstring FMLOCAL
+	/gfile FMLOCAL
+	/gindex FMLOCAL
+	/orgxfer FMLOCAL
+	/orgproc FMLOCAL
+	/organgle FMLOCAL
+	/orgfreq FMLOCAL
+	/yscale FMLOCAL
+	/xscale FMLOCAL
+	/manualfeed FMLOCAL
+	/paperheight FMLOCAL
+	/paperwidth FMLOCAL
+/FMDOCUMENT { 
+	array /FMfonts exch def 
+	/#copies exch def
+	FrameDict begin
+	0 ne dup {setmanualfeed} if
+	/manualfeed exch def
+	/paperheight exch def
+	/paperwidth exch def
+	/yscale exch def
+	/xscale exch def
+	currenttransfer cvlit /orgxfer exch def
+	currentscreen cvlit /orgproc exch def
+	/organgle exch def /orgfreq exch def
+	setpapername 
+	manualfeed {true} {papersize} ifelse 
+	{manualpapersize} {false} ifelse 
+	{desperatepapersize} if
+	end 
+	} def 
+	/pagesave FMLOCAL
+	/orgmatrix FMLOCAL
+	/landscape FMLOCAL
+/FMBEGINPAGE { 
+	FrameDict begin 
+	/pagesave save def
+	3.86 setmiterlimit
+	/landscape exch 0 ne def
+	landscape { 
+		90 rotate 0 exch neg translate pop 
+		}
+		{pop pop}
+		ifelse
+	xscale yscale scale
+	/orgmatrix matrix def
+	gsave 
+	} def 
+/FMENDPAGE {
+	grestore 
+	pagesave restore
+	end 
+	showpage
+	} def 
+/FMFONTDEFINE { 
+	FrameDict begin
+	findfont 
+	ReEncode 
+	1 index exch 
+	definefont 
+	FMfonts 3 1 roll 
+	put
+	end 
+	} def 
+/FMFILLS {
+	FrameDict begin
+	array /fillvals exch def
+	end 
+	} def 
+/FMFILL {
+	FrameDict begin
+	 fillvals 3 1 roll put
+	end 
+	} def 
+/FMNORMALIZEGRAPHICS { 
+	newpath
+	0.0 0.0 moveto
+	1 setlinewidth
+	0 setlinecap
+	0 0 0 sethsbcolor
+	0 setgray 
+	} bind def
+	/fx FMLOCAL
+	/fy FMLOCAL
+	/fh FMLOCAL
+	/fw FMLOCAL
+	/llx FMLOCAL
+	/lly FMLOCAL
+	/urx FMLOCAL
+	/ury FMLOCAL
+/FMBEGINEPSF { 
+	end 
+	/FMEPSF save def 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	[/fy /fx /fh /fw /ury /urx /lly /llx] {exch def} forall 
+	fx fy translate 
+	rotate
+	fw urx llx sub div fh ury lly sub div scale 
+	llx neg lly neg translate 
+	} bind def
+/FMENDEPSF {
+	FMEPSF restore
+	FrameDict begin 
+	} bind def
+FrameDict begin 
+/setmanualfeed {
+%%BeginFeature *ManualFeed True
+	 statusdict /manualfeed true put
+%%EndFeature
+	} def
+/max {2 copy lt {exch} if pop} bind def
+/min {2 copy gt {exch} if pop} bind def
+/inch {72 mul} def
+/pagedimen { 
+	paperheight sub abs 16 lt exch 
+	paperwidth sub abs 16 lt and
+	{/papername exch def} {pop} ifelse
+	} def
+	/papersizedict FMLOCAL
+/setpapername { 
+	/papersizedict 14 dict def 
+	papersizedict begin
+	/papername /unknown def 
+		/Letter 8.5 inch 11.0 inch pagedimen
+		/LetterSmall 7.68 inch 10.16 inch pagedimen
+		/Tabloid 11.0 inch 17.0 inch pagedimen
+		/Ledger 17.0 inch 11.0 inch pagedimen
+		/Legal 8.5 inch 14.0 inch pagedimen
+		/Statement 5.5 inch 8.5 inch pagedimen
+		/Executive 7.5 inch 10.0 inch pagedimen
+		/A3 11.69 inch 16.5 inch pagedimen
+		/A4 8.26 inch 11.69 inch pagedimen
+		/A4Small 7.47 inch 10.85 inch pagedimen
+		/B4 10.125 inch 14.33 inch pagedimen
+		/B5 7.16 inch 10.125 inch pagedimen
+	end
+	} def
+/papersize {
+	papersizedict begin
+		/Letter {lettertray letter} def
+		/LetterSmall {lettertray lettersmall} def
+		/Tabloid {11x17tray 11x17} def
+		/Ledger {ledgertray ledger} def
+		/Legal {legaltray legal} def
+		/Statement {statementtray statement} def
+		/Executive {executivetray executive} def
+		/A3 {a3tray a3} def
+		/A4 {a4tray a4} def
+		/A4Small {a4tray a4small} def
+		/B4 {b4tray b4} def
+		/B5 {b5tray b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	/FMdicttop countdictstack 1 add def 
+	statusdict begin stopped end 
+	countdictstack -1 FMdicttop {pop end} for 
+	} def
+/manualpapersize {
+	papersizedict begin
+		/Letter {letter} def
+		/LetterSmall {lettersmall} def
+		/Tabloid {11x17} def
+		/Ledger {ledger} def
+		/Legal {legal} def
+		/Statement {statement} def
+		/Executive {executive} def
+		/A3 {a3} def
+		/A4 {a4} def
+		/A4Small {a4small} def
+		/B4 {b4} def
+		/B5 {b5} def
+		/unknown {unknown} def
+	papersizedict dup papername known {papername} {/unknown} ifelse get
+	end
+	stopped 
+	} def
+/desperatepapersize {
+	statusdict /setpageparams known
+		{
+		paperwidth paperheight 0 1 
+		statusdict begin
+		{setpageparams} stopped pop 
+		end
+		} if
+	} def
+/savematrix {
+	orgmatrix currentmatrix pop
+	} bind def
+/restorematrix {
+	orgmatrix setmatrix
+	} bind def
+/dmatrix matrix def
+/dpi    72 0 dmatrix defaultmatrix dtransform
+    dup mul exch   dup mul add   sqrt def
+/freq dpi 18.75 div 8 div round dup 0 eq {pop 1} if 8 mul dpi exch div def
+/sangle 1 0 dmatrix defaultmatrix dtransform exch atan def
+/DiacriticEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle /parenleft
+/parenright /asterisk /plus /comma /hyphen /period /slash /zero /one
+/two /three /four /five /six /seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at /A /B /C /D /E /F /G /H /I /J /K
+/L /M /N /O /P /Q /R /S /T /U /V /W /X /Y /Z /bracketleft /backslash
+/bracketright /asciicircum /underscore /grave /a /b /c /d /e /f /g /h
+/i /j /k /l /m /n /o /p /q /r /s /t /u /v /w /x /y /z /braceleft /bar
+/braceright /asciitilde /.notdef /Adieresis /Aring /Ccedilla /Eacute
+/Ntilde /Odieresis /Udieresis /aacute /agrave /acircumflex /adieresis
+/atilde /aring /ccedilla /eacute /egrave /ecircumflex /edieresis
+/iacute /igrave /icircumflex /idieresis /ntilde /oacute /ograve
+/ocircumflex /odieresis /otilde /uacute /ugrave /ucircumflex
+/udieresis /dagger /.notdef /cent /sterling /section /bullet
+/paragraph /germandbls /registered /copyright /trademark /acute
+/dieresis /.notdef /AE /Oslash /.notdef /.notdef /.notdef /.notdef
+/yen /.notdef /.notdef /.notdef /.notdef /.notdef /.notdef
+/ordfeminine /ordmasculine /.notdef /ae /oslash /questiondown
+/exclamdown /logicalnot /.notdef /florin /.notdef /.notdef
+/guillemotleft /guillemotright /ellipsis /.notdef /Agrave /Atilde
+/Otilde /OE /oe /endash /emdash /quotedblleft /quotedblright
+/quoteleft /quoteright /.notdef /.notdef /ydieresis /Ydieresis
+/fraction /currency /guilsinglleft /guilsinglright /fi /fl /daggerdbl
+/periodcentered /quotesinglbase /quotedblbase /perthousand
+/Acircumflex /Ecircumflex /Aacute /Edieresis /Egrave /Iacute
+/Icircumflex /Idieresis /Igrave /Oacute /Ocircumflex /.notdef /Ograve
+/Uacute /Ucircumflex /Ugrave /dotlessi /circumflex /tilde /macron
+/breve /dotaccent /ring /cedilla /hungarumlaut /ogonek /caron
+] def
+/ReEncode { 
+	dup 
+	length 
+	dict begin 
+	{
+	1 index /FID ne 
+		{def} 
+		{pop pop} ifelse 
+	} forall 
+	0 eq {/Encoding DiacriticEncoding def} if 
+	currentdict 
+	end 
+	} bind def
+/graymode true def
+	/bwidth FMLOCAL
+	/bpside FMLOCAL
+	/bstring FMLOCAL
+	/onbits FMLOCAL
+	/offbits FMLOCAL
+	/xindex FMLOCAL
+	/yindex FMLOCAL
+	/x FMLOCAL
+	/y FMLOCAL
+/setpattern {
+	 /bwidth  exch def
+	 /bpside  exch def
+	 /bstring exch def
+	 /onbits 0 def  /offbits 0 def
+	 freq sangle landscape {90 add} if 
+		{/y exch def
+		 /x exch def
+		 /xindex x 1 add 2 div bpside mul cvi def
+		 /yindex y 1 add 2 div bpside mul cvi def
+		 bstring yindex bwidth mul xindex 8 idiv add get
+		 1 7 xindex 8 mod sub bitshift and 0 ne
+		 {/onbits  onbits  1 add def 1}
+		 {/offbits offbits 1 add def 0}
+		 ifelse
+		}
+		setscreen
+	 {} settransfer
+	 offbits offbits onbits add div FMsetgray
+	/graymode false def
+	} bind def
+/grayness {
+	FMsetgray
+	graymode not {
+		/graymode true def
+		orgxfer cvx settransfer
+		orgfreq organgle orgproc cvx setscreen
+		} if
+	} bind def
+	/HUE FMLOCAL
+	/SAT FMLOCAL
+	/BRIGHT FMLOCAL
+	/Colors FMLOCAL
+FMPrintInColor 
+	
+	{
+	/HUE 0 def
+	/SAT 0 def
+	/BRIGHT 0 def
+	% array of arrays Hue and Sat values for the separations [HUE BRIGHT]
+	/Colors   
+	[[0    0  ]    % black
+	 [0    0  ]    % white
+	 [0.00 1.0]    % red
+	 [0.37 1.0]    % green
+	 [0.60 1.0]    % blue
+	 [0.50 1.0]    % cyan
+	 [0.83 1.0]    % magenta
+	 [0.16 1.0]    % comment / yellow
+	 ] def
+      
+	/BEGINBITMAPCOLOR { 
+		BITMAPCOLOR} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPCOLORc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUECOLOR } def
+	/BEGINBITMAPCOLORc { 
+		BITMAPTRUECOLORc } def
+	/K { 
+		Colors exch get dup
+		0 get /HUE exch store 
+		1 get /BRIGHT exch store
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} def
+	/FMsetgray { 
+		/SAT exch 1.0 exch sub store 
+		  HUE 0 eq BRIGHT 0 eq and
+			{1.0 SAT sub setgray}
+			{HUE SAT BRIGHT sethsbcolor} 
+		  ifelse
+		} bind def
+	}
+	
+	{
+	/BEGINBITMAPCOLOR { 
+		BITMAPGRAY} def
+	/BEGINBITMAPCOLORc { 
+		BITMAPGRAYc} def
+	/BEGINBITMAPTRUECOLOR { 
+		BITMAPTRUEGRAY } def
+	/BEGINBITMAPTRUECOLORc { 
+		BITMAPTRUEGRAYc } def
+	/FMsetgray {setgray} bind def
+	/K { 
+		pop
+		} def
+	}
+ifelse
+/normalize {
+	transform round exch round exch itransform
+	} bind def
+/dnormalize {
+	dtransform round exch round exch idtransform
+	} bind def
+/lnormalize { 
+	0 dtransform exch cvi 2 idiv 2 mul 1 add exch idtransform pop
+	} bind def
+/H { 
+	lnormalize setlinewidth
+	} bind def
+/Z {
+	setlinecap
+	} bind def
+	/fillvals FMLOCAL
+/X { 
+	fillvals exch get
+	dup type /stringtype eq
+	{8 1 setpattern} 
+	{grayness}
+	ifelse
+	} bind def
+/V { 
+	gsave eofill grestore
+	} bind def
+/N { 
+	stroke
+	} bind def
+/M {newpath moveto} bind def
+/E {lineto} bind def
+/D {curveto} bind def
+/O {closepath} bind def
+	/n FMLOCAL
+/L { 
+ 	/n exch def
+	newpath
+	normalize
+	moveto 
+	2 1 n {pop normalize lineto} for
+	} bind def
+/Y { 
+	L 
+	closepath
+	} bind def
+	/x1 FMLOCAL
+	/x2 FMLOCAL
+	/y1 FMLOCAL
+	/y2 FMLOCAL
+	/rad FMLOCAL
+/R { 
+	/y2 exch def
+	/x2 exch def
+	/y1 exch def
+	/x1 exch def
+	x1 y1
+	x2 y1
+	x2 y2
+	x1 y2
+	4 Y 
+	} bind def
+/RR { 
+	/rad exch def
+	normalize
+	/y2 exch def
+	/x2 exch def
+	normalize
+	/y1 exch def
+	/x1 exch def
+	newpath
+	x1 y1 rad add moveto
+	x1 y2 x2 y2 rad arcto
+	x2 y2 x2 y1 rad arcto
+	x2 y1 x1 y1 rad arcto
+	x1 y1 x1 y2 rad arcto
+	closepath
+	16 {pop} repeat
+	} bind def
+/C { 
+	grestore
+	gsave
+	R 
+	clip
+	} bind def
+	/FMpointsize FMLOCAL
+/F { 
+	FMfonts exch get
+	FMpointsize scalefont
+	setfont
+	} bind def
+/Q { 
+	/FMpointsize exch def
+	F 
+	} bind def
+/T { 
+	moveto show
+	} bind def
+/RF { 
+	rotate
+	0 ne {-1 1 scale} if
+	} bind def
+/TF { 
+	gsave
+	moveto 
+	RF
+	show
+	grestore
+	} bind def
+/P { 
+	moveto
+	0 32 3 2 roll widthshow
+	} bind def
+/PF { 
+	gsave
+	moveto 
+	RF
+	0 32 3 2 roll widthshow
+	grestore
+	} bind def
+/S { 
+	moveto
+	0 exch ashow
+	} bind def
+/SF { 
+	gsave
+	moveto
+	RF
+	0 exch ashow
+	grestore
+	} bind def
+/B { 
+	moveto
+	0 32 4 2 roll 0 exch awidthshow
+	} bind def
+/BF { 
+	gsave
+	moveto
+	RF
+	0 32 4 2 roll 0 exch awidthshow
+	grestore
+	} bind def
+/G { 
+	gsave
+	newpath
+	normalize translate 0.0 0.0 moveto 
+	dnormalize scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	closepath fill
+	grestore
+	} bind def
+/A { 
+	gsave
+	savematrix
+	newpath
+	2 index 2 div add exch 3 index 2 div sub exch 
+	normalize 2 index 2 div sub exch 3 index 2 div add exch 
+	translate 
+	scale 
+	0.0 0.0 1.0 5 3 roll arc 
+	restorematrix
+	stroke
+	grestore
+	} bind def
+	/x FMLOCAL
+	/y FMLOCAL
+	/w FMLOCAL
+	/h FMLOCAL
+	/xx FMLOCAL
+	/yy FMLOCAL
+	/ww FMLOCAL
+	/hh FMLOCAL
+	/FMsaveobject FMLOCAL
+	/FMoptop FMLOCAL
+	/FMdicttop FMLOCAL
+/BEGINPRINTCODE { 
+	/FMdicttop countdictstack 1 add def 
+	/FMoptop count 4 sub def 
+	/FMsaveobject save def
+	userdict begin 
+	/showpage {} def 
+	FMNORMALIZEGRAPHICS 
+	3 index neg 3 index neg translate
+	} bind def
+/ENDPRINTCODE {
+	count -1 FMoptop {pop pop} for 
+	countdictstack -1 FMdicttop {pop end} for 
+	FMsaveobject restore 
+	} bind def
+/gn { 
+	0 
+	{	46 mul 
+		cf read pop 
+		32 sub 
+		dup 46 lt {exit} if 
+		46 sub add 
+		} loop
+	add 
+	} bind def
+	/str FMLOCAL
+/cfs { 
+	/str sl string def 
+	0 1 sl 1 sub {str exch val put} for 
+	str def 
+	} bind def
+/ic [ 
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0223
+	0
+	{0 hx} {1 hx} {2 hx} {3 hx} {4 hx} {5 hx} {6 hx} {7 hx} {8 hx} {9 hx}
+	{10 hx} {11 hx} {12 hx} {13 hx} {14 hx} {15 hx} {16 hx} {17 hx} {18 hx}
+	{19 hx} {gn hx} {0} {1} {2} {3} {4} {5} {6} {7} {8} {9} {10} {11} {12}
+	{13} {14} {15} {16} {17} {18} {19} {gn} {0 wh} {1 wh} {2 wh} {3 wh}
+	{4 wh} {5 wh} {6 wh} {7 wh} {8 wh} {9 wh} {10 wh} {11 wh} {12 wh}
+	{13 wh} {14 wh} {gn wh} {0 bl} {1 bl} {2 bl} {3 bl} {4 bl} {5 bl} {6 bl}
+	{7 bl} {8 bl} {9 bl} {10 bl} {11 bl} {12 bl} {13 bl} {14 bl} {gn bl}
+	{0 fl} {1 fl} {2 fl} {3 fl} {4 fl} {5 fl} {6 fl} {7 fl} {8 fl} {9 fl}
+	{10 fl} {11 fl} {12 fl} {13 fl} {14 fl} {gn fl}
+	] def
+	/sl FMLOCAL
+	/val FMLOCAL
+	/ws FMLOCAL
+	/im FMLOCAL
+	/bs FMLOCAL
+	/cs FMLOCAL
+	/len FMLOCAL
+	/pos FMLOCAL
+/ms { 
+	/sl exch def 
+	/val 255 def 
+	/ws cfs 
+	/im cfs 
+	/val 0 def 
+	/bs cfs 
+	/cs cfs 
+	} bind def
+400 ms 
+/ip { 
+	is 
+	0 
+	cf cs readline pop 
+	{	ic exch get exec 
+		add 
+		} forall 
+	pop 
+	
+	} bind def
+/wh { 
+	/len exch def 
+	/pos exch def 
+	ws 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/bl { 
+	/len exch def 
+	/pos exch def 
+	bs 0 len getinterval im pos len getinterval copy pop
+	pos len 
+	} bind def
+/s1 1 string def
+/fl { 
+	/len exch def 
+	/pos exch def 
+	/val cf s1 readhexstring pop 0 get def
+	pos 1 pos len add 1 sub {im exch val put} for
+	pos len 
+	} bind def
+/hx { 
+	3 copy getinterval 
+	cf exch readhexstring pop pop 
+	} bind def
+	/h FMLOCAL
+	/w FMLOCAL
+	/d FMLOCAL
+	/lb FMLOCAL
+	/bitmapsave FMLOCAL
+	/is FMLOCAL
+	/cf FMLOCAL
+/wbytes { 
+	dup 
+	8 eq {pop} {1 eq {7 add 8 idiv} {3 add 4 idiv} ifelse} ifelse
+	} bind def
+/BEGINBITMAPBWc { 
+	1 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAPGRAYc { 
+	8 {} COMMONBITMAPc
+	} bind def
+/BEGINBITMAP2BITc { 
+	2 {} COMMONBITMAPc
+	} bind def
+/COMMONBITMAPc { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	r                    
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} image 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BEGINBITMAPBW { 
+	1 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAPGRAY { 
+	8 {} COMMONBITMAP
+	} bind def
+/BEGINBITMAP2BIT { 
+	2 {} COMMONBITMAP
+	} bind def
+/COMMONBITMAP { 
+	/r exch def
+	/d exch def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	r                    
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} image
+	bitmapsave restore 
+	grestore
+	} bind def
+	/proc1 FMLOCAL
+	/proc2 FMLOCAL
+	/newproc FMLOCAL
+/Fmcc {
+    /proc2 exch cvlit def
+    /proc1 exch cvlit def
+    /newproc proc1 length proc2 length add array def
+    newproc 0 proc1 putinterval
+    newproc proc1 length proc2 putinterval
+    newproc cvx
+} bind def
+/ngrayt 256 array def
+/nredt 256 array def
+/nbluet 256 array def
+/ngreent 256 array def
+	/gryt FMLOCAL
+	/blut FMLOCAL
+	/grnt FMLOCAL
+	/redt FMLOCAL
+	/indx FMLOCAL
+	/cynu FMLOCAL
+	/magu FMLOCAL
+	/yelu FMLOCAL
+	/k FMLOCAL
+	/u FMLOCAL
+/colorsetup {
+	currentcolortransfer
+	/gryt exch def
+	/blut exch def
+	/grnt exch def
+	/redt exch def
+	0 1 255 {
+		/indx exch def
+		/cynu 1 red indx get 255 div sub def
+		/magu 1 green indx get 255 div sub def
+		/yelu 1 blue indx get 255 div sub def
+		/k cynu magu min yelu min def
+		/u k currentundercolorremoval exec def
+		nredt indx 1 0 cynu u sub max sub redt exec put
+		ngreent indx 1 0 magu u sub max sub grnt exec put
+		nbluet indx 1 0 yelu u sub max sub blut exec put
+		ngrayt indx 1 k currentblackgeneration exec sub gryt exec put
+	} for
+	{255 mul cvi nredt exch get}
+	{255 mul cvi ngreent exch get}
+	{255 mul cvi nbluet exch get}
+	{255 mul cvi ngrayt exch get}
+	setcolortransfer
+	{pop 0} setundercolorremoval
+	{} setblackgeneration
+	} bind def
+	/tran FMLOCAL
+/fakecolorsetup {
+	/tran 256 string def
+	0 1 255 {/indx exch def 
+		tran indx
+		red indx get 77 mul
+		green indx get 151 mul
+		blue indx get 28 mul
+		add add 256 idiv put} for
+	currenttransfer
+	{255 mul cvi tran exch get 255.0 div}
+	exch Fmcc settransfer
+} bind def
+/BITMAPCOLOR { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/bitmapsave save def 
+	colorsetup
+	/is w d wbytes string def
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{cf is readhexstring pop} {is} {is} true 3 colorimage 
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPCOLORc { 
+	/d 8 def
+	gsave
+	translate rotate scale /h exch def /w exch def
+	/lb w d wbytes def 
+	sl lb lt {lb ms} if 
+	/bitmapsave save def 
+	colorsetup
+	/is im 0 lb getinterval def 
+	ws 0 lb getinterval is copy pop 
+	/cf currentfile def 
+	w h d [w 0 0 h neg 0 h] 
+	{ip} {is} {is} true 3 colorimage
+	bitmapsave restore 
+	grestore
+	} bind def
+/BITMAPTRUECOLORc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip} {gip} {bip} true 3 colorimage
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUECOLOR { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop } 
+        { cf gis readhexstring pop } 
+        { cf bis readhexstring pop } 
+        true 3 colorimage 
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPTRUEGRAYc { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        
+        /is w string def
+        
+        ws 0 w getinterval is copy pop 
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        {ip gip bip w gray} image
+        bitmapsave restore 
+        grestore
+        } bind def
+/ww FMLOCAL
+/r FMLOCAL
+/g FMLOCAL
+/b FMLOCAL
+/i FMLOCAL
+/gray { 
+        /ww exch def
+        /b exch def
+        /g exch def
+        /r exch def
+        0 1 ww 1 sub { /i exch def r i get .299 mul g i get .587 mul
+			b i get .114 mul add add r i 3 -1 roll floor cvi put } for
+        r
+        } bind def
+/BITMAPTRUEGRAY { 
+        gsave
+        translate rotate scale /h exch def /w exch def
+        /bitmapsave save def 
+        /is w string def
+        /gis w string def
+        /bis w string def
+        /cf currentfile def 
+        w h 8 [w 0 0 h neg 0 h] 
+        { cf is readhexstring pop 
+          cf gis readhexstring pop 
+          cf bis readhexstring pop w gray}  image
+        bitmapsave restore 
+        grestore
+        } bind def
+/BITMAPGRAY { 
+	8 {fakecolorsetup} COMMONBITMAP
+	} bind def
+/BITMAPGRAYc { 
+	8 {fakecolorsetup} COMMONBITMAPc
+	} bind def
+/ENDBITMAP {
+	} bind def
+end 
+	/ALDsave FMLOCAL
+	/ALDmatrix matrix def ALDmatrix currentmatrix pop
+/StartALD {
+	/ALDsave save def
+	 savematrix
+	 ALDmatrix setmatrix
+	} bind def
+/InALD {
+	 restorematrix
+	} bind def
+/DoneALD {
+	 ALDsave restore
+	} bind def
+%%EndProlog
+%%BeginSetup
+(3.0) FMVERSION
+1 1 612 792 0 1 6 FMDOCUMENT
+0 0 /Times-Roman FMFONTDEFINE
+1 0 /Courier FMFONTDEFINE
+2 0 /Times-Bold FMFONTDEFINE
+3 0 /Times-Italic FMFONTDEFINE
+4 0 /Courier-Bold FMFONTDEFINE
+32 FMFILLS
+0 0 FMFILL
+1 .1 FMFILL
+2 .3 FMFILL
+3 .5 FMFILL
+4 .7 FMFILL
+5 .9 FMFILL
+6 .97 FMFILL
+7 1 FMFILL
+8 <0f1e3c78f0e1c387> FMFILL
+9 <0f87c3e1f0783c1e> FMFILL
+10 <cccccccccccccccc> FMFILL
+11 <ffff0000ffff0000> FMFILL
+12 <8142241818244281> FMFILL
+13 <03060c183060c081> FMFILL
+14 <8040201008040201> FMFILL
+16 1 FMFILL
+17 .9 FMFILL
+18 .7 FMFILL
+19 .5 FMFILL
+20 .3 FMFILL
+21 .1 FMFILL
+22 0.03 FMFILL
+23 0 FMFILL
+24 <f0e1c3870f1e3c78> FMFILL
+25 <f0783c1e0f87c3e1> FMFILL
+26 <3333333333333333> FMFILL
+27 <0000ffff0000ffff> FMFILL
+28 <7ebddbe7e7dbbd7e> FMFILL
+29 <fcf9f3e7cf9f3f7e> FMFILL
+30 <7fbfdfeff7fbfdfe> FMFILL
+%%EndSetup
+%%Page: "7" 7
+%%BeginPaperSize: Letter
+%%EndPaperSize
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(7) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+1 11 Q
+0 X
+([1c] <new-picasso> \050children button-col\051) 72 694.67 T
+(\050#<GRAY-BUTTON @ #x149f4de> #<GRAY-BUTTON @ #x149e2be>) 72 683.67 T
+(#<GRAY-BUTTON @ #x149d09e>\051) 79.43 672.67 T
+([1c] <new-picasso> \050second *\051) 72 650.67 T
+(#<GRAY-BUTTON @ #x149e2be>) 72 628.67 T
+([1c] <new-picasso> \050setq b2 *\051) 72 617.67 T
+(#<GRAY-BUTTON @ #x149e2be>) 72 606.67 T
+0 F
+0.48 (\050The symbol) 72 570.67 P
+1 F
+1.15 (*) 131.55 570.67 P
+0 F
+0.48 ( evaluates to the last value printed on the screen. See Guy Steele, \322Common Lisp,) 138.14 570.67 P
+0.8 (the language\323, for details\051. Now) 72 557.67 P
+0.8 (, we can modify the) 215.46 557.67 P
+1 F
+1.93 (value) 309.18 557.67 P
+0 F
+0.8 ( of that button, change it\325) 342.14 557.67 P
+0.8 (s) 456.62 557.67 P
+1 F
+1.93 (press-) 464.45 557.67 P
+(func) 72 544.67 T
+0 F
+(, change its) 98.37 544.67 T
+1 F
+(color) 150.85 544.67 T
+0 F
+( or) 183.81 544.67 T
+1 F
+(font) 198.45 544.67 T
+0 F
+(, etc. as above.) 224.82 544.67 T
+FMENDPAGE
+%%EndPage: "7" 6
+%%Page: "6" 6
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(6) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+1 11 Q
+0 X
+-0.99 (:exposed) 72 694.67 P
+0 F
+-0.41 (, indicating the window is visible,) 124.73 694.67 P
+1 F
+-0.99 (:concealed) 273.63 694.67 P
+0 F
+-0.41 (, indicating the window is iconi\336ed or) 339.55 694.67 P
+0.82 (unmapped, or) 72 681.67 P
+1 F
+1.97 (:pending) 136.8 681.67 P
+0 F
+0.82 (, indicating the window can\325) 189.54 681.67 P
+0.82 (t be seen because its parent is pending or) 318.03 681.67 P
+-0.32 (concealed, because it or it\325) 72 668.67 P
+-0.32 (s parent is not attached, or because the is not enough room in the parent\051,) 187.55 668.67 P
+(and a variety of other information that is useful in debugging.) 72 655.67 T
+-0.44 (T) 72 636.67 P
+-0.44 (o look at the ar) 77.94 636.67 P
+-0.44 (guments of interest in geometry management, we can use the) 141.91 636.67 P
+1 F
+-1.04 (pg) 408.82 636.67 P
+0 F
+-0.44 ( function \050short for) 422.01 636.67 P
+(\322print geometry\323\051:) 72 623.67 T
+1 F
+([1c] <new-picasso> \050pg button-col\051) 72 591.67 T
+(#<COLLECTION-WIDGET @ #x149948e>) 72 580.67 T
+(Region: \0500 0 183 222\051) 108 569.67 T
+(Virtual-Region: \0500 0 187 226\051) 108 558.67 T
+(Resize-hint: \0501 1 1 1 NIL\051) 108 547.67 T
+(Status: :EXPOSED) 108 536.67 T
+(Geom-spec: NIL) 108 525.67 T
+(Attached: T) 108 514.67 T
+(Gm: ANCHOR-GM) 108 503.67 T
+(Children:) 108 492.67 T
+(#<GRAY-BUTTON @ #x149f4de>) 108 481.67 T
+(Region: \0500 148 183 74\051) 144 470.67 T
+(Virtual-Region: \0500 148 183 74\051) 144 459.67 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 448.67 T
+(Status: :EXPOSED) 144 437.67 T
+(Geom-spec: \050*ANCHOR-GM-MAGIC-ID* 0 2/3 1 1/3 :ARROW) 144 426.67 T
+(\050:VERT :HORIZ\051\051) 216 415.67 T
+(Attached: T) 144 404.67 T
+(#<GRAY-BUTTON @ #x149e2be>) 108 393.67 T
+(Region: \0500 74 183 74\051) 144 382.67 T
+(Virtual-Region: \0500 74 183 74\051) 144 371.67 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 360.67 T
+(Status: :EXPOSED) 144 349.67 T
+(Geom-spec: \050*ANCHOR-GM-MAGIC-ID* 0 1/3 1 1/3 :ARROW) 144 338.67 T
+(\050:VERT :HORIZ\051\051) 216 327.67 T
+(Attached: T) 144 316.67 T
+(#<GRAY-BUTTON @ #x149d09e>) 108 305.67 T
+(Region: \0500 0 183 74\051) 144 294.67 T
+(Virtual-Region: \0500 0 183 74\051) 144 283.67 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 272.67 T
+(Status: :EXPOSED) 144 261.67 T
+(Geom-spec: \050*ANCHOR-GM-MAGIC-ID* 0 0 1 1/3 :ARROW) 144 250.67 T
+(\050:VERT :HORIZ\051\051) 216 239.67 T
+(Attached: T) 144 228.67 T
+(#<COLLECTION-WIDGET @ #x149948e>) 72 206.67 T
+0 F
+-0.55 (This list shows the) 72 170.67 P
+1 F
+-1.33 (geom-spec) 154.63 170.67 P
+0 F
+-0.55 ( of the children, the drawable area inside the widget \050the) 213.96 170.67 P
+1 F
+-1.33 (region) 458.04 170.67 P
+0 F
+-0.55 (\051,) 497.59 170.67 P
+-0.1 (the area allocated by the gm \050the) 72 157.67 P
+1 F
+-0.24 (virtual-region) 217.45 157.67 P
+0 F
+-0.1 (\051, whether the window is attached, and other) 309.73 157.67 P
+(useful information.) 72 144.67 T
+-0.34 (Finally) 72 125.67 P
+-0.34 (, to isolate an individual button, for example, the middle button, we can access it through the) 102.42 125.67 P
+1 F
+(children) 72 112.67 T
+0 F
+( slot the collection \050a list of windows\051:) 124.73 112.67 T
+FMENDPAGE
+%%EndPage: "6" 5
+%%Page: "5" 5
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(5) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+2 14 Q
+0 X
+(Br) 72 572.67 T
+(owsing the Data Structur) 87.29 572.67 T
+(es) 237.45 572.67 T
+0 11 Q
+(W) 72 550.67 T
+(e now have a two level tree of windows, as shown below) 81.49 550.67 T
+(.) 330.97 550.67 T
+-0.33 (There are several utility function useful for browsing this tree. The print the tree, we can use the) 72 441.24 P
+1 F
+-0.79 (pt) 490.82 441.24 P
+0 F
+(function \050short for \322print-tree\323\051:) 72 428.24 T
+1 F
+([1c] <new-picasso> \050pt button-col\051) 72 404.24 T
+(#<COLLECTION-WIDGET @ #x149948e>) 72 393.24 T
+(Region: \0500 0 183 222\051) 108 382.24 T
+(Resize-hint: \0501 1 1 1 NIL\051) 108 371.24 T
+(Status: :EXPOSED) 108 360.24 T
+(State: 0) 108 349.24 T
+(Attached: T) 108 338.24 T
+(Value: \322Collection\323) 108 327.24 T
+(Children:) 108 316.24 T
+(#<GRAY-BUTTON @ #x149f4de>) 108 305.24 T
+(Region: \0500 148 183 74\051) 144 294.24 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 283.24 T
+(Status: :EXPOSED) 144 272.24 T
+(State: 0) 144 261.24 T
+(Attached: T) 144 250.24 T
+(#<GRAY-BUTTON @ #x149e2be>) 108 239.24 T
+(Region: \0500 74 183 74\051) 144 228.24 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 217.24 T
+(Status: :EXPOSED) 144 206.24 T
+(State: 0) 144 195.24 T
+(Attached: T) 144 184.24 T
+(#<GRAY-BUTTON @ #x149d09e>) 108 173.24 T
+(Region: \0500 0 183 74\051) 144 162.24 T
+(Resize-hint: \05084 23 1 1 NIL\051) 144 151.24 T
+(Status: :EXPOSED) 144 140.24 T
+(State: 0) 144 129.24 T
+(Attached: T) 144 118.24 T
+(#<COLLECTION-WIDGET @ #x149948e>) 72 96.24 T
+0 F
+1.6 (This list show the region \050x, y) 72 79.24 P
+1.6 (, width and height, in pixels\051 of the window) 212.41 79.24 P
+1.6 (, the status \050one of) 416.74 79.24 P
+72 72 504 702 C
+236 612 340 702 C
+0 X
+0 K
+%%BeginBinary:  16246    
+92 78 92 78 0 242 618
+/red <
+00B200FF87FFFFFFFFFFFF00FF83A5EEDAD2000000FFFF729F3E25607F99CCC0
+4E6D2EFFFF99CDFF7BFF99B2F96AEE8E00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+/green <
+003A00FFCEE7FFFFE4C10000A56F2ADDA5B4CDFFFFD7009FDE5734877F99CCC0
+EEFF8EAEF368B7FF6DE488DFFF85D57F00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+/blue <
+00EE80FFFFBA00F0E12500FF00FF2A82208C00FF0000FFFFFF8C54D87F99CCC0
+94CF58B9FF6F9EDD5EC475EEFF8EB76D00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+ BEGINBITMAPCOLOR
+
+0300030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303030003030303
+0303000303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303030300030303
+0300030003000300030003000300030003000300030003000300030003000300
+0300030003000300030003000300030003000300030003000300030003000300
+03000300030003000300030003000300030003000300030003030303
+0303000300030003000300030003000300030003000300030003000300030003
+0003000300030003000300030003000300030003000300030003000300030003
+00030003000300030003000300030003000300030003000300030303
+0300030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303000003030303
+0303000303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030300000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E0000000000001E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E00001E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E001E001E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E0000
+0000001E1E1E00000000001E1E1E1E000000001E1E1E001E0000001E1E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E00000000001E1E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E00001E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E001E1E1E001E1E1E001E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E0000000000001E1E1E1E0000001E001E1E1E1E
+0000001E1E1E1E1E0000001E1E1E1E000000001E1E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E00000000001E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+0303000300000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000300030303
+0300030000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000003030303
+0303000303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303000300030303
+0300030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030300000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E0000000000001E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E000000001E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E0000
+0000001E1E1E00000000001E1E1E1E000000001E1E1E001E0000001E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E00000000001E1E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E00001E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E00001E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E001E1E1E001E1E1E001E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E0000000000001E1E1E1E0000001E001E1E1E1E
+0000001E1E1E1E1E0000001E1E1E1E000000001E1E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E0000000000001E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+0300030300000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000003030303
+0303000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000300030303
+0300030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303000003030303
+0303000303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030300000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E0000000000001E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E0000000000001E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E0000
+0000001E1E1E00000000001E1E1E1E000000001E1E1E001E0000001E1E1E1E1E
+1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E00000000001E1E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E00001E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E0000001E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E1E1E1E1E001E1E1E1E1E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E001E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E001E1E1E1E001E1E001E1E1E001E1E1E1E00
+1E1E1E001E1E1E001E1E1E001E1E001E1E1E1E001E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E001E1E1E1E001E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E0000000000001E1E1E1E0000001E001E1E1E1E
+0000001E1E1E1E1E0000001E1E1E1E000000001E1E1E001E1E1E1E001E1E1E1E
+1E1E1E1E1E1E1E000000001E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+03030003031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000300030303
+03000303031E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E
+1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E1E00000003030303
+0303000300000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000300030303
+0300030000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000003030303
+0303000300030003000300030003000300030003000300030003000300030003
+0003000300030003000300030003000300030003000300030003000300030003
+00030003000300030003000300030003000300030003000300030303
+0300030003000300030003000300030003000300030003000300030003000300
+0300030003000300030003000300030003000300030003000300030003000300
+03000300030003000300030003000300030003000300030003030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+03030303030303030303030303030303030303030303030303030303
+
+ENDBITMAP
+%%EndBinary
+72 72 504 702 C
+0 0 612 792 C
+72 72 504 702 C
+72 456.57 504 547 C
+285.14 515.71 186.45 489.43 2 L
+0.5 H
+2 Z
+0 X
+0 K
+N
+285.14 515.71 384.45 489.43 2 L
+N
+285.14 515.71 285.14 484.14 2 L
+N
+252.86 512 324.86 530 R
+3 X
+V
+0 X
+N
+249.14 515.71 321.14 533.71 R
+7 X
+V
+0 X
+N
+1 11 Q
+(button-col) 252 521.86 T
+159.59 467.71 219.5 485.71 R
+3 X
+V
+0 X
+N
+156.5 471.43 216.41 489.43 R
+7 X
+V
+0 X
+N
+(button-1) 159.59 477.57 T
+258.59 467.71 318.5 485.71 R
+3 X
+V
+0 X
+N
+255.5 471.43 315.41 489.43 R
+7 X
+V
+0 X
+N
+(button-2) 258.59 477.57 T
+357.59 467.71 417.5 485.71 R
+3 X
+V
+0 X
+N
+354.5 471.43 414.41 489.43 R
+7 X
+V
+0 X
+N
+(button-3) 357.59 477.57 T
+72 72 504 702 C
+0 0 612 792 C
+FMENDPAGE
+%%EndPage: "5" 4
+%%Page: "4" 4
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(4) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+0 11 Q
+0 X
+0.44 (width of the parent. If) 72 694.67 P
+1 F
+1.05 (x) 173.05 694.67 P
+0 F
+0.44 ( is 0.1 and the parent is 100 pixels wide, then the child will be placed 10) 179.64 694.67 P
+-0.67 (pixels from the left edge of the parent. Using percentages implies that arrows should be used as well,) 72 681.67 P
+(since percentages only makes sense if things can grow and shrink.) 72 668.67 T
+-0.16 (There are two types of arrows,) 72 649.67 P
+3 F
+-0.16 (vertical) 208.04 649.67 P
+0 F
+-0.16 ( &) 241.6 649.67 P
+3 F
+-0.16 (horizontal) 255.33 649.67 P
+0 F
+-0.16 (, which specify the directions in which a given) 300.51 649.67 P
+0.14 (child should be resized. Arrows imply proportional reshaping, as though the child were on a sheet) 72 636.67 P
+0.66 (of rubber) 72 623.67 P
+0.66 (. For example, if the parent doubles in size, so will the child. If arrows are omitted, the) 112.63 623.67 P
+0.48 (child is not resized, but rather moved to the center of the area which the child would occupy if it) 72 610.67 P
+0.61 (were resized. In the) 72 597.67 P
+1 F
+1.46 (geom-spec) 163.2 597.67 P
+0 F
+0.61 (, arrows are speci\336ed by the keyword) 222.53 597.67 P
+4 F
+1.46 (:arrow) 393.97 597.67 P
+0 F
+0.61 ( followed by an) 433.52 597.67 P
+(unquoted list of arrow types, which can be either) 72 584.67 T
+4 F
+(:horiz) 289.24 584.67 T
+0 F
+( or) 328.79 584.67 T
+4 F
+(:vert) 343.44 584.67 T
+0 F
+(.) 376.4 584.67 T
+0.26 (Now that we understand how anchor) 72 565.67 P
+0.26 (-gm works, we can use it to tell the enclosing collection how) 234.47 565.67 P
+-0.17 (to manage its children. First, we create the collection, giving it a reasonable default size and telling) 72 552.67 P
+(it to use anchor) 72 539.67 T
+(-gm as its geometry manager) 139.21 539.67 T
+(.) 266.15 539.67 T
+1 F
+(<new-picasso> \050setq button-col) 72 507.67 T
+(\050make-collection-widget :parent \050root-window\051) 180 496.67 T
+(:base-size \324\05084 69\051 :gm \324anchor-gm\051\051) 216 485.67 T
+(#<COLLECTION-WIDGET @ #x13a9b0e>) 72 463.67 T
+0 F
+(Now we create the three buttons with the appropriate values, geom-specs and parent information:) 72 435.67 T
+1 F
+(<new-picasso> \050make-gray-button :value \322Button 1\323) 72 403.67 T
+(:parent button-col) 180 392.67 T
+(:geom-spec \324\0500 0 1 1/3 :arrow \050:vert :horiz\051\051\051) 180 381.67 T
+(#<GRAY-BUTTON @ #x14603e6>) 72 359.67 T
+(<new-picasso> \050make-gray-button :value \322Button 2\323) 72 348.67 T
+(:parent button-col) 180 337.67 T
+(:geom-spec \324\0500 1/3 1 1/3 :arrow \050:vert :horiz\051\051\051) 180 326.67 T
+(#<GRAY-BUTTON @ #x14616e6>) 72 304.67 T
+(<new-picasso> \050make-gray-button :value \322Button 3\323) 72 293.67 T
+(:parent button-col) 180 282.67 T
+(:geom-spec \324\0500 2/3 1 1/3 :arrow \050:vert :horiz\051\051\051) 180 271.67 T
+0 F
+0.12 (Finally) 72 243.67 P
+0.12 (, we attach) 102.42 243.67 P
+1 F
+0.28 (button-col) 152.81 243.67 P
+0 F
+0.12 ( to let the x-server know what we\325ve done, and \336re up the event-) 218.72 243.67 P
+(loop:) 72 230.67 T
+1 F
+(#<GRAY-BUTTON @ #x1462556>) 72 198.67 T
+(<new-picasso> \050attach button-col\051) 72 187.67 T
+(#<COLLECTION-WIDGET @ #x13a9b0e>) 72 165.67 T
+(<new-picasso> :el) 72 154.67 T
+0 F
+0.34 (A window with three buttons should appear on you screen as shown below. T) 72 118.67 P
+0.34 (ry resizing the win-) 417.23 118.67 P
+(dow) 72 105.67 T
+(.) 90.2 105.67 T
+FMENDPAGE
+%%EndPage: "4" 3
+%%Page: "3" 3
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(3) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+1 11 Q
+0 X
+(\050setf \050background ab\051 \322red\323\051) 72 683.67 T
+0 F
+-0.17 (Now) 72 647.67 P
+-0.17 (, suppose we want the button to do something when we press it. For simplicity) 92.64 647.67 P
+-0.17 (, we\325ll just print) 434.33 647.67 P
+-0.1 (the string \322Y) 72 634.67 P
+-0.1 (ou pressed me\323 on the terminal. This is accomplished by setting the) 127.47 634.67 P
+1 F
+-0.23 (press-func) 426.28 634.67 P
+0 F
+-0.1 ( of) 492.2 634.67 P
+0.78 (the button \050there is also a) 72 621.67 P
+1 F
+1.88 (release-func) 190.21 621.67 P
+0 F
+0.78 ( that activates when the button is released\051. The lisp) 269.32 621.67 P
+(form) 72 608.67 T
+1 F
+(\050format t \322You pressed me~%\323\051) 108 576.67 T
+0 F
+-0.28 (will print the string \322Y) 72 548.67 P
+-0.28 (ou pressed me\323 on the terminal, so this will be our press-func, and is set sim-) 169.86 548.67 P
+(ilar to the value attribute \050also known as \322slot\323\051:) 72 535.67 T
+1 F
+(^CError: Received signal number 2 \050Keyboard interrupt\051) 72 503.67 T
+(Restart actions \050select using :continue\051:) 72 481.67 T
+( 0: continue computation) 72 470.67 T
+([1c] <new-picasso> \050setf \050press-func ab\051) 72 459.67 T
+(\324\050format t \322You pressed me~%\323\051\051) 216 448.67 T
+(\050FORMAT T \322You pressed me~%\323\051) 72 426.67 T
+([1c] <new-picasso> :cont) 72 415.67 T
+0 F
+(Now) 72 379.67 T
+(, try pressing the button on the screen.) 92.64 379.67 T
+2 14 Q
+(Collections of W) 72 350.67 T
+(idgets) 170.46 350.67 T
+0 11 Q
+-0.04 (Suppose we want to make a group of buttons. T) 72 328.67 P
+-0.04 (o do this, we will create a single window \050a) 280.78 328.67 P
+3 F
+-0.04 (collec-) 474.11 328.67 P
+0.27 (tion-widget) 72 315.67 P
+0 F
+0.27 (\051 that is a child of the root-window) 122.05 315.67 P
+0.27 (, then create 3 buttons \050labeled \322Button 1\323, \322Button) 276.07 315.67 P
+(2\323 and \322Button 3\323\051 that are children of this window) 72 302.67 T
+(.) 297.39 302.67 T
+1.14 (An important consideration when creating a group of windows is deciding what should happen) 72 283.67 P
+-0.61 (when the window is resized. This is called) 72 270.67 P
+3 F
+-0.61 (geometry management) 255.96 270.67 P
+0 F
+-0.61 (, and is discussed in detail in chap-) 355.12 270.67 P
+-0.26 (ter 7 of the picasso reference manual. Picasso provides several types of geometry managers \050) 72 257.67 P
+3 F
+-0.26 (gm) 476.24 257.67 P
+0 F
+-0.26 (\325s\051.) 489.66 257.67 P
+-0.2 (In this case, we want the windows to stretch proportionally) 72 244.67 P
+-0.2 (, as though the were drawn on a sheet of) 328.85 244.67 P
+(rubber) 72 231.67 T
+(. This can be accomplished using the) 100.07 231.67 T
+3 F
+(anchor) 264.84 231.67 T
+(-gm) 295.75 231.67 T
+0 F
+(.) 312.83 231.67 T
+0.69 (Before we continue, I\325d better explain the model anchor) 72 212.67 P
+0.69 (-gm uses for geometry management. An) 323.56 212.67 P
+0.42 (anchor) 72 199.67 P
+0.42 (-gm controls the sizes of its children using) 101.67 199.67 P
+3 F
+0.42 ( anchors) 291.09 199.67 P
+0 F
+0.42 ( and) 329.65 199.67 P
+3 F
+0.42 (arrows) 351.86 199.67 P
+0 F
+0.42 (.) 382.99 199.67 P
+0.42 (Arrows allow windows to) 388.91 199.67 P
+0.29 (be stretched. Anchors act as thumbtacks on the side of a window: they pin down a given side at a) 72 186.67 P
+-0.06 (speci\336ed distance from the side of the parent. The speci\336cation of the anchors and arrows is called) 72 173.67 P
+(the) 72 160.67 T
+3 F
+(geom-spec) 88.17 160.67 T
+0 F
+( of the managed window.) 135.15 160.67 T
+0.56 (The) 72 141.67 P
+1 F
+1.33 (geom-spec) 92.39 141.67 P
+0 F
+0.56 ( is a list:) 151.71 141.67 P
+1 F
+1.33 (\050x y width height anchors arrows\051) 193.62 141.67 P
+0 F
+0.56 ( \050other gm\325) 417.82 141.67 P
+0.56 (s expect) 467.75 141.67 P
+0.32 (dif) 72 128.67 P
+0.32 (ferent data to be stored the geom-spec\051.) 84.01 128.67 P
+1 F
+0.77 (Anchors) 262.6 128.67 P
+0 F
+0.32 ( and) 308.75 128.67 P
+1 F
+0.77 (arrows) 330.75 128.67 P
+0 F
+0.32 ( are optional. The values) 370.3 128.67 P
+1 F
+0.77 (x) 482.97 128.67 P
+0 F
+0.32 (,) 489.56 128.67 P
+1 F
+0.77 (y) 495.38 128.67 P
+0 F
+0.32 (,) 501.25 128.67 P
+1 F
+0.1 (width) 72 115.67 P
+0 F
+0.04 ( and) 104.96 115.67 P
+1 F
+0.1 (height) 126.4 115.67 P
+0 F
+0.04 ( are numbers between 0.0 and 1.0 that specify the location and percent of the) 165.95 115.67 P
+(region the child will occupy within the parent. The origin is in the upper left corner of the parent.) 72 102.67 T
+0.01 (For example, specifying a) 72 83.67 P
+1 F
+0.03 (width) 188.91 83.67 P
+0 F
+0.01 ( of 0.75 would imply that the child should always be 75% of the) 221.87 83.67 P
+FMENDPAGE
+%%EndPage: "3" 2
+%%Page: "2" 2
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(2) 285 36.03 T
+72 72 504 702 R
+7 X
+V
+1 11 Q
+0 X
+(while \0501\051) 72 681.67 T
+( {) 108 670.67 T
+( XNextEvent\050&ev\051;) 108 659.67 T
+( DispatchEvent\050&ev\051;) 108 648.67 T
+( }) 108 637.67 T
+0 F
+-0.63 (The function) 72 601.67 P
+1 F
+-1.51 (DispatchEvent) 129.93 601.67 P
+0 F
+-0.63 ( looks in a table to \336nd a function to call that will process the event.) 215.63 601.67 P
+-0.06 (In picasso, this loop is called the) 72 588.67 P
+3 F
+-0.06 (event loop) 217.46 588.67 P
+0 F
+-0.06 (, and can be started by calling the) 262.86 588.67 P
+1 F
+-0.14 (event-loop) 412.21 588.67 P
+0 F
+-0.06 ( func-) 478.13 588.67 P
+0.14 (tion. This is done so often, in fact, that we have a built in alias) 72 575.67 P
+1 F
+0.35 (:el) 350.02 575.67 P
+0 F
+0.14 ( to do it. So, to start the event-) 369.79 575.67 P
+(loop, we can write:) 72 562.67 T
+1 F
+(<new-picasso> :el) 72 530.67 T
+0 F
+-0.58 (The button should appear on your screen as shown below) 72 494.67 P
+-0.58 (. Y) 318.41 494.67 P
+-0.58 (ou can press the button, resize it, iconify) 330.16 494.67 P
+(it, and it will behave in a reasonable way) 72 481.67 T
+(.) 251 481.67 T
+0.42 (At this point we can change what the button displays by) 72 414.67 P
+1 F
+1 (setf) 325.29 414.67 P
+0 F
+0.42 (\325ing the) 352.27 414.67 P
+1 F
+1 (value) 389.72 414.67 P
+0 F
+0.42 ( of the button. For) 422.68 414.67 P
+-0.05 (example, to make the button display the string) 72 401.67 P
+1 F
+-0.12 (\322Hi there!\323) 277.57 401.67 P
+0 F
+-0.05 (, we would \336rst stop the event loop) 349.95 401.67 P
+(\050using Ctrl-C\051:) 72 388.67 T
+1 F
+(^CError: Received signal number 2 \050Keyboard interrupt\051) 72 356.67 T
+(Restart actions \050select using :continue\051:) 72 334.67 T
+( 0: continue computation) 72 323.67 T
+0 F
+(then make the change and continue:) 72 287.67 T
+1 F
+([1c] <new-picasso> \050setf \050value ab\051 \322Hi there!\323\051) 72 255.67 T
+(NIL) 72 233.67 T
+([1c] <new-picasso> :cont) 72 222.67 T
+0 F
+-0.52 (By moving the cursor into the window) 72 186.67 P
+-0.52 (, the change becomes visible. Buttons have many) 237.83 186.67 P
+-0.52 (, many more) 449.81 186.67 P
+-0.43 (attributes as well \050e.g., font, color) 72 173.67 P
+-0.43 (, etc.\051. These are discussed in the Picasso Reference Manual. T) 217.4 173.67 P
+-0.43 (ake) 488.75 173.67 P
+(a moment to browse the manual and see what features are available.) 72 160.67 T
+(For example, to change the font of the button to an 18 point helvetica font, we can use) 72 141.67 T
+1 F
+(\050setf \050font ab\051 \322*-helvetica-medium-*-18-*\323\051) 72 117.67 T
+0 F
+(Similarly) 72 89.67 T
+(, to set the background color to red, we can use) 112.19 89.67 T
+72 72 504 702 C
+235 430 341 478 C
+0 X
+0 K
+%%BeginBinary:  8536     
+94 36 94 36 0 241 436
+/red <
+00B200FF87FFFFFFFFFFFF00FF83A5EEDAD2000000FFFF729F3E25607F99CCC0
+4E6D2EFFFF99CDFF7BFF99B2F96AEE8E00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+/green <
+003A00FFCEE7FFFFE4C10000A56F2ADDA5B4CDFFFFD7009FDE5734877F99CCC0
+EEFF8EAEF368B7FF6DE488DFFF85D57F00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+/blue <
+00EE80FFFFBA00F0E12500FF00FF2A82208C00FF0000FFFFFF8C54D87F99CCC0
+94CF58B9FF6F9EDD5EC475EEFF8EB76D00000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+> store
+ BEGINBITMAPCOLOR
+
+0303030300030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030300030303
+0303030003030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030003030303
+0303030300030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030300030303
+0303030003000300030003000300030003000300030003000300030003000300
+0300030003000300030003000300030003000300030003000300030003000300
+030003000300030003000300030003000300030003000300030003030303
+0303030300030003000300030003000300030003000300030003000300030003
+0003000300030003000300030003000300030003000300030003000300030003
+000300030003000300030003000300030003000300030003000300030303
+0303030003030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303000003030303
+0303030300030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030300000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F00000000001F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00
+1F1F1F1F1F001F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F001F1F1F1F001F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00
+1F1F1F1F1F001F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F001F1F1F1F001F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00
+001F1F1F00001F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F001F1F1F1F001F1F001F0000001F1F1F
+1F000000001F1F1F1F000000001F1F1F1F000000001F1F1F1F1F1F1F1F1F1F00
+1F001F001F001F1F1F000000001F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F00000000001F1F1F1F001F1F1F001F1F
+001F1F1F1F001F1F001F1F1F1F001F1F001F1F1F1F001F1F1F1F1F1F1F1F1F00
+1F1F001F1F001F1F001F1F1F1F001F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F001F1F1F1F1F1F1F1F001F1F1F1F1F1F
+0000000000001F1F1F00001F1F1F1F1F1F00001F1F1F1F1F1F1F1F1F1F1F1F00
+1F1F001F1F001F1F0000000000001F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F001F1F1F1F1F1F1F1F001F1F1F1F1F1F
+001F1F1F1F1F1F1F1F1F1F00001F1F1F1F1F1F00001F1F1F1F1F1F1F1F1F1F00
+1F1F1F1F1F001F1F001F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F001F1F1F1F1F1F1F1F001F1F1F1F1F1F
+001F1F1F1F1F1F1F001F1F1F1F001F1F001F1F1F1F001F1F1F1F1F1F1F1F1F00
+1F1F1F1F1F001F1F001F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F001F1F1F1F1F1F1F1F001F1F1F1F1F1F
+1F000000001F1F1F1F000000001F1F1F1F000000001F1F1F1F1F1F1F1F1F1F00
+1F1F1F1F1F001F1F1F000000001F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+030303000303031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000003030303
+030303030003031F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F
+1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F1F00000300030303
+0303030003030000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000003030303
+0303030300000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000300030303
+0303030003000300030003000300030003000300030003000300030003000300
+0300030003000300030003000300030003000300030003000300030003000300
+030003000300030003000300030003000300030003000300030003030303
+0303030300030003000300030003000300030003000300030003000300030003
+0003000300030003000300030003000300030003000300030003000300030003
+000300030003000300030003000300030003000300030003000300030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+0303030303030303030303030303030303030303030303030303030303030303
+030303030303030303030303030303030303030303030303030303030303
+
+ENDBITMAP
+%%EndBinary
+72 72 504 702 C
+0 0 612 792 C
+FMENDPAGE
+%%EndPage: "2" 1
+%%Page: "1" 1
+612 792 0 FMBEGINPAGE
+72 736.99 504 747 R
+7 X
+0 K
+V
+72 32.69 504 42.7 R
+V
+0 12 Q
+0 X
+(1) 285 36.03 T
+72 72 504 711 R
+7 X
+V
+2 14 Q
+0 X
+(Intr) 72 701.67 T
+(oduction) 95.84 701.67 T
+0 11 Q
+0.21 (This document is meant to be a very simple introduction to using picasso interactively) 72 679.67 P
+0.21 (. It will just) 452.7 679.67 P
+0.33 (create a simple button, add some code to it, and let you inspect the button. Then, we will create a) 72 666.67 P
+(simple collection of buttons.) 72 653.67 T
+0.81 (First, you must start picasso. This is done by \336rst setting the DISPLA) 72 634.67 P
+0.81 (Y environment variable to) 385.92 634.67 P
+-0.06 (point at the machine which your screen is attached to. For example, if your workstation is \322shark\323,) 72 621.67 P
+(you should use:) 72 608.67 T
+1 F
+(woodstock:/pic2/picasso/doc> setenv DISPLAY shark:0.0) 72 576.67 T
+0 F
+(Now) 72 540.67 T
+(, you can start up picasso by running the command \322new-picasso\323 at the unix prompt:) 92.64 540.67 T
+1 F
+(woodstock:/pic2/picasso/doc> new-picasso) 72 508.67 T
+(Allegro CL 4.0.1 [Sun4] \0502/8/91\051) 72 497.67 T
+(Copyright \050C\051 1985-1991, Franz Inc., Berkeley, CA, USA) 72 486.67 T
+(Picasso Initialized) 72 475.67 T
+(<new-picasso>) 72 464.67 T
+0 F
+(At this point we can create a button:) 72 428.67 T
+1 F
+(<new-picasso> \050setq ab \050make-gray-button :value \322Press Me\323) 72 396.67 T
+( :parent \050root-window\051\051\051) 252 385.67 T
+(#<GRAY-BUTTON @ #x1110146>) 72 363.67 T
+(<new-picasso>) 72 352.67 T
+0 F
+-0.51 (The variable) 72 335.67 P
+1 F
+-1.24 (ab) 128.93 335.67 P
+0 F
+-0.51 ( now is a pointer to the CLOS object that represents the button. Notice that we spec-) 142.12 335.67 P
+0.56 (i\336ed on keyword parameter to the button, the) 72 322.67 P
+4 F
+1.34 (:value) 277.55 322.67 P
+0 F
+0.56 ( parameter) 317.1 322.67 P
+0.56 (, which indicates that the string) 363.89 322.67 P
+1 F
+(\322Press Me\323) 72 309.67 T
+0 F
+( should be displayed in the window) 137.92 309.67 T
+(.) 292.84 309.67 T
+0.43 (The windows in a picasso application are arranged in a hierarchy) 72 290.67 P
+0.43 (. At the top of the hierarchy is a) 361.14 290.67 P
+0.21 (prede\336ned window) 72 277.67 P
+0.21 (, the \322root window\323, that is the background of the screen. The built in function) 156.01 277.67 P
+1 F
+-0.71 (root-window) 72 264.67 P
+0 F
+-0.3 ( returns a pointer to the CLOS object that represents this window) 144.51 264.67 P
+-0.3 (. W) 426.45 264.67 P
+-0.3 (e specify what) 441.14 264.67 P
+(the parent of the window is through the) 72 251.67 T
+4 F
+(:parent) 247.76 251.67 T
+0 F
+( keyword ar) 293.9 251.67 T
+(gument.) 346.17 251.67 T
+0.41 (At this point, the x-window system does not know about the button; it is only a CLOS object. T) 72 232.67 P
+0.41 (o) 498.51 232.67 P
+(tell the x-window system about the button, we) 72 219.67 T
+3 F
+(attach) 277.98 219.67 T
+0 F
+( the button, using the) 305.45 219.67 T
+1 F
+(attach) 400.67 219.67 T
+0 F
+( method call:) 440.22 219.67 T
+1 F
+(<new-picasso> \050attach ab\051) 72 181.67 T
+(NIL) 72 162.67 T
+0 F
+-0.32 (Finally) 72 124.67 P
+-0.32 (, we need to start an \322event loop\323. A brief digression is in order) 102.42 124.67 P
+-0.32 (. A picasso program is driven) 376.23 124.67 P
+-0.64 (by \322events\323 which can be created by the user) 72 111.67 P
+-0.64 (, such as button pressed events or keystrokes, or created) 264.14 111.67 P
+0.26 (by the x window system itself, such as when part of a window needs repainting. The \322main loop\323) 72 98.67 P
+(of a picasso program gets an event and processes it. In C, this would look something like:) 72 85.67 T
+FMENDPAGE
+%%EndPage: "1" 0
+%%Trailer
+%%BoundingBox: 0 0 612 792
+%%Pages: 7 -1
+%%DocumentFonts: Times-Roman
+%%+ Courier
+%%+ Times-Bold
+%%+ Times-Italic
+%%+ Courier-Bold

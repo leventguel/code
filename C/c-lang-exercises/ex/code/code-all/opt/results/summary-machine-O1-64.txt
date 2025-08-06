@@ -1,0 +1,53 @@
+isb	ipb	fsb	fpb	dsb	dpb	funct		description
+9.12	10.71	11.74	2.56	9.63	11.71	combine1	Maximum use of data abstraction
+7.41	9.57	9.55	2.53	9.55	11.65	combine2	Take vec_length() out of loop
+7.00	9.54	9.54	2.52	9.53	11.65	combine3	Array reference to vector data
+1.64	3.18	3.18	1.15	3.18	5.29	combine3w	Update *dest within loop only with write
+1.28	3.18	3.18	1.15	3.17	5.30	combine4	Array reference, accumulate in temporary
+2.12	3.18	3.18	1.15	3.18	5.30	combine4b	Include bonds check in loop
+1.28	3.18	3.18	1.15	3.17	5.29	combine4p	Pointer reference, accumulate in temporary
+1.01	3.18	3.18	1.15	3.18	5.29	combine5	Array code, unrolled by 2
+1.00	3.18	3.18	1.15	3.18	5.29	combine5p	Pointer code, unrolled by 2, for loop
+1.00	3.18	3.18	1.15	3.18	5.29	unroll2aw	Array code, unrolled by 2, while loop
+1.01	3.18	3.18	1.15	3.18	5.30	unroll3a	Array code, unrolled by 3
+1.01	3.18	3.18	1.15	3.17	5.29	unroll4a	Array code, unrolled by 4
+1.01	3.18	3.18	1.15	3.17	5.29	unroll5a	Array code, unrolled by 5
+1.01	3.18	3.18	1.15	3.18	5.29	unroll6a	Array code, unrolled by 6
+1.00	3.18	3.18	1.15	3.17	5.29	unroll8a	Array code, unrolled by 8
+1.03	3.18	3.18	1.15	3.18	5.30	unroll16a	Array code, unrolled by 16
+1.01	3.18	3.18	1.15	3.18	5.30	unroll2	Pointer code, unrolled by 2
+1.01	3.18	3.18	1.15	3.17	5.29	unroll3	Pointer code, unrolled by 3
+1.01	3.18	3.18	1.15	3.17	5.30	unroll4	Pointer code, unrolled by 4
+1.01	3.18	3.18	1.15	3.18	5.30	unroll8	Pointer code, unrolled by 8
+1.04	3.18	3.18	1.15	3.18	5.30	unroll16	Pointer code, unrolled by 16
+0.79	1.59	1.59	0.57	1.59	2.64	combine6	Array code, unrolled by 2, Superscalar x2
+0.60	1.59	1.59	0.57	1.58	2.65	unroll4x2a	Array code, unrolled by 4, Superscalar x2
+0.53	1.59	1.59	0.57	1.58	2.65	unroll8x2a	Array code, unrolled by 8, Superscalar x2
+0.73	1.06	1.06	0.38	1.06	1.76	unroll3x3a	Array code, unrolled by 3, Superscalar x3
+0.58	1.06	1.06	0.29	1.06	1.32	unroll4x4a	Array code, unrolled by 4, Superscalar x4
+0.67	1.06	1.06	0.23	1.05	1.06	unroll5x5a	Array code, unrolled by 5, Superscalar x5
+0.57	1.06	1.06	0.19	1.06	0.89	unroll6x6a	Array code, unrolled by 6, Superscalar x6
+0.53	1.05	1.07	0.29	1.05	1.32	unroll8x4a	Array code, unrolled by 8, Superscalar x4
+0.53	1.06	1.06	0.14	1.06	0.66	unroll8x8a	Array code, unrolled by 8, Superscalar x8
+0.55	1.06	1.06	0.12	1.06	0.53	unroll10x10a	Array code, unrolled by 10, Superscalar x10
+0.56	1.07	1.08	0.20	1.07	0.92	unroll2x6a	Array code, unrolled by 12, Superscalar x6
+0.54	1.07	1.07	0.12	1.06	0.54	unroll12x12a	Array code, unrolled by 12, Superscalar x12
+0.53	1.59	1.59	0.57	1.59	2.65	unroll8x2	Pointer code, unrolled by 8, Superscalar x2
+0.52	1.05	1.06	0.29	1.06	1.32	unroll8x4	Pointer code, unrolled by 8, Superscalar x4
+0.40	0.79	0.79	0.14	0.78	0.65	unroll8x8	Pointer code, unrolled by 8, Superscalar x8
+0.53	1.06	1.06	0.38	1.05	1.76	unroll9x3	Pointer code, unrolled by 9, Superscalar x3
+0.80	1.59	1.59	0.57	1.58	2.65	unrollx2as	Array code, Unroll x2, Superscalar x2, noninterleaved
+0.81	1.59	1.59	0.57	1.58	2.64	combine7	Array code, unrolled by 2, different associativity
+0.73	1.06	1.06	0.38	1.06	1.76	unroll3aa	Array code, unrolled by 3, Different Associativity
+0.60	1.06	1.06	0.29	1.05	1.32	unroll4aa	Array code, unrolled by 4, Different Associativity
+0.69	1.06	1.06	0.23	1.06	1.06	unroll5aa	Array code, unrolled by 5, Different Associativity
+0.58	1.07	1.06	0.19	1.05	0.88	unroll6aa	Array code, unrolled by 6, Different Associativity
+0.54	1.07	1.06	0.15	1.06	0.67	unroll8aa	Array code, unrolled by 8, Different Associativity
+1.75	4.24	2.38	0.63	4.76	5.83	simd_v1	SSE code, 1*VSIZE-way parallelism
+0.15	1.33	0.40	0.14	0.79	1.32	simd_v2	SSE code, 2*VSIZE-way parallelism
+0.17	0.67	0.28	0.07	0.53	0.63	simd_v4	SSE code, 4*VSIZE-way parallelism
+0.13	0.52	0.26	0.03	0.54	0.34	simd_v8	SSE code, 8*VSIZE-way parallelism
+0.10	0.51	0.23	0.02	0.52	0.27	simd_v12	SSE code, 12*VSIZE-way parallelism
+1.01	2.12	1.19	0.32	2.38	2.91	simd_v2a	SSE code, 2*VSIZE-way parallelism, reassociate
+0.44	1.06	0.60	0.16	1.19	1.45	simd_v4a	SSE code, 4*VSIZE-way parallelism, reassociate
+0.21	0.52	0.27	0.08	0.60	0.73	simd_v8a	SSE code, 8*VSIZE-way parallelism, reassociate

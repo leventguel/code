@@ -1,0 +1,1 @@
+/media/inline/sdcard/code/rust/branches/references_and_ownership/modify_borrowed2/target/debug/modify_borrowed2: /media/inline/sdcard/code/rust/branches/references_and_ownership/modify_borrowed2/src/main.rs

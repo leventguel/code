@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types_representation.rst",
+    "line_start": 656,
+    "line_end": 689,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Show_Class_Alignment is\n\n   type Point_1D is tagged record\n      X : Integer;\n   end record;\n\n   type Point_2D is new Point_1D with record\n      Y : Integer;\n   end record\n     with Alignment => 16;\n\n   type Point_3D is new Point_2D with record\n      Z : Integer;\n   end record;\n\nbegin\n   Put_Line (\"1D_Point'Alignment:       \"\n             & Point_1D'Alignment'Image);\n   Put_Line (\"1D_Point'Class'Alignment: \"\n             & Point_1D'Class'Alignment'Image);\n   Put_Line (\"2D_Point'Alignment:       \"\n             & Point_2D'Alignment'Image);\n   Put_Line (\"2D_Point'Class'Alignment: \"\n             & Point_2D'Class'Alignment'Image);\n   Put_Line (\"3D_Point'Alignment:       \"\n             & Point_3D'Alignment'Image);\n   Put_Line (\"3D_Point'Class'Alignment: \"\n             & Point_3D'Class'Alignment'Image);\nend Show_Class_Alignment;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Type_Representation.Data_Representation.Class_Alignment",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_class_alignment.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_class_alignment.adb",
+    "text_hash": "914077fad3fb2c2c2fccdb2c65d4eb7f2cc58652a191f4a9e0401b18d3e5d1be4215100a8ca3446d9c92570399ced92fa88a68f950f98e0df0aafa950048b1dd",
+    "text_hash_short": "4eb28d59439d1eb86cd23fb08acd3493"
+}

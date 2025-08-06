@@ -1,0 +1,24 @@
+
+branch.32o:     elf32-i386 dosya biçemi
+
+
+Disassembly of section .text:
+
+00000000 <silly>:
+   0:	8b 44 24 04          	mov    0x4(%esp),%eax
+   4:	85 c0                	test   %eax,%eax
+   6:	7e 0f                	jle    17 <silly+0x17>
+   8:	89 c2                	mov    %eax,%edx
+   a:	d1 fa                	sar    %edx
+   c:	29 d0                	sub    %edx,%eax
+   e:	8d 14 40             	lea    (%eax,%eax,2),%edx
+  11:	89 d0                	mov    %edx,%eax
+  13:	85 d2                	test   %edx,%edx
+  15:	7f f1                	jg     8 <silly+0x8>
+  17:	c3                   	ret    
+
+00000018 <main>:
+  18:	6a 02                	push   $0x2
+  1a:	e8 fc ff ff ff       	call   1b <main+0x3>
+  1f:	83 c4 04             	add    $0x4,%esp
+  22:	c3                   	ret    

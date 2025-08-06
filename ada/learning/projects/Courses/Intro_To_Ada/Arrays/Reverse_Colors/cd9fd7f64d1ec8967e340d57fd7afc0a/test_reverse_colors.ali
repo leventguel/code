@@ -1,0 +1,78 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_ENUMERATION_MAPS
+RV NO_IO
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U test_reverse_colors%b	test_reverse_colors.adb	2969f399 NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W colors%s		colors.adb		colors.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+
+D ada.ads		20240202205717 76789da1 ada%s
+D a-except.ads		20240202205717 2a7d8d70 ada.exceptions%s
+D a-ioexce.ads		20240202205717 40018c65 ada.io_exceptions%s
+D a-stream.ads		20240202205717 119b8fb3 ada.streams%s
+D a-string.ads		20240202205717 90ac6797 ada.strings%s
+D a-sttebu.ads		20240202205717 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20240202205717 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20240202205717 9eaa38c6 ada.tags%s
+D a-textio.ads		20240202205717 5c2c6153 ada.text_io%s
+D a-unccon.ads		20240202205717 0e9b276f ada.unchecked_conversion%s
+D colors.ads		20240225201800 3eac84cd colors%s
+D interfac.ads		20240202205717 15f799c2 interfaces%s
+D i-cstrea.ads		20240202205717 e53d8b8e interfaces.c_streams%s
+D system.ads		20240202205717 426dafb8 system%s
+D s-conca2.ads		20240202205717 b5fb73f7 system.concat_2%s
+D s-crtl.ads		20240202205717 8a0692f8 system.crtl%s
+D s-exctab.ads		20240202205717 91bef6ef system.exception_table%s
+D s-ficobl.ads		20240202205717 dc5161d4 system.file_control_block%s
+D s-parame.ads		20240202205717 d494a4a6 system.parameters%s
+D s-putima.ads		20240202205717 17291fe4 system.put_images%s
+D s-secsta.ads		20240202205717 578279f5 system.secondary_stack%s
+D s-soflin.ads		20240202205717 df77073e system.soft_links%s
+D s-stache.ads		20240202205717 0b81c1fe system.stack_checking%s
+D s-stalib.ads		20240202205717 1c9580f6 system.standard_library%s
+D s-stoele.ads		20240202205717 ab5468e4 system.storage_elements%s
+D s-stoele.adb		20240202205717 8f5a9db6 system.storage_elements%b
+D s-traent.ads		20240202205717 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20240202205717 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20240202205717 d9032363 system.wch_con%s
+D test_reverse_colors.adb  20240225201800 4be91607 test_reverse_colors%b
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/main.adc  20240225201800 00000000
+G a e
+G c Z b b [test_reverse_colors standard 5 11 none]
+G r c none [test_reverse_colors standard 5 11 none] [reverse_it colors 12 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 30|1r6 1r23
+X 9 a-textio.ads
+58K13*Text_IO 787e16 30|1w10 1r27
+282U14*New_Line 30|16s4 18s4
+566U14*Put_Line 30|12s7 17s4 22s7
+X 11 colors.ads
+1K9*Colors 14e11 30|3w6 3r18
+3E9*Color 7e25 30|13r19 23r19
+3n19*Black{3E9} 30|8r7
+4n19*Red{3E9} 30|8r14
+5n19*Green{3E9} 30|8r19
+6n19*Blue{3E9} 30|8r26
+7n19*White{3E9} 30|8r32
+9A9*Color_Array(3E9)<integer> 30|7r16
+12U14*Reverse_It 30|19s4
+X 30 test_reverse_colors.adb
+5U11*Test_Reverse_Colors 5b11 26l5 26t24
+7a4 My_Colors{11|9A9} 11r13 19m16 19r16 21r13
+11e8 C=11:13{11|3E9} 13r32
+21e8 C=21:13{11|3E9} 23r32
+

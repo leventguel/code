@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Rename_Put_Line/f30174ff29eb01f33bc95f1787f9f1dc/main.gpr
+20240225201801 d2e5417dd7df09a89469bdc225d051aa
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Rename_Put_Line/f30174ff29eb01f33bc95f1787f9f1dc/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Rename_Put_Line/f30174ff29eb01f33bc95f1787f9f1dc/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Rename_Put_Line/f30174ff29eb01f33bc95f1787f9f1dc/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

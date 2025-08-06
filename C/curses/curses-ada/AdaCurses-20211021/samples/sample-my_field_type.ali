@@ -1,0 +1,113 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_DISPATCHING_CALLS
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_ELABORATION_CODE
+
+U sample.my_field_type%b  sample-my_field_type.adb  8d007a5b OO PK
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W sample%s		sample.adb		sample.ali
+
+U sample.my_field_type%s  sample-my_field_type.ads  f365fc0d EE OO PF PK
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.streams%s		a-stream.adb		a-stream.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+Z ada.tags%s		a-tags.adb		a-tags.ali
+W sample%s		sample.adb		sample.ali
+Z system%s		system.ads		system.ali
+Z system.put_images%s	s-putima.adb		s-putima.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.stream_attributes%s  s-stratt.adb	s-stratt.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.forms%s  terminal_interface-curses-forms.adb  terminal_interface-curses-forms.ali
+W terminal_interface.curses.forms.field_types%s  terminal_interface-curses-forms-field_types.adb  terminal_interface-curses-forms-field_types.ali
+W terminal_interface.curses.forms.field_types.user%s  terminal_interface-curses-forms-field_types-user.adb  terminal_interface-curses-forms-field_types-user.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-finali.ads		20231029155739 bf4f806b ada.finalization%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrin.ads		20231029155739 341d0ddf interfaces.c.strings%s
+D sample.ads		20200202233434 bd2c0779 sample%s
+D sample-my_field_type.ads  20200202233434 5b8cb847 sample.my_field_type%s
+D sample-my_field_type.adb  20200202233434 d68cc21c sample.my_field_type%b
+D system.ads		20231029155739 a2da961d system%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-finmas.ads		20231029155739 1ab4dba8 system.finalization_masters%s
+D s-finroo.ads		20231029155739 4ff27390 system.finalization_root%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-pooglo.ads		20231029155739 ede33ef8 system.pool_global%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-stopoo.ads		20231029155739 e9fa2dd8 system.storage_pools%s
+D s-stratt.ads		20231029155739 7bdda3fa system.stream_attributes%s
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-aux.ads  20240520203433 5abb8217 terminal_interface.curses.aux%s
+D terminal_interface-curses-forms.ads  20240520203433 29d1e06e terminal_interface.curses.forms%s
+D terminal_interface-curses-forms-field_types.ads  20240520203433 b4539bab terminal_interface.curses.forms.field_types%s
+D terminal_interface-curses-forms-field_types-user.ads  20200202233434 3c14a35d terminal_interface.curses.forms.field_types.user%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [field_check sample__my_field_type 56 13 none]
+G c Z s b [character_check sample__my_field_type 59 13 none]
+G c Z s s [my_dataDA sample__my_field_type 51 9 none]
+G c Z s s [my_dataDF sample__my_field_type 51 9 none]
+G c Z s s [my_dataIP sample__my_field_type 51 9 none]
+G r s user_defined_field_type [my_dataIP sample__my_field_type 51 9 none] [user_defined_field_typeIP terminal_interface__curses__forms__field_types__user 49 9 none]
+X 15 sample.ads
+42K9*Sample 44e11 16|49r9 62r5 17|47r14 69r5
+X 16 sample-my_field_type.ads
+49K16*My_Field_Type 15|42k9 16|62l12 62e25 17|47b21 69l12 69t25
+51R9*My_Data<40|49R9> 54e17 56P13 57r33 59P13 60r36 17|51r32 62r36 40|71P14
+53e9*Ch{character} 17|54r34 64r37
+56V13*Field_Check{boolean}<40|57p13> 56>26 57>26 17|50b13 58l8 58t19
+56m26 Fld{38|52M9} 17|50b26 54r10
+57r26 Typ{51R9} 17|51b26 54r30
+59V13*Character_Check{boolean}<40|64p13> 59>30 60>30 17|61b13 67l8 67t23
+59e30 Ch{character} 17|61b30 66r14
+60r30 Typ{51R9} 17|62b30 64r33
+X 17 sample-my_field_type.adb
+64e7 C{character} 66r19
+X 29 s-stoele.ads
+104M9*Integer_Address
+X 35 terminal_interface.ads
+43K9*Terminal_Interface 16|42r6 42r43 43r6 44r5 35|48e23
+X 36 terminal_interface-curses.ads
+48K28*Curses 16|42r25 42r62 43r25 44r24 36|2103e30
+X 38 terminal_interface-curses-forms.ads
+46K35*Forms 16|42w32 42r69 43r32 44r31 38|782e36
+52M9*Field<29|104M9> 16|56r33 17|50r32
+55m4*Null_Field{52M9} 17|54r16
+X 39 terminal_interface-curses-forms-field_types.ads
+45K41*Field_Types 16|43r38 44r37 39|240e48
+X 40 terminal_interface-curses-forms-field_types-user.ads
+45K53*User 16|43w50 44r49 40|96e53
+49H9*User_Defined_Field_Type<39|53R9> 16|51r24 40|49e76
+71U14*Set_Field_Type<39|67p14>
+

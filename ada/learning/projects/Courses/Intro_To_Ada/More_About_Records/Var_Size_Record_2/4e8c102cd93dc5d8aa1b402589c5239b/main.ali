@@ -1,0 +1,94 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+
+U main%b		main.adb		8b6eb671 NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+W var_size_record_2%s	var_size_record_2.ads	var_size_record_2.ali
+
+D ada.ads		20240202205717 76789da1 ada%s
+D a-assert.ads		20240202205717 ba465f5c ada.assertions%s
+D a-except.ads		20240202205717 2a7d8d70 ada.exceptions%s
+D a-ioexce.ads		20240202205717 40018c65 ada.io_exceptions%s
+D a-numeri.ads		20240202205717 84bea7a3 ada.numerics%s
+D a-nubinu.ads		20240202205717 93f1f3d1 ada.numerics.big_numbers%s
+D a-nbnbig.ads		20240202205717 711e0174 ada.numerics.big_numbers.big_integers_ghost%s
+D a-stream.ads		20240202205717 119b8fb3 ada.streams%s
+D a-string.ads		20240202205717 90ac6797 ada.strings%s
+D a-sttebu.ads		20240202205717 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20240202205717 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20240202205717 9eaa38c6 ada.tags%s
+D a-textio.ads		20240202205717 5c2c6153 ada.text_io%s
+D a-unccon.ads		20240202205717 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20240202205717 15f799c2 interfaces%s
+D i-cstrea.ads		20240202205717 e53d8b8e interfaces.c_streams%s
+D main.adb		20240225201801 3977ab70 main%b
+D system.ads		20240202205717 426dafb8 system%s
+D s-assert.ads		20240202205717 9c4520c7 system.assertions%s
+D s-casuti.ads		20240202205717 cf13d755 system.case_util%s
+D s-conca2.ads		20240202205717 b5fb73f7 system.concat_2%s
+D s-crtl.ads		20240202205717 8a0692f8 system.crtl%s
+D s-exctab.ads		20240202205717 91bef6ef system.exception_table%s
+D s-ficobl.ads		20240202205717 dc5161d4 system.file_control_block%s
+D s-imagei.ads		20240202205717 c707dfd0 system.image_i%s
+D s-imgint.ads		20240202205717 d4a52a9b system.img_int%s
+D s-parame.ads		20240202205717 d494a4a6 system.parameters%s
+D s-putima.ads		20240202205717 17291fe4 system.put_images%s
+D s-secsta.ads		20240202205717 578279f5 system.secondary_stack%s
+D s-soflin.ads		20240202205717 df77073e system.soft_links%s
+D s-stache.ads		20240202205717 0b81c1fe system.stack_checking%s
+D s-stalib.ads		20240202205717 1c9580f6 system.standard_library%s
+D s-stoele.ads		20240202205717 ab5468e4 system.storage_elements%s
+D s-stoele.adb		20240202205717 8f5a9db6 system.storage_elements%b
+D s-traent.ads		20240202205717 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20240202205717 fa2a7f59 system.unsigned_types%s
+D s-valint.ads		20240202205717 1f610d7a system.val_int%s
+D s-valuns.ads		20240202205717 e8a1f424 system.val_uns%s
+D s-valuti.ads		20240202205717 fcd603d8 system.val_util%s
+D s-valuei.ads		20240202205717 11081e09 system.value_i%s
+D s-vaispe.ads		20240202205717 44130d39 system.value_i_spec%s
+D s-valueu.ads		20240202205717 18770347 system.value_u%s
+D s-vauspe.ads		20240202205717 a67b2f28 system.value_u_spec%s
+D s-wchcon.ads		20240202205717 d9032363 system.wch_con%s
+D s-widuns.ads		20240202205717 866a5800 system.wid_uns%s
+D s-widthu.ads		20240202205717 b32f15e2 system.width_u%s
+D var_size_record_2.ads	20240225201801 ee357c52 var_size_record_2%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Var_Size_Record_2/4e8c102cd93dc5d8aa1b402589c5239b/main.adc  20240225201801 00000000
+G a e
+G c Z b b [main standard 5 11 none]
+X 1 ada.ads
+16K9*Ada 20e8 17|1r6 1r29
+X 13 a-textio.ads
+58K13*Text_IO 787e16 17|1w10 1r33
+519U14*Put 17|8s7 11s10
+566U14*Put_Line 17|13s7
+X 17 main.adb
+5U11*Main 5b11 22l5 22t9
+6U14 Print_Stack 6b14 6>27 14l8 14t19 21s4
+6r27 G{47|5R10} 9r16 10r24 11r36
+9i11 I{integer} 10r20 11r45
+16r4 S{47|5R10} 21r17
+X 47 var_size_record_2.ads
+1K9*Var_Size_Record_2 17|3w6 3r29 47|15e22
+2A10*Items_Array(integer)<integer>
+5R10*Growable_Stack 17|6r31 16r8 47|12e15
+5i26*Max_Len{natural} 17|17m7
+10a8*Items{2A10} 17|9r18 11r38 18m7
+11i8*Len{natural} 17|10r26 19m7
+

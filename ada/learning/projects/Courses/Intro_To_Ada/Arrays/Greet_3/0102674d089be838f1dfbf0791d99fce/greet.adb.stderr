@@ -1,0 +1,4 @@
+greet.adb:12:30: warning: static value out of range of type "Index" defined at line 5 [enabled by default]
+greet.adb:12:30: warning: Constraint_Error will be raised at run time [enabled by default]
+greet.adb:12:30: warning: suspicious loop bound out of range of loop subtype [enabled by default]
+greet.adb:12:30: warning: loop executes zero times or raises Constraint_Error [enabled by default]

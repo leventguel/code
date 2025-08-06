@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Compiler Value="/usr/bin/fpc" Date="1739047534"/>
+  <Params Value=" -MObjFPC -Scghi -Cg -O1 -gw3 -gl -l -vewnhibq -Fi/home/inline/shared/code/pascal/lib/x86_64-linux -Fu/home/inline/shared/code/pascal/ -FU/home/inline/shared/code/pascal/lib/x86_64-linux/ -FE/home/inline/shared/code/pascal/ -o/home/inline/shared/code/pascal/eatatjoes eatatjoes.lpr"/>
+</CONFIG>

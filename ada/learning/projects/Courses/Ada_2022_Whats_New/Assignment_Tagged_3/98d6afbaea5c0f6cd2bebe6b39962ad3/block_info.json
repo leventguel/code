@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/assignment_target.rst",
+    "line_start": 73,
+    "line_end": 92,
+    "text": "pragma Ada_2022;\nwith Ada.Text_IO;\n\nprocedure Main is\n\n   My_Data : array (1 .. 5) of Float := [for J in 1 .. 5 => Float (J)];\n\n   function To_Index (Value : Positive) return Positive is\n   begin\n      Ada.Text_IO.Put_Line (\"To_Index is called.\");\n      return Value;\n   end To_Index;\n\nbegin\n   My_Data (To_Index (1)) := @ ** 2 - 3.0 * @;\n   Ada.Text_IO.Put_Line (My_Data'Image);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Assignment_Tagged_3",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "0a977b908534618db9e2660e44deb9adcb58d3b50eb03b1e19ab76b851807351a1625b85f71146d29af88ce66fda8b5509e0230a45f6dfa4a776ca163eb09602",
+    "text_hash_short": "98d6afbaea5c0f6cd2bebe6b39962ad3"
+}

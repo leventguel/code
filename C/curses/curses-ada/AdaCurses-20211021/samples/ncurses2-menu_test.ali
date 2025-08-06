@@ -1,0 +1,210 @@
+V "GNAT Lib v2021"
+M P W=b
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_ALLOCATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_LOCAL_ALLOCATORS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_ALLOCATORS_AFTER_ELABORATION
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U ncurses2.menu_test%b	ncurses2-menu_test.adb	905a621d NE OO SU IL
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+W ncurses2.util%s	ncurses2-util.adb	ncurses2-util.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.menus%s  terminal_interface-curses-menus.adb  terminal_interface-curses-menus.ali
+W terminal_interface.curses.mouse%s  terminal_interface-curses-mouse.adb  terminal_interface-curses-mouse.ali
+
+U ncurses2.menu_test%s	ncurses2-menu_test.ads	e83c73fb EE NE OO SU IL
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tiinio.ads		20231029155739 390edddb ada.text_io.integer_io%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D ncurses2.ads		20200202233434 49526333 ncurses2%s
+D ncurses2-menu_test.ads  20200202233434 a16e10c8 ncurses2.menu_test%s
+D ncurses2-menu_test.adb  20200202233434 0b6a3c87 ncurses2.menu_test%b
+D ncurses2-util.ads	20200202233434 c110bb86 ncurses2.util%s
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-menus.ads  20240520203433 9db15c8f terminal_interface.curses.menus%s
+D terminal_interface-curses-mouse.ads  20240520203433 b102e51f terminal_interface.curses.mouse%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [menu_test ncurses2 42 20 none]
+G r c none [menu_test ncurses2 42 20 none] [start_mouse terminal_interface__curses__mouse 116 13 none]
+G r c none [menu_test ncurses2 42 20 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [menu_test ncurses2 42 20 none] [add terminal_interface__curses 833 14 none]
+G r c none [menu_test ncurses2 42 20 none] [refresh terminal_interface__curses 1216 14 none]
+G r c none [menu_test ncurses2 42 20 none] [create terminal_interface__curses__menus 190 13 none]
+G r c none [menu_test ncurses2 42 20 none] [create terminal_interface__curses__menus 637 13 none]
+G r c none [menu_test ncurses2 42 20 none] [set_format terminal_interface__curses__menus 536 14 none]
+G r c none [menu_test ncurses2 42 20 none] [scale terminal_interface__curses__menus 382 14 none]
+G r c none [menu_test ncurses2 42 20 none] [create terminal_interface__curses 740 13 none]
+G r c none [menu_test ncurses2 42 20 none] [set_window terminal_interface__curses__menus 360 14 none]
+G r c none [menu_test ncurses2 42 20 none] [set_keypad_mode terminal_interface__curses 1081 14 none]
+G r c none [menu_test ncurses2 42 20 none] [box terminal_interface__curses 891 14 none]
+G r c none [menu_test ncurses2 42 20 none] [derived_window terminal_interface__curses 775 13 none]
+G r c none [menu_test ncurses2 42 20 none] [set_sub_window terminal_interface__curses__menus 371 14 none]
+G r c none [menu_test ncurses2 42 20 none] [post terminal_interface__curses__menus 321 14 none]
+G r c none [menu_test ncurses2 42 20 none] [getchar ncurses2__util 58 13 none]
+G r c none [menu_test ncurses2 42 20 none] [beep terminal_interface__curses 1041 14 none]
+G r c none [menu_test ncurses2 42 20 none] [driver terminal_interface__curses__menus 659 13 none]
+G r c none [menu_test ncurses2 42 20 none] [lines terminal_interface__curses 551 13 none]
+G r c none [menu_test ncurses2 42 20 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [menu_test ncurses2 42 20 none] [add terminal_interface__curses 824 14 none]
+G r c none [menu_test ncurses2 42 20 none] [current terminal_interface__curses__menus 293 13 none]
+G r c none [menu_test ncurses2 42 20 none] [name terminal_interface__curses__menus 267 14 none]
+G r c none [menu_test ncurses2 42 20 none] [add terminal_interface__curses 699 14 none]
+G r c none [menu_test ncurses2 42 20 none] [pause ncurses2__util 62 14 none]
+G r c none [menu_test ncurses2 42 20 none] [delete terminal_interface__curses 759 14 none]
+G r c none [menu_test ncurses2 42 20 none] [delete terminal_interface__curses__menus 644 14 none]
+G r c none [menu_test ncurses2 42 20 none] [end_mouse terminal_interface__curses__mouse 121 14 none]
+X 17 ncurses2.ads
+43K9*ncurses2 45e13 18|42r11 19|43r6 43r25 49r11 169r5
+X 18 ncurses2-menu_test.ads
+42U20*menu_test 17|43k9 19|49b20 169l14 169t23
+X 19 ncurses2-menu_test.adb
+50V13 menu_virtualize{37|67I9} 50>30 53b13 78l8 78t23 145s12
+50i30 c{37|67I9} 53b30 55r12 73r20 76r20
+51U14 xAdd 51>20 51>39 51>60 99b14 102l8 102t12 117s4 118s4 119s4 120s4 121s4
+51i20 l{37|59I9} 99b20 101r20
+51i39 c{37|60I9} 99b39 101r33
+51a60 s{string} 99b60 101r43
+80i4 MENU_Y{37|62I12} 134r45
+81i4 MENU_X{37|64I12} 134r53
+83P9 String_Access(string) 85r52
+85a4 animals(83P9) 95r28 124r13 125r36 127r17 131r34
+94p4 items_a{38|177P9} 125r7 127r4 129r19
+97m4 tmp{39|57M9} 116m4 168r15
+104i4 mrows{37|62I12} 132m14 134r23 139r48
+105i4 mcols{37|64I12} 132m21 134r34 139r55
+107m4 menuwin{37|56M9} 134m4 135r19 136r21 137r9 139r39 144r22 162m15 162r15
+109m4 m{38|53M9} 129m4 131r16 132r11 135r16 139r20 141r10 146r20 156r31 160r10
+. 166m12 166r12
+111i4 c1{37|67I9} 144m7 145r29
+113e4 c{38|653E9} 146m7 147r17 148r10
+114i4 r{37|67I9} 145m7 146r23
+124i8 i{integer} 125r20 125r45
+124l27 loop 126e12
+143l4 loop 152e12
+161q4 declare 163e48
+X 20 ncurses2-util.ads
+46K18*util 19|43w15 43r34 20|77e18
+52e4*newl{character} 19|56r30 157r15
+58V13*Getchar{37|67I9} 19|144s13
+62U14*Pause 19|158s4
+X 31 s-stoele.ads
+104M9*Integer_Address
+X 36 terminal_interface.ads
+43K9*Terminal_Interface 19|45r6 45r37 46r6 46r43 47r6 47r43 36|48e23
+X 37 terminal_interface-curses.ads
+48K28*Curses 19|45w25 45r56 46r25 46r62 47r25 47r62 37|2103e30
+56M9*Window<31|104M9> 19|107r14
+59I9*Line_Position<integer> 19|51r24 99r24 131r19
+60I9*Column_Position<integer> 19|51r43 99r43
+62I12*Line_Count{59I9} 19|80r22 104r12
+64I12*Column_Count{60I9} 19|81r22 105r12
+67I9*Key_Code<integer> 19|50r34 50r51 53r34 53r51 111r9 114r8
+72I12*Real_Key_Code{67I9}
+77I12*Special_Key_Code{72I12}
+97i4*Key_Cursor_Down=97:59{77I12} 19|66r39
+100i4*Key_Cursor_Up=100:59{77I12} 19|68r39
+193i4*Key_Next_Page=193:59{77I12} 19|62r39
+196i4*Key_Previous_Page=196:59{77I12} 19|64r39
+252i4*Key_Exit{77I12} 19|56r38
+376i4*Key_Mouse{77I12} 19|72r16
+522X4*Curses_Exception 19|163r19
+551V13*Lines{62I12} 19|154s25
+682U14*Move_Cursor 19|154s4
+683i27 Line{59I9} 19|154r17
+684i27 Column{60I9} 19|154r36
+699U14*Add 19|157s4
+700e19 Ch{character} 19|157r9
+740V13*Create{56M9} 19|134s15
+759U14*Delete 19|162s7
+775V13*Derived_Window{56M9} 19|139s23
+824U14*Add 19|155s4 156s4
+825a19 Str{string} 19|155r9 156r9
+833U14*Add 19|101s7
+834i19 Line{59I9} 19|101r12
+835i19 Column{60I9} 19|101r23
+836a19 Str{string} 19|101r36
+891U14*Box 19|137s4
+1041U14*Beep 19|75s13 149s10
+1081U14*Set_KeyPad_Mode 19|136s4
+1216U14*Refresh 19|122s4
+X 38 terminal_interface-curses-menus.ads
+46K35*Menus 19|46w32 46r69 38|674e36
+52M9*Item<31|104M9>
+53M9*Menu<31|104M9> 19|109r8
+58m4*Null_Item{52M9} 19|127r38
+61I12*Menu_Request_Code{37|67I9} 19|57r20
+69i4*M_ScrollUp_Line{61I12} 19|59r20
+70i4*M_ScrollDown_Line{61I12} 19|61r20
+71i4*M_ScrollDown_Page{61I12} 19|65r20
+72i4*M_ScrollUp_Page{61I12} 19|63r20
+75i4*M_Next_Item{61I12} 19|67r20
+76i4*M_Previous_Item{61I12} 19|69r20
+77i4*M_Toggle_Item{61I12} 19|71r20
+174A9*Item_Array(52M9)<integer> 19|95r11
+177P9*Item_Array_Access(174A9) 19|94r23
+196V13*New_Item=198:14{52M9} 19|125s26
+267V14*Name{string} 19|156s16
+293V13*Current{52M9} 19|156s22
+321U14*Post 19|141s4 160s4
+360U14*Set_Window 19|135s4
+371U14*Set_Sub_Window 19|139s4
+382U14*Scale 19|132s4
+536U14*Set_Format 19|131s4
+641V13*New_Menu=641:70{53M9} 19|129s9
+644U14*Delete 19|166s4
+653E9*Driver_Result 19|113r8 38|656e36
+654n27*Request_Denied{653E9} 19|148r14
+655n27*Unknown_Request{653E9} 19|147r21
+659V13*Driver{653E9} 19|146s12
+X 39 terminal_interface-curses-mouse.ads
+45K35*Mouse 19|47w32 47r69 39|205e36
+57M9*Event_Mask 19|97r10
+116V13*Start_Mouse{57M9} 19|116s11
+121U14*End_Mouse 19|168s4
+

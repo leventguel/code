@@ -1,0 +1,63 @@
+	.file	"sibling.c"
+	.text
+	.p2align 4
+	.globl	square
+	.type	square, @function
+square:
+.LFB0:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	imull	%eax, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	square, .-square
+	.p2align 4
+	.globl	proc1
+	.type	proc1, @function
+proc1:
+.LFB1:
+	.cfi_startproc
+	testb	$1, 12(%esp)
+	movl	8(%esp), %eax
+	jne	.L5
+	movl	%eax, 4(%esp)
+.L5:
+	jmp	square
+	.cfi_endproc
+.LFE1:
+	.size	proc1, .-proc1
+	.p2align 4
+	.globl	proc
+	.type	proc, @function
+proc:
+.LFB2:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%gs:20, %edx
+	movl	%edx, 12(%esp)
+	movl	32(%esp), %edx
+	movl	40(%esp), %eax
+	movl	%edx, 4(%esp)
+	movl	36(%esp), %edx
+	movl	%edx, 8(%esp)
+	movl	12(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L10
+	andl	$1, %eax
+	movl	4(%esp,%eax,4), %eax
+	movl	%eax, 32(%esp)
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 4
+	jmp	square
+.L10:
+	.cfi_restore_state
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE2:
+	.size	proc, .-proc
+	.hidden	__stack_chk_fail_local
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

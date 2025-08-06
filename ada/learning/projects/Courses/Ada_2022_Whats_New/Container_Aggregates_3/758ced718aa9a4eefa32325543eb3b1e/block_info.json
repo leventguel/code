@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/container_aggregates.rst",
+    "line_start": 95,
+    "line_end": 137,
+    "text": "pragma Ada_2022;\n\nprocedure Main is\n\n   package JSON is\n      type JSON_Value is private\n        with Integer_Literal => To_JSON_Value;\n\n      function To_JSON_Value (Text : String) return JSON_Value;\n\n      type JSON_Object is private\n        with Aggregate => (Empty     => New_JSON_Object,\n                           Add_Named => Insert);\n\n      function New_JSON_Object return JSON_Object;\n\n      procedure Insert\n        (Self  : in out JSON_Object;\n         Key   : Wide_Wide_String;\n         Value : JSON_Value) is null;\n\n   private\n      type JSON_Value is null record;\n      type JSON_Object is null record;\n\n      function To_JSON_Value (Text : String) return JSON_Value\n        is (null record);\n\n      function New_JSON_Object return JSON_Object is (null record);\n   end JSON;\n\n   Object : JSON.JSON_Object := [\"a\" => 1, \"b\" => 2, \"c\" => 3];\n   ------------------------------------------------------------\nbegin\n   --  Equivalent old initialization code\n   Object := JSON.New_JSON_Object;\n   JSON.Insert (Object, \"a\", 1);\n   JSON.Insert (Object, \"b\", 2);\n   JSON.Insert (Object, \"c\", 3);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Container_Aggregates_3",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "d4c22de4699f2f3f48615bd2598324296e4e69a663e104097eddb7bfb445a5f8e3fd362b0ea11c00067406f5a5beec567fa2f160acf952a7de056be563c591ef",
+    "text_hash_short": "758ced718aa9a4eefa32325543eb3b1e"
+}

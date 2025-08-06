@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2661,
+    "line_end": 2678,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nprocedure Show_Big_Integer_Greatest_Common_Divisor\nis\n   BI : Big_Integer;\nbegin\n   BI := Greatest_Common_Divisor (145, 25);\n   Put_Line (\"BI: \" & BI'Image);\n\nend Show_Big_Integer_Greatest_Common_Divisor;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Big_Integer_Greatest_Common_Divisor",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_big_integer_greatest_common_divisor.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_big_integer_greatest_common_divisor.adb",
+    "text_hash": "7e25d36438339fa41ee7297cea547c988c5fe0212694d835ac2be55920f32d29cb31a1848db9ebec11aec0ffdbf7ae6e944e25f67d0817ed896a16ffa57c7a53",
+    "text_hash_short": "b2d0098fcca6f949f228276b4d862b56"
+}

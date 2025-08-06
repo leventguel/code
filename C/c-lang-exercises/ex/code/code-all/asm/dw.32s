@@ -1,0 +1,32 @@
+	.file	"dw.c"
+	.text
+	.globl	dw_loop
+	.type	dw_loop, @function
+dw_loop:
+.LFB0:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ebx
+	movl	12(%esp), %edx
+	movl	16(%esp), %eax
+.L2:
+	addl	%eax, %ebx
+	imull	%eax, %edx
+	subl	$1, %eax
+	testl	%edx, %edx
+	movl	$0, %ecx
+	cmovns	%edx, %ecx
+	cmpl	%ecx, %eax
+	jg	.L2
+	movl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	dw_loop, .-dw_loop
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

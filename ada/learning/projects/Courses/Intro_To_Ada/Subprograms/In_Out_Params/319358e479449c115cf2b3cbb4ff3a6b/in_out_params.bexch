@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__in_out_params.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/In_Out_Params/319358e479449c115cf2b3cbb4ff3a6b/main.gpr
+20240225201804 74b037b81cdf09ccfa3d279116923433
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/In_Out_Params/319358e479449c115cf2b3cbb4ff3a6b/in_out_params.o
+[GENERATED SOURCE FILES]
+b__in_out_params.ads
+b__in_out_params.adb
+b__in_out_params.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/In_Out_Params/319358e479449c115cf2b3cbb4ff3a6b/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/In_Out_Params/319358e479449c115cf2b3cbb4ff3a6b/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

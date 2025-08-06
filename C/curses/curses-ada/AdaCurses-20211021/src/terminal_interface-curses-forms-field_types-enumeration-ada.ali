@@ -1,0 +1,116 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_ALLOCATORS
+RV NO_ENUMERATION_MAPS
+RV NO_LOCAL_ALLOCATORS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U terminal_interface.curses.forms.field_types.enumeration.ada%b  terminal_interface-curses-forms-field_types-enumeration-ada.adb  73ff62be NE OO PK GE
+W ada%s			ada.ads			ada.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.handling%s  a-chahan.adb	a-chahan.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W terminal_interface.curses.forms.field_types.enumeration%s  terminal_interface-curses-forms-field_types-enumeration.adb  terminal_interface-curses-forms-field_types-enumeration.ali
+
+U terminal_interface.curses.forms.field_types.enumeration.ada%s  terminal_interface-curses-forms-field_types-enumeration-ada.ads  dc6c2ea4 BN NE OO PR PK GE
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W terminal_interface.curses.forms.field_types.enumeration%s  terminal_interface-curses-forms-field_types-enumeration.adb  terminal_interface-curses-forms-field_types-enumeration.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chahan.ads		20231029155739 0ce1b450 ada.characters.handling%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-finali.ads		20231029155739 bf4f806b ada.finalization%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrin.ads		20231029155739 341d0ddf interfaces.c.strings%s
+D system.ads		20231029155739 a2da961d system%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-finmas.ads		20231029155739 1ab4dba8 system.finalization_masters%s
+D s-finroo.ads		20231029155739 4ff27390 system.finalization_root%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-pooglo.ads		20231029155739 ede33ef8 system.pool_global%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-stopoo.ads		20231029155739 e9fa2dd8 system.storage_pools%s
+D s-stratt.ads		20231029155739 7bdda3fa system.stream_attributes%s
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-aux.ads  20240520203433 5abb8217 terminal_interface.curses.aux%s
+D terminal_interface-curses-forms.ads  20240520203433 29d1e06e terminal_interface.curses.forms%s
+D terminal_interface-curses-forms-field_types.ads  20240520203433 b4539bab terminal_interface.curses.forms.field_types%s
+D terminal_interface-curses-forms-field_types-enumeration.ads  20200202233434 63a8ae2d terminal_interface.curses.forms.field_types.enumeration%s
+D terminal_interface-curses-forms-field_types-enumeration-ada.ads  20200202233434 bfc48089 terminal_interface.curses.forms.field_types.enumeration.ada%s
+D terminal_interface-curses-forms-field_types-enumeration-ada.adb  20200202233434 c0da5667 terminal_interface.curses.forms.field_types.enumeration.ada%b
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [ada terminal_interface__curses__forms__field_types__enumeration 45 65 none]
+X 1 ada.ads
+16K9*Ada 20e8 40|43r6 43r35
+X 2 a-charac.ads
+16K13*Characters 18e19 40|43r10 43r39
+X 3 a-chahan.ads
+36K24*Handling 160e28 40|43w21 43r50
+68V13*To_Upper{character} 40|66s18
+71V13*To_Lower{string} 40|63s32
+X 27 s-stoele.ads
+104M9*Integer_Address
+X 33 terminal_interface.ads
+43K9*Terminal_Interface 48e23 39|45r9 47r7 60r5 40|45r14 82r5
+X 34 terminal_interface-curses.ads
+48K28*Curses 33|43k9 34|2103e30 39|45r28 47r26 60r24 40|45r33 82r24
+X 36 terminal_interface-curses-forms.ads
+46K35*Forms 34|48k28 36|782e36 39|45r35 47r33 60r31 40|45r40 82r31
+52M9*Field<27|104M9> 39|54r26 40|75r26
+131I9*Buffer_Number<integer> 39|55r26 55r43 40|76r26 76r43
+370V13*Get_Buffer{string} 40|79s23
+X 37 terminal_interface-curses-forms-field_types.ads
+45K41*Field_Types 36|46k35 37|240e48 39|45r41 47r39 60r37 40|45r46 82r37
+X 38 terminal_interface-curses-forms-field_types-enumeration.ads
+44K53*Enumeration 37|45k41 38|99e60 39|45r53 47r51 60r49 40|45r58 82r49
+48P9*String_Access(string)
+51E9*Type_Set 51e57 39|49r38 40|47r38
+51n34*Upper_Case{51E9} 40|62r20
+51n46*Mixed_Case{51E9} 39|49r50 40|47r50 64r22
+53A9*Enum_Array(48P9)<integer>
+56R9*Enumeration_Info 61e17 40|52r11
+58b10*Case_Sensitive{boolean} 40|55m9
+59b10*Match_Must_Be_Unique{boolean} 40|56m9
+60a10*Names{53A9} 40|59m12 63r15 63r44 65r18 65r35 66r30 66r47
+63R9*Enumeration_Field<37|53R9> 97e17 39|52r28 40|50r28
+65V13*Create{63R9} 40|72s14
+X 39 terminal_interface-curses-forms-field_types-enumeration-ada.ads
+43E9 T 55r71 40|52r29 52r36 52r46 52r53 58r16 59r37 76r71 79r14
+45k65*Ada 38|44k53 39|43z9 47r63 60l61 60e64 40|45b70 82l61 82t64
+49V13*Create{38|63R9} 49>21 50>21 51>21 40|47b13 73l8 73t14
+49e21 Set{38|51E9} 40|47b21 62r13 64r16
+50b21 Case_Sensitive{boolean} 40|48b21 55r27
+51b21 Must_Be_Unique{boolean} 40|49b21 56r33
+54V13*Value{43E9} 54>20 55>20 40|75b13 80l8 80t13
+54m20 Fld{36|52M9} 40|75b20 79r35
+55i20 Buf{36|131I9} 40|76b20 79r40
+X 40 terminal_interface-curses-forms-field_types-enumeration-ada.adb
+52r7 I{38|56R9} 55m7 56m7 59m10 63r13 63r42 65r16 65r33 66r28 66r45 72r22
+53i7 J{positive} 59r19 63r22 63r51 65r25 65r42 66r37 66r54 69m10 69r15
+58*11 E{39|43E9} 59r46
+

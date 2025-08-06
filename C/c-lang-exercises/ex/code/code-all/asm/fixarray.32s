@@ -1,0 +1,54 @@
+	.file	"fixarray.c"
+	.text
+	.globl	sum_element
+	.type	sum_element, @function
+sum_element:
+.LFB0:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	8(%esp), %ebx
+	movl	12(%esp), %eax
+	leal	0(,%ebx,8), %edx
+	subl	%ebx, %edx
+	addl	%eax, %edx
+	leal	(%eax,%eax,4), %eax
+	addl	%ebx, %eax
+	movl	mat2@GOTOFF(%ecx,%eax,4), %eax
+	addl	mat1@GOTOFF(%ecx,%edx,4), %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	sum_element, .-sum_element
+	.globl	mat2
+	.bss
+	.align 32
+	.type	mat2, @object
+	.size	mat2, 140
+mat2:
+	.zero	140
+	.globl	mat1
+	.align 32
+	.type	mat1, @object
+	.size	mat1, 140
+mat1:
+	.zero	140
+	.section	.text.__x86.get_pc_thunk.cx,"axG",@progbits,__x86.get_pc_thunk.cx,comdat
+	.globl	__x86.get_pc_thunk.cx
+	.hidden	__x86.get_pc_thunk.cx
+	.type	__x86.get_pc_thunk.cx, @function
+__x86.get_pc_thunk.cx:
+.LFB1:
+	.cfi_startproc
+	movl	(%esp), %ecx
+	ret
+	.cfi_endproc
+.LFE1:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

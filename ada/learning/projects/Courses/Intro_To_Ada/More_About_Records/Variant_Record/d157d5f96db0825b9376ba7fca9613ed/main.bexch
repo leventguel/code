@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Variant_Record/d157d5f96db0825b9376ba7fca9613ed/main.gpr
+20240225201802 379ea24e1be32b8df12919deeb659606
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Variant_Record/d157d5f96db0825b9376ba7fca9613ed/variant_record.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Variant_Record/d157d5f96db0825b9376ba7fca9613ed/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Variant_Record/d157d5f96db0825b9376ba7fca9613ed/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Variant_Record/d157d5f96db0825b9376ba7fca9613ed/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

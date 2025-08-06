@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1628,
+    "line_end": 1648,
+    "text": "pragma Ada_2022;\n\nwith Points; use Points;\n\nprocedure Show_Array_Aggregates is\n   P : Point_3D := [for I in Point_3D'Range => I];\nbegin\n   --  Each component is doubled\n   P := [for E of P => E * 2];\n\n   Display (P);\n\n   --  Each component is increased\n   --  by one\n   P := [for E of P => E + 1];\n\n   Display (P);\nend Show_Array_Aggregates;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_aggregates.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_aggregates.adb",
+    "text_hash": "0205f4a3709e74028cfb491bc45f71795a86c599e65ea98e52ad180fb2ac8b70e3ce001fcfa9a548ccdfb91a96025644ffc1d51947b9bd31ed90db832c749045",
+    "text_hash_short": "b8c1878c1fa516005d1861f1a37c4fb0"
+}

@@ -1,0 +1,233 @@
+
+swapO0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	f3 0f 1e fa          	[33mendbr64[0m
+    1004:	48 83 ec 08          	[33msub    [0m[35m$[0m[35m0x8[0m,[34m%rsp[0m
+    1008:	48 8b 05 c1 2f 00 00 	[33mmov    [0m[35m0x2fc1[0m([34m%rip[0m),[34m%rax[0m        # 3fd0 <__gmon_start__@Base>
+    100f:	48 85 c0             	[33mtest   [0m[34m%rax[0m,[34m%rax[0m
+    1012:	74 02                	[33mje     [0m[35m1016[0m <[32m_init[0m[35m+0x[0m[35m16[0m>
+    1014:	ff d0                	[33mcall   [0m*[34m%rax[0m
+    1016:	48 83 c4 08          	[33madd    [0m[35m$[0m[35m0x8[0m,[34m%rsp[0m
+    101a:	c3                   	[33mret[0m
+
+Disassembly of section .plt:
+
+0000000000001020 <__stack_chk_fail@plt-0x10>:
+    1020:	ff 35 ca 2f 00 00    	[33mpush   [0m[35m0x2fca[0m([34m%rip[0m)        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 cc 2f 00 00    	[33mjmp    [0m*[35m0x2fcc[0m([34m%rip[0m)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	[33mnopl   [0m[35m0x0[0m([34m%rax[0m)
+
+0000000000001030 <__stack_chk_fail@plt>:
+    1030:	ff 25 ca 2f 00 00    	[33mjmp    [0m*[35m0x2fca[0m([34m%rip[0m)        # 4000 <__stack_chk_fail@GLIBC_2.4>
+    1036:	68 00 00 00 00       	[33mpush   [0m[35m$[0m[35m0x0[0m
+    103b:	e9 e0 ff ff ff       	[33mjmp    [0m[35m1020[0m <[32m_init[0m[35m+0x[0m[35m20[0m>
+
+0000000000001040 <printf@plt>:
+    1040:	ff 25 c2 2f 00 00    	[33mjmp    [0m*[35m0x2fc2[0m([34m%rip[0m)        # 4008 <printf@GLIBC_2.2.5>
+    1046:	68 01 00 00 00       	[33mpush   [0m[35m$[0m[35m0x1[0m
+    104b:	e9 d0 ff ff ff       	[33mjmp    [0m[35m1020[0m <[32m_init[0m[35m+0x[0m[35m20[0m>
+
+Disassembly of section .text:
+
+0000000000001050 <_start>:
+    1050:	f3 0f 1e fa          	[33mendbr64[0m
+    1054:	31 ed                	[33mxor    [0m[34m%ebp[0m,[34m%ebp[0m
+    1056:	49 89 d1             	[33mmov    [0m[34m%rdx[0m,[34m%r9[0m
+    1059:	5e                   	[33mpop    [0m[34m%rsi[0m
+    105a:	48 89 e2             	[33mmov    [0m[34m%rsp[0m,[34m%rdx[0m
+    105d:	48 83 e4 f0          	[33mand    [0m[35m$[0m[35m0xfffffffffffffff0[0m,[34m%rsp[0m
+    1061:	50                   	[33mpush   [0m[34m%rax[0m
+    1062:	54                   	[33mpush   [0m[34m%rsp[0m
+    1063:	45 31 c0             	[33mxor    [0m[34m%r8d[0m,[34m%r8d[0m
+    1066:	31 c9                	[33mxor    [0m[34m%ecx[0m,[34m%ecx[0m
+    1068:	48 8d 3d da 00 00 00 	[33mlea    [0m[35m0xda[0m([34m%rip[0m),[34m%rdi[0m        # 1149 <main>
+    106f:	ff 15 4b 2f 00 00    	[33mcall   [0m*[35m0x2f4b[0m([34m%rip[0m)        # 3fc0 <__libc_start_main@GLIBC_2.34>
+    1075:	f4                   	[33mhlt[0m
+    1076:	66 2e 0f 1f 84 00 00 	[33mcs [0m[33mnopw [0m[35m0x0[0m([34m%rax[0m,[34m%rax[0m,[35m1[0m)
+    107d:	00 00 00 
+    1080:	48 8d 3d 99 2f 00 00 	[33mlea    [0m[35m0x2f99[0m([34m%rip[0m),[34m%rdi[0m        # 4020 <__TMC_END__>
+    1087:	48 8d 05 92 2f 00 00 	[33mlea    [0m[35m0x2f92[0m([34m%rip[0m),[34m%rax[0m        # 4020 <__TMC_END__>
+    108e:	48 39 f8             	[33mcmp    [0m[34m%rdi[0m,[34m%rax[0m
+    1091:	74 15                	[33mje     [0m[35m10a8[0m <[32m_start[0m[35m+0x[0m[35m58[0m>
+    1093:	48 8b 05 2e 2f 00 00 	[33mmov    [0m[35m0x2f2e[0m([34m%rip[0m),[34m%rax[0m        # 3fc8 <_ITM_deregisterTMCloneTable@Base>
+    109a:	48 85 c0             	[33mtest   [0m[34m%rax[0m,[34m%rax[0m
+    109d:	74 09                	[33mje     [0m[35m10a8[0m <[32m_start[0m[35m+0x[0m[35m58[0m>
+    109f:	ff e0                	[33mjmp    [0m*[34m%rax[0m
+    10a1:	0f 1f 80 00 00 00 00 	[33mnopl   [0m[35m0x0[0m([34m%rax[0m)
+    10a8:	c3                   	[33mret[0m
+    10a9:	0f 1f 80 00 00 00 00 	[33mnopl   [0m[35m0x0[0m([34m%rax[0m)
+    10b0:	48 8d 3d 69 2f 00 00 	[33mlea    [0m[35m0x2f69[0m([34m%rip[0m),[34m%rdi[0m        # 4020 <__TMC_END__>
+    10b7:	48 8d 35 62 2f 00 00 	[33mlea    [0m[35m0x2f62[0m([34m%rip[0m),[34m%rsi[0m        # 4020 <__TMC_END__>
+    10be:	48 29 fe             	[33msub    [0m[34m%rdi[0m,[34m%rsi[0m
+    10c1:	48 89 f0             	[33mmov    [0m[34m%rsi[0m,[34m%rax[0m
+    10c4:	48 c1 ee 3f          	[33mshr    [0m[35m$[0m[35m0x3f[0m,[34m%rsi[0m
+    10c8:	48 c1 f8 03          	[33msar    [0m[35m$[0m[35m0x3[0m,[34m%rax[0m
+    10cc:	48 01 c6             	[33madd    [0m[34m%rax[0m,[34m%rsi[0m
+    10cf:	48 d1 fe             	[33msar    [0m[34m%rsi[0m
+    10d2:	74 14                	[33mje     [0m[35m10e8[0m <[32m_start[0m[35m+0x[0m[35m98[0m>
+    10d4:	48 8b 05 fd 2e 00 00 	[33mmov    [0m[35m0x2efd[0m([34m%rip[0m),[34m%rax[0m        # 3fd8 <_ITM_registerTMCloneTable@Base>
+    10db:	48 85 c0             	[33mtest   [0m[34m%rax[0m,[34m%rax[0m
+    10de:	74 08                	[33mje     [0m[35m10e8[0m <[32m_start[0m[35m+0x[0m[35m98[0m>
+    10e0:	ff e0                	[33mjmp    [0m*[34m%rax[0m
+    10e2:	66 0f 1f 44 00 00    	[33mnopw   [0m[35m0x0[0m([34m%rax[0m,[34m%rax[0m,[35m1[0m)
+    10e8:	c3                   	[33mret[0m
+    10e9:	0f 1f 80 00 00 00 00 	[33mnopl   [0m[35m0x0[0m([34m%rax[0m)
+    10f0:	f3 0f 1e fa          	[33mendbr64[0m
+    10f4:	80 3d 25 2f 00 00 00 	[33mcmpb   [0m[35m$[0m[35m0x0[0m,[35m0x2f25[0m([34m%rip[0m)        # 4020 <__TMC_END__>
+    10fb:	75 33                	[33mjne    [0m[35m1130[0m <[32m_start[0m[35m+0x[0m[35me0[0m>
+    10fd:	55                   	[33mpush   [0m[34m%rbp[0m
+    10fe:	48 83 3d da 2e 00 00 	[33mcmpq   [0m[35m$[0m[35m0x0[0m,[35m0x2eda[0m([34m%rip[0m)        # 3fe0 <__cxa_finalize@GLIBC_2.2.5>
+    1105:	00 
+    1106:	48 89 e5             	[33mmov    [0m[34m%rsp[0m,[34m%rbp[0m
+    1109:	74 0d                	[33mje     [0m[35m1118[0m <[32m_start[0m[35m+0x[0m[35mc8[0m>
+    110b:	48 8b 3d 06 2f 00 00 	[33mmov    [0m[35m0x2f06[0m([34m%rip[0m),[34m%rdi[0m        # 4018 <__dso_handle>
+    1112:	ff 15 c8 2e 00 00    	[33mcall   [0m*[35m0x2ec8[0m([34m%rip[0m)        # 3fe0 <__cxa_finalize@GLIBC_2.2.5>
+    1118:	e8 63 ff ff ff       	[33mcall   [0m[35m1080[0m <[32m_start[0m[35m+0x[0m[35m30[0m>
+    111d:	c6 05 fc 2e 00 00 01 	[33mmovb   [0m[35m$[0m[35m0x1[0m,[35m0x2efc[0m([34m%rip[0m)        # 4020 <__TMC_END__>
+    1124:	5d                   	[33mpop    [0m[34m%rbp[0m
+    1125:	c3                   	[33mret[0m
+    1126:	66 2e 0f 1f 84 00 00 	[33mcs [0m[33mnopw [0m[35m0x0[0m([34m%rax[0m,[34m%rax[0m,[35m1[0m)
+    112d:	00 00 00 
+    1130:	c3                   	[33mret[0m
+    1131:	66 66 2e 0f 1f 84 00 	[33mdata16 [0m[33mcs [0m[33mnopw [0m[35m0x0[0m([34m%rax[0m,[34m%rax[0m,[35m1[0m)
+    1138:	00 00 00 00 
+    113c:	0f 1f 40 00          	[33mnopl   [0m[35m0x0[0m([34m%rax[0m)
+    1140:	f3 0f 1e fa          	[33mendbr64[0m
+    1144:	e9 67 ff ff ff       	[33mjmp    [0m[35m10b0[0m <[32m_start[0m[35m+0x[0m[35m60[0m>
+
+0000000000001149 <main>:
+    1149:	55                   	[33mpush   [0m[34m%rbp[0m
+    114a:	48 89 e5             	[33mmov    [0m[34m%rsp[0m,[34m%rbp[0m
+    114d:	48 83 ec 10          	[33msub    [0m[35m$[0m[35m0x10[0m,[34m%rsp[0m
+    1151:	64 48 8b 04 25 28 00 	[33mmov    [0m[34m%fs[0m:[35m0x28[0m,[34m%rax[0m
+    1158:	00 00 
+    115a:	48 89 45 f8          	[33mmov    [0m[34m%rax[0m,[35m-[0m[35m0x8[0m([34m%rbp[0m)
+    115e:	31 c0                	[33mxor    [0m[34m%eax[0m,[34m%eax[0m
+    1160:	48 c7 05 bd 2e 00 00 	[33mmovq   [0m[35m$[0m[35m0x0[0m,[35m0x2ebd[0m([34m%rip[0m)        # 4028 <func_ptr1>
+    1167:	00 00 00 00 
+    116b:	48 c7 05 ba 2e 00 00 	[33mmovq   [0m[35m$[0m[35m0x0[0m,[35m0x2eba[0m([34m%rip[0m)        # 4030 <func_ptr2>
+    1172:	00 00 00 00 
+    1176:	c7 45 f0 15 00 00 00 	[33mmovl   [0m[35m$[0m[35m0x15[0m,[35m-[0m[35m0x10[0m([34m%rbp[0m)
+    117d:	c7 45 f4 11 00 00 00 	[33mmovl   [0m[35m$[0m[35m0x11[0m,[35m-[0m[35m0xc[0m([34m%rbp[0m)
+    1184:	48 8d 05 ae 00 00 00 	[33mlea    [0m[35m0xae[0m([34m%rip[0m),[34m%rax[0m        # 1239 <swap1>
+    118b:	48 89 05 96 2e 00 00 	[33mmov    [0m[34m%rax[0m,[35m0x2e96[0m([34m%rip[0m)        # 4028 <func_ptr1>
+    1192:	8b 45 f0             	[33mmov    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%eax[0m
+    1195:	85 c0                	[33mtest   [0m[34m%eax[0m,[34m%eax[0m
+    1197:	74 1a                	[33mje     [0m[35m11b3[0m <[32mmain[0m[35m+0x[0m[35m6a[0m>
+    1199:	8b 45 f4             	[33mmov    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%eax[0m
+    119c:	85 c0                	[33mtest   [0m[34m%eax[0m,[34m%eax[0m
+    119e:	74 13                	[33mje     [0m[35m11b3[0m <[32mmain[0m[35m+0x[0m[35m6a[0m>
+    11a0:	48 8b 0d 81 2e 00 00 	[33mmov    [0m[35m0x2e81[0m([34m%rip[0m),[34m%rcx[0m        # 4028 <func_ptr1>
+    11a7:	8b 55 f4             	[33mmov    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%edx[0m
+    11aa:	8b 45 f0             	[33mmov    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%eax[0m
+    11ad:	89 d6                	[33mmov    [0m[34m%edx[0m,[34m%esi[0m
+    11af:	89 c7                	[33mmov    [0m[34m%eax[0m,[34m%edi[0m
+    11b1:	ff d1                	[33mcall   [0m*[34m%rcx[0m
+    11b3:	8b 55 f4             	[33mmov    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%edx[0m
+    11b6:	8b 45 f0             	[33mmov    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%eax[0m
+    11b9:	89 c6                	[33mmov    [0m[34m%eax[0m,[34m%esi[0m
+    11bb:	48 8d 05 42 0e 00 00 	[33mlea    [0m[35m0xe42[0m([34m%rip[0m),[34m%rax[0m        # 2004 <_IO_stdin_used+0x4>
+    11c2:	48 89 c7             	[33mmov    [0m[34m%rax[0m,[34m%rdi[0m
+    11c5:	b8 00 00 00 00       	[33mmov    [0m[35m$[0m[35m0x0[0m,[34m%eax[0m
+    11ca:	e8 71 fe ff ff       	[33mcall   [0m[35m1040[0m <[32mprintf@plt[0m>
+    11cf:	48 8d 05 ae 00 00 00 	[33mlea    [0m[35m0xae[0m([34m%rip[0m),[34m%rax[0m        # 1284 <swap2>
+    11d6:	48 89 05 53 2e 00 00 	[33mmov    [0m[34m%rax[0m,[35m0x2e53[0m([34m%rip[0m)        # 4030 <func_ptr2>
+    11dd:	8b 45 f0             	[33mmov    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%eax[0m
+    11e0:	85 c0                	[33mtest   [0m[34m%eax[0m,[34m%eax[0m
+    11e2:	74 1e                	[33mje     [0m[35m1202[0m <[32mmain[0m[35m+0x[0m[35mb9[0m>
+    11e4:	8b 45 f4             	[33mmov    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%eax[0m
+    11e7:	85 c0                	[33mtest   [0m[34m%eax[0m,[34m%eax[0m
+    11e9:	74 17                	[33mje     [0m[35m1202[0m <[32mmain[0m[35m+0x[0m[35mb9[0m>
+    11eb:	48 8b 0d 3e 2e 00 00 	[33mmov    [0m[35m0x2e3e[0m([34m%rip[0m),[34m%rcx[0m        # 4030 <func_ptr2>
+    11f2:	48 8d 55 f4          	[33mlea    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%rdx[0m
+    11f6:	48 8d 45 f0          	[33mlea    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%rax[0m
+    11fa:	48 89 d6             	[33mmov    [0m[34m%rdx[0m,[34m%rsi[0m
+    11fd:	48 89 c7             	[33mmov    [0m[34m%rax[0m,[34m%rdi[0m
+    1200:	ff d1                	[33mcall   [0m*[34m%rcx[0m
+    1202:	8b 55 f4             	[33mmov    [0m[35m-[0m[35m0xc[0m([34m%rbp[0m),[34m%edx[0m
+    1205:	8b 45 f0             	[33mmov    [0m[35m-[0m[35m0x10[0m([34m%rbp[0m),[34m%eax[0m
+    1208:	89 c6                	[33mmov    [0m[34m%eax[0m,[34m%esi[0m
+    120a:	48 8d 05 f3 0d 00 00 	[33mlea    [0m[35m0xdf3[0m([34m%rip[0m),[34m%rax[0m        # 2004 <_IO_stdin_used+0x4>
+    1211:	48 89 c7             	[33mmov    [0m[34m%rax[0m,[34m%rdi[0m
+    1214:	b8 00 00 00 00       	[33mmov    [0m[35m$[0m[35m0x0[0m,[34m%eax[0m
+    1219:	e8 22 fe ff ff       	[33mcall   [0m[35m1040[0m <[32mprintf@plt[0m>
+    121e:	b8 00 00 00 00       	[33mmov    [0m[35m$[0m[35m0x0[0m,[34m%eax[0m
+    1223:	48 8b 55 f8          	[33mmov    [0m[35m-[0m[35m0x8[0m([34m%rbp[0m),[34m%rdx[0m
+    1227:	64 48 2b 14 25 28 00 	[33msub    [0m[34m%fs[0m:[35m0x28[0m,[34m%rdx[0m
+    122e:	00 00 
+    1230:	74 05                	[33mje     [0m[35m1237[0m <[32mmain[0m[35m+0x[0m[35mee[0m>
+    1232:	e8 f9 fd ff ff       	[33mcall   [0m[35m1030[0m <[32m__stack_chk_fail@plt[0m>
+    1237:	c9                   	[33mleave[0m
+    1238:	c3                   	[33mret[0m
+
+0000000000001239 <swap1>:
+    1239:	55                   	[33mpush   [0m[34m%rbp[0m
+    123a:	48 89 e5             	[33mmov    [0m[34m%rsp[0m,[34m%rbp[0m
+    123d:	48 83 ec 20          	[33msub    [0m[35m$[0m[35m0x20[0m,[34m%rsp[0m
+    1241:	89 7d ec             	[33mmov    [0m[34m%edi[0m,[35m-[0m[35m0x14[0m([34m%rbp[0m)
+    1244:	89 75 e8             	[33mmov    [0m[34m%esi[0m,[35m-[0m[35m0x18[0m([34m%rbp[0m)
+    1247:	83 7d ec 00          	[33mcmpl   [0m[35m$[0m[35m0x0[0m,[35m-[0m[35m0x14[0m([34m%rbp[0m)
+    124b:	74 18                	[33mje     [0m[35m1265[0m <[32mswap1[0m[35m+0x[0m[35m2c[0m>
+    124d:	83 7d e8 00          	[33mcmpl   [0m[35m$[0m[35m0x0[0m,[35m-[0m[35m0x18[0m([34m%rbp[0m)
+    1251:	74 12                	[33mje     [0m[35m1265[0m <[32mswap1[0m[35m+0x[0m[35m2c[0m>
+    1253:	8b 45 ec             	[33mmov    [0m[35m-[0m[35m0x14[0m([34m%rbp[0m),[34m%eax[0m
+    1256:	89 45 fc             	[33mmov    [0m[34m%eax[0m,[35m-[0m[35m0x4[0m([34m%rbp[0m)
+    1259:	8b 45 e8             	[33mmov    [0m[35m-[0m[35m0x18[0m([34m%rbp[0m),[34m%eax[0m
+    125c:	89 45 ec             	[33mmov    [0m[34m%eax[0m,[35m-[0m[35m0x14[0m([34m%rbp[0m)
+    125f:	8b 45 fc             	[33mmov    [0m[35m-[0m[35m0x4[0m([34m%rbp[0m),[34m%eax[0m
+    1262:	89 45 e8             	[33mmov    [0m[34m%eax[0m,[35m-[0m[35m0x18[0m([34m%rbp[0m)
+    1265:	8b 55 e8             	[33mmov    [0m[35m-[0m[35m0x18[0m([34m%rbp[0m),[34m%edx[0m
+    1268:	8b 45 ec             	[33mmov    [0m[35m-[0m[35m0x14[0m([34m%rbp[0m),[34m%eax[0m
+    126b:	89 c6                	[33mmov    [0m[34m%eax[0m,[34m%esi[0m
+    126d:	48 8d 05 a2 0d 00 00 	[33mlea    [0m[35m0xda2[0m([34m%rip[0m),[34m%rax[0m        # 2016 <_IO_stdin_used+0x16>
+    1274:	48 89 c7             	[33mmov    [0m[34m%rax[0m,[34m%rdi[0m
+    1277:	b8 00 00 00 00       	[33mmov    [0m[35m$[0m[35m0x0[0m,[34m%eax[0m
+    127c:	e8 bf fd ff ff       	[33mcall   [0m[35m1040[0m <[32mprintf@plt[0m>
+    1281:	90                   	[33mnop[0m
+    1282:	c9                   	[33mleave[0m
+    1283:	c3                   	[33mret[0m
+
+0000000000001284 <swap2>:
+    1284:	55                   	[33mpush   [0m[34m%rbp[0m
+    1285:	48 89 e5             	[33mmov    [0m[34m%rsp[0m,[34m%rbp[0m
+    1288:	48 83 ec 20          	[33msub    [0m[35m$[0m[35m0x20[0m,[34m%rsp[0m
+    128c:	48 89 7d e8          	[33mmov    [0m[34m%rdi[0m,[35m-[0m[35m0x18[0m([34m%rbp[0m)
+    1290:	48 89 75 e0          	[33mmov    [0m[34m%rsi[0m,[35m-[0m[35m0x20[0m([34m%rbp[0m)
+    1294:	48 83 7d e8 00       	[33mcmpq   [0m[35m$[0m[35m0x0[0m,[35m-[0m[35m0x18[0m([34m%rbp[0m)
+    1299:	74 25                	[33mje     [0m[35m12c0[0m <[32mswap2[0m[35m+0x[0m[35m3c[0m>
+    129b:	48 83 7d e0 00       	[33mcmpq   [0m[35m$[0m[35m0x0[0m,[35m-[0m[35m0x20[0m([34m%rbp[0m)
+    12a0:	74 1e                	[33mje     [0m[35m12c0[0m <[32mswap2[0m[35m+0x[0m[35m3c[0m>
+    12a2:	48 8b 45 e8          	[33mmov    [0m[35m-[0m[35m0x18[0m([34m%rbp[0m),[34m%rax[0m
+    12a6:	8b 00                	[33mmov    [0m([34m%rax[0m),[34m%eax[0m
+    12a8:	89 45 fc             	[33mmov    [0m[34m%eax[0m,[35m-[0m[35m0x4[0m([34m%rbp[0m)
+    12ab:	48 8b 45 e0          	[33mmov    [0m[35m-[0m[35m0x20[0m([34m%rbp[0m),[34m%rax[0m
+    12af:	8b 10                	[33mmov    [0m([34m%rax[0m),[34m%edx[0m
+    12b1:	48 8b 45 e8          	[33mmov    [0m[35m-[0m[35m0x18[0m([34m%rbp[0m),[34m%rax[0m
+    12b5:	89 10                	[33mmov    [0m[34m%edx[0m,([34m%rax[0m)
+    12b7:	48 8b 45 e0          	[33mmov    [0m[35m-[0m[35m0x20[0m([34m%rbp[0m),[34m%rax[0m
+    12bb:	8b 55 fc             	[33mmov    [0m[35m-[0m[35m0x4[0m([34m%rbp[0m),[34m%edx[0m
+    12be:	89 10                	[33mmov    [0m[34m%edx[0m,([34m%rax[0m)
+    12c0:	48 8b 45 e0          	[33mmov    [0m[35m-[0m[35m0x20[0m([34m%rbp[0m),[34m%rax[0m
+    12c4:	8b 10                	[33mmov    [0m([34m%rax[0m),[34m%edx[0m
+    12c6:	48 8b 45 e8          	[33mmov    [0m[35m-[0m[35m0x18[0m([34m%rbp[0m),[34m%rax[0m
+    12ca:	8b 00                	[33mmov    [0m([34m%rax[0m),[34m%eax[0m
+    12cc:	89 c6                	[33mmov    [0m[34m%eax[0m,[34m%esi[0m
+    12ce:	48 8d 05 54 0d 00 00 	[33mlea    [0m[35m0xd54[0m([34m%rip[0m),[34m%rax[0m        # 2029 <_IO_stdin_used+0x29>
+    12d5:	48 89 c7             	[33mmov    [0m[34m%rax[0m,[34m%rdi[0m
+    12d8:	b8 00 00 00 00       	[33mmov    [0m[35m$[0m[35m0x0[0m,[34m%eax[0m
+    12dd:	e8 5e fd ff ff       	[33mcall   [0m[35m1040[0m <[32mprintf@plt[0m>
+    12e2:	90                   	[33mnop[0m
+    12e3:	c9                   	[33mleave[0m
+    12e4:	c3                   	[33mret[0m
+
+Disassembly of section .fini:
+
+00000000000012e8 <_fini>:
+    12e8:	f3 0f 1e fa          	[33mendbr64[0m
+    12ec:	48 83 ec 08          	[33msub    [0m[35m$[0m[35m0x8[0m,[34m%rsp[0m
+    12f0:	48 83 c4 08          	[33madd    [0m[35m$[0m[35m0x8[0m,[34m%rsp[0m
+    12f4:	c3                   	[33mret[0m

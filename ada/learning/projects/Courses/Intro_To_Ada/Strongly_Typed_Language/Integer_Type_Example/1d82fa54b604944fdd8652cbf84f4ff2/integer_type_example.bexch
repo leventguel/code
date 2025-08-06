@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__integer_type_example.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Integer_Type_Example/1d82fa54b604944fdd8652cbf84f4ff2/main.gpr
+20240225201803 36beb476db18ed3d25c463132d805c83
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Integer_Type_Example/1d82fa54b604944fdd8652cbf84f4ff2/integer_type_example.o
+[GENERATED SOURCE FILES]
+b__integer_type_example.ads
+b__integer_type_example.adb
+b__integer_type_example.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Integer_Type_Example/1d82fa54b604944fdd8652cbf84f4ff2/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Integer_Type_Example/1d82fa54b604944fdd8652cbf84f4ff2/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

@@ -1,0 +1,9340 @@
+%!PS-Adobe-1.0
+%%Creator: postgres:bsmith (Brian Smith,440,29585,8486369)
+%%Title: stdin (ditroff)
+%%CreationDate: Mon Sep 10 18:44:08 1990
+%%EndComments
+%	@(#)psdit.pro	1.3 4/15/88
+% lib/psdit.pro -- prolog for psdit (ditroff) files
+% Copyright (c) 1984, 1985 Adobe Systems Incorporated. All Rights Reserved.
+% last edit: shore Sat Nov 23 20:28:03 1985
+% RCSID: $Header: psdit.pro,v 2.1 85/11/24 12:19:43 shore Rel $
+
+% Changed by Edward Wang (edward@ucbarpa.berkeley.edu) to handle graphics,
+% 17 Feb, 87.
+
+/$DITroff 140 dict def $DITroff begin
+/fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def
+/xi{0 72 11 mul translate 72 resolution div dup neg scale 0 0 moveto
+ /fontnum 1 def /fontsize 10 def /fontheight 10 def /fontslant 0 def F
+ /pagesave save def}def
+/PB{save /psv exch def currentpoint translate 
+ resolution 72 div dup neg scale 0 0 moveto}def
+/PE{psv restore}def
+/arctoobig 90 def /arctoosmall .05 def
+/m1 matrix def /m2 matrix def /m3 matrix def /oldmat matrix def
+/tan{dup sin exch cos div}def
+/point{resolution 72 div mul}def
+/dround	{transform round exch round exch itransform}def
+/xT{/devname exch def}def
+/xr{/mh exch def /my exch def /resolution exch def}def
+/xp{}def
+/xs{docsave restore end}def
+/xt{}def
+/xf{/fontname exch def /slotno exch def fontnames slotno get fontname eq not
+ {fonts slotno fontname findfont put fontnames slotno fontname put}if}def
+/xH{/fontheight exch def F}def
+/xS{/fontslant exch def F}def
+/s{/fontsize exch def /fontheight fontsize def F}def
+/f{/fontnum exch def F}def
+/F{fontheight 0 le{/fontheight fontsize def}if
+ fonts fontnum get fontsize point 0 0 fontheight point neg 0 0 m1 astore
+ fontslant 0 ne{1 0 fontslant tan 1 0 0 m2 astore m3 concatmatrix}if
+ makefont setfont .04 fontsize point mul 0 dround pop setlinewidth}def
+/X{exch currentpoint exch pop moveto show}def
+/N{3 1 roll moveto show}def
+/Y{exch currentpoint pop exch moveto show}def
+/S{show}def
+/ditpush{}def/ditpop{}def
+/AX{3 -1 roll currentpoint exch pop moveto 0 exch ashow}def
+/AN{4 2 roll moveto 0 exch ashow}def
+/AY{3 -1 roll currentpoint pop exch moveto 0 exch ashow}def
+/AS{0 exch ashow}def
+/MX{currentpoint exch pop moveto}def
+/MY{currentpoint pop exch moveto}def
+/MXY{moveto}def
+/cb{pop}def	% action on unknown char -- nothing for now
+/n{}def/w{}def
+/p{pop showpage pagesave restore /pagesave save def}def
+/Dt{/Dlinewidth exch def}def 1 Dt
+/Ds{/Ddash exch def}def -1 Ds
+/Di{/Dstipple exch def}def 1 Di
+/Dsetlinewidth{2 Dlinewidth mul setlinewidth}def
+/Dsetdash{Ddash 4 eq{[8 12]}{Ddash 16 eq{[32 36]}
+ {Ddash 20 eq{[32 12 8 12]}{[]}ifelse}ifelse}ifelse 0 setdash}def
+/Dstroke{gsave Dsetlinewidth Dsetdash 1 setlinecap stroke grestore
+ currentpoint newpath moveto}def
+/Dl{rlineto Dstroke}def
+/arcellipse{/diamv exch def /diamh exch def oldmat currentmatrix pop
+ currentpoint translate 1 diamv diamh div scale /rad diamh 2 div def
+ currentpoint exch rad add exch rad -180 180 arc oldmat setmatrix}def
+/Dc{dup arcellipse Dstroke}def
+/De{arcellipse Dstroke}def
+/Da{/endv exch def /endh exch def /centerv exch def /centerh exch def
+ /cradius centerv centerv mul centerh centerh mul add sqrt def
+ /eradius endv endv mul endh endh mul add sqrt def
+ /endang endv endh atan def
+ /startang centerv neg centerh neg atan def
+ /sweep startang endang sub dup 0 lt{360 add}if def
+ sweep arctoobig gt
+ {/midang startang sweep 2 div sub def /midrad cradius eradius add 2 div def
+  /midh midang cos midrad mul def /midv midang sin midrad mul def
+  midh neg midv neg endh endv centerh centerv midh midv Da
+  Da}
+ {sweep arctoosmall ge
+  {/controldelt 1 sweep 2 div cos sub 3 sweep 2 div sin mul div 4 mul def
+   centerv neg controldelt mul centerh controldelt mul
+   endv neg controldelt mul centerh add endh add
+   endh controldelt mul centerv add endv add
+   centerh endh add centerv endv add rcurveto Dstroke}
+  {centerh endh add centerv endv add rlineto Dstroke}
+  ifelse}
+ ifelse}def
+/Dpatterns[
+[%cf[widthbits]
+[8<0000000000000010>]
+[8<0411040040114000>]
+[8<0204081020408001>]
+[8<0000103810000000>]
+[8<6699996666999966>]
+[8<0000800100001008>]
+[8<81c36666c3810000>]
+[8<0f0e0c0800000000>]
+[8<0000000000000010>]
+[8<0411040040114000>]
+[8<0204081020408001>]
+[8<0000001038100000>]
+[8<6699996666999966>]
+[8<0000800100001008>]
+[8<81c36666c3810000>]
+[8<0f0e0c0800000000>]
+[8<0042660000246600>]
+[8<0000990000990000>]
+[8<0804020180402010>]
+[8<2418814242811824>]
+[8<6699996666999966>]
+[8<8000000008000000>]
+[8<00001c3e363e1c00>]
+[8<0000000000000000>]
+[32<00000040000000c00000004000000040000000e0000000000000000000000000>]
+[32<00000000000060000000900000002000000040000000f0000000000000000000>]
+[32<000000000000000000e0000000100000006000000010000000e0000000000000>]
+[32<00000000000000002000000060000000a0000000f00000002000000000000000>]
+[32<0000000e0000000000000000000000000000000f000000080000000e00000001>]
+[32<0000090000000600000000000000000000000000000007000000080000000e00>]
+[32<00010000000200000004000000040000000000000000000000000000000f0000>]
+[32<0900000006000000090000000600000000000000000000000000000006000000>]]
+[%ug
+[8<0000020000000000>]
+[8<0000020000002000>]
+[8<0004020000002000>]
+[8<0004020000402000>]
+[8<0004060000402000>]
+[8<0004060000406000>]
+[8<0006060000406000>]
+[8<0006060000606000>]
+[8<00060e0000606000>]
+[8<00060e000060e000>]
+[8<00070e000060e000>]
+[8<00070e000070e000>]
+[8<00070e020070e000>]
+[8<00070e020070e020>]
+[8<04070e020070e020>]
+[8<04070e024070e020>]
+[8<04070e064070e020>]
+[8<04070e064070e060>]
+[8<06070e064070e060>]
+[8<06070e066070e060>]
+[8<06070f066070e060>]
+[8<06070f066070f060>]
+[8<060f0f066070f060>]
+[8<060f0f0660f0f060>]
+[8<060f0f0760f0f060>]
+[8<060f0f0760f0f070>]
+[8<0e0f0f0760f0f070>]
+[8<0e0f0f07e0f0f070>]
+[8<0e0f0f0fe0f0f070>]
+[8<0e0f0f0fe0f0f0f0>]
+[8<0f0f0f0fe0f0f0f0>]
+[8<0f0f0f0ff0f0f0f0>]
+[8<1f0f0f0ff0f0f0f0>]
+[8<1f0f0f0ff1f0f0f0>]
+[8<1f0f0f8ff1f0f0f0>]
+[8<1f0f0f8ff1f0f0f8>]
+[8<9f0f0f8ff1f0f0f8>]
+[8<9f0f0f8ff9f0f0f8>]
+[8<9f0f0f9ff9f0f0f8>]
+[8<9f0f0f9ff9f0f0f9>]
+[8<9f8f0f9ff9f0f0f9>]
+[8<9f8f0f9ff9f8f0f9>]
+[8<9f8f1f9ff9f8f0f9>]
+[8<9f8f1f9ff9f8f1f9>]
+[8<bf8f1f9ff9f8f1f9>]
+[8<bf8f1f9ffbf8f1f9>]
+[8<bf8f1fdffbf8f1f9>]
+[8<bf8f1fdffbf8f1fd>]
+[8<ff8f1fdffbf8f1fd>]
+[8<ff8f1fdffff8f1fd>]
+[8<ff8f1ffffff8f1fd>]
+[8<ff8f1ffffff8f1ff>]
+[8<ff9f1ffffff8f1ff>]
+[8<ff9f1ffffff9f1ff>]
+[8<ff9f9ffffff9f1ff>]
+[8<ff9f9ffffff9f9ff>]
+[8<ffbf9ffffff9f9ff>]
+[8<ffbf9ffffffbf9ff>]
+[8<ffbfdffffffbf9ff>]
+[8<ffbfdffffffbfdff>]
+[8<ffffdffffffbfdff>]
+[8<ffffdffffffffdff>]
+[8<fffffffffffffdff>]
+[8<ffffffffffffffff>]]
+[%mg
+[8<8000000000000000>]
+[8<0822080080228000>]
+[8<0204081020408001>]
+[8<40e0400000000000>]
+[8<66999966>]
+[8<8001000010080000>]
+[8<81c36666c3810000>]
+[8<f0e0c08000000000>]
+[16<07c00f801f003e007c00f800f001e003c007800f001f003e007c00f801f003e0>]
+[16<1f000f8007c003e001f000f8007c003e001f800fc007e003f001f8007c003e00>]
+[8<c3c300000000c3c3>]
+[16<0040008001000200040008001000200040008000000100020004000800100020>]
+[16<0040002000100008000400020001800040002000100008000400020001000080>]
+[16<1fc03fe07df0f8f8f07de03fc01f800fc01fe03ff07df8f87df03fe01fc00f80>]
+[8<80>]
+[8<8040201000000000>]
+[8<84cc000048cc0000>]
+[8<9900009900000000>]
+[8<08040201804020100800020180002010>]
+[8<2418814242811824>]
+[8<66999966>]
+[8<8000000008000000>]
+[8<70f8d8f870000000>]
+[8<0814224180402010>]
+[8<aa00440a11a04400>]
+[8<018245aa45820100>]
+[8<221c224180808041>]
+[8<88000000>]
+[8<0855800080550800>]
+[8<2844004482440044>]
+[8<0810204080412214>]
+[8<00>]]]def
+/Dfill{
+ transform /maxy exch def /maxx exch def
+ transform /miny exch def /minx exch def
+ minx maxx gt{/minx maxx /maxx minx def def}if
+ miny maxy gt{/miny maxy /maxy miny def def}if
+ Dpatterns Dstipple 1 sub get exch 1 sub get
+ aload pop /stip exch def /stipw exch def /stiph 128 def
+ /imatrix[stipw 0 0 stiph 0 0]def
+ /tmatrix[stipw 0 0 stiph 0 0]def
+ /minx minx cvi stiph idiv stiph mul def
+ /miny miny cvi stipw idiv stipw mul def
+ gsave eoclip 0 setgray
+ miny stiph maxy{
+  tmatrix exch 5 exch put
+  minx stipw maxx{
+   tmatrix exch 4 exch put tmatrix setmatrix
+   stipw stiph true imatrix {stip} imagemask
+  }for
+ }for
+ grestore
+}def
+/Dp{Dfill Dstroke}def
+/DP{Dfill currentpoint newpath moveto}def
+end
+
+/ditstart{$DITroff begin
+ /nfonts 60 def			% NFONTS makedev/ditroff dependent!
+ /fonts[nfonts{0}repeat]def
+ /fontnames[nfonts{()}repeat]def
+/docsave save def
+}def
+
+% character outcalls
+/oc{
+ /pswid exch def /cc exch def /name exch def
+ /ditwid pswid fontsize mul resolution mul 72000 div def
+ /ditsiz fontsize resolution mul 72 div def
+ ocprocs name known{ocprocs name get exec}{name cb}ifelse
+}def
+/fractm [.65 0 0 .6 0 0] def
+/fraction{
+ /fden exch def /fnum exch def gsave /cf currentfont def
+ cf fractm makefont setfont 0 .3 dm 2 copy neg rmoveto
+ fnum show rmoveto currentfont cf setfont(\244)show setfont fden show 
+ grestore ditwid 0 rmoveto
+}def
+/oce{grestore ditwid 0 rmoveto}def
+/dm{ditsiz mul}def
+/ocprocs 50 dict def ocprocs begin
+(14){(1)(4)fraction}def
+(12){(1)(2)fraction}def
+(34){(3)(4)fraction}def
+(13){(1)(3)fraction}def
+(23){(2)(3)fraction}def
+(18){(1)(8)fraction}def
+(38){(3)(8)fraction}def
+(58){(5)(8)fraction}def
+(78){(7)(8)fraction}def
+(sr){gsave 0 .06 dm rmoveto(\326)show oce}def
+(is){gsave 0 .15 dm rmoveto(\362)show oce}def
+(->){gsave 0 .02 dm rmoveto(\256)show oce}def
+(<-){gsave 0 .02 dm rmoveto(\254)show oce}def
+(==){gsave 0 .05 dm rmoveto(\272)show oce}def
+(uc){gsave currentpoint 400 .009 dm mul add translate
+     8 -8 scale ucseal oce}def
+end
+
+% an attempt at a PostScript FONT to implement ditroff special chars
+% this will enable us to 
+%	cache the little buggers
+%	generate faster, more compact PS out of psdit
+%	confuse everyone (including myself)!
+50 dict dup begin
+/FontType 3 def
+/FontName /DIThacks def
+/FontMatrix [.001 0 0 .001 0 0] def
+/FontBBox [-260 -260 900 900] def% a lie but ...
+/Encoding 256 array def
+0 1 255{Encoding exch /.notdef put}for
+Encoding
+ dup 8#040/space put %space
+ dup 8#110/rc put %right ceil
+ dup 8#111/lt put %left  top curl
+ dup 8#112/bv put %bold vert
+ dup 8#113/lk put %left  mid curl
+ dup 8#114/lb put %left  bot curl
+ dup 8#115/rt put %right top curl
+ dup 8#116/rk put %right mid curl
+ dup 8#117/rb put %right bot curl
+ dup 8#120/rf put %right floor
+ dup 8#121/lf put %left  floor
+ dup 8#122/lc put %left  ceil
+ dup 8#140/sq put %square
+ dup 8#141/bx put %box
+ dup 8#142/ci put %circle
+ dup 8#143/br put %box rule
+ dup 8#144/rn put %root extender
+ dup 8#145/vr put %vertical rule
+ dup 8#146/ob put %outline bullet
+ dup 8#147/bu put %bullet
+ dup 8#150/ru put %rule
+ dup 8#151/ul put %underline
+ pop
+/DITfd 100 dict def
+/BuildChar{0 begin
+ /cc exch def /fd exch def
+ /charname fd /Encoding get cc get def
+ /charwid fd /Metrics get charname get def
+ /charproc fd /CharProcs get charname get def
+ charwid 0 fd /FontBBox get aload pop setcachedevice
+ 2 setlinejoin 40 setlinewidth
+ newpath 0 0 moveto gsave charproc grestore
+ end}def
+/BuildChar load 0 DITfd put
+/CharProcs 50 dict def
+CharProcs begin
+/space{}def
+/.notdef{}def
+/ru{500 0 rls}def
+/rn{0 840 moveto 500 0 rls}def
+/vr{0 800 moveto 0 -770 rls}def
+/bv{0 800 moveto 0 -1000 rls}def
+/br{0 840 moveto 0 -1000 rls}def
+/ul{0 -140 moveto 500 0 rls}def
+/ob{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath stroke}def
+/bu{200 250 rmoveto currentpoint newpath 200 0 360 arc closepath fill}def
+/sq{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath stroke}def
+/bx{80 0 rmoveto currentpoint dround newpath moveto
+    640 0 rlineto 0 640 rlineto -640 0 rlineto closepath fill}def
+/ci{500 360 rmoveto currentpoint newpath 333 0 360 arc
+    50 setlinewidth stroke}def
+
+/lt{0 -200 moveto 0 550 rlineto currx 800 2cx s4 add exch s4 a4p stroke}def
+/lb{0 800 moveto 0 -550 rlineto currx -200 2cx s4 add exch s4 a4p stroke}def
+/rt{0 -200 moveto 0 550 rlineto currx 800 2cx s4 sub exch s4 a4p stroke}def
+/rb{0 800 moveto 0 -500 rlineto currx -200 2cx s4 sub exch s4 a4p stroke}def
+/lk{0 800 moveto 0 300 -300 300 s4 arcto pop pop 1000 sub
+    0 300 4 2 roll s4 a4p 0 -200 lineto stroke}def
+/rk{0 800 moveto 0 300 s2 300 s4 arcto pop pop 1000 sub
+    0 300 4 2 roll s4 a4p 0 -200 lineto stroke}def
+/lf{0 800 moveto 0 -1000 rlineto s4 0 rls}def
+/rf{0 800 moveto 0 -1000 rlineto s4 neg 0 rls}def
+/lc{0 -200 moveto 0 1000 rlineto s4 0 rls}def
+/rc{0 -200 moveto 0 1000 rlineto s4 neg 0 rls}def
+end
+
+/Metrics 50 dict def Metrics begin
+/.notdef 0 def
+/space 500 def
+/ru 500 def
+/br 0 def
+/lt 416 def
+/lb 416 def
+/rt 416 def
+/rb 416 def
+/lk 416 def
+/rk 416 def
+/rc 416 def
+/lc 416 def
+/rf 416 def
+/lf 416 def
+/bv 416 def
+/ob 350 def
+/bu 350 def
+/ci 750 def
+/bx 750 def
+/sq 750 def
+/rn 500 def
+/ul 500 def
+/vr 0 def
+end
+
+%% Psfig additions
+/startFig {
+	/SavedState save def
+	userdict maxlength dict begin
+	currentpoint transform
+
+	DocumentInitState setmiterlimit setgray setdash setlinejoin setlinecap
+		setlinewidth setmatrix
+
+	itransform moveto
+
+	/ury exch def
+	/urx exch def
+	/lly exch def
+	/llx exch def
+	/y exch 72 mul resolution div def
+	/x exch 72 mul resolution div def
+	
+	currentpoint /cy exch def /cx exch def
+
+	/sx x urx llx sub div def 	% scaling for x
+	/sy y ury lly sub div def	% scaling for y
+
+	sx sy scale			% scale by (sx,sy)
+
+	cx sx div llx sub
+	cy sy div ury sub translate
+	
+	/DefFigCTM matrix currentmatrix def
+
+	/initmatrix {
+		DefFigCTM setmatrix
+	} def
+	/defaultmatrix {
+		DefFigCTM exch copy
+	} def
+
+	/initgraphics {
+		DocumentInitState setmiterlimit setgray setdash 
+			setlinejoin setlinecap setlinewidth setmatrix
+		DefFigCTM setmatrix
+	} def
+
+	/showpage {
+		initgraphics
+	} def
+
+} def
+% Args are llx lly urx ury (in figure coordinates)
+/clipFig {
+	currentpoint 6 2 roll
+	newpath 4 copy
+	4 2 roll moveto
+	6 -1 roll exch lineto
+	exch lineto
+	exch lineto
+	closepath clip
+	newpath
+	moveto
+} def
+% doclip, if called, will always be just after a `startfig'
+/doclip { llx lly urx ury clipFig } def
+/endFig {
+	end SavedState restore
+} def
+/globalstart {
+	% Push details about the enviornment on the stack.
+	fontnum fontsize fontslant fontheight firstpage 
+	mh my resolution slotno currentpoint 
+	pagesave restore gsave 
+} def
+/globalend {
+	grestore moveto
+	/slotno exch def /resolution exch def /my exch def
+	/mh exch def /firstpage exch def /fontheight exch def
+	/fontslant exch def /fontsize exch def /fontnum exch def
+	F
+	/pagesave save def
+} def
+
+%% end XMOD additions
+
+DITfd begin
+/s2 500 def /s4 250 def /s3 333 def
+/a4p{arcto pop pop pop pop}def
+/2cx{2 copy exch}def
+/rls{rlineto stroke}def
+/currx{currentpoint pop}def
+/dround{transform round exch round exch itransform} def
+end
+end
+/DIThacks exch definefont pop
+ditstart
+(psc)xT
+576 1 1 xr
+1(Times-Roman)xf 1 f
+2(Times-Italic)xf 2 f
+3(Times-Bold)xf 3 f
+4(Times-BoldItalic)xf 4 f
+5(Helvetica)xf 5 f
+6(Helvetica-Bold)xf 6 f
+7(Courier)xf 7 f
+8(Courier-Bold)xf 8 f
+9(Symbol)xf 9 f
+10(DIThacks)xf 10 f
+10 s
+1 f
+xi
+%%EndProlog
+
+%%Page: 1 1
+10 s 0 xH 0 xS 1 f
+12 s
+3 f
+14 s
+1359 798(The)N
+1573(P)X
+11 s
+1641(ICASSO)X
+14 s
+1996(Application)X
+2584(Framework)X
+3151 742(\262)N
+2 f
+12 s
+1391 1014(Lawrence)N
+1794(A.)X
+1901(Rowe,)X
+2163(Joe)X
+2321(Konstan,)X
+2689(Brian)X
+2932(Smith,)X
+1766 1122(Steve)N
+1994(Seitz,)X
+2224(and)X
+2392(Chung)X
+2672(Liu)X
+1 f
+1617 1284(Computer)N
+2026(Science)X
+2350(Division-EECS)X
+1820 1392(University)N
+2250(of)X
+2354(California)X
+1886 1500(Berkeley,)N
+2282(CA)X
+2439(94720)X
+3 f
+14 s
+2073 1962(Abstract)N
+12 s
+755 2148(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1110(is)X
+1202(a)X
+1273(graphical)X
+1660(user)X
+1848(interface)X
+2214(development)X
+2740(system)X
+3035(that)X
+3207(includes)X
+3555(an)X
+3673(interface)X
+555 2268(toolkit)N
+847(and)X
+1025(an)X
+1155(application)X
+1623(framework.)X
+2132(The)X
+2321(application)X
+2789(framework)X
+3250(provides)X
+3620(high-level)X
+555 2388(abstractions)N
+1050(including)X
+1449(modal)X
+1725(dialog)X
+2001(boxes)X
+2260(and)X
+2434(non-modal)X
+2885(frames)X
+3181(and)X
+3354(panels)X
+3634(similar)X
+3936(to)X
+555 2508(conventional)N
+1081(programming)X
+1633(language)X
+2009(procedures)X
+2459(and)X
+2625(co-routines.)X
+3133(These)X
+3390(abstractions)X
+3877(can)X
+555 2628(be)N
+670(used)X
+870(to)X
+969(de\256ne)X
+1228(objects)X
+1525(that)X
+1694(have)X
+1900(local)X
+2112(variables)X
+2484(and)X
+2647(that)X
+2816(can)X
+2974(be)X
+3089(called)X
+3344(with)X
+3539(parameters.)X
+3 f
+755 2781(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1108(also)X
+1289(has)X
+1442(a)X
+1510(constraint)X
+1915(system)X
+2207(that)X
+2377(is)X
+2466(used)X
+2667(to)X
+2767(bind)X
+2963(program)X
+3314(variables)X
+3687(to)X
+3787(widg-)X
+555 2901(ets,)N
+711(to)X
+811(implement)X
+1249(triggered)X
+1622(behaviors,)X
+2045(and)X
+2209(to)X
+2309(implement)X
+2747(multiple)X
+3094(views)X
+3343(of)X
+3448(data.)X
+3682(The)X
+3857(sys-)X
+555 3021(tem)N
+738(is)X
+840(implemented)X
+1382(in)X
+1495(Common)X
+1891(Lisp)X
+2100(using)X
+2345(the)X
+2500(Common)X
+2895(Lisp)X
+3103(Object)X
+3397(System)X
+3717(and)X
+3893(the)X
+555 3141(CLX)N
+771(interface)X
+1133(to)X
+1232(the)X
+1374(X)X
+1467(Window)X
+1822(System.)X
+3 f
+14 s
+555 3357(1.)N
+695(Introduction)X
+1 f
+3 f
+12 s
+755 3510(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1110(is)X
+1202(a)X
+1273(graphical)X
+1660(user)X
+1848(interface)X
+2214(development)X
+2740(system)X
+3035(that)X
+3207(includes)X
+3555(an)X
+3673(interface)X
+555 3630(toolkit)N
+837(and)X
+1006(an)X
+1127(application)X
+1586(framework.)X
+2086(The)X
+2266(toolkit)X
+2548(contains)X
+2899(a)X
+2972(library)X
+3258(of)X
+3367(prede\256ned)X
+3802(inter-)X
+555 3750(face)N
+742(abstractions)X
+1228(\(e.g.,)X
+1449(buttons,)X
+1782(scrollbars,)X
+2206(menus,)X
+2506(forms,)X
+2779(etc.\),)X
+2997(geometry)X
+3386(managers,)X
+3804(and)X
+3968(a)X
+555 3870(constraint)N
+962(system.)X
+1304(The)X
+1481(application)X
+1937(framework)X
+2386(provides)X
+2744(high-level)X
+3162(abstractions)X
+3648(and)X
+3813(other)X
+555 3990(infrastructure)N
+1098(to)X
+1197(support)X
+1509(the)X
+1651(development)X
+2173(of)X
+2277(graphical)X
+2660(user)X
+2844(interface)X
+3206(applications.)X
+555 4143(The)N
+3 f
+742(P)X
+9 s
+801(ICASSO)X
+1 f
+12 s
+1105(framework)X
+1563(includes)X
+1920(\256ve)X
+2100(object)X
+2372(types:)X
+2638(applications,)X
+3164(forms,)X
+3448(frames,)X
+3770(dialog)X
+555 4263(boxes,)N
+835(and)X
+1006(panels.)X
+1332(An)X
+2 f
+1480(application)X
+1 f
+1950(is)X
+2045(composed)X
+2466(of)X
+2577(a)X
+2651(collection)X
+3063(of)X
+3174(frames,)X
+3491(dialog)X
+3763(boxes,)X
+555 4383(and)N
+736(panels.)X
+1072(A)X
+2 f
+1183(form)X
+1 f
+1406(contains)X
+1769(\256elds)X
+2019(through)X
+2360(which)X
+2637(data)X
+2840(can)X
+3016(be)X
+3148(displayed,)X
+3582(entered,)X
+3931(or)X
+555 4503(edited)N
+831(by)X
+967(the)X
+1125(user.)X
+1373(A)X
+2 f
+1482(frame)X
+1 f
+1746(speci\256es)X
+2116(the)X
+2273(primary)X
+2617(application)X
+3085(interface.)X
+3510(It)X
+3608(contains)X
+3968(a)X
+555 4623(form)N
+775(and)X
+947(a)X
+1023(menu)X
+1270(of)X
+1383(operations)X
+1817(the)X
+1968(user)X
+2161(can)X
+2328(execute.)X
+2679(A)X
+2 f
+2780(dialog)X
+3058(box)X
+1 f
+3229(is)X
+3325(a)X
+3400(modal)X
+3673(interface)X
+555 4743(that)N
+724(solicits)X
+1021(additional)X
+1431(arguments)X
+1856(for)X
+1992(an)X
+2107(operation)X
+2495(or)X
+2599(user)X
+2783(con\256rmation)X
+3299(before)X
+3569(executing)X
+3968(a)X
+555 4863(possibly)N
+911(dangerous)X
+1342(operation)X
+1742(\(e.g.,)X
+1973(deleting)X
+2320(a)X
+2399(\256le\).)X
+2638(A)X
+2 f
+2743(panel)X
+1 f
+2993(is)X
+3093(a)X
+3171(nonmodal)X
+3591(dialog)X
+3867(box)X
+555 4983(that)N
+724(typically)X
+1086(presents)X
+1425(an)X
+1540(alternative)X
+1972(view)X
+2183(of)X
+2287(data)X
+2472(in)X
+2571(a)X
+2638(frame)X
+2887(or)X
+2991(another)X
+3304(panel.)X
+755 5136(Figure)N
+1046(1)X
+1134(shows)X
+1412(a)X
+1494(screen)X
+1779(dump)X
+2037(of)X
+2156(a)X
+2238(sample)X
+2550(application)X
+3018(that)X
+3202(displays)X
+3556(information)X
+555 5256(about)N
+805(employees)X
+1252(and)X
+1426(departments.)X
+1980(The)X
+2165(frame,)X
+2449(shown)X
+2734(on)X
+2865(the)X
+3018(left,)X
+3206(displays)X
+3556(information)X
+11 s
+10 f
+555 5366(h)N
+563(hhhhhhhhhhhhhhhhhhhhhhhhhh)X
+1 f
+727 5495(\262)N
+804(This)X
+994(research)X
+1319(was)X
+1488(supported)X
+1868(by)X
+1989(the)X
+2129(National)X
+2465(Science)X
+2771(Foundation)X
+3205(under)X
+3437(grants)X
+3684(DCR-85-)X
+555 5605(07256)N
+810(and)X
+972(MIP-87-15557.)X
+1573(The)X
+1745(second)X
+2024(author)X
+2283(was)X
+2453(supported)X
+2834(by)X
+2956(a)X
+3029(NDSEG)X
+3355(fellowship)X
+3761(admin-)X
+555 5715(istered)N
+812(by)X
+922(DARPA.)X
+3 f
+12 s
+2259 6048(1)N
+
+2 p
+%%Page: 2 2
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1413 3432(Figure)N
+1665(1:)X
+1756(Example)X
+3 f
+2092(P)X
+8 s
+2146(ICASSO)X
+1 f
+11 s
+2407(application)X
+2822(interface.)X
+12 s
+10 f
+555 3552(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+1 f
+555 3888(about)N
+795(an)X
+912(employee.)X
+1360(It)X
+1444(contains)X
+1790(a)X
+1858(form)X
+2070(with)X
+2266(\256elds)X
+2499(that)X
+2669(describe)X
+3015(the)X
+3158(employee)X
+3558(\(e.g.,)X
+3778(name,)X
+555 4008(age,)N
+744(etc.\).)X
+992(Above)X
+1279(the)X
+1428(form)X
+1646(is)X
+1741(a)X
+1815(menu-bar)X
+2214(with)X
+2415(pull-down)X
+2840(menus)X
+3121(that)X
+3296(contain)X
+3610(operations)X
+555 4128(the)N
+715(user)X
+917(can)X
+1093(execute.)X
+1478(The)X
+1670(buttons)X
+1995(at)X
+2106(the)X
+2265(bottom)X
+2579(of)X
+2700(the)X
+2859(frame)X
+3125(allow)X
+3380(the)X
+3539(user)X
+3740(to)X
+3856(step)X
+555 4248(through)N
+879(the)X
+1022(employees)X
+1459(in)X
+1558(the)X
+1700(database.)X
+2104(The)X
+2278(panel)X
+2511(on)X
+2631(the)X
+2773(right)X
+2979(displays)X
+3318(information)X
+3797(about)X
+555 4368(the)N
+709(department)X
+1179(to)X
+1290(which)X
+1561(the)X
+1715(employee)X
+2126(belongs.)X
+2509(At)X
+2641(the)X
+2795(top)X
+2954(of)X
+3070(the)X
+3224(panel)X
+3469(is)X
+3569(a)X
+3647(hierarchy)X
+555 4488(browser)N
+895(that)X
+1071(lists)X
+1257(departments)X
+1759(and)X
+1929(the)X
+2078(employees)X
+2520(in)X
+2625(a)X
+2698(selected)X
+3039(department.)X
+3551(Information)X
+555 4608(about)N
+801(the)X
+951(department)X
+1416(that)X
+1592(the)X
+1741(current)X
+2045(employee)X
+2451(belongs)X
+2781(to)X
+2887(is)X
+2982(shown)X
+3263(below)X
+3529(the)X
+3678(browser.)X
+555 4728(The)N
+733(department)X
+1195(information)X
+1678(includes)X
+2027(the)X
+2173(manager)X
+2533(and)X
+2700(a)X
+2771(graphics)X
+3124(\256eld)X
+3322(that)X
+3494(shows)X
+3760(a)X
+3830(\257oor)X
+555 4848(plan)N
+748(with)X
+946(the)X
+1091(selected)X
+1429(employee)X
+1831(and)X
+1997(his)X
+2136(or)X
+2243(her)X
+2393(manager's)X
+2821(of\256ces)X
+3104(highlighted.)X
+3617(If)X
+3707(the)X
+3851(user)X
+555 4968(selects)N
+841(a)X
+913(button)X
+1188(at)X
+1287(the)X
+1434(bottom)X
+1736(of)X
+1845(the)X
+1992(frame)X
+2246(to)X
+2350(display)X
+2657(the)X
+2804(previous)X
+3164(or)X
+3273(next)X
+3468(employee)X
+3872(and)X
+555 5088(that)N
+738(employee)X
+1151(is)X
+1253(in)X
+1366(a)X
+1447(different)X
+1817(department,)X
+2313(the)X
+2469(department)X
+2941(information)X
+3434(in)X
+3546(the)X
+3701(panel)X
+3947(is)X
+555 5208 0.2813(automatically)AN
+1106(changed)X
+1452(\(i.e.,)X
+1651(the)X
+1794(data)X
+1980(displayed)X
+2374(through)X
+2698(the)X
+2840(frame)X
+3089(and)X
+3252(panel)X
+3485(are)X
+3627(synchron-)X
+555 5328(ized\).)N
+3 f
+755 5481(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1107(is)X
+1196(an)X
+1312(object-oriented)X
+1920(system)X
+2211(implemented)X
+2739(in)X
+2838(Common)X
+3220(Lisp)X
+3415(that)X
+3584(runs)X
+3773(on)X
+3893(the)X
+555 5601(X)N
+660(Window)X
+1027(System)X
+1346([ScG86].)X
+1755(The)X
+1941(toolkit,)X
+2253(framework,)X
+2735(and)X
+2910(user)X
+3105(applications)X
+3606(are)X
+3759(imple-)X
+555 5721(mented)N
+882(as)X
+1005(Common)X
+1406(Lisp)X
+1620(Object)X
+1920(System)X
+2246(\(CLOS\))X
+2598(objects)X
+2914([Kee88].)X
+3320(A)X
+3431(CLOS)X
+3718(class)X
+3947(is)X
+3 f
+2259 6048(2)N
+
+3 p
+%%Page: 3 3
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(de\256ned)N
+863(for)X
+1000(each)X
+1202(type)X
+1393(of)X
+1498(framework)X
+1945(object)X
+2206(\(e.g.,)X
+2426(application,)X
+2904(frame,)X
+3178(form,)X
+3414(dialog)X
+3680(box,)X
+3872(and)X
+555 912(panel\).)N
+870(Instances)X
+1254(of)X
+1360(these)X
+1584(classes)X
+1877(are)X
+2021(called)X
+3 f
+2278(P)X
+9 s
+2337(ICASSO)X
+1 f
+12 s
+2631(objects)X
+2930(\(PO's\).)X
+3259(Each)X
+3477(PO)X
+3624(type)X
+3815(has)X
+3968(a)X
+555 1032(different)N
+911(visualization)X
+1428(and)X
+1591(control)X
+1888(regime.)X
+2228(The)X
+2402(toolkit)X
+2678(widgets)X
+3001(that)X
+3170(implement)X
+3607(the)X
+3749(visual-)X
+555 1152(ization)N
+845(and)X
+1011(control)X
+1311(\(e.g.,)X
+1533(title)X
+1711(bars,)X
+1922(buttons)X
+2232(and)X
+2397(menus\))X
+2706(are)X
+2850 0.2813(automatically)AX
+3402(generated)X
+3803(when)X
+555 1272(a)N
+622(PO)X
+768(is)X
+856(created.)X
+755 1425(PO's)N
+1001(are)X
+1174(similar)X
+1497(to)X
+1627(procedures)X
+2104(and)X
+2297(functions)X
+2709(in)X
+2838(a)X
+2935(conventional)X
+3487(programming)X
+555 1545(language.)N
+979(They)X
+1205(have)X
+1415(a)X
+1486(name,)X
+1747(local)X
+1963(variables,)X
+2363(formal)X
+2648(arguments,)X
+3101(and)X
+3268(a)X
+3339(lexical)X
+3625(parent.)X
+3942(A)X
+555 1665(PO)N
+703(can)X
+863(be)X
+980(called)X
+1237(and)X
+1402(arguments)X
+1829(passed)X
+2111(to)X
+2212(it)X
+2292(which)X
+2552(causes)X
+2828(the)X
+2971(PO)X
+3118(to)X
+3218(allocate)X
+3544(space)X
+3783(for)X
+3920(its)X
+555 1785(local)N
+771(variables)X
+1147(and)X
+1314(to)X
+1417(create)X
+1676(X)X
+1773(resources)X
+2164(to)X
+2267(display)X
+2573(the)X
+2719(values)X
+2993(of)X
+3100(selected)X
+3438(variables.)X
+3861(The)X
+555 1905(user)N
+745(can)X
+908(examine)X
+1264(and)X
+1432(edit)X
+1606(the)X
+1753(data)X
+1943(or)X
+2052(execute)X
+2376(code)X
+2587(attached)X
+2938(to)X
+3042(buttons)X
+3354(and)X
+3522(menu)X
+3765(opera-)X
+555 2025(tions.)N
+816(Code)X
+1045(can)X
+1205(be)X
+1322(arbitrary)X
+1680(Lisp)X
+1877(expressions)X
+2351(that)X
+2522(can,)X
+2706(for)X
+2843(example,)X
+3219(change)X
+3517(the)X
+3660(values)X
+3931(of)X
+555 2145(variables,)N
+951(call)X
+1115(other)X
+1337(PO's,)X
+1576(return)X
+1830(to)X
+1929(the)X
+2071(calling)X
+2358(PO,)X
+2528(or)X
+2632(call)X
+2796(a)X
+2863(Lisp)X
+3058(function.)X
+755 2298(PO's)N
+983(are)X
+1138(analogous)X
+1564(to)X
+1675(familiar)X
+2017(programming)X
+2577(language)X
+2961(concepts)X
+3334(\(e.g.,)X
+3565(procedures,)X
+555 2418(functions,)N
+973(and)X
+1148(co-routines\).)X
+1697(Frames)X
+2016(are)X
+2170(similar)X
+2474(to)X
+2585(procedures.)X
+3090(Only)X
+3317(one)X
+3491(frame)X
+3751(can)X
+3920(be)X
+555 2538(active)N
+814(at)X
+912(a)X
+983(time.)X
+1231(Calling)X
+1543(a)X
+1614(frame)X
+1866(conceals)X
+2225(the)X
+2370(current)X
+2670(frame)X
+2922(and)X
+3088(displays)X
+3430(the)X
+3575(new)X
+3762(frame.)X
+555 2658(Returning)N
+965(from)X
+1177(the)X
+1320(called)X
+1576(frame)X
+1826(redisplays)X
+2241(the)X
+2384(calling)X
+2671(frame.)X
+2968(Dialog)X
+3254(boxes)X
+3502(are)X
+3644(similar)X
+3936(to)X
+555 2778(functions.)N
+995(Calling)X
+1313(a)X
+1390(dialog)X
+1665(box)X
+1843(displays)X
+2192(it)X
+2280(and)X
+2453(the)X
+2605(user)X
+2799(is)X
+2896(forced)X
+3175(to)X
+3283(respond.)X
+3668(A)X
+3770(dialog)X
+555 2898(box)N
+732(returns)X
+1032(a)X
+1108(value)X
+1350(to)X
+1458(the)X
+1609(caller)X
+1857(when)X
+2098(it)X
+2185(returns)X
+2485(\(e.g.,)X
+2712(``ok''\).)X
+3048(Panels)X
+3331(are)X
+3481(similar)X
+3781(to)X
+3888(co-)X
+555 3018(routines.)N
+937(Calling)X
+1245(a)X
+1312(panel)X
+1545(displays)X
+1884(it)X
+1962(in)X
+2061(a)X
+2128(separate)X
+2468(window)X
+2801(and)X
+2964(the)X
+3106(user)X
+3290(can)X
+3448(interact)X
+3762(with)X
+3957(it)X
+555 3138(or)N
+660(any)X
+824(other)X
+1047(frame)X
+1297(or)X
+1401(panel.)X
+1682(The)X
+1856(location)X
+2191(of)X
+2295(the)X
+2437(mouse)X
+2712(cursor)X
+2976(determines)X
+3423(which)X
+3682(frame)X
+3931(or)X
+555 3258(panel)N
+788(receives)X
+1128(user)X
+1312(inputs.)X
+755 3411(Variables)N
+1152(can)X
+1314(be)X
+1432(passed)X
+1715(to)X
+1817(a)X
+1887(PO)X
+2036(as)X
+2143(parameters)X
+2593(in)X
+2695(the)X
+2840(call.)X
+3055(For)X
+3215(example,)X
+3593(the)X
+3738(current)X
+555 3531(employee)N
+958(in)X
+1061(the)X
+1207(frame)X
+1460(above)X
+1718(is)X
+1810(passed)X
+2094(to)X
+2197(the)X
+2343(panel)X
+2580(by)X
+2704(reference)X
+3091(so)X
+3204(that)X
+3377(the)X
+3523(value)X
+3759(can)X
+3920(be)X
+555 3651(changed)N
+907(in)X
+1013(either)X
+1264(the)X
+1413(frame)X
+1669(or)X
+1780(panel)X
+2020(and)X
+2190(the)X
+2338(update)X
+2625(will)X
+2805(be)X
+2926(propagated)X
+3384(to)X
+3489(the)X
+3637(other)X
+3865(PO.)X
+555 3771(Traditional)N
+2 f
+1019(value)X
+1 f
+1228(,)X
+2 f
+1287(value-result)X
+1 f
+1747(,)X
+1806(and)X
+2 f
+1980(reference)X
+1 f
+2379(parameter)X
+2800(passing)X
+3123(are)X
+3275(provided.)X
+3699(In)X
+3813(addi-)X
+555 3891(tion,)N
+763(two)X
+941(new)X
+1135(mechanisms)X
+1645(are)X
+1796(provided)X
+2171(that)X
+2349(implement)X
+2795(different)X
+3160(kinds)X
+3401(of)X
+3514(synchroniza-)X
+555 4011(tion.)N
+2 f
+794(Value/update)X
+1 f
+1349(parameters)X
+1813(are)X
+1972(similar)X
+2280(to)X
+2 f
+2395(value)X
+1 f
+2644(parameters)X
+3107(except)X
+3399(that)X
+3584(subsequent)X
+555 4131(updates)N
+892(to)X
+1010(the)X
+1171(actual)X
+1445(argument)X
+1852(are)X
+2013(propagated)X
+2484(to)X
+2602(the)X
+2763(copy)X
+2992(in)X
+3109(the)X
+3269(called)X
+3542(PO.)X
+2 f
+3754(Value-)X
+555 4251(result/update)N
+1 f
+1102(is)X
+1205(similar)X
+1512(to)X
+2 f
+1626(value/update)X
+1 f
+2163(except)X
+2454(the)X
+2611(value)X
+2859(is)X
+2962(copied)X
+3258(back)X
+3479(to)X
+3592(the)X
+3748(calling)X
+555 4371(environment)N
+1081(when)X
+1328(the)X
+1485(PO)X
+1646(returns.)X
+2000(These)X
+2269(parameter)X
+2694(passing)X
+3020(mechanisms)X
+3534(can)X
+3706(be)X
+3835(used)X
+555 4491(when)N
+808(changes)X
+1163(to)X
+1283(a)X
+1371(value)X
+1625(displayed)X
+2039(through)X
+2382(a)X
+2469(panel)X
+2722(should)X
+3022(not)X
+3189(be)X
+3324(immediately)X
+3851(pro-)X
+555 4611(pagated)N
+884(back)X
+1095(to)X
+1199(the)X
+1346(caller,)X
+1613(but)X
+1764(changes)X
+2102(to)X
+2205(the)X
+2351(actual)X
+2610(argument)X
+3002(should)X
+3286(be)X
+3405(propagated)X
+3861(into)X
+555 4731(the)N
+697(panel.)X
+755 4884(PO's)N
+997(are)X
+1166(stored)X
+1451(in)X
+1576(an)X
+1717(external)X
+2078(database)X
+2460(and)X
+2649(loaded)X
+2956(into)X
+3156(the)X
+3324(application)X
+3803(when)X
+555 5004(needed.)N
+905(They)X
+1131(are)X
+1277(shared)X
+1556(by)X
+1680(different)X
+2040(applications)X
+2534(because)X
+2867(the)X
+3013(database)X
+3373(is)X
+3465(shared.)X
+3792(Com-)X
+555 5124(monly)N
+827(used)X
+1029(PO's)X
+1246(\(e.g.,)X
+1467(a)X
+1536(\256le)X
+1685(directory)X
+2059(browser)X
+2394(and)X
+2559(an)X
+2676(error)X
+2889(message)X
+3241(dialog)X
+3507(box\))X
+3708(are)X
+3851(pro-)X
+555 5244(vided)N
+793(to)X
+892(maintain)X
+1254(interface)X
+1616(consistency)X
+2089(between)X
+2434(different)X
+2790(applications.)X
+3 f
+755 5397(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1134(provides)X
+1517(capabilities)X
+2009(that)X
+2206(are)X
+2376(similar)X
+2696(to)X
+2823(other)X
+3072(application)X
+3552(frameworks)X
+555 5517(including)N
+982(Garnet)X
+1307([Mye89],)X
+1730(InterViews)X
+2220([Lin89b],)X
+2649(MacApp)X
+3048([Sch86],)X
+3439(and)X
+3641(Smalltalk)X
+555 5637([Gol83].)N
+3 f
+942(P)X
+9 s
+1001(ICASSO)X
+1 f
+12 s
+1304(differs)X
+1590(from)X
+1812(these)X
+2045(frameworks)X
+2539(in)X
+2649(that)X
+2829(it)X
+2918(clearly)X
+3215(separates)X
+3602(the)X
+3754(frame-)X
+555 5757(work)N
+795(layer)X
+1031(from)X
+1261(the)X
+1422(toolkit)X
+1717(layer.)X
+2001(The)X
+2194(framework)X
+2658(provides)X
+3031(support)X
+3361(for)X
+3515(de\256ning)X
+3872(and)X
+3 f
+2259 6048(3)N
+
+4 p
+%%Page: 4 4
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(accessing)N
+951(local)X
+1166(variables,)X
+1565(binding)X
+1886(variables)X
+2261(to)X
+2363(\256elds)X
+2598(in)X
+2700(a)X
+2770(form,)X
+3008(and)X
+3173(passing)X
+3487(parameters)X
+3936(to)X
+555 912(other)N
+790(PO's.)X
+1066(These)X
+1333(mechanisms)X
+1846(encourage)X
+2278(the)X
+2432(development)X
+2966(of)X
+3082(reusable)X
+3439(interface)X
+3813(com-)X
+555 1032(ponents.)N
+936(Parameter)X
+1361(passing)X
+1683(is)X
+1780(used)X
+1989(to)X
+2097(specify)X
+2408(bindings)X
+2772(between)X
+3126(variables)X
+3507(and)X
+3679(different)X
+555 1152(views)N
+815(\(i.e.,)X
+1025(dialog)X
+1302(boxes,)X
+1586(frames,)X
+1908(and)X
+2083(panels\).)X
+2445(Parameter)X
+2872(passing)X
+3196(is)X
+3296(implemented)X
+3836(by)X
+3968(a)X
+555 1272(constraint)N
+966(system)X
+1264(that)X
+1440(is)X
+1535(similar)X
+1834(to)X
+1939(the)X
+2087(constraint)X
+2497(systems)X
+2831(in)X
+2936(Grow)X
+3184([Bar86],)X
+3537(ThingLab)X
+3947(II)X
+555 1392([Mae89],)N
+936(and)X
+1101(Garnet.)X
+1437(The)X
+1613(constraint)X
+2019(system)X
+2312(is)X
+2402(also)X
+2583(used)X
+2785(to)X
+2885(specify)X
+3188(interface)X
+3551(abstractions)X
+555 1512(\(e.g.,)N
+774(scrollbars\))X
+1204(as)X
+1308(in)X
+1407(Garnet.)X
+755 1665(A)N
+3 f
+884(P)X
+9 s
+943(ICASSO)X
+1 f
+12 s
+1271(frame)X
+1556(is)X
+1680(similar)X
+2008(to)X
+2143(the)X
+2321(Smalltalk)X
+2751(Model-View-Controller)X
+3729(\(MVC\))X
+555 1785(abstraction)N
+1015([KrP88].)X
+1414(A)X
+1520(frame)X
+1782(contains)X
+2139(local)X
+2363(variables)X
+2747(which)X
+3018(correspond)X
+3481(to)X
+3592(the)X
+3746(model.)X
+555 1905(The)N
+732(form)X
+946(in)X
+1048(a)X
+1118(frame)X
+1370(is)X
+1461(the)X
+1606(view.)X
+1868(And,)X
+2084(a)X
+2154(frame)X
+2406(implicitly)X
+2809(de\256nes)X
+3108(the)X
+3253(controller.)X
+3679(Multiple)X
+555 2025(views)N
+804(of)X
+909(the)X
+1052(same)X
+1275(data)X
+1460(can)X
+1618(be)X
+1733(created)X
+2036(by)X
+2156(calling)X
+2443(a)X
+2510(panel)X
+2743(and)X
+2906(passing)X
+3218(the)X
+3360(appropriate)X
+3823(local)X
+555 2145(variable.)N
+939(The)X
+1114(way)X
+1299(a)X
+1367(variable)X
+1703(is)X
+1792(passed)X
+2073(determines)X
+2521(whether)X
+2856(or)X
+2961(not)X
+3109(and)X
+3273(when)X
+3506(view)X
+3717(updates)X
+555 2265(are)N
+730(propagated)X
+1215(back)X
+1454(to)X
+1586(the)X
+1761(frame.)X
+2091(The)X
+2297(Navigator)X
+2738(Framework)X
+3237(extension)X
+3662(to)X
+3793(MVC)X
+555 2385(developed)N
+975(at)X
+1069(ParcPlace)X
+1473(Systems)X
+1817(provides)X
+2172(a)X
+2239(similar)X
+2531(capability.)X
+755 2538(We)N
+927(believe)X
+1244(that)X
+1427(using)X
+1673(conventional)X
+2209(programming)X
+2771(language)X
+3156(abstractions)X
+3653(will)X
+3840(sim-)X
+555 2658(plify)N
+763(the)X
+906(problem)X
+1252(of)X
+1357(designing)X
+1756(and)X
+1920(implementing)X
+2481(direct)X
+2726(manipulation)X
+3260(interfaces.)X
+3708(In)X
+3813(addi-)X
+555 2778(tion,)N
+768(we)X
+919(believe)X
+1237(the)X
+3 f
+1394(P)X
+9 s
+1453(ICASSO)X
+1 f
+12 s
+1760(framework)X
+2221(is)X
+2324(easier)X
+2588(to)X
+2702(learn)X
+2934(and)X
+3112(use)X
+3279(than)X
+3484(the)X
+3641(Smalltalk)X
+555 2898(MVC)N
+800(and)X
+966(Navigator)X
+1378(abstractions)X
+1865(because)X
+2197(the)X
+2342(application)X
+2798(developer)X
+3205(can)X
+3365(use)X
+3519(familiar)X
+3851(pro-)X
+555 3018(gramming)N
+998(abstractions)X
+1505(\(e.g.,)X
+1747(variables)X
+2142(and)X
+2328(parameter)X
+2760(passing\))X
+3126(rather)X
+3397(than)X
+3609(unfamiliar)X
+555 3138(abstractions)N
+1039(\(e.g.,)X
+1258(active)X
+1513(values)X
+1783(and)X
+1946(message)X
+2296(passing\).)X
+755 3291(This)N
+965(paper)X
+1218(describes)X
+1615(the)X
+3 f
+1772(P)X
+9 s
+1831(ICASSO)X
+1 f
+12 s
+2137(framework)X
+2597(and)X
+2774(programming)X
+3336(model.)X
+3663(The)X
+3851(pro-)X
+555 3411(gramming)N
+983(constructs)X
+1405(described)X
+1805(below)X
+2071(are)X
+2220(shown)X
+2501(as)X
+2612(extensions)X
+3049(to)X
+3155(Lisp.)X
+3405(Most)X
+3633(users)X
+3861(will)X
+555 3531(not)N
+721(see)X
+887(these)X
+1128(textual)X
+1434(speci\256cations)X
+2001(because)X
+2349(a)X
+2435(direct)X
+2698(manipulation)X
+3250(interface)X
+3631(builder)X
+3947(is)X
+555 3651(being)N
+798(developed)X
+1223(to)X
+1327(create)X
+1587(and)X
+1755(modify)X
+2062(applications.)X
+2605(The)X
+2784(interface)X
+3150(builder)X
+3451(can)X
+3613(be)X
+3732(used)X
+3936(to)X
+555 3771(de\256ne)N
+821(any)X
+991(PO.)X
+1192(Forms)X
+1468(are)X
+1616(de\256ned)X
+1929(by)X
+2055(selecting)X
+2428(widgets)X
+2757(from)X
+2974(a)X
+3047(palette)X
+3335(and)X
+3504(placing)X
+3818(them)X
+555 3891(at)N
+652(the)X
+797(desired)X
+1102(location)X
+1440(in)X
+1542(a)X
+1611(window)X
+1946(with)X
+2143(the)X
+2287(mouse.)X
+2612(Field)X
+2836(attributes)X
+3221(\(e.g.,)X
+3442(border,)X
+3743(default)X
+555 4011(values,)N
+874(etc.\))X
+1067(can)X
+1225(be)X
+1340(changed)X
+1685 0.2404(interactively.)AX
+2240(Similar)X
+2548(interfaces)X
+2947(are)X
+3089(provided)X
+3455(to)X
+3554(de\256ne)X
+3813(other)X
+555 4131(PO)N
+712(types)X
+950(and)X
+1124(code.)X
+1389(The)X
+1574(toolkit)X
+1861(and)X
+2035(interface)X
+2408(builder)X
+2716(are)X
+2869(extensible)X
+3295(so)X
+3415(that)X
+3594(developers)X
+555 4251(can)N
+724(add)X
+898(new)X
+1093(interface)X
+1466(abstractions)X
+1961(to)X
+2070(the)X
+2222(system.)X
+2571(The)X
+2755(toolkit)X
+3041(and)X
+3214(interface)X
+3586(builder)X
+3893(are)X
+555 4371(described)N
+948(elsewhere)X
+1357([Koe90].)X
+755 4524(The)N
+939(remainder)X
+1364(of)X
+1478(the)X
+1629(paper)X
+1876(is)X
+1973(organized)X
+2386(as)X
+2499(follows.)X
+2868(Section)X
+3190(2)X
+3271(describes)X
+3662(a)X
+3738(sample)X
+555 4644(tool)N
+747(used)X
+965(to)X
+1082(illustrate)X
+1462(features)X
+1809(of)X
+1931(the)X
+2091(application)X
+2562(framework.)X
+3074(Section)X
+3405(3)X
+3494(describes)X
+3893(the)X
+555 4764(framework)N
+1006(model)X
+1276(and)X
+1444(sections)X
+1782(4)X
+1858(through)X
+2185(6)X
+2261(describe)X
+2610(the)X
+2756(different)X
+3116(types)X
+3347(of)X
+3455(PO's.)X
+3722(Section)X
+555 4884(7)N
+660(describes)X
+1075(the)X
+1250(programming)X
+1831(constructs)X
+2278(used)X
+2511(to)X
+2643(implement)X
+3113(operations.)X
+3618(Section)X
+3963(8)X
+555 5004(discusses)N
+961(the)X
+1128 0.2548(implementation)AX
+1783(of)X
+3 f
+1911(P)X
+9 s
+1970(ICASSO)X
+1 f
+12 s
+2286(and)X
+2473(describes)X
+2879(applications)X
+3393(written)X
+3714(with)X
+3933(it.)X
+555 5124(Lastly,)N
+844(section)X
+1141(9)X
+1213(concludes)X
+1622(the)X
+1764(paper.)X
+3 f
+14 s
+555 5340(2.)N
+695(An)X
+866(Example)X
+1317(Application)X
+1 f
+12 s
+755 5493(The)N
+936(personnel)X
+1341(browser)X
+1681(shown)X
+1962(in)X
+2068(\256gure)X
+2323(1)X
+2402(will)X
+2583(be)X
+2705(used)X
+2911(to)X
+3016(illustrate)X
+3384(how)X
+3579(an)X
+3700(applica-)X
+555 5613(tion)N
+738(is)X
+834(de\256ned)X
+1149(using)X
+3 f
+1389(P)X
+9 s
+1448(ICASSO)X
+1 f
+12 s
+1716(.)X
+1796(Figure)X
+2079(2)X
+2159(shows)X
+2430(the)X
+2580(initial)X
+2838(frame)X
+3095(in)X
+3202(the)X
+3352(application.)X
+3861(The)X
+555 5733(user)N
+739(can)X
+897(scroll)X
+1135(through)X
+1458(the)X
+1600(employees)X
+2036(by)X
+2156(using)X
+2388(the)X
+3 f
+11 s
+2528(Previous)X
+1 f
+12 s
+2880(and)X
+3 f
+11 s
+3041(Next)X
+1 f
+12 s
+3240(buttons)X
+3547(in)X
+3646(the)X
+3788(form.)X
+3 f
+2259 6048(4)N
+
+5 p
+%%Page: 5 5
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1854 3144(Figure)N
+2106(2:)X
+2219(Tool)X
+2408(Window)X
+12 s
+10 f
+555 3264(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+1 f
+755 3600(The)N
+3 f
+11 s
+935(Search)X
+1 f
+12 s
+1226(menu)X
+1472(shown)X
+1754(in)X
+1860(\256gure)X
+2115(3)X
+2194(contains)X
+2546(operations)X
+2978(that)X
+3154(let)X
+3282(the)X
+3431(user)X
+3622(search)X
+3899(for)X
+555 3720(an)N
+682(employee)X
+1093(on)X
+1225(any)X
+1400(attribute)X
+1758(\(e.g.,)X
+1989(age)X
+2159(or)X
+2275(department\).)X
+2825(For)X
+2993(example,)X
+3379(selecting)X
+3757(the)X
+3 f
+11 s
+3908(By)X
+555 3840(Age...)N
+1 f
+12 s
+794(menu)X
+1035(operation)X
+1426(calls)X
+1630(the)X
+1775(dialog)X
+2043(box)X
+2214(shown)X
+2491(in)X
+2593(\256gure)X
+2844(4.)X
+2967(The)X
+3144(user)X
+3331(enters)X
+3588(the)X
+3733(desired)X
+555 3960(age)N
+718(in)X
+822(the)X
+969(type-in)X
+1271(\256eld)X
+1471(and)X
+1639(presses)X
+1945(the)X
+3 f
+11 s
+2090(Ok)X
+1 f
+12 s
+2237(button)X
+2512(which)X
+2775(returns)X
+3070(from)X
+3285(the)X
+3431(dialog)X
+3700(box)X
+3872(and)X
+555 4080(changes)N
+891(the)X
+1035(display)X
+1339(to)X
+1440(the)X
+1584(employee)X
+1985(closest)X
+2273(in)X
+2374(age)X
+2534(to)X
+2635(the)X
+2779(value)X
+3013(entered.)X
+3346(The)X
+3 f
+11 s
+3519(Previous)X
+1 f
+12 s
+3872(and)X
+3 f
+11 s
+555 4200(Next)N
+1 f
+12 s
+760(buttons)X
+1073(now)X
+1268(search)X
+1544(forwards)X
+1915(and)X
+2084(backwards)X
+2525(by)X
+2651(age.)X
+2863(This)X
+3064(search)X
+3340(order)X
+3573(can)X
+3736(also)X
+3920(be)X
+555 4320(changed)N
+900(by)X
+1020(using)X
+1252(the)X
+1394(pop-up)X
+1690(menu)X
+1928(as)X
+2032(shown)X
+2306(in)X
+2405(\256gure)X
+2653(5.)X
+755 4473(Department)N
+1245(information)X
+1735(can)X
+1904(be)X
+2030(displayed)X
+2434(by)X
+2565(selecting)X
+2943(the)X
+3 f
+11 s
+3094(Department...)X
+1 f
+12 s
+3647(operation)X
+555 4593(in)N
+664(the)X
+3 f
+11 s
+814(Show)X
+1 f
+12 s
+1053(menu)X
+1301(which)X
+1570(calls)X
+1781(the)X
+1932(department)X
+2399(panel)X
+2641(shown)X
+2924(in)X
+3032(\256gure)X
+3289(1.)X
+3394(This)X
+3598(panel)X
+3840(con-)X
+555 4713(tains)N
+768(a)X
+842(hierarchy)X
+1237(browser,)X
+1601(textual)X
+1895(information,)X
+2404(and)X
+2573(a)X
+2646(\257oor)X
+2857(plan)X
+3053(of)X
+3163(the)X
+3311(department.)X
+3799(If)X
+3893(the)X
+555 4833(user)N
+744(selects)X
+1030(a)X
+1102(department)X
+1565(in)X
+1669(the)X
+1816(hierarchy)X
+2208(browser,)X
+2569(the)X
+2715(employees)X
+3155(in)X
+3258(that)X
+3431(department)X
+3893(are)X
+555 4953(displayed.)N
+1007(The)X
+1192(\257oor)X
+1408(plan)X
+1609(highlights)X
+2029(the)X
+2182(of\256ces)X
+2473(of)X
+2587(the)X
+2739(current)X
+3046(employee)X
+3455(and)X
+3628(his)X
+3774(or)X
+3888(her)X
+555 5073(manager.)N
+966(The)X
+1146(buttons)X
+1459(on)X
+1585(the)X
+1733(right)X
+1945(allow)X
+2189(the)X
+2337(user)X
+2527(to)X
+2632(change)X
+2935(the)X
+3083(current)X
+3386(employee)X
+3791(either)X
+555 5193(to)N
+660(the)X
+808(selected)X
+1149(employee)X
+1554(in)X
+1659(the)X
+1807(hierarchy)X
+2201(browser)X
+2539(or)X
+2648(the)X
+2795(current)X
+3097(employee's)X
+3570(manager)X
+3931(or)X
+555 5313(to)N
+663(close)X
+894(the)X
+1045(panel.)X
+1311(Changing)X
+1718(the)X
+1869(current)X
+2175(employee)X
+2582(causes)X
+2865(the)X
+3015(data)X
+3208(in)X
+3315(the)X
+3465(frame)X
+3722(and)X
+3893(the)X
+555 5433(panel)N
+788(to)X
+887(be)X
+1002(changed.)X
+3 f
+2259 6048(5)N
+
+6 p
+%%Page: 6 6
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1867 3000(Figure)N
+2119(3:)X
+2232(Search)X
+2493(Menu)X
+12 s
+10 f
+555 3120(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+555 3480(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1765 5592(Figure)N
+2017(4:)X
+2130(Search)X
+2391(Dialog)X
+2653(Box)X
+12 s
+10 f
+555 5712(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+2259 6048(6)N
+
+7 p
+%%Page: 7 7
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 792(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1754 2760(Figure)N
+2006(5:)X
+2119(Search)X
+2380(Order)X
+2606(Menu)X
+12 s
+10 f
+555 2880(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+14 s
+555 3216(3.)N
+695(The)X
+909(P)X
+11 s
+977(ICASSO)X
+14 s
+1332(Programming)X
+2033(M)X
+2139(odel)X
+1 f
+12 s
+755 3369(A)N
+3 f
+855(P)X
+9 s
+914(ICASSO)X
+1 f
+12 s
+1213(application,)X
+1697(called)X
+1959(a)X
+2 f
+2032(tool)X
+1 f
+2182(,)X
+2236(is)X
+2330(composed)X
+2750(of)X
+2860(a)X
+2933(collection)X
+3344(of)X
+3454(frames,)X
+3770(dialog)X
+555 3489(boxes,)N
+841(and)X
+1018(panels.)X
+1326(This)X
+1535(section)X
+1846(describes)X
+2242(these)X
+2478(PO's)X
+2707(and)X
+2884(provides)X
+3253(an)X
+3381(overview)X
+3776(of)X
+3893(the)X
+555 3609(programming)N
+1117(constructs)X
+1545(used)X
+1759(to)X
+1872(implement)X
+2323(the)X
+2479(semantics)X
+2897(of)X
+3015(buttons)X
+3336(and)X
+3513(menu)X
+3765(opera-)X
+555 3729(tions.)N
+755 3882(A)N
+855(form)X
+1073(is)X
+1168(an)X
+1290(input/output)X
+1792(abstraction)X
+2245(that)X
+2420(corresponds)X
+2914(to)X
+3019(a)X
+3092(paper)X
+3336(form.)X
+3601(It)X
+3690(contains)X
+555 4002(\256elds)N
+791(through)X
+1118(which)X
+1381(data)X
+1570(can)X
+1732(be)X
+1850(displayed)X
+2246(and)X
+2412(edited)X
+2675(by)X
+2798(the)X
+2943(user.)X
+3154(Data)X
+3363(can)X
+3524(be)X
+3642(displayed)X
+555 4122(in)N
+656(a)X
+725(\256eld)X
+922(using)X
+1156(text)X
+1327(in)X
+1428(different)X
+1786(fonts,)X
+2028(images,)X
+2351(and)X
+2516(drawings.)X
+2942(Each)X
+3160(form)X
+3372(maintains)X
+3772(a)X
+3840(\256eld)X
+555 4242(visit)N
+753(order)X
+988(and)X
+1159(current)X
+1464(\256eld)X
+1667(and)X
+1838(manages)X
+2207(the)X
+2357(keyboard)X
+2747(focus.)X
+3010(When)X
+3271(the)X
+3420(user)X
+3611(moves)X
+3893(the)X
+555 4362(mouse)N
+831(into)X
+1006(the)X
+1149(form,)X
+1385(the)X
+1528(keyboard)X
+1911(is)X
+2000(focused)X
+2323(to)X
+2422(the)X
+2564(current)X
+2861(\256eld.)X
+3080(The)X
+3254(user)X
+3438(can)X
+3596(change)X
+3893(the)X
+555 4482(current)N
+853(\256eld)X
+1049(by)X
+1170(selecting)X
+1537(another)X
+1850(\256eld)X
+2045(with)X
+2240(the)X
+2382(mouse)X
+2657(or)X
+2761(by)X
+2881(using)X
+3113(keyboard)X
+3495(commands)X
+3936(to)X
+555 4602(move)N
+793(to)X
+892(the)X
+1034(next)X
+1224(or)X
+1328(previous)X
+1683(\256eld.)X
+755 4755(Forms)N
+1040(also)X
+1235(contain)X
+1559(display-only)X
+2080(labels)X
+2345(and)X
+2523(decorative)X
+2964(trim)X
+3164(\(e.g.,)X
+3398(lines)X
+3619(and)X
+3797(back-)X
+555 4875(grounds\).)N
+972(Fields)X
+1235(are)X
+1381(implemented)X
+1913(by)X
+2037(widgets)X
+2364(and)X
+2531(trim)X
+2720(is)X
+2812(implemented)X
+3344(by)X
+3468(gadgets)X
+3790(in)X
+3893(the)X
+555 4995(toolkit.)N
+889(Widgets)X
+1244(are)X
+1396(input/output)X
+1901(abstractions)X
+2395(and)X
+2567(gadgets)X
+2894(are)X
+3045(output-only)X
+3527(abstractions.)X
+555 5115(In)N
+664(addition,)X
+1033(a)X
+1104(geometry)X
+1496(manager)X
+1856(for)X
+1996(the)X
+2142(form)X
+2357(must)X
+2572(be)X
+2691(speci\256ed.)X
+3109(The)X
+3287(geometry)X
+3679(manager)X
+555 5235(is)N
+643(responsible)X
+1105(for)X
+1241(repositioning)X
+1773(the)X
+1915(\256elds)X
+2147(and)X
+2310(labels)X
+2559(when)X
+2791(a)X
+2858(form)X
+3069(is)X
+3157(resized.)X
+755 5388(Forms)N
+1028(can)X
+1190(be)X
+1309(used)X
+1512(in)X
+1614(frames,)X
+1927(panels,)X
+2224(and)X
+2390(dialog)X
+2658(boxes.)X
+2957(Alternatively,)X
+3517(an)X
+3635(implicitly)X
+555 5508(de\256ned)N
+868(form)X
+1085(can)X
+1249(be)X
+1370(used)X
+1576(instead)X
+1879(by)X
+2005(specifying)X
+2436(the)X
+2584(widgets)X
+2913(and)X
+3082(gadgets)X
+3406(and)X
+3575(a)X
+3647(geometry)X
+555 5628(manager.)N
+960(The)X
+1134(widgets)X
+1457(and)X
+1620(gadgets)X
+1938(are)X
+2080(called)X
+2 f
+2335(children)X
+1 f
+2656(.)X
+2728(The)X
+2902(term)X
+3103(widget)X
+3389(is)X
+3477(used)X
+3677(below)X
+3936(to)X
+555 5748(refer)N
+761(to)X
+860(a)X
+927(\256eld,)X
+1146(label,)X
+1382(or)X
+1486(trim)X
+1671(in)X
+1770(a)X
+1837(form.)X
+3 f
+2259 6048(7)N
+
+8 p
+%%Page: 8 8
+12 s 0 xH 0 xS 3 f
+1 f
+755 792(A)N
+852(frame)X
+1105(is)X
+1197(a)X
+1267(control)X
+1567(abstraction)X
+2017(that)X
+2189(implements)X
+2666(a)X
+2736(major)X
+2988(tool)X
+3165(mode)X
+3406(or)X
+3513(operation.)X
+3952(It)X
+555 912(contains)N
+908(a)X
+983(form)X
+1202(and)X
+1373(operations)X
+1806(the)X
+1956(user)X
+2148(can)X
+2314(execute.)X
+2665(Pull-down)X
+3096(menus)X
+3378(at)X
+3479(the)X
+3628(top)X
+3782(of)X
+3893(the)X
+555 1032(frame)N
+824(hold)X
+1038(the)X
+1199(operations)X
+1643(which)X
+1921(can)X
+2098(perform)X
+2451(computations,)X
+3037(change)X
+3353(values)X
+3642(displayed)X
+555 1152(through)N
+893(the)X
+1049(form,)X
+1298(and)X
+1475(call)X
+1653(dialog)X
+1932(boxes,)X
+2218(panels,)X
+2526(or)X
+2644(other)X
+2880(frames.)X
+3228(A)X
+3335(tool)X
+3523(may)X
+3727(contain)X
+555 1272(many)N
+793(frames,)X
+1103(but)X
+1250(only)X
+1445(one)X
+1608(is)X
+1696(active)X
+1951(at)X
+2045(any)X
+2208(time.)X
+755 1425(A)N
+856(dialog)X
+1128(box)X
+1303(is)X
+1398(a)X
+1472(control)X
+1776(abstraction)X
+2230(that)X
+2406(requires)X
+2747(an)X
+2869(immediate)X
+3308(response)X
+3675(from)X
+3893(the)X
+555 1545(user.)N
+774(It)X
+868(requests)X
+1218(additional)X
+1639(information)X
+2129(needed)X
+2437(to)X
+2547(complete)X
+2936(an)X
+3062(operation)X
+3461(or)X
+3576(noti\256es)X
+3893(the)X
+555 1665(user)N
+749(about)X
+997(an)X
+1122(error)X
+1343(that)X
+1522(has)X
+1684(occurred)X
+2055(or)X
+2169(might)X
+2428(occur.)X
+2724(The)X
+2908(dialog)X
+3183(box)X
+3361(is)X
+3458(displayed)X
+3860(in)X
+3968(a)X
+555 1785(separate)N
+900(window)X
+1238(that)X
+1412(is)X
+1505(positioned)X
+1935(on)X
+2060(top)X
+2212(of)X
+2321(the)X
+2468(PO)X
+2619(that)X
+2793(called)X
+3052(it.)X
+3182(Moreover,)X
+3613(the)X
+3759(user)X
+3947(is)X
+555 1905(forced)N
+828(to)X
+930(enter)X
+1150(data)X
+1338(into)X
+1515(it.)X
+1644(A)X
+1740(dialog)X
+2008(box)X
+2179(contains)X
+2527(a)X
+2597(form)X
+2811(and)X
+2976(a)X
+3045(list)X
+3189(of)X
+3295(operations)X
+3722(that)X
+3893(are)X
+555 2025(displayed)N
+948(in)X
+1047(a)X
+1114(column)X
+1427(of)X
+1531(buttons)X
+1838(down)X
+2075(the)X
+2217(right)X
+2423(side)X
+2602(of)X
+2706(the)X
+2848(dialog)X
+3113(box.)X
+755 2178(A)N
+852(panel)X
+1089(is)X
+1181(a)X
+1252(non-modal)X
+1697(control)X
+1998(abstraction)X
+2449(that)X
+2622(is)X
+2714(used)X
+2918(to)X
+3021(view)X
+3236(or)X
+3344(edit)X
+3517(data.)X
+3754(It)X
+3840(con-)X
+555 2298(tains)N
+766(a)X
+838(form)X
+1053(and)X
+1220(a)X
+1291(list)X
+1437(of)X
+1545(operations)X
+1974(that)X
+2147(can)X
+2309(be)X
+2428(displayed)X
+2825(either)X
+3073(in)X
+3176(a)X
+3247(menu-bar)X
+3644(at)X
+3742(the)X
+3888(top)X
+555 2418(of)N
+663(the)X
+809(panel)X
+1046(like)X
+1219(a)X
+1290(frame)X
+1543(or)X
+1651(in)X
+1754(a)X
+1824(column)X
+2140(of)X
+2247(buttons)X
+2557(down)X
+2797(the)X
+2942(right)X
+3151(side)X
+3333(like)X
+3505(a)X
+3575(dialog)X
+3843(box.)X
+555 2538(The)N
+730(data)X
+916(displayed)X
+1310(through)X
+1634(the)X
+1777(form)X
+1989(is)X
+2078(typically)X
+2441(displayed)X
+2835(in)X
+2935(a)X
+3003(different)X
+3360(way)X
+3545(in)X
+3644(the)X
+3786(frame)X
+555 2658(or)N
+666(another)X
+986(panel.)X
+1250(For)X
+1414(example,)X
+1796(the)X
+1945(department)X
+2410(information)X
+2896(displayed)X
+3296(in)X
+3401(the)X
+3549(panel)X
+3788(in)X
+3893(the)X
+555 2778(sample)N
+862(application)X
+1324(also)X
+1512(displays)X
+1860(information)X
+2348(about)X
+2595(the)X
+2746(current)X
+3052(employee.)X
+3508(Many)X
+3765(panels)X
+555 2898(may)N
+751(be)X
+872(active)X
+1133(at)X
+1233(once.)X
+1493(The)X
+1673(location)X
+2014(of)X
+2124(the)X
+2272(mouse)X
+2553(cursor)X
+2823(determines)X
+3276(whether)X
+3616(one)X
+3784(of)X
+3893(the)X
+555 3018(panels)N
+831(or)X
+940(the)X
+1087(frame)X
+1341(receives)X
+1686(input.)X
+1937(Several)X
+2255(copies)X
+2530(of)X
+2639(the)X
+2786(same)X
+3013(panel)X
+3251(can)X
+3414(be)X
+3534(active)X
+3794(at)X
+3893(the)X
+555 3138(same)N
+790(time.)X
+1023(For)X
+1192(example,)X
+1579(a)X
+1658(word)X
+1891(processor)X
+2295(might)X
+2556(use)X
+2720(a)X
+2799(panel)X
+3044(to)X
+3155(allow)X
+3405(the)X
+3559(user)X
+3755(to)X
+3866(edit)X
+555 3258(style)N
+778(properties)X
+1204(of)X
+1325(a)X
+1408(block)X
+1662(of)X
+1782(text)X
+1967(\(e.g.,)X
+2202(font,)X
+2421(typeface,)X
+2812(etc.\).)X
+3069(The)X
+3259(same)X
+3497(panel)X
+3746(can)X
+3920(be)X
+555 3378(called)N
+815(with)X
+1015(different)X
+1376(text)X
+1550(blocks)X
+1830(so)X
+1943(that)X
+2116(the)X
+2262(user)X
+2450(can)X
+2612(edit)X
+2785(style)X
+2995(properties)X
+3408(of)X
+3516(the)X
+3662(blocks)X
+3941(at)X
+555 3498(the)N
+697(same)X
+919(time.)X
+755 3651(Static)N
+1004(and)X
+1172(dynamic)X
+1533(variables)X
+1910(can)X
+2073(be)X
+2193(declared)X
+2549(in)X
+2652(any)X
+2819(PO.)X
+3017(These)X
+3275(variables)X
+3651(hold)X
+3850(data)X
+555 3771(displayed)N
+949(to)X
+1049(the)X
+1192(user)X
+1377(through)X
+1700(a)X
+1767(form)X
+1978(as)X
+2082(well)X
+2272(as)X
+2376(other)X
+2598(internal)X
+2917(data)X
+3102(for)X
+3238(used)X
+3438(by)X
+3558(the)X
+3700(applica-)X
+555 3891(tion.)N
+764(Static)X
+1019(variables)X
+1402(persist)X
+1688(between)X
+2044(calls)X
+2256(to)X
+2366(a)X
+2444(PO.)X
+2625(They)X
+2858(are)X
+3011(allocated)X
+3395(when)X
+3638(the)X
+3791(PO)X
+3947(is)X
+555 4011(created.)N
+911(Dynamic)X
+1292(variables)X
+1668(are)X
+1814(allocated)X
+2191(each)X
+2396(time)X
+2596(a)X
+2667(PO)X
+2817(is)X
+2909(called)X
+3168(and)X
+3335(deallocated)X
+3803(when)X
+555 4150(it)N
+633(returns.)X
+9 s
+924 4112(1)N
+12 s
+984 4150(Named)N
+1286(constants)X
+1668(can)X
+1826(also)X
+2005(be)X
+2120(declared.)X
+3 f
+755 4303(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1110(uses)X
+1303(lexical)X
+1589(scoping.)X
+1940(The)X
+2118(lexical)X
+2404(parent)X
+2673(of)X
+2781(a)X
+2852(PO)X
+3002(is)X
+3094(the)X
+3239(object)X
+3502(in)X
+3604(which)X
+3866(it)X
+3947(is)X
+555 4423(declared.)N
+973(A)X
+1085(variable)X
+1439(reference)X
+1841(that)X
+2029(cannot)X
+2329(be)X
+2463(resolved)X
+2832(locally)X
+3137(is)X
+3243(searched)X
+3622(for)X
+3776(in)X
+3893(the)X
+555 4543(parent.)N
+845(For)X
+1003(example,)X
+1379(if)X
+1463(a)X
+1531(variable)X
+1866(is)X
+1954(referenced)X
+2385(in)X
+2484(a)X
+2551(form,)X
+2786(but)X
+2933(not)X
+3080(de\256ned)X
+3387(there,)X
+3628(the)X
+3770(parent)X
+555 4663(is)N
+648(searched)X
+1014(for)X
+1155(the)X
+1302(variable,)X
+1666(followed)X
+2037(by)X
+2162(the)X
+2309(parent's)X
+2648(parent)X
+2918(and)X
+3086(so)X
+3200(forth)X
+3416(until)X
+3622(the)X
+3769(tool)X
+3947(is)X
+555 4783(reached.)N
+927(If)X
+1015(the)X
+1157(variable)X
+1492(is)X
+1580(not)X
+1727(found)X
+1975(in)X
+2074(the)X
+2216(tool,)X
+2414(an)X
+2529(error)X
+2740(is)X
+2828(signaled.)X
+755 4936(Variables)N
+1164(can)X
+1338(be)X
+1469(used)X
+1685(in)X
+1800(left-)X
+2000(or)X
+2119(right-value)X
+2581(contexts)X
+2941(by)X
+3076(using)X
+3323(the)X
+3480(Lisp)X
+3690(function)X
+7 f
+555 5056(value)N
+1 f
+845(.)X
+921(For)X
+1082(example,)X
+1461(given)X
+3 f
+1703(P)X
+9 s
+1762(ICASSO)X
+1 f
+12 s
+2057(variables)X
+7 f
+2466(x)X
+1 f
+2551(and)X
+7 f
+2751(y)X
+1 f
+2809(,)X
+2860(the)X
+3005(following)X
+3406(code)X
+3615(assigns)X
+7 f
+3953(y)X
+1 f
+555 5176(to)N
+7 f
+688(x)X
+1 f
+746(:)X
+11 s
+10 f
+555 5286(h)N
+563(hhhhhhhhhhhhhhhhhhhhhhhhhh)X
+8 s
+1 f
+727 5397(1)N
+11 s
+786 5432(Actually,)N
+1139(dynamic)X
+1469(variables)X
+1813(are)X
+1946(not)X
+2085(deallocated)X
+2513(when)X
+2729(a)X
+2794(PO)X
+2932(returns)X
+3202(because)X
+3506(it)X
+3582(takes)X
+3789(a)X
+3854(long)X
+555 5542(time)N
+742(to)X
+840(re-establish)X
+1275(bindings)X
+1608(de\256ned)X
+1896(on)X
+2012(them.)X
+2261(It)X
+2343(is)X
+2430(more)X
+2639(ef\256cient)X
+2956(to)X
+3053(reuse)X
+3266(the)X
+3402(same)X
+3611(variable)X
+3923(on)X
+555 5652(subsequent)N
+968(calls)X
+1152(after)X
+1335 0.2232(re-initializing)AX
+1839(it.)X
+3 f
+12 s
+2259 6048(8)N
+
+9 p
+%%Page: 9 9
+12 s 0 xH 0 xS 3 f
+7 f
+10 s
+875 792(\(setf)N
+1163(\(value)X
+1499('x\))X
+1691(\(value)X
+2027('y\)\))X
+1 f
+12 s
+555 945(A)N
+651(Lisp)X
+849(reader)X
+1117(macro)X
+7 f
+1419(#!)X
+1 f
+1562(is)X
+1653(provided)X
+2022(to)X
+2124(simplify)X
+2472(the)X
+2617(code.)X
+2874(The)X
+3051(previous)X
+3408(example)X
+3761(is)X
+3851(nor-)X
+555 1065(mally)N
+799(speci\256ed)X
+1165(by)X
+7 f
+10 s
+875 1218(\(setf)N
+1163(#!x)X
+1355(#!y\))X
+1 f
+12 s
+555 1371(Another)N
+907(reader)X
+1185(macro)X
+1462(\()X
+7 f
+1494(#?)X
+1 f
+1610(\))X
+1678(is)X
+1778(provided)X
+2156(that)X
+2337(returns)X
+2640(the)X
+2794(address)X
+3118(of)X
+3234(a)X
+3 f
+3313(P)X
+9 s
+3372(ICASSO)X
+1 f
+12 s
+3676(variable.)X
+555 1491(This)N
+757(macro)X
+1029(is)X
+1124(needed)X
+1428(so)X
+1544(that)X
+3 f
+1720(P)X
+9 s
+1779(ICASSO)X
+1 f
+12 s
+2078(variables)X
+2457(can)X
+2622(be)X
+2744(passed)X
+3030(by)X
+3156(reference.)X
+3593(The)X
+3773(use)X
+3931(of)X
+555 1611(reference)N
+938(variables)X
+1310(is)X
+1398(described)X
+1791(below.)X
+755 1764(Parameter)N
+1186(passing)X
+1513(is)X
+1616(used)X
+1831(to)X
+1945(pass)X
+2149(values)X
+2434(to)X
+2548(other)X
+2785(PO's)X
+3015(when)X
+3262(they)X
+3467(are)X
+3624(called.)X
+3942(A)X
+555 1884(dynamic)N
+918(variable)X
+1260(is)X
+1355(created)X
+1665(for)X
+1807(each)X
+2014(formal)X
+2301(parameter.)X
+2765(The)X
+2945(parameter)X
+3361(passing)X
+3679(mechan-)X
+555 2004(isms)N
+767(provided)X
+1145(include:)X
+1491(value,)X
+1759(value/update,)X
+2311(value-result,)X
+2825 0.1678(value-result/update,)AX
+3623(and)X
+3797(refer-)X
+555 2124(ence.)N
+787(Value,)X
+1072(value-result,)X
+1582(and)X
+1752(reference)X
+2142(are)X
+2291(the)X
+2440(parameter)X
+2857(passing)X
+3176(mechanisms)X
+3682(found)X
+3936(in)X
+555 2244(traditional)N
+1010(programming)X
+1592(languages.)X
+2083(Value/update)X
+2655(parameters)X
+3136(are)X
+3312(passed)X
+3625(by)X
+3778(value.)X
+555 2364(Changes)N
+922(to)X
+1033(the)X
+1187(actual)X
+1454(parameter)X
+1876(are)X
+2030(propagated)X
+2494(to)X
+2605(the)X
+2758(local)X
+2981(copy.)X
+3251(Value-result/update)X
+555 2484(parameters)N
+1011(have)X
+1226(the)X
+1377(same)X
+1608(semantics,)X
+2045(except)X
+2330(the)X
+2481(local)X
+2702(copy)X
+2922(is)X
+3019(copied)X
+3309(back)X
+3523(to)X
+3630(the)X
+3780(actual)X
+555 2604(parameter)N
+981(in)X
+1096(the)X
+1254(caller)X
+1509(when)X
+1757(the)X
+1915(PO)X
+2077(returns.)X
+2432(These)X
+2702(parameter)X
+3128(types)X
+3371(are)X
+3529(useful)X
+3803(when)X
+555 2724(displaying)N
+981(different)X
+1338(views)X
+1587(of)X
+1692(a)X
+1760(data)X
+1946(structure)X
+2308(through)X
+2632(a)X
+2700(panel,)X
+2958(frame,)X
+3232(or)X
+3337(dialog)X
+3603(box.)X
+3796(A)X
+3889(PO)X
+555 2844(that)N
+741(implements)X
+1232(an)X
+1364(editable)X
+1711(view)X
+1939(is)X
+2043(passed)X
+2339(the)X
+2497(data)X
+2698(by)X
+2834(reference)X
+3233(so)X
+3358(that)X
+3543(changes)X
+3893(are)X
+555 2964(immediately)N
+1082(propagated)X
+1554(to)X
+1673(the)X
+1835(caller.)X
+2142(A)X
+2255(PO)X
+2421(that)X
+2610(implements)X
+3104(a)X
+3191(non-editable)X
+3717(view)X
+3947(is)X
+555 3084(passed)N
+837(the)X
+981(data)X
+1168(by)X
+1290(value)X
+1525(or)X
+1631(value/update)X
+2150(depending)X
+2577(on)X
+2699(whether)X
+3035(changes)X
+3371(made)X
+3606(to)X
+3707(the)X
+3850(data)X
+555 3204(through)N
+882(other)X
+1108(views)X
+1360(should)X
+1644(be)X
+1763(propagated)X
+2219(to)X
+2322(this)X
+2489(view.)X
+2728(Updates)X
+3071(to)X
+3174(data)X
+3363(passed)X
+3647(by)X
+3770(value-)X
+555 3324(result)N
+797(or)X
+905 0.1771(value-result/update)AX
+1672(are)X
+1818(deferred)X
+2167(until)X
+2372(the)X
+2517(user)X
+2704(executes)X
+3063(an)X
+3181(operation)X
+3572(that)X
+3744(returns)X
+555 3444(from)N
+766(the)X
+908(PO.)X
+755 3597(The)N
+941(design)X
+1228(of)X
+3 f
+1344(P)X
+9 s
+1403(ICASSO)X
+1 f
+12 s
+1707(encourages)X
+2176(the)X
+2329(development)X
+2862(of)X
+2977(reusable)X
+3333(interface)X
+3706(abstrac-)X
+555 3717(tions.)N
+820(We)X
+984(expect)X
+1266(that)X
+1441(general-purpose)X
+2090(panels)X
+2365(and)X
+2533(dialog)X
+2803(boxes)X
+3056(\(e.g.,)X
+3280(table)X
+3497(browsers)X
+3872(and)X
+555 3837(prompters\))N
+1010(will)X
+1193(be)X
+1317(developed)X
+1746(and)X
+1918(reused)X
+2202(in)X
+2310(many)X
+2557(applications.)X
+3080(Similarly,)X
+3496(forms)X
+3753(can)X
+3920(be)X
+555 3957(reused)N
+843(in)X
+955(different)X
+1324(panels,)X
+1631(dialog)X
+1909(boxes,)X
+2194(and)X
+2370(frames.)X
+2693(They)X
+2927(can)X
+3097(also)X
+3288(be)X
+3415(reused)X
+3702(in)X
+3813(other)X
+555 4077(forms.)N
+862(For)X
+1030(example,)X
+1416(a)X
+1494(standard)X
+1855(name)X
+2099(and)X
+2273(address)X
+2596(block)X
+2845(for)X
+2991(a)X
+3068(person)X
+3358(can)X
+3526(be)X
+3651(reused)X
+3936(in)X
+555 4197(any)N
+727(form)X
+947(that)X
+1125(displays)X
+1473(information)X
+1961(about)X
+2208(a)X
+2283(person.)X
+2619(To)X
+2758(encourage)X
+3186(reuse,)X
+3445(each)X
+3654(PO)X
+3808(has)X
+3968(a)X
+555 4317(unique)N
+857(external)X
+1207(name.)X
+1479(This)X
+1689(name)X
+1937(is)X
+2040(composed)X
+2469(of)X
+2588(three)X
+2820(parts)X
+3046(each)X
+3262(of)X
+3381(which)X
+3655(is)X
+3758(a)X
+3840(Lisp)X
+555 4437(string:)N
+7 f
+10 s
+875 4590(\()N
+2 f
+(package)S
+1211(name)X
+1 f
+1405(.)X
+2 f
+1445(suf\256x)X
+7 f
+1614(\))X
+1 f
+12 s
+555 4743(A)N
+652(package)X
+996(is)X
+1088(a)X
+1159(collection)X
+1568(of)X
+1676(related)X
+1967(PO's.)X
+2210(The)X
+2388(optional)X
+2732(suf\256x)X
+2977(is)X
+3068(used)X
+3271(to)X
+3373(identify)X
+3700(the)X
+3845(type)X
+555 4863(of)N
+665(the)X
+813(PO.)X
+989(External)X
+1345(names)X
+1620(can)X
+1783(be)X
+1903(used)X
+2108(to)X
+2212(specify)X
+2519(a)X
+2591(PO)X
+2742(stored)X
+3006(in)X
+3110(the)X
+3257(database)X
+3618(or)X
+3727(already)X
+555 4983(loaded)N
+836(into)X
+1010(main)X
+1227(memory.)X
+755 5136(Most)N
+990(PO's)X
+1219(are)X
+1375(referenced)X
+1820(by)X
+1953(name)X
+2199(in)X
+2311(the)X
+2466(de\256nition)X
+2872(of)X
+2989(their)X
+3203(lexical)X
+3498(parent)X
+3776(which)X
+555 5256 0.2813(automatically)AN
+1109(loads)X
+1340(it)X
+1421(when)X
+1656(the)X
+1801(parent)X
+2069(is)X
+2160(called.)X
+2442(A)X
+2538(shorter)X
+2832(internal)X
+3154(name)X
+3390(can)X
+3551(be)X
+3669(speci\256ed)X
+555 5376(for)N
+697(the)X
+845(PO)X
+997(to)X
+1102(simplify)X
+1453(the)X
+1601(code.)X
+1861(In)X
+1971(addition,)X
+2341(internal)X
+2666(names)X
+2942 0.3472(facilitate)AX
+3311(changing)X
+3694(to)X
+3799(a)X
+3872(dif-)X
+555 5496(ferent)N
+805(PO)X
+952(since)X
+1175(only)X
+1371(the)X
+1514(internal)X
+1833(name)X
+2066(binding)X
+2384(has)X
+2536(to)X
+2635(be)X
+2750(changed.)X
+3143(A)X
+3236(function)X
+3581(is)X
+3669(provided)X
+555 5616(that)N
+724(allows)X
+999(an)X
+1114(application)X
+1567(to)X
+1666(load)X
+1856(a)X
+1923(PO)X
+2069(at)X
+2163(run-time.)X
+3 f
+2259 6048(9)N
+
+10 p
+%%Page: 10 10
+12 s 0 xH 0 xS 3 f
+1 f
+755 792(Procedural)N
+1197(code)X
+1404(is)X
+1493(used)X
+1694(to)X
+1794(specify)X
+2097(the)X
+2240(semantics)X
+2645(of)X
+2750(button)X
+3021(presses,)X
+3347(menu)X
+3586(operations,)X
+555 912(or)N
+663(set-up,)X
+950 0.2589(initialization,)AX
+1491(or)X
+1599(termination)X
+2072(of)X
+2180(a)X
+2251(PO.)X
+2449(In)X
+2557(the)X
+2703(current)X
+3004 0.2366(implementation,)AX
+3662(this)X
+3829(code)X
+555 1032(is)N
+657(speci\256ed)X
+1037(in)X
+1149(Lisp.)X
+1405(It)X
+1501(can)X
+1672(reference)X
+3 f
+2068(P)X
+9 s
+2127(ICASSO)X
+1 f
+12 s
+2432(or)X
+2549(Lisp)X
+2757(variables)X
+3142(and)X
+3318(call)X
+3495(PO's)X
+3723(or)X
+3840(Lisp)X
+555 1152(functions)N
+937(or)X
+1041(macros.)X
+3 f
+14 s
+555 1368(4.)N
+695(Tools)X
+1 f
+12 s
+755 1521(A)N
+861(tool)X
+1048(is)X
+1149(the)X
+1304(outermost)X
+1726(object)X
+1999(in)X
+2111(an)X
+2239(application.)X
+2753(The)X
+2940(window)X
+3286(through)X
+3622(which)X
+3893(the)X
+555 1641(tool)N
+739(is)X
+837(displayed)X
+1240(is)X
+1338(managed)X
+1720(by)X
+1850(a)X
+1927(window)X
+2269(manager.)X
+2682(Iconifying)X
+3116(this)X
+3288(window)X
+3630(causes)X
+3914(all)X
+555 1761(children)N
+895(to)X
+994(be)X
+1109(concealed.)X
+755 1914(A)N
+863(tool)X
+1052(maintains)X
+1466(a)X
+1548(list)X
+1705(of)X
+1824(packages)X
+2215(that)X
+2398(are)X
+2554(searched)X
+2929(when)X
+3175(looking)X
+3507(for)X
+3657(partially-)X
+555 2034(speci\256ed)N
+931(PO's.)X
+1180(For)X
+1347(example,)X
+1732(the)X
+1884(package)X
+2233(search)X
+2512(list)X
+2663(in)X
+2771(the)X
+2922(sample)X
+3228(application)X
+3690(contains)X
+7 f
+555 2154("paper")N
+1 f
+986(and)X
+7 f
+1184 0.4219("picasso")AX
+1 f
+1706(.)X
+1779(The)X
+7 f
+1988("paper")X
+1 f
+2419(package)X
+2760(contains)X
+3106(the)X
+3249(PO's)X
+3465(that)X
+3634(de\256ne)X
+3893(the)X
+555 2274(application.)N
+1044(The)X
+7 f
+1264 0.4219("picasso")AX
+1 f
+1822(package)X
+2174(is)X
+2274 0.2813(automatically)AX
+2835(included)X
+3202(in)X
+3312(all)X
+3444(search)X
+3725(lists)X
+3915(by)X
+555 2394(the)N
+703(system.)X
+1048(It)X
+1137(contains)X
+1488(built-in)X
+1801(PO's)X
+2021(such)X
+2226(as)X
+2335(dialog)X
+2605(boxes)X
+2858(to)X
+2962(prompt)X
+3269(for)X
+3410(a)X
+3482(\256le)X
+3634(name)X
+3872(and)X
+555 2514(to)N
+654(con\256rm)X
+977(a)X
+1044(destructive)X
+1491(operation)X
+1879(used)X
+2079(by)X
+2199(all)X
+3 f
+2320(P)X
+9 s
+2379(ICASSO)X
+1 f
+12 s
+2671(applications.)X
+755 2667(The)N
+935(sample)X
+1238(application)X
+1697(was)X
+1876(de\256ned)X
+2189(by)X
+2315(the)X
+7 f
+2496(deftool)X
+1 f
+2931(call)X
+3100(shown)X
+3379(in)X
+3483(\256gure)X
+3736(6.)X
+3861(The)X
+555 2787(\256rst)N
+732(line)X
+905(speci\256es)X
+1264(the)X
+1410(external)X
+1748(name)X
+1984(and)X
+2150(formal)X
+2434(arguments)X
+2862(for)X
+3001(the)X
+3146(tool.)X
+3371(The)X
+3572(second)X
+3866(line)X
+555 2907(is)N
+664(a)X
+752(documentation)X
+1370(string.)X
+1658(The)X
+1853(remaining)X
+2289(lines)X
+2516(specify)X
+2838(the)X
+3000(title,)X
+3219(package)X
+3579(search)X
+3869(list,)X
+555 3027(frames,)N
+875(start)X
+1075(frame,)X
+1358(and)X
+1531 0.2788(initialization)AX
+2054(and)X
+2226(exit)X
+2404(code.)X
+2667(The)X
+2850(title)X
+3034(is)X
+3131(displayed)X
+3533(in)X
+3641(the)X
+3792(tool's)X
+555 3147(title)N
+732(bar.)X
+905(The)X
+7 f
+1115(frames)X
+1 f
+1489(clause)X
+1756(speci\256es)X
+2113(the)X
+2257(frames)X
+2545(used)X
+2746(in)X
+2846(this)X
+3010(application.)X
+3512(This)X
+3708(tool)X
+3883(has)X
+555 3267(only)N
+760(one)X
+933(frame,)X
+1216(named)X
+7 f
+1541(\("demo")X
+2015(.)X
+2141("frame"\))X
+1 f
+2605(,)X
+2663(that)X
+2842(is)X
+2940(bound)X
+3214(to)X
+3323(the)X
+3474(internal)X
+3802(name)X
+7 f
+555 3387 0.4167(main-frame)AN
+1 f
+1135(.)X
+1209(The)X
+1385(frame)X
+1636(can)X
+1796(be)X
+1913(found)X
+2163(in)X
+2264(the)X
+7 f
+2441("paper")X
+1 f
+2872(package)X
+3213(so)X
+3323(the)X
+3466(external)X
+3802(name)X
+555 3507(does)N
+766(not)X
+924(need)X
+1141(to)X
+1251(be)X
+1377(fully)X
+1594(quali\256ed.)X
+1990(The)X
+7 f
+2209 0.4125(start-frame)AX
+1 f
+2882(clause)X
+3158(speci\256es)X
+3524(the)X
+3677(frame)X
+3936(to)X
+555 3627(call)N
+728(when)X
+969(the)X
+1119(application)X
+1580(is)X
+1676(executed.)X
+2099(This)X
+2302(default)X
+2602(can)X
+2768(be)X
+2891(changed)X
+3244(by)X
+3372(the)X
+3522 0.2788(initialization)AX
+555 3747(code.)N
+827(The)X
+7 f
+1053 0.4219(init-code)AX
+1 f
+1617(and)X
+7 f
+1832 0.4219(exit-code)AX
+1 f
+2396(clauses)X
+2716(specify)X
+3036(the)X
+3196(code)X
+3420(to)X
+3536(be)X
+3668(executed)X
+10 f
+555 3963(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+7 f
+10 s
+1275 4303(\(deftool)N
+1707(\("paper")X
+2139("demo")X
+2475(.)X
+2571("tool"\))X
+2955(\(\))X
+1371 4403("Picasso)N
+1803(framework)X
+2283(demo)X
+2523(tool.")X
+1371 4503(\(title)N
+1707("Demo)X
+1995(Tool"\))X
+1371 4603(\(package-search-list)N
+2379(\("paper"\)\))X
+1371 4703(\(frames)N
+1755(\(main-frame)X
+2331(\("demo")X
+2715(.)X
+2811("frame"\)\)\))X
+1371 4803(\(start-frame)N
+1995(main-frame\))X
+1371 4903(\(init-code)N
+1899(\(open-database\)\))X
+1371 5003(\(exit-code)N
+1899(\(close-database\)\)\))X
+1 f
+11 s
+1836 5243(Figure)N
+2088(6:)X
+2201(Tool)X
+2390(de\256nition)X
+12 s
+10 f
+555 5363(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+2235 6048(10)N
+
+11 p
+%%Page: 11 11
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(when)N
+790(the)X
+935(tool)X
+1112(is)X
+1203(run)X
+1358(and)X
+1524(when)X
+1759(it)X
+1840(is)X
+1930(executed.)X
+2347(The)X
+2523(sample)X
+2822(tool)X
+2998(opens)X
+3248(and)X
+3413(closes)X
+3674(the)X
+3818(data-)X
+555 912(base)N
+750(in)X
+849(these)X
+1071(clauses.)X
+3 f
+14 s
+555 1128(5.)N
+695(Forms)X
+1 f
+12 s
+755 1281(Forms)N
+1037(are)X
+1191(used)X
+1403(in)X
+1514(frames,)X
+1836(panels,)X
+2142(or)X
+2258(dialog)X
+2535(boxes.)X
+2843(A)X
+2948(form)X
+3171(that)X
+3352(can)X
+3522(be)X
+3649(reused)X
+3936(in)X
+555 1401(more)N
+788(than)X
+989(one)X
+1163(PO,)X
+1344(called)X
+1610(a)X
+2 f
+1688(pluggable)X
+2108(form)X
+1 f
+2289(,)X
+2348(is)X
+2447(de\256ned)X
+2765(using)X
+3008(the)X
+7 f
+3194(defform)X
+1 f
+3634(construct.)X
+555 1521(Pluggable)N
+980(forms)X
+1244(typically)X
+1621(have)X
+1842(local)X
+2069(variables)X
+2456(and)X
+2634(parameters)X
+3096(and)X
+3298(like)X
+3482(any)X
+3660(PO,)X
+3845(they)X
+555 1641(may)N
+746(have)X
+953 0.2788(initialization)AX
+1467(and)X
+1631(termination)X
+2101(clauses)X
+2403(that)X
+2572(specify)X
+2874(code)X
+3080(to)X
+3179(be)X
+3294(executed)X
+3661(when)X
+3893(the)X
+555 1761(PO)N
+701(that)X
+870(holds)X
+1102(the)X
+1244(form)X
+1455(is)X
+1543(called)X
+1798(and)X
+1961(exited,)X
+2245(respectively.)X
+755 1914(The)N
+934(form)X
+1150(used)X
+1355(to)X
+1459(browse)X
+1765(employee)X
+2169(information)X
+2653(in)X
+2757(the)X
+2903(sample)X
+3204(tool)X
+3382(was)X
+3559(written)X
+3860(as)X
+3968(a)X
+555 2034(pluggable)N
+976(form.)X
+1228(The)X
+1419(de\256nition)X
+1829(is)X
+1934(shown)X
+2225(in)X
+2341(\256gure)X
+2606(7.)X
+2743(The)X
+2933(form)X
+3160(name)X
+3409(is)X
+7 f
+3547(\("paper")X
+555 2154 0.4167("employee")AN
+1204(.)X
+1331("form"\))X
+1 f
+1737(.)X
+1820(The)X
+2005(clauses)X
+2318(in)X
+2428(the)X
+2581(form)X
+2803(de\256nition)X
+3207(specify)X
+3519(the)X
+3671(children,)X
+555 2274(geometry)N
+962(manager)X
+1337(and)X
+1519(set-up)X
+1797(code.)X
+2070(The)X
+7 f
+2297(children)X
+1 f
+2804(clause)X
+3088(speci\256es)X
+3462(the)X
+3622(\256elds)X
+3872(and)X
+555 2394(labels)N
+808(in)X
+911(the)X
+1057(form.)X
+1320(Each)X
+7 f
+1574("make-")X
+1 f
+2007(call)X
+2174(instantiates)X
+2635(a)X
+2705(widget)X
+2994(which)X
+3256(can)X
+3417(be)X
+3535(a)X
+3605(prede\256ned)X
+555 2514(widget)N
+843(or)X
+949(gadget)X
+1232(in)X
+1333(the)X
+3 f
+1476(P)X
+9 s
+1535(ICASSO)X
+1 f
+12 s
+1828(toolkit)X
+2105(or)X
+2210(a)X
+2278(new)X
+2463(widget)X
+2750(or)X
+2855(gadget)X
+3137(de\256ned)X
+3445(by)X
+3566(the)X
+3709(user.)X
+3942(A)X
+555 2634(\256eld)N
+760(or)X
+874(label)X
+1096(speci\256cation)X
+1617(is)X
+1715(preceded)X
+2097(by)X
+2227(a)X
+2304(symbol)X
+2621(in)X
+2730(some)X
+2967(cases)X
+3204(to)X
+3312(declare)X
+3624(a)X
+3700(variable)X
+555 2754(bound)N
+839(to)X
+958(that)X
+1147(widget.)X
+1477(For)X
+1654(example,)X
+7 f
+2083 0.4167(dept-field)AX
+1 f
+2707(is)X
+2815(bound)X
+3099(to)X
+3217(the)X
+3378(text)X
+3566(gadget)X
+3866(that)X
+555 2874(displays)N
+901(the)X
+1050(name)X
+1290(of)X
+1401(the)X
+1550(employee's)X
+2025(department.)X
+2538(A)X
+2638(gadget)X
+2925(is)X
+3019(used)X
+3225(rather)X
+3480(than)X
+3676(a)X
+3749(widget)X
+555 2994(because)N
+884(the)X
+1026(application)X
+1479(does)X
+1679(not)X
+1826(allow)X
+2064(the)X
+2206(user)X
+2390(to)X
+2489(change)X
+2786(the)X
+2928(department.)X
+755 3147(The)N
+946(buttons)X
+1270(at)X
+1381(the)X
+1540(bottom)X
+1854(of)X
+1975(the)X
+2134(form)X
+2362(\(e.g.,)X
+3 f
+11 s
+2596(Previous)X
+1 f
+12 s
+2924(,)X
+3 f
+11 s
+2987(Name)X
+1 f
+12 s
+3206(,)X
+3271(and)X
+3 f
+11 s
+3449(Next)X
+1 f
+12 s
+3624(\))X
+3697(are)X
+3856(also)X
+555 3267(speci\256ed.)N
+975(They)X
+1203(are)X
+1351(combined)X
+1761(into)X
+1941(a)X
+2014(collection)X
+2425(gadget)X
+2711(so)X
+2825(they)X
+3020(will)X
+3199(be)X
+3319(arranged)X
+3685(horizon-)X
+555 3387(tally.)N
+755 3540(The)N
+7 f
+974(gm)X
+1 f
+1125(clause)X
+1401(speci\256es)X
+1767(the)X
+1920(geometry)X
+2318(manager)X
+2684(which)X
+2953(lays)X
+3142(out)X
+3299(the)X
+3451(widgets)X
+3784(in)X
+3893(the)X
+555 3660(form.)N
+815(Many)X
+1064(geometry)X
+1453(managers)X
+1847(are)X
+1990(provided)X
+2357(by)X
+2477(the)X
+3 f
+2619(P)X
+9 s
+2678(ICASSO)X
+1 f
+12 s
+2970(toolkit.)X
+3294(Each)X
+3511(takes)X
+3733(a)X
+3800(set)X
+3931(of)X
+555 3780(widgets)N
+881(and)X
+1047(optional)X
+1390(layout)X
+1658(parameters,)X
+2132(called)X
+2 f
+2390(geometry)X
+2774(speci\256cations)X
+1 f
+3298(,)X
+3348(and)X
+3513(calculates)X
+3920(an)X
+555 3900(xy-offset)N
+926(for)X
+1062(each)X
+1263(widget)X
+1549(within)X
+1819(its)X
+1934(parent.)X
+755 4053(The)N
+7 f
+979 0.4167(setup-code)AX
+1 f
+1598(clause)X
+1878(speci\256es)X
+2248(code)X
+2469(that)X
+2653(is)X
+2756(to)X
+2870(be)X
+3000(executed)X
+3382(when)X
+3629(the)X
+3786(PO)X
+3947(is)X
+555 4173(created.)N
+917(In)X
+1032(this)X
+1206(case,)X
+1431(the)X
+1584(code)X
+1801(establishes)X
+2253(bindings)X
+2619(between)X
+2975(the)X
+3127(variables)X
+3509(that)X
+3688(hold)X
+3893(the)X
+555 4293(data)N
+749(and)X
+921(\256elds)X
+1162(in)X
+1269(the)X
+1419(form)X
+1638(through)X
+1969(which)X
+2236(it)X
+2322(is)X
+2418(displayed.)X
+2867(Bindings)X
+3246(are)X
+3396(also)X
+3583(established)X
+555 4413(for)N
+693(the)X
+837(buttons)X
+1146(at)X
+1241(the)X
+1384(bottom)X
+1682(of)X
+1787(the)X
+1930(form)X
+2142(that)X
+2312(will)X
+2487(dim)X
+3 f
+11 s
+2660(Previous)X
+1 f
+12 s
+3013(and)X
+3 f
+11 s
+3175(Next)X
+1 f
+12 s
+3375(if)X
+3459(records)X
+3767(do)X
+3888(not)X
+555 4533(exist)N
+763(and)X
+928(that)X
+1099(reset)X
+1307(the)X
+1451(variable)X
+7 f
+1822(#!key)X
+1 f
+2138(to)X
+2239(hold)X
+2436(the)X
+2579(search)X
+2850(attribute.)X
+3245(Recall)X
+3517(that)X
+7 f
+3721(#!key)X
+1 f
+555 4653(is)N
+649(declared)X
+1006(in)X
+1111(the)X
+1259(frame.)X
+1561(The)X
+1740(functions)X
+2127(used)X
+2332(to)X
+2436(de\256ne)X
+2700(the)X
+2847(bindings)X
+3207(are)X
+3354(described)X
+3752(in)X
+3856(sec-)X
+555 4773(tion)N
+729(7.3.)X
+755 4926(Sometimes)N
+1215(forms)X
+1471(are)X
+1621(only)X
+1823(used)X
+2030(in)X
+2136(a)X
+2210(single)X
+2471(frame,)X
+2751(panel,)X
+3015(or)X
+3126(dialog)X
+3398(box.)X
+3621(It)X
+3711(compli-)X
+555 5046(cates)N
+776(the)X
+922(application)X
+1379(speci\256cation)X
+1894(if)X
+1981(the)X
+2127(developer)X
+2535(has)X
+2691(to)X
+2794(create)X
+3052(a)X
+3122(separately)X
+3540(named)X
+3824(form)X
+555 5166(so)N
+675(the)X
+828(developer)X
+1243(can)X
+1412(specify)X
+1725(the)X
+1878(children)X
+2229(and)X
+2403(other)X
+2636(form)X
+2858(clauses)X
+3171(directly)X
+3501(in)X
+3610(the)X
+3762(frame,)X
+555 5286(panel)N
+795(or)X
+906(dialog)X
+1178(box)X
+1352(speci\256cation.)X
+1893(These)X
+2153(forms)X
+2407(are)X
+2555(called)X
+2 f
+2816(implicit)X
+3141(forms)X
+1 f
+3389(and)X
+3558(they)X
+3754(cannot)X
+555 5406(have)N
+767(local)X
+984(variables)X
+1361(or)X
+1470(parameters.)X
+1970(They)X
+2197(can,)X
+2384(however,)X
+2768(access)X
+3043(variables)X
+3420(and)X
+3588(parameters)X
+555 5526(in)N
+654(their)X
+855(lexical)X
+1137(parent.)X
+1450(Examples)X
+1854(of)X
+1958(implicit)X
+2283(forms)X
+2531(are)X
+2673(presented)X
+3066(below.)X
+3 f
+2235 6048(11)N
+
+12 p
+%%Page: 12 12
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+7 f
+10 s
+555 1228(\(defform)N
+987(\("paper")X
+1419("employee")X
+1947(.)X
+2043("form"\))X
+2427(\(\))X
+651 1328("This)N
+939(form)X
+1179(displays)X
+1611(an)X
+1755(employee)X
+2187(record")X
+651 1428(\(children)N
+747 1528(\(\(make-gadget)N
+1419(:value)X
+1755("Employee")X
+1419 1628(:geom-spec)N
+1947('\(:top)X
+2283(50\))X
+1419 1728(:font)N
+1707(\(make-font)X
+2235(:name)X
+2523("gallant.r.19"\)\))X
+795 1828(\(make-null-gadget)N
+1659(:geom-spec)X
+2187('\(:top)X
+2523(20\)\))X
+795 1928(\(make-collection-gadget)N
+1947(:geom-spec)X
+2475(\(:top)X
+2763(100\))X
+3003(:gm)X
+3195('rubber-gm)X
+891 2028(:children)N
+987 2128('\(\(picture-gadget)N
+1083 2228(\(make-image-gadget)N
+1995(:geom-spec)X
+2523('\(.55)X
+2811(0)X
+2907(.45)X
+3099(.99)X
+3291(:center\)\)\))X
+1083 2328(\(make-null-gadget)N
+1947(:geom-spec)X
+2475('\(:top)X
+2811(20\)\))X
+1083 2428(\(name-field)N
+1179 2528(\(make-text-gadget)N
+2043(:label)X
+2379("Name:)X
+2715(")X
+2811(:geom-spec)X
+3339('\(:top)X
+3675(30\)\)\))X
+1083 2628(\(age-field)N
+1179 2728(\(make-text-gadget)N
+2043(:label)X
+2379("Age:)X
+2667(")X
+2763(:geom-spec)X
+3291('\(:top)X
+3627(30\)\)\))X
+1083 2828(\(dept-field)N
+1179 2928(\(make-text-gadget)N
+2043(:label)X
+2379("Dept:)X
+2715(")X
+2811(:geom-spec)X
+3339('\(:top)X
+3675(30\)\)\)\)\))X
+795 3028(\(make-collection-gadget)N
+1947(:geom-spec)X
+2475('\(:bottom)X
+2955(0\))X
+3099(:gm)X
+3291('rubber-gm)X
+891 3128(:children)N
+987 3228('\(\(pb)N
+1275(\(make-button)X
+1899(:value)X
+2235("Previous")X
+1899 3328(:release-func)N
+2571('\(get-emp)X
+3051(:dir)X
+3291(:prev\))X
+1899 3428(:base-size)N
+2427('\(100)X
+2715(40\))X
+1899 3528(:geom-spec)N
+2427('\(0)X
+2619(0)X
+2715(.5)X
+2859(.47)X
+3051(:center\)\)\))X
+1083 3628(\(kb)N
+1275(\(make-pop-button)X
+2091(:value)X
+2427("Name")X
+2091 3728(:label)N
+2427("Search)X
+2811(Key")X
+2091 3828(:label-type)N
+2667(:bottom)X
+2091 3928(:geom-spec)N
+2619('\(.4)X
+2859(0)X
+2955(.2)X
+3099(1)X
+3195(:center\))X
+2091 4028(:items)N
+2427('\("Name")X
+2859("Age")X
+3147("Dept"\)\)\))X
+1083 4128(\(nb)N
+1275(\(make-button)X
+1899(:value)X
+2235("Next")X
+1899 4228(:release-func)N
+2571('\(get-emp)X
+3051(:dir)X
+3291(:next\))X
+1899 4328(:base-size)N
+2427('\(100)X
+2715(40\))X
+1899 4428(:geom-spec)N
+2427('\(0)X
+2619(.52)X
+2811(.5)X
+2955(.47)X
+3147(:center\)\)\)\)\)\)\))X
+651 4528(\(gm)N
+843('packed-gm\))X
+651 4628(\(setup-code)N
+747 4728(\(progn)N
+1083(\(bind-slot)X
+1611('value)X
+1947(#!name-field)X
+2571('\(var)X
+2859(name)X
+3099(#!employee\)\))X
+1083 4828(\(bind-slot)N
+1611('value)X
+1947(#!age-field)X
+2523('\(var)X
+2811(age)X
+3003(#!employee\)\))X
+1083 4928(\(bind-slot)N
+1611('value)X
+1947(#!picture-gadget)X
+2763('\(var)X
+3051(#!picture\)\))X
+1083 5028(\(bind-slot)N
+1611('value)X
+1947(#!dept-field)X
+2571('\(var)X
+2859(#!dname\)\))X
+1083 5128(\(bind-slot)N
+1611('dimmed)X
+1995(#!pb)X
+2235(`\(prev-exists)X
+2907(#!employee)X
+3435(#!key\)\))X
+1083 5228(\(bind-var)N
+1563(#!key)X
+1851(`\(make-keyword)X
+2571(\(var)X
+2811(value)X
+3099(,#!kb\)\)\))X
+1083 5328(\(bind-slot)N
+1611('dimmed)X
+1995(#!nb)X
+2235(`\(next-exists)X
+2907(#!employee)X
+3435(#!key\)\)\)\)\))X
+1 f
+11 s
+1815 5568(Figure)N
+2067(7:)X
+2180(Form)X
+2393(De\256nition)X
+12 s
+10 f
+555 5688(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+2235 6048(12)N
+
+13 p
+%%Page: 13 13
+12 s 0 xH 0 xS 3 f
+14 s
+555 792(6.)N
+695(Frames,)X
+1113(Dialog)X
+1452(Boxes,)X
+1788(and)X
+1996(Panels)X
+1 f
+12 s
+755 945(Frames,)N
+1101(dialog)X
+1380(boxes,)X
+1666(and)X
+1843(panels)X
+2127(are)X
+2283(callable)X
+2622(PO's.)X
+2899(They)X
+3135(are)X
+3291(typically)X
+3667(called)X
+3936(in)X
+555 1065(response)N
+915(to)X
+1014(a)X
+1081(user)X
+1265(action)X
+1525(\(e.g.,)X
+1744(a)X
+1811(menu)X
+2049(selection)X
+2416(or)X
+2520(button)X
+2790(press\))X
+3043(as)X
+3147(follows:)X
+7 f
+10 s
+875 1218(\()N
+3 f
+(call)S
+2 f
+1063(PO)X
+7 f
+1218(:arg-1)X
+2 f
+1554(value)X
+7 f
+1776(:arg-2)X
+2 f
+2112(value)X
+7 f
+2334(...\))X
+1 f
+12 s
+555 1371(The)N
+2 f
+750(PO)X
+1 f
+923(is)X
+1032(speci\256ed)X
+1419(by)X
+1559(an)X
+1694(expression)X
+2149(that)X
+2338(evaluates)X
+2741(to)X
+2860(a)X
+2947(pointer)X
+3264(that)X
+3453(references)X
+3893(the)X
+555 1491(appropriate)N
+3 f
+1020(P)X
+9 s
+1079(ICASSO)X
+1 f
+12 s
+1373(object.)X
+1683(The)X
+1859(expression)X
+2296(is)X
+2386(usually)X
+2690(the)X
+2834(internal)X
+3154(PO)X
+3301(name.)X
+3583(Parameters)X
+555 1611(are)N
+697(passed)X
+977(using)X
+1209(Lisp)X
+1404(keyword-value)X
+2005(pairs.)X
+755 1764(The)N
+929(semantics)X
+1333(of)X
+1437(calling)X
+1724(a)X
+1791(PO)X
+1937(are:)X
+603 1917(\(1\))N
+859(Fetch)X
+1097(the)X
+1239(PO)X
+1385(from)X
+1596(the)X
+1738(database,)X
+2118(if)X
+2201(it)X
+2279(is)X
+2367(not)X
+2514(already)X
+2822(in)X
+2921(memory.)X
+603 2070(\(2\))N
+859(Bind)X
+1070(the)X
+1212(actual)X
+1467(arguments)X
+1892(to)X
+1991(the)X
+2133(formal)X
+2414(arguments.)X
+603 2223(\(3\))N
+859(Allocate)X
+1210(and)X
+1373(initialize)X
+1736(local)X
+1948(variables.)X
+603 2376(\(4\))N
+859(Fetch)X
+1112(the)X
+1269(lexical)X
+1566(children)X
+1921(of)X
+2040(the)X
+2197(PO)X
+2357(\(e.g.,)X
+2590(forms,)X
+2876(frames,)X
+3200(etc.\),)X
+3431(if)X
+3528(they)X
+3732(are)X
+3888(not)X
+859 2496(already)N
+1167(in)X
+1266(memory.)X
+603 2649(\(5\))N
+859(Execute)X
+1194(the)X
+7 f
+1370 0.4219(init-code)AX
+1 f
+1916(for)X
+2052(the)X
+2194(PO.)X
+603 2802(\(6\))N
+859(Display)X
+1182(the)X
+1324(object)X
+1584(on)X
+1704(the)X
+1846(screen.)X
+603 2955(\(7\))N
+859(Enter)X
+1092(an)X
+1207(event)X
+1440(loop.)X
+555 3108(PO's)N
+775(are)X
+922(cached)X
+1219(in)X
+1323(main)X
+1545(memory)X
+1895(to)X
+1999(avoid)X
+2242(the)X
+2389(delays)X
+2664(inherent)X
+3009(in)X
+3112(accessing)X
+3509(the)X
+3655(database.)X
+555 3228(Lexical)N
+873(children)X
+1216(are)X
+1361(fetched)X
+1672(when)X
+1907(the)X
+2052(PO)X
+2201(is)X
+2292(called)X
+2550(to)X
+2652(improve)X
+3000(the)X
+3145(performance)X
+3659(of)X
+3766(subse-)X
+555 3348(quent)N
+798(calls.)X
+1052(Recall)X
+1328(that)X
+1502(dynamic)X
+1863(variables)X
+2240(are)X
+2387(allocated)X
+2765(on)X
+2890(each)X
+3096(call)X
+3264(and)X
+3431(static)X
+3663(variables)X
+555 3468(are)N
+704(allocated)X
+1084(when)X
+1323(the)X
+1472(PO)X
+1625(is)X
+1720(created.)X
+2054(The)X
+2235(event)X
+2475(loop)X
+2677(dispatches)X
+3108(all)X
+3235(events)X
+3511(\(e.g.,)X
+3736(mouse,)X
+555 3588(keyboard,)N
+961(redraw,)X
+1276(etc.\))X
+1469(to)X
+1568(the)X
+1710(appropriate)X
+2173(event)X
+2406(handlers.)X
+755 3741(The)N
+929(following)X
+1327(code)X
+1533(is)X
+1621(executed)X
+1988(to)X
+2087(return)X
+2341(from)X
+2552(a)X
+2619(PO:)X
+7 f
+10 s
+875 3894(\()N
+3 f
+(ret)S
+2 f
+1042(PO)X
+1169(optional-return-value\))X
+1 f
+12 s
+555 4047(This)N
+753(code)X
+962(is)X
+1053(executed)X
+1423(in)X
+1525(response)X
+1887(to)X
+1988(a)X
+2057(user)X
+2243(action)X
+2505(\(e.g.,)X
+2726(a)X
+2795(menu)X
+3035(selection)X
+3404(or)X
+3510(button)X
+3782(press\))X
+555 4167(or)N
+670(because)X
+1010(a)X
+1088(lexical)X
+1381(parent)X
+1657(is)X
+1756(cleaning)X
+2118(up)X
+2249(its)X
+2375(children)X
+2726(before)X
+3007(exiting.)X
+3333(The)X
+3517(semantics)X
+3931(of)X
+555 4287(returning)N
+932(from)X
+1143(a)X
+1210(PO)X
+1356(are:)X
+603 4440(\(1\))N
+859(Force)X
+1102(active)X
+1357(lexical)X
+1639(children)X
+1979(to)X
+2078(execute)X
+2397(a)X
+2464(return.)X
+603 4593(\(2\))N
+859(Execute)X
+1194(the)X
+1336(exit-code.)X
+603 4746(\(3\))N
+859(Conceal)X
+1199(the)X
+1341(PO)X
+1487(which)X
+1746(erases)X
+2005(it)X
+2083(from)X
+2294(the)X
+2436(screen.)X
+603 4899(\(4\))N
+859(Copy)X
+1091(result)X
+1329(arguments)X
+1754(back)X
+1960(to)X
+2059(the)X
+2201(actual)X
+2456(arguments.)X
+603 5052(\(5\))N
+859(Re-enter)X
+1215(the)X
+1357(event)X
+1590(loop)X
+1785(of)X
+1889(the)X
+2031(calling)X
+2318(PO.)X
+755 5205(The)N
+929(remainder)X
+1344(of)X
+1448(this)X
+1611(section,)X
+1932(describes)X
+2314(how)X
+2503(callable)X
+2828(PO's)X
+3043(are)X
+3185(de\256ned.)X
+3 f
+14 s
+555 5421(6.1.)N
+779(Frames)X
+1 f
+12 s
+755 5574(A)N
+854(frame)X
+1109(can)X
+1273(specify)X
+1581(a)X
+1654(named)X
+1941(form)X
+2158(or)X
+2268(a)X
+2340(set)X
+2476(of)X
+2585(children)X
+2930(widgets)X
+3258(through)X
+3586(which)X
+3850(data)X
+555 5694(will)N
+731(be)X
+847(displayed)X
+1241(to)X
+1341(the)X
+1484(user.)X
+1693(Variables)X
+2087(de\256ned)X
+2395(in)X
+2495(the)X
+2638(frame,)X
+2912(called)X
+2 f
+3168(frame)X
+3417(variables)X
+1 f
+3775(,)X
+3824(store)X
+555 5814(the)N
+704(data)X
+896(on)X
+1023(which)X
+1289(the)X
+1438(frame)X
+1694(operates.)X
+2070(Forms,)X
+2370(panels,)X
+2671(and)X
+2841(dialog)X
+3113(boxes)X
+3368(in)X
+3474(the)X
+3622(frame)X
+3877(can)X
+3 f
+2235 6048(13)N
+
+14 p
+%%Page: 14 14
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+7 f
+10 s
+555 1228(\(defframe)N
+1035(\("paper")X
+1467("demo")X
+1803(.)X
+1899("frame"\))X
+2331(\(\))X
+651 1328("This)N
+939(is)X
+1083(the)X
+1275(only)X
+1515(frame)X
+1803(of)X
+1947(the)X
+2139(Paper)X
+2427(Demo)X
+2667(application")X
+651 1428(\(static-variables)N
+1515(\(employee)X
+1995(department)X
+2523(key\)\))X
+651 1528(\(panels)N
+1035(\(\(dept-panel)X
+1659(\("department")X
+2331(.)X
+2427("panel"\)\)\)\))X
+651 1628(\(dialogs)N
+1083(\(\(search-dialog)X
+1851(\("search")X
+2331(.)X
+2427("dialog"\)\)\)\))X
+651 1728(\(form)N
+939(\(emp-form)X
+1419(\("employee")X
+1995(.)X
+2091("form"\)\)\))X
+651 1828(\(menu-bar)N
+747 1928(\(\("Show")N
+1179("Show)X
+1467(Joined)X
+1803(Information")X
+843 2028(\(dept-entry)N
+939 2128(\("Department")N
+1035 2228(\(progn)N
+1371(\(call)X
+1659(#!dept-panel)X
+2283(:emp)X
+2523(#?employee)X
+3051(:dept)X
+3339(#?department\))X
+1371 2328(\(setf)N
+1659(\(me-dimmed)X
+2187(#!dept-entry\))X
+2859(t\)\)\)\))X
+939 2428(\("Others")N
+1419(nil)X
+1611(:dimmed)X
+1995(t\)\))X
+939 2528(\("Search")N
+1419("Search)X
+1803(Employee")X
+1035 2628(\("by)N
+1275(Name...")X
+1131 2728(\(setf)N
+1419(#!employee)X
+1419 2828(\(get-emp)N
+1851(:name)X
+2139(\(call)X
+2427(#!search-dialog)X
+2427 2928(:entity)N
+2811("name"\)\)\)\))X
+1035 3028(\("by)N
+1275(Age...")X
+1131 3128(\(setf)N
+1419(#!employee)X
+1419 3228(\(get-emp)N
+1851(:age)X
+2091(\(call)X
+2379(#!search-dialog)X
+2427 3328(:entity)N
+2811("age"\)\)\)\))X
+1035 3428(\("by)N
+1275(Department...")X
+1131 3528(\(setf)N
+1419(#!employee)X
+1419 3628(\(get-emp)N
+1851(:department)X
+2427(\(call)X
+2715(#!search-dialog)X
+2715 3728(:entity)N
+3099("department"\)\)\)\)\)\)\))X
+651 3828(\(setup-code)N
+747 3928(\(progn)N
+843 4028(\(setf)N
+1131(#!employee)X
+1659(\(get-first-emp\)\))X
+843 4128(\(bind-var)N
+1323(#?department)X
+1947(`\(department)X
+2571(\(var)X
+2811(#!employee\)\)\)\)\)\))X
+1 f
+11 s
+1798 4368(Figure)N
+2050(8:)X
+2163(Frame)X
+2410(De\256nition)X
+12 s
+10 f
+555 4488(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+1 f
+555 4824(access)N
+830(this)X
+998(data)X
+1188(by)X
+1313(referencing)X
+1781(the)X
+1927(frame)X
+2180(variables)X
+2556(or)X
+2664(the)X
+2810(frame)X
+3063(can)X
+3225(pass)X
+3418(data)X
+3607(to)X
+3710(them)X
+3931(as)X
+555 4944(arguments.)N
+755 5097(A)N
+858(frame)X
+1117(is)X
+1214(de\256ned)X
+1530(using)X
+1771(the)X
+7 f
+1956(defframe)X
+1 f
+2453(construct.)X
+2863(Figure)X
+3147(9)X
+3228(shows)X
+3500(the)X
+3651(code)X
+3866(that)X
+555 5217(de\256nes)N
+856(the)X
+1003(frame)X
+1257(in)X
+1361(the)X
+1508(sample)X
+1810(application.)X
+2316(Two)X
+2521(variables,)X
+2922(two)X
+3094(menus,)X
+3397(a)X
+3468(form,)X
+3707(a)X
+3778(panel,)X
+555 5337(and)N
+727(a)X
+803(dialog)X
+1077(box)X
+1254(are)X
+1405(de\256ned)X
+1721(in)X
+1829(this)X
+2001(frame.)X
+2307(The)X
+2490(variables)X
+7 f
+2904(employee)X
+1 f
+3400(and)X
+7 f
+3605(depart-)X
+555 5457(ment)N
+1 f
+811(point)X
+1033(to)X
+1132(CLOS)X
+1401(objects)X
+1698(that)X
+1867(represent)X
+2244(an)X
+2359(employee)X
+2758(and)X
+2921(his)X
+3057(or)X
+3161(her)X
+3308(department.)X
+755 5610(The)N
+7 f
+1014(menu-bar)X
+1 f
+1553(clause)X
+1869(de\256nes)X
+2215(two)X
+2433(menus:)X
+3 f
+11 s
+2783(Show)X
+1 f
+12 s
+3062(and)X
+3 f
+11 s
+3273(Search)X
+1 f
+12 s
+3532(.)X
+3654(A)X
+3797(menu)X
+555 5730(speci\256cation)N
+1086(includes:)X
+1477(1\))X
+1600(the)X
+1761(menu)X
+2018(name)X
+2270(\(e.g.,)X
+3 f
+11 s
+2506(Search)X
+1 f
+12 s
+2765(\),)X
+2864(2\))X
+2987(a)X
+3073(long)X
+3287(name)X
+3539(that)X
+3727(will)X
+3920(be)X
+3 f
+2235 6048(14)N
+
+15 p
+%%Page: 15 15
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(displayed)N
+955(at)X
+1056(the)X
+1205(top)X
+1359(of)X
+1470(the)X
+1619(menu)X
+1864(if)X
+1954(it)X
+2039(is)X
+2134(torn)X
+2320(off)X
+2463(\(e.g.,)X
+3 f
+11 s
+2686(Search)X
+2973(Employee)X
+1 f
+12 s
+3345(\),)X
+3431(and)X
+3600(3\))X
+3710(a)X
+3783(list)X
+3931(of)X
+555 912(operation)N
+965(speci\256cations.)X
+1582(An)X
+1744(operation)X
+2153(speci\256cation)X
+2685(includes:)X
+3078(1\))X
+3203(an)X
+3339(optional)X
+3700(variable)X
+555 1032(name)N
+789(for)X
+926(the)X
+1069(menu)X
+1308(\(e.g.,)X
+7 f
+1562 0.4167(dept-entry)AX
+1 f
+2167(in)X
+2267(the)X
+3 f
+11 s
+2408(Department)X
+1 f
+12 s
+2885(operation)X
+3273(in)X
+3372(the)X
+3 f
+11 s
+3512(Show)X
+1 f
+12 s
+3741(menu\),)X
+555 1152(2\))N
+659(an)X
+774(operation)X
+1162(name,)X
+1419(3\))X
+1523(the)X
+1665(code)X
+1871(to)X
+1970(execute)X
+2289(when)X
+2521(the)X
+2663(operation)X
+3051(is)X
+3139(selected,)X
+3498(and)X
+3661(4\))X
+3765(opera-)X
+555 1272(tion)N
+741(options)X
+1060(\(e.g.,)X
+1291(dimmed,)X
+1667(left)X
+1832(or)X
+1948(right)X
+2166(string,)X
+2445(etc.\).)X
+2698(The)X
+3 f
+11 s
+2882(P)X
+8 s
+2936(ICASSO)X
+1 f
+12 s
+3211(menu,)X
+3485 0.2813(automatically)AX
+555 1392(supplied)N
+908(by)X
+1031(the)X
+1176(system,)X
+1494(is)X
+1585(the)X
+1730(leftmost)X
+2073(menu)X
+2314(in)X
+2416(the)X
+2561(menu-bar.)X
+3005(It)X
+3091(contains)X
+3439(operations)X
+3866(that)X
+555 1512(are)N
+697(useful)X
+956(everywhere)X
+1429(\(e.g.,)X
+3 f
+11 s
+1646(Help)X
+1 f
+12 s
+1828(,)X
+3 f
+11 s
+1874(PrintWindow)X
+1 f
+12 s
+2388(,)X
+3 f
+11 s
+2434(Quit)X
+1 f
+12 s
+2606(,)X
+2654(etc.\).)X
+755 1665(The)N
+3 f
+11 s
+933(Department)X
+1 f
+12 s
+1416(operation)X
+1810(in)X
+1915(the)X
+3 f
+11 s
+2061(Show)X
+1 f
+12 s
+2296(menu)X
+2540(calls)X
+2747(the)X
+2895(department)X
+3359(panel)X
+3598(and)X
+3766(passes)X
+555 1785(the)N
+700(employee)X
+1102(and)X
+1268(department)X
+1729(objects)X
+2029(to)X
+2131(it.)X
+2260(They)X
+2485(are)X
+2630(passed)X
+2912(by)X
+3034(reference)X
+3419(so)X
+3530(that)X
+3701(changes)X
+555 1905(made)N
+793(in)X
+897(the)X
+1044(frame)X
+1298(will)X
+1477(be)X
+1597(propagated)X
+2054(to)X
+2158(the)X
+2305(panel)X
+2543(and)X
+2711(vice)X
+2901(versa.)X
+3181(The)X
+3360(operations)X
+3790(in)X
+3893(the)X
+3 f
+11 s
+555 2025(Search)N
+1 f
+12 s
+838(menu)X
+1076(change)X
+1373(the)X
+1515(order)X
+1742(in)X
+1841(which)X
+2100(records)X
+2407(are)X
+2549(scanned.)X
+3 f
+14 s
+555 2241(6.2.)N
+779(Dialog)X
+1118(Boxes)X
+1 f
+12 s
+755 2394(Dialog)N
+1059(boxes)X
+1325(are)X
+1484(de\256ned)X
+1808(using)X
+2057(the)X
+7 f
+2250 0.4219(defdialog)AX
+1 f
+2813(construct.)X
+3231(The)X
+3422(code)X
+3645(shown)X
+3936(in)X
+555 2514(\256gure)N
+814(9)X
+897(de\256nes)X
+1204(the)X
+1357(search)X
+1637(dialog)X
+1912(box)X
+2090(in)X
+2199(the)X
+2351(sample)X
+2658(application.)X
+3169(The)X
+3353(dialog)X
+3628(box)X
+3806(has)X
+3968(a)X
+555 2634(single)N
+814(value)X
+1052(parameter,)X
+1491(named)X
+7 f
+1811(entity)X
+1 f
+2159(,)X
+2212(that)X
+2385(is)X
+2477(set)X
+2612(to)X
+2715(a)X
+2786(Lisp)X
+2985(keyword)X
+3349(that)X
+3522(indicates)X
+3893(the)X
+555 2754(type)N
+752(of)X
+863(search)X
+1140(being)X
+1385(performed)X
+1817(\(e.g.,)X
+7 f
+2077(:age)X
+1 f
+2309(\))X
+2372(and)X
+2542(a)X
+2639(variable,)X
+3004(named)X
+7 f
+3349 0.4125(prompt-text)AX
+1 f
+3987(,)X
+555 2874(that)N
+725(is)X
+814(set)X
+946(to)X
+1046(a)X
+1114(string)X
+1358(that)X
+1528(indicates)X
+1895(the)X
+2037(type)X
+2251(\(e.g.,)X
+2470(``age''\).)X
+2836(The)X
+3010(dialog)X
+3275(box)X
+3443(has)X
+3595(an)X
+3710(implicit)X
+10 f
+555 3090(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+7 f
+10 s
+755 3430(\(defdialog)N
+1283(\("paper")X
+1715("search")X
+2147(.)X
+2243("dialog"\))X
+2723(\(entity\))X
+851 3530(\(dynamic-variables)N
+947 3630(\(\(prompt-text)N
+1619(\(concatenate)X
+2243('string)X
+2627("Desired)X
+3059(")X
+3155(#!entity\)\)\)\))X
+851 3730(\(children)N
+947 3830(\(\(type-in)N
+1427(\(make-entry-widget)X
+2339(:value)X
+2675("")X
+2339 3930(:self-adjusting)N
+3107(t)X
+2339 4030(:geom-spec)N
+2867('\(0)X
+3059(0)X
+3155(1)X
+3251(1)X
+3347(:center\)\)\)\)\))X
+851 4130(\(buttons)N
+947 4230(\(\("Ok")N
+1283(\(ret)X
+1523(self)X
+1763(\(if)X
+1955(\(eql)X
+2195(\(value)X
+2531(#!type-in\))X
+3059(""\))X
+1763 4330(nil)N
+1763 4430(\(value)N
+2099(#!type-in\)\)\))X
+1043 4530(:default)N
+1475(t\))X
+995 4630(\("Cancel")N
+1475(\(ret)X
+1715(self)X
+1955(nil\)\)\)\))X
+851 4730(\(gm)N
+1043('rubber-gm)X
+1571(:conform)X
+2003('grow-shrink\))X
+851 4830(\(init-code)N
+1379(\(setf)X
+1667(\(value)X
+2003(#!type-in\))X
+2531(""\)\))X
+851 4930(\(setup-code)N
+947 5030(\(progn)N
+1283(\(bind-slot)X
+1811('label)X
+2147(#!type-in)X
+2627(`\(var)X
+2915(#!prompt-text\)\)\)\)\))X
+1 f
+11 s
+1706 5270(Figure)N
+1958(9:)X
+2071(Dialog)X
+2333(Box)X
+2502(De\256nition)X
+12 s
+10 f
+555 5390(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+2235 6048(15)N
+
+16 p
+%%Page: 16 16
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(form)N
+773(so)X
+889(it)X
+974(has)X
+7 f
+1167(children)X
+1 f
+1662(and)X
+7 f
+1866(gm)X
+1 f
+2013(clauses.)X
+2346(Two)X
+2553(buttons)X
+2867(are)X
+3016(speci\256ed:)X
+3 f
+11 s
+3413(Ok)X
+1 f
+12 s
+3561(and)X
+3 f
+11 s
+3728(Cancel)X
+1 f
+12 s
+3987(.)X
+555 912(The)N
+739(set-up)X
+1008(code)X
+1224(binds)X
+7 f
+1500 0.4125(prompt-text)AX
+1 f
+2172(to)X
+7 f
+2315(type-in)X
+1 f
+2754(so)X
+2872(the)X
+3023(current)X
+3329(sort)X
+3506(attribute)X
+3861(will)X
+555 1032(be)N
+702(displayed.)X
+1175(The)X
+1381(rest)X
+1576(of)X
+1712(the)X
+7 f
+1920 0.4219(defdialog)AX
+1 f
+2498(structure)X
+2891(is)X
+3010(similar)X
+3333(to)X
+3463(the)X
+3636(other)X
+3889(PO)X
+555 1152(de\256nitions.)N
+3 f
+14 s
+555 1368(6.3.)N
+779(Panels)X
+1 f
+12 s
+755 1521(Panels)N
+1040(are)X
+1192(de\256ned)X
+1509(using)X
+1750(the)X
+7 f
+1935(defpanel)X
+1 f
+2432(command.)X
+2869(The)X
+3052(code)X
+3267(shown)X
+3550(in)X
+3658(\256gure)X
+3915(10)X
+555 1641(de\256nes)N
+862(the)X
+1015(department)X
+1484(panel)X
+1728(in)X
+1838(the)X
+1991(sample)X
+2299(application.)X
+2811(The)X
+2996(panel)X
+3240(takes)X
+3473(two)X
+3652(reference)X
+555 1761(arguments)N
+983(\(i.e.,)X
+7 f
+1218(emp)X
+1 f
+1419(and)X
+7 f
+1619(dept)X
+1 f
+1851(\))X
+1910(that)X
+2082(point)X
+2307(to)X
+2409(the)X
+2554(current)X
+2854(employee)X
+3256(and)X
+3422(the)X
+3567(employee's)X
+555 1881(department.)N
+1062(Changes)X
+1418(made)X
+1652(to)X
+1752(these)X
+1975(variables)X
+2348(in)X
+2448(the)X
+2591(panel)X
+2825(are)X
+2968(propagated)X
+3421(to)X
+3521(the)X
+3663(variables)X
+555 2001(in)N
+664(the)X
+816(calling)X
+1113(frame.)X
+1420(Moreover,)X
+1857(if)X
+1949(the)X
+2100(panel)X
+2342(is)X
+2439(active,)X
+2727(changes)X
+3070(made)X
+3312(to)X
+3420(the)X
+3571(frame)X
+3829(vari-)X
+555 2121(ables)N
+777(are)X
+919(propagated)X
+1371(to)X
+1470(the)X
+1612(panel.)X
+755 2274(The)N
+942(remainder)X
+1370(of)X
+1487(the)X
+1642(de\256nition)X
+2047(speci\256es)X
+2414(the)X
+2568(panel)X
+2813(buttons)X
+3132(\(e.g.,)X
+3 f
+11 s
+3361(Select)X
+3615(Employee)X
+1 f
+12 s
+3987(,)X
+3 f
+11 s
+555 2394(Select)N
+809(Manager)X
+1 f
+12 s
+1187(and)X
+3 f
+11 s
+1360(Close)X
+1 f
+12 s
+1565(\),)X
+1657(an)X
+1784(implicit)X
+2121(form,)X
+2368(and)X
+2542(bindings)X
+2908(between)X
+3264(the)X
+3417(variables,)X
+3824(form)X
+555 2514(widgets,)N
+902(and)X
+1065(menu)X
+1303(operations.)X
+3 f
+14 s
+555 2730(7.)N
+695(Programming)X
+1396(Constructs)X
+1 f
+12 s
+755 2883(This)N
+966(section)X
+1279(describes)X
+1677(the)X
+1834(programming)X
+2397(constructs)X
+2826(added)X
+3095(to)X
+3209(Lisp)X
+3419(to)X
+3533(simplify)X
+3893(the)X
+555 3003(development)N
+1086(of)X
+3 f
+1199(P)X
+9 s
+1258(ICASSO)X
+1 f
+12 s
+1559(applications.)X
+2106(Topics)X
+2401(discussed)X
+2802(include:)X
+3146(procedural)X
+3591(code,)X
+3829(vari-)X
+555 3123(ables)N
+777(and)X
+940(constants,)X
+1346(and)X
+1509(bindings.)X
+3 f
+14 s
+555 3339(7.1.)N
+779(Procedural)X
+1342(Code)X
+1 f
+12 s
+755 3492(The)N
+942(environment)X
+1466(in)X
+1578(which)X
+1850(procedural)X
+2299(code)X
+2518(is)X
+2619(executed)X
+2999(is)X
+3100(de\256ned)X
+3420(by)X
+3553(the)X
+3708(PO)X
+3866(that)X
+555 3612(contains)N
+910(it)X
+998(\(e.g.,)X
+1227(the)X
+1379(frame)X
+1638(for)X
+1783(menu)X
+2030(operations\).)X
+2520(This)X
+2724(environment)X
+3244(includes)X
+3598(two)X
+3775(impli-)X
+555 3732(citly)N
+766(de\256ned)X
+1088(Lisp)X
+1298(variables:)X
+7 f
+1746(self)X
+1 f
+2017(and)X
+7 f
+2229(event)X
+1 f
+2519(.)X
+7 f
+2673(Self)X
+1 f
+2943(is)X
+3045(bound)X
+3323(to)X
+3436(the)X
+3592(object)X
+3866(that)X
+555 3852(holds)N
+788(the)X
+931(code)X
+1138(\(e.g.,)X
+1358(the)X
+1501(button,)X
+1796(menu)X
+2035(pane,)X
+2266(or)X
+2371(PO\))X
+2550(and)X
+7 f
+2748(event)X
+1 f
+3063(is)X
+3152(bound)X
+3417(to)X
+3516(a)X
+3583(description)X
+555 3972(of)N
+678(the)X
+839(event)X
+1091(that)X
+1279(caused)X
+1584(the)X
+1745(code)X
+1969(to)X
+2086(be)X
+2219(executed)X
+2604(\(e.g.,)X
+2841(a)X
+2926(``button)X
+3278(press'')X
+3581(event\).)X
+3888(All)X
+3 f
+555 4092(P)N
+9 s
+614(ICASSO)X
+1 f
+12 s
+918(variable)X
+1265(lookups)X
+1605(are)X
+1759(performed)X
+2196(relative)X
+2521(to)X
+2631(the)X
+2784(value)X
+3028(of)X
+7 f
+3177(self)X
+1 f
+3409(.)X
+3492(For)X
+3660(example,)X
+555 4212(the)N
+700(code)X
+908(in)X
+1009(the)X
+3 f
+11 s
+1151(Department)X
+1 f
+12 s
+1630(operation)X
+2020(in)X
+2121(the)X
+3 f
+11 s
+2263(Show)X
+1 f
+12 s
+2494(menu)X
+2734(in)X
+2835(the)X
+2979(frame)X
+3230(calls)X
+3433(the)X
+3577(department)X
+555 4332(panel)N
+788(as)X
+892(follows:)X
+7 f
+11 s
+875 4485(\(call)N
+1193(#!dept-panel)X
+1882(:emp)X
+2147(#?employee)X
+2730(:dept)X
+3048(#?department\))X
+1 f
+12 s
+555 4638(This)N
+791(code)X
+1037(references)X
+1497(three)X
+3 f
+1754(P)X
+9 s
+1813(ICASSO)X
+1 f
+12 s
+2145(variables:)X
+7 f
+2618 0.4167(dept-panel)AX
+1 f
+3198(,)X
+7 f
+3320(employee)X
+1 f
+3784(,)X
+3872(and)X
+7 f
+555 4758 0.4167(department)AN
+1 f
+1135(.)X
+1230(The)X
+1427(value)X
+1683(of)X
+7 f
+1844 0.4167(dept-panel)AX
+1 f
+2471(is)X
+2582(a)X
+2672(pointer)X
+2991(to)X
+3112(the)X
+3276(panel)X
+3531(object.)X
+3861(The)X
+555 4878(addresses)N
+949(of)X
+7 f
+1089(employee)X
+1 f
+1578(and)X
+7 f
+1776 0.4167(department)AX
+1 f
+2381(are)X
+2524(passed)X
+2805(to)X
+2905(the)X
+3048(panel)X
+3282(because)X
+3612(both)X
+3808(argu-)X
+555 5017(ments)N
+809(to)X
+908(the)X
+1050(panel)X
+1283(are)X
+1425(reference)X
+1808(parameters.)X
+9 s
+2255 4979(2)N
+11 s
+10 f
+555 5212(h)N
+563(hhhhhhhhhhhhhhhhhhhhhhhhhh)X
+8 s
+1 f
+727 5323(2)N
+11 s
+787 5358(Most)N
+996(languages)X
+1376(do)X
+1492(not)X
+1633(require)X
+1910(the)X
+2045(program)X
+2370(to)X
+2466(specify)X
+2747(the)X
+2882(address)X
+3172(of)X
+3272(reference)X
+3625(parameters)X
+555 5468(at)N
+658(the)X
+805(call.)X
+1016(This)X
+1212(non-standard)X
+1710(usage)X
+1949(was)X
+2123(required)X
+2454(because)X
+2770(our)X
+2925 0.2885(implementation)AX
+3519(uses)X
+3708(the)X
+3854(Lisp)X
+555 5578(evaluator)N
+905(to)X
+996(evaluate)X
+1312(code.)X
+3 f
+12 s
+2235 6048(16)N
+
+17 p
+%%Page: 17 17
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+7 f
+10 s
+555 1228(\(defpanel)N
+1035(\("paper")X
+1467("department")X
+2091(.)X
+2187("panel"\))X
+2619(\(&ref)X
+2907(emp)X
+3099(dept\))X
+651 1328(\(title)N
+987("Department)X
+1563(Panel"\))X
+651 1428(\(children)N
+747 1528(\(\(bw)N
+891 1628(\(make-browse-widget)N
+1851(:geom-spec)X
+2379('\(:top)X
+2715(100\))X
+1851 1728(:col-widths)N
+2427('\(1)X
+2619(1.5\))X
+1851 1828(:sort-keys)N
+2379(\(list)X
+2667(\(cons)X
+2955("Department")X
+3579(#'dname\))X
+2667 1928(\(cons)N
+2955("Employee")X
+3483(#'name\)\))X
+1851 2028(:data)N
+2139(*all_employees*\)\))X
+795 2128(\(make-collection-widget)N
+1947(:gm)X
+2139('rubber-gm)X
+2667(:geom-spec)X
+3195('\(:bottom)X
+3675(0\))X
+891 2228(:children)N
+987 2328('\(\(gg)N
+1275(\(make-image-gadget)X
+2187(:geom-spec)X
+2715('\(.55)X
+3003(0)X
+3099(.45)X
+3291(.99)X
+3483(:center\)\)\))X
+1083 2428(\(dname-field)N
+1179 2528(\(make-text-gadget)N
+2043(:label)X
+2379("Name:)X
+2859(")X
+2043 2628(:geom-spec)N
+2571('\(.25)X
+2859(0)X
+2955(.25)X
+3147(.33)X
+3339(:center-y\)\)\))X
+1083 2728(\(floor-field)N
+1179 2828(\(make-text-gadget)N
+2043(:label)X
+2379("Floor:)X
+2859(")X
+2043 2928(:geom-spec)N
+2571('\(.25)X
+2859(.33)X
+3051(.25)X
+3243(.34)X
+3435(:center-y\)\)\))X
+1083 3028(\(manager-field)N
+1179 3128(\(make-text-gadget)N
+2043(:label)X
+2379("Manager:)X
+2859(")X
+2043 3228(:geom-spec)N
+2571('\(.25)X
+2859(.67)X
+3051(.25)X
+3243(.33)X
+3435(:center-y\)\)\)\)\)\)\))X
+651 3328(\(gm)N
+843('packed-gm\))X
+651 3428(\(buttons)N
+747 3528(\(\(sel-emp)N
+1227(\('\("Select")X
+1803("Employee"\))X
+1323 3628(\(get-emp)N
+1755(:name)X
+2043(\(name)X
+2331(\(car)X
+2571(\(current-selection)X
+3483(#!bw\)\)\)\)\)\))X
+795 3728(\(sel-mgr)N
+1227(\('\("Select")X
+1803("Manager"\))X
+1323 3828(\(get-emp)N
+1755(:name)X
+2043(\(mgr)X
+2283(#!emp\)\)\)\))X
+795 3928(\(close)N
+1227(\("Close")X
+1323 4028(\(progn)N
+1659(\(setf)X
+1947(\(me-dimmed)X
+2475(#!dept-entry\))X
+3147(nil\))X
+1659 4128(\(ret)N
+1899(#!po\)\)\)\)\)\))X
+651 4228(\(setup-code)N
+747 4328(\(progn)N
+843 4428(\(bind-slot)N
+1371('dimmed)X
+1755(#!sel-emp)X
+2235(`\(null)X
+2571(\(var)X
+2811(current-selection)X
+3675(,#!bw\)\)\))X
+843 4528(\(bind-slot)N
+1371('dimmed)X
+1755(#!sel-mgr)X
+2235(`\(null)X
+2571(\(var)X
+2811(current-selection)X
+3675(,#!bw\)\)\))X
+843 4628(\(bind-slot)N
+1371('value)X
+1707(#!dname-field)X
+2379('\(var)X
+2667(dname)X
+2955(#!dept\)\))X
+843 4728(\(bind-slot)N
+1371('value)X
+1707(#!floor-field)X
+2379('\(var)X
+2667(floor)X
+2955(#!dept\)\))X
+843 4828(\(bind-slot)N
+1371('value)X
+1707(#!manager-field)X
+2475('\(var)X
+2763(mgr)X
+2955(#!dept\)\))X
+843 4928(\(bind-slot)N
+1371('value)X
+1707(#!gg)X
+1947(`\(var)X
+2235(floor-plan)X
+2763(#!emp\)\))X
+843 5028(\(bind-slot)N
+1371('current-selection)X
+2283(#!bw)X
+1371 5128(`\(progn)N
+1755(\(var)X
+1995(#!dept\))X
+2379(\(var)X
+2619(#!emp\))X
+2955(nil\)\)\)\)\))X
+1 f
+11 s
+1790 5368(Figure)N
+2042(10:)X
+2199(Panel)X
+2417(De\256nition)X
+12 s
+10 f
+555 5488(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+2235 6048(17)N
+
+18 p
+%%Page: 18 18
+12 s 0 xH 0 xS 3 f
+14 s
+555 792(7.2.)N
+779(Variables)X
+1268(and)X
+1476(Constants)X
+1 f
+12 s
+755 945(Variables)N
+1178(are)X
+1350(created)X
+1683 0.2813(automatically)AX
+2263(when)X
+2525(a)X
+2622(PO)X
+2798(is)X
+2916(created)X
+3248(or)X
+3381(called.)X
+3713(All)X
+3889(PO)X
+555 1065(de\256nitions)N
+997(can)X
+1167(have)X
+1384(clauses)X
+1697(to)X
+1807(de\256ne)X
+2077(static-)X
+2348(or)X
+2463(dynamic-variables.)X
+3258(Static-variables)X
+3893(are)X
+555 1185(created)N
+860(when)X
+1094(the)X
+1238(PO)X
+1386(is)X
+1476(created.)X
+1829(Different)X
+2208(invocations)X
+2678(of)X
+2784(the)X
+2928(PO)X
+3076(reference)X
+3461(the)X
+3605(same)X
+3829(vari-)X
+555 1305(ables.)N
+827(Dynamic-variables)X
+1586(are)X
+1730(created)X
+2034(when)X
+2267(the)X
+2410(PO)X
+2557(is)X
+2646(called.)X
+2950(Different)X
+3328(invocations)X
+3797(refer-)X
+555 1425(ence)N
+756(different)X
+1112(variables.)X
+755 1578(Static-variables)N
+1386(can)X
+1551(be)X
+1673(created)X
+1983(by)X
+2110(the)X
+2259(application)X
+2719(at)X
+2820(run-time)X
+3183(using)X
+3422(the)X
+7 f
+3605(add-var)X
+1 f
+555 1698(function.)N
+948(For)X
+1105(example,)X
+7 f
+10 s
+875 1851(\()N
+3 f
+(add-var)S
+2 f
+1214(variable-name)X
+1702(place)X
+7 f
+1876(\))X
+1 f
+12 s
+555 2004(creates)N
+851(a)X
+922 0.2277(static-variable)AX
+1497(named)X
+2 f
+1782(variable-name)X
+1 f
+2371(in)X
+2474(the)X
+2620(PO)X
+2770(speci\256ed)X
+3140(by)X
+2 f
+3263(place)X
+1 f
+3472(.)X
+3523(The)X
+3700(variable)X
+555 2124(is)N
+643(immediately)X
+1150(visible)X
+1431(to)X
+1530(lexical)X
+1812(children)X
+2152(of)X
+2256(the)X
+2398(PO.)X
+755 2277(Named)N
+1062(constants)X
+1448(can)X
+1610(be)X
+1729(speci\256ed)X
+2099(with)X
+2298(the)X
+7 f
+2478 0.4219(constants)AX
+1 f
+3028(clause.)X
+3345(They)X
+3571(behave)X
+3872(just)X
+555 2397(like)N
+727(variables,)X
+1126(except)X
+1405(the)X
+1550(value)X
+1786(cannot)X
+2070(be)X
+2188(changed.)X
+2584(Named)X
+2889(constants)X
+3274(can)X
+3434(also)X
+3615(be)X
+3732(created)X
+555 2517(implicitly)N
+964(in)X
+1072(other)X
+1303(clauses)X
+1614(of)X
+1727(a)X
+1803(PO)X
+1958(de\256nition.)X
+2384(For)X
+2550(example,)X
+2934(all)X
+3064(lexical)X
+3354(children)X
+3702(of)X
+3814(a)X
+3889(PO)X
+555 2637(\(i.e.,)N
+770(PO's)X
+1002(speci\256ed)X
+1385(in)X
+1501(the)X
+7 f
+1694(frames)X
+1 f
+2042(,)X
+7 f
+2141(forms)X
+1 f
+2431(,)X
+7 f
+2530(panels)X
+1 f
+2878(,)X
+2943(or)X
+7 f
+3097(dialogs)X
+1 f
+3543(clauses\))X
+3893(are)X
+555 2757(given)N
+826(names)X
+1129(that)X
+1330(are)X
+1504(constants)X
+1918(in)X
+2049(the)X
+2223(parent)X
+2520(PO.)X
+2722(For)X
+2911(example,)X
+7 f
+3352(emp-form)X
+1 f
+3872(and)X
+7 f
+555 2877 0.4167(dept-panel)AN
+1 f
+1159(are)X
+1301(constants)X
+1683(in)X
+1782(the)X
+1924(sample)X
+2221(frame.)X
+755 3030(Widgets)N
+1102(speci\256ed)X
+1470(in)X
+1570(the)X
+7 f
+1747(children)X
+1 f
+2236(clause)X
+2502(of)X
+2607(a)X
+2675(PO)X
+2822(de\256nition)X
+3216(can)X
+3375(also)X
+3555(be)X
+3671(bound)X
+3936(to)X
+555 3150(named)N
+836(constants)X
+1218(by)X
+1338(replacing)X
+1721(the)X
+1863(widget)X
+2149(de\256nition)X
+7 f
+10 s
+875 3303(\()N
+3 f
+(make-widget)S
+2 f
+1384(args)X
+7 f
+1526(\))X
+1 f
+12 s
+555 3456(with)N
+750(a)X
+817(pair)X
+7 f
+10 s
+875 3609(\()N
+2 f
+(constant-name)S
+7 f
+1415(\()X
+3 f
+(make-widget)S
+2 f
+1924(args)X
+7 f
+2066(\)\))X
+1 f
+12 s
+555 3762(This)N
+752(construct)X
+1131(creates)X
+1425(a)X
+1494(name)X
+1729(that)X
+1900(references)X
+2322(the)X
+2466(widget)X
+2754(when)X
+2988(the)X
+3131(PO)X
+3278(is)X
+3367(instantiated.)X
+3861(The)X
+555 3882(same)N
+786(technique)X
+1194(can)X
+1361(be)X
+1484(used)X
+1692(with)X
+1895(buttons)X
+2210(speci\256ed)X
+2584(in)X
+2691(panels)X
+2969(and)X
+3140(dialog)X
+3413(boxes)X
+3669(and)X
+3840(with)X
+555 4002(menus)N
+830(speci\256ed)X
+1196(in)X
+1295(frames)X
+1581(or)X
+1685(panels.)X
+755 4155(Variables)N
+1153(and)X
+1321(constants)X
+1708(are)X
+1855(referenced)X
+2291(by)X
+2416(using)X
+2653(the)X
+2800(``)X
+7 f
+2864(#!)X
+1 f
+2980('')X
+3073(macro.)X
+3367(The)X
+3546(value)X
+3784(of)X
+3893(the)X
+555 4275(variable)N
+917(is)X
+1032(looked)X
+1344(up)X
+1490(in)X
+1615(the)X
+1783(current)X
+2106(environment.)X
+2691(As)X
+2847(described)X
+3266(above,)X
+3570(the)X
+3738(current)X
+555 4395(environment)N
+1075(depends)X
+1423(on)X
+1552(which)X
+1819(PO)X
+1973(is)X
+2069(active)X
+2332(and)X
+2503(the)X
+2653(location)X
+2996(of)X
+3108(the)X
+3258(mouse)X
+3541(cursor.)X
+3861(The)X
+555 4515(setup,)N
+833 0.2589(initialization,)AX
+1396(and)X
+1585(termination)X
+2080(code)X
+2312(is)X
+2426(always)X
+2743(executed)X
+3136(in)X
+3261(the)X
+3429(context)X
+3763(of)X
+3893(the)X
+555 4635(de\256ning)N
+894(PO.)X
+755 4788(Once)N
+991(the)X
+1142(current)X
+1448(environment)X
+1968(is)X
+2065(established,)X
+2550(variable)X
+2894(lookup)X
+3194(proceeds)X
+3569(in)X
+3677(a)X
+3753(lexical)X
+555 4908(fashion.)N
+890(The)X
+1068(variables)X
+1444(in)X
+1547(the)X
+1693(PO)X
+1842(referenced)X
+2276(by)X
+7 f
+2433(self)X
+1 f
+2692(are)X
+2837(searched)X
+3201(\256rst,)X
+3401(followed)X
+3770(by)X
+3893(the)X
+555 5028(PO)N
+706(that)X
+880(is)X
+973(the)X
+1120(parent)X
+1390(of)X
+7 f
+1532(self)X
+1 f
+1764(.)X
+1816(Parent)X
+2090(links)X
+2305(are)X
+2451(followed)X
+2821(up)X
+2945(to)X
+3048(the)X
+3194(tool.)X
+3396(For)X
+3557(ease)X
+3751(of)X
+3859(use,)X
+7 f
+555 5148(#!po)N
+1 f
+814(always)X
+1108(refers)X
+1354(to)X
+1456(the)X
+1601(closest)X
+1890(PO.)X
+2087(For)X
+2247(example,)X
+2625(it)X
+2705(is)X
+2795(the)X
+2939(PO)X
+3087(itself)X
+3306(if)X
+3391(the)X
+3535(current)X
+3834(lexi-)X
+555 5268(cal)N
+701(environment)X
+1221(\(i.e.,)X
+7 f
+1462(self)X
+1 f
+1694(\))X
+1759(points)X
+2027(to)X
+2134(a)X
+2209(PO.)X
+2387(Otherwise,)X
+2838(it)X
+2924(is)X
+3020(the)X
+3170(closest)X
+3464(enclosing)X
+3865(PO.)X
+555 5388(The)N
+732(variable)X
+7 f
+1104(#!po)X
+1 f
+1362(can)X
+1522(be)X
+1639(used)X
+1841(in)X
+1942(button)X
+2214(or)X
+2320(menu)X
+2560(code)X
+2768(to)X
+2869(locate)X
+3126(the)X
+3270(enclosing)X
+3665(PO)X
+3813(since)X
+7 f
+555 5508(self)N
+1 f
+811(points)X
+1070(to)X
+1169(the)X
+1311(button)X
+1581(or)X
+1685(menu)X
+1923(entry.)X
+755 5661(Sometimes)N
+1216(it)X
+1303(is)X
+1400(necessary)X
+1807(to)X
+1915(specify)X
+2226(where)X
+2494(to)X
+2602(look)X
+2806(for)X
+2951(a)X
+3027(variable.)X
+3419(For)X
+3585(example,)X
+3968(a)X
+555 5781(frame's)N
+876 0.2788(initialization)AX
+1392(code)X
+1601(might)X
+1853(de\256ne)X
+2115(bindings)X
+2473(between)X
+2821(frame)X
+3072(variables)X
+3446(and)X
+3611(widgets)X
+3936(in)X
+3 f
+2235 6048(18)N
+
+19 p
+%%Page: 19 19
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(the)N
+718(enclosing)X
+1132(form.)X
+1411(The)X
+1605(syntax)X
+1900(``)X
+7 f
+1964 0.4000(#!variable@place)AX
+1 f
+2892('')X
+3000(evaluates)X
+2 f
+3403(place)X
+1 f
+3656(to)X
+3775(\256nd)X
+3968(a)X
+555 912(starting)N
+870(point)X
+1093(for)X
+1230(the)X
+1373(search)X
+1644(for)X
+2 f
+1781(variable)X
+1 f
+2102(.)X
+2151(More)X
+2384(complicated)X
+2881(search)X
+3152(paths)X
+3380(can)X
+3539(also)X
+3719(be)X
+3835(used)X
+555 1032(to)N
+654(reference)X
+1037(variables)X
+1409(in)X
+1508(different)X
+1864(environments.)X
+2460(For)X
+2617(example,)X
+2992(the)X
+3134(expression)X
+7 f
+10 s
+875 1185(#!start-frame@\(current-tool\)/x)N
+1 f
+12 s
+555 1338(references)N
+7 f
+1012(x)X
+1 f
+1097(in)X
+1199(the)X
+7 f
+1378 0.4125(start-frame)AX
+1 f
+2043(in)X
+2145(the)X
+2289(current)X
+2588(tool.)X
+2812(Any)X
+3003(number)X
+3323(of)X
+3429(``)X
+7 f
+3493(/)X
+1 f
+3551(''-separated)X
+555 1458(names)N
+829(may)X
+1023(occur.)X
+1289(The)X
+1467(``)X
+7 f
+1531(@)X
+1 f
+1589('')X
+1681(clause)X
+1950(can)X
+2112(only)X
+2311(be)X
+2430(used)X
+2634(on)X
+2758(the)X
+2904(\256rst)X
+3081(variable,)X
+3443(since)X
+3668(the)X
+3813(other)X
+555 1578(names)N
+833(are)X
+983(located)X
+1294(based)X
+1545(on)X
+1673(the)X
+1823(value)X
+2064(of)X
+2176(the)X
+2326(preceding)X
+2738(expression.)X
+3205(Notice)X
+3493(that)X
+3669(the)X
+3818(loca-)X
+555 1698(tion)N
+731(speci\256er)X
+1083(in)X
+1184(the)X
+1328(``)X
+7 f
+1392(@)X
+1 f
+1450('')X
+1540(clause)X
+1807(can)X
+1967(be)X
+2084(any)X
+2249(Lisp)X
+2446(expression,)X
+2907(including)X
+3297(a)X
+3366(call,)X
+3556(in)X
+3657(this)X
+3821(case,)X
+555 1818(to)N
+654(the)X
+796(function)X
+7 f
+1175 0.4091(current-tool)AX
+1 f
+1871(.)X
+755 1971(Figure)N
+1041(11)X
+1172(shows)X
+1446(a)X
+1523(partial)X
+1804(list)X
+1956(of)X
+2070(the)X
+2222(variables)X
+2604(de\256ned)X
+2921(in)X
+3030(the)X
+3182(sample)X
+3489(tool)X
+3673(and)X
+3846(how)X
+555 2091(they)N
+745(can)X
+903(be)X
+1018(referenced)X
+1449(when)X
+1681(the)X
+1823(current)X
+2120(environment)X
+2631(is)X
+2719(the)X
+2861(department)X
+3319(panel.)X
+3 f
+14 s
+555 2307(7.3.)N
+779(Bindings)X
+1 f
+12 s
+755 2460(Bindings)N
+1135(are)X
+1286(used)X
+1495(to)X
+1603(maintain)X
+1974(consistency)X
+2456(between)X
+2810(variables)X
+3191(and)X
+3363(values)X
+3642(displayed)X
+555 2580(to)N
+667(the)X
+822(user)X
+1018(and)X
+1193(to)X
+1304(trigger)X
+1597(other)X
+1831(events)X
+2113(when)X
+2357(a)X
+2436(variable)X
+2783(is)X
+2883(changed.)X
+3288(A)X
+3393(function)X
+3750(can)X
+3920(be)X
+555 2700(bound)N
+831(to)X
+942(any)X
+3 f
+1117(P)X
+9 s
+1176(ICASSO)X
+1 f
+12 s
+1480(variable)X
+1827(or)X
+1943(CLOS)X
+2224(object)X
+2496(slot)X
+2671(that)X
+2852(will)X
+3038 0.2813(automatically)AX
+3600(update)X
+3893(the)X
+555 2820(variable)N
+907(or)X
+1028(slot)X
+1208(when)X
+1457(the)X
+1615(value)X
+1864(of)X
+1984(the)X
+2142(function)X
+2503(changes.)X
+2901(Selected)X
+3268(variables)X
+3656(and)X
+3835(slots)X
+555 2940(referenced)N
+990(in)X
+1093(the)X
+1239(functions)X
+1625(are)X
+1771(de\256ned)X
+2082(as)X
+2190(varying.)X
+2560(The)X
+2738(variable)X
+3077(or)X
+3185(object)X
+3449(slot)X
+3615(is)X
+3706(updated)X
+555 3060(when)N
+794(one)X
+964(of)X
+1074(these)X
+1302(varying)X
+1626(variables)X
+2004(or)X
+2114(slots)X
+2320(is)X
+2414(changed.)X
+2813(For)X
+2976(example,)X
+3357(a)X
+3430(program)X
+3786(might)X
+555 3180(have)N
+764(variables)X
+1138(that)X
+1309(hold)X
+1506(the)X
+1650(\256rst)X
+1825(and)X
+1990(last)X
+2150(names)X
+2422(of)X
+2528(a)X
+2597(person.)X
+2903(A)X
+2998(text)X
+3169(widget)X
+3457(can)X
+3617(be)X
+3734(used)X
+3936(to)X
+555 3300(display)N
+857(the)X
+999(full)X
+1157(name)X
+1390(by)X
+1510(asserting)X
+7 f
+10 s
+875 3433(\(bind-slot)N
+1403('value)X
+1739(my-text-widget)X
+1403 3533(`\(concatenate)N
+2075('string)X
+2459(\(var)X
+2699(#!first-name\))X
+2459 3633(")N
+2555(")X
+2459 3733(\(var)N
+2699(#!last-name\)\)\))X
+1 f
+12 s
+555 3886(This)N
+761(binding)X
+1090(speci\256es)X
+1455(that)X
+1634(the)X
+1786(slot)X
+1959(named)X
+7 f
+2284(value)X
+1 f
+2608(in)X
+2717(the)X
+2869(widget)X
+7 f
+3199 0.4038(my-text-widget)AX
+1 f
+555 4006(should)N
+842(be)X
+964(bound)X
+1235(to)X
+1341(the)X
+1489(result)X
+1733(of)X
+1843(concatenating)X
+2409(a)X
+2482(person's)X
+2837(\256rst)X
+3016(name,)X
+3279(a)X
+3352(space,)X
+3620(and)X
+3789(his)X
+3931(or)X
+555 4126(her)N
+711(last)X
+878(name.)X
+1144(Both)X
+1364(names)X
+1643(are)X
+1793(marked)X
+2114(as)X
+2226(varying)X
+2552(by)X
+2680(the)X
+7 f
+2864(var)X
+1 f
+3070(function.)X
+3471(The)X
+3653(widget)X
+3947(is)X
+555 4246(updated)N
+884(whenever)X
+1282(either)X
+1526(name)X
+1759(changes.)X
+755 4399(a)N
+827(binding)X
+1150(is)X
+1243(a)X
+1315(one-way)X
+1674(constraint.)X
+2106(A)X
+2203(change)X
+2504(in)X
+2607(the)X
+2753(widget)X
+3043(does)X
+3247(not)X
+3398(update)X
+3683(the)X
+3829(vari-)X
+555 4519(ables.)N
+807(However,)X
+1212(multiple)X
+1563(bindings)X
+1923(can)X
+2086(be)X
+2206(de\256ned)X
+2518(to)X
+2622(implement)X
+3064(a)X
+3136(two)X
+3309(way)X
+3498(constraint.)X
+3931(In)X
+555 4639(this)N
+723(case,)X
+7 f
+976 0.4091(#!first-name)AX
+1 f
+1701(can)X
+1864(be)X
+1984(bound)X
+2253(to)X
+2357(a)X
+2429(function)X
+2779(that)X
+2953(extracts)X
+3282(the)X
+3429(\256rst)X
+3607(part)X
+3785(of)X
+3893(the)X
+555 4759(name)N
+790(in)X
+891(the)X
+1035(widget)X
+1323(and)X
+7 f
+1522 0.4125(#!last-name)AX
+1 f
+2185(can)X
+2344(be)X
+2460(bound)X
+2725(to)X
+2825(a)X
+2893(function)X
+3239(that)X
+3409(extracts)X
+3734(the)X
+3877(last)X
+555 4879(part)N
+734(of)X
+843(the)X
+990(name.)X
+1252(Cycles)X
+1543(in)X
+1647(bindings)X
+2006(are)X
+2152(implemented)X
+2684(by)X
+2808(iterating)X
+3158(to)X
+3261(a)X
+3332(\256xed)X
+3552(point)X
+3778(value.)X
+555 4999(The)N
+733(iteration)X
+1083(terminates)X
+1513(when)X
+1749(the)X
+1895(new)X
+2083(value)X
+2320(assigned)X
+2679(to)X
+2782(a)X
+2853(variable)X
+3192(or)X
+3300(slot)X
+3467(is)X
+3559(the)X
+3705(same)X
+3931(as)X
+555 5119(the)N
+697(current)X
+994(value.)X
+755 5272(This)N
+959(binding)X
+1286(mechanism)X
+1758(is)X
+1855(relatively)X
+2253(simple,)X
+2566(but)X
+2721(it)X
+2807(has)X
+2967(proven)X
+3266(extremely)X
+3684(valuable)X
+555 5392(in)N
+654(implementing)X
+1214(user)X
+1398(interfaces.)X
+3 f
+2235 6048(19)N
+
+20 p
+%%Page: 20 20
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1534 4728(Figure)N
+1786(11:)X
+1943(Non-local)X
+2317(Variable)X
+2642(References)X
+12 s
+10 f
+555 4848(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+3 f
+14 s
+555 5184(8.)N
+695(Discussion)X
+1 f
+12 s
+755 5337(This)N
+953(section)X
+1253(describes)X
+1638(our)X
+1793(experiences)X
+2275(implementing)X
+2838(the)X
+3 f
+2983(P)X
+9 s
+3042(ICASSO)X
+1 f
+12 s
+3336(framework,)X
+3808(some)X
+555 5457(sample)N
+865(applications)X
+1368(that)X
+1550(have)X
+1768(been)X
+1986(implemented)X
+2526(using)X
+2770(it,)X
+2884(and)X
+3059(the)X
+3213(current)X
+3522(status)X
+3777(of)X
+3893(the)X
+555 5577(system.)N
+3 f
+2235 6048(20)N
+
+21 p
+%%Page: 21 21
+12 s 0 xH 0 xS 3 f
+1 f
+755 792(It)N
+855(has)X
+1024(taken)X
+1274(approximately)X
+1872(ten)X
+2031(man-years)X
+2473(over)X
+2685(a)X
+2769(four)X
+2970(year)X
+3177(period)X
+3464(to)X
+3580(design)X
+3872(and)X
+555 912(implement)N
+992(the)X
+1134(framework.)X
+1628(During)X
+1924(that)X
+2093(time,)X
+2313(we)X
+2449(have)X
+2655(implemented:)X
+603 1065(\(1\))N
+859(a)X
+926(foreign)X
+1228(function)X
+1573(interface)X
+1935(to)X
+2034(X10)X
+2223(\(XCL\))X
+2503([Mar87],)X
+603 1218(\(2\))N
+859(CLOS)X
+1144(abstractions)X
+1644(for)X
+1796(X)X
+1904(entities)X
+2222(such)X
+2437(as)X
+2556(displays,)X
+2934(windows,)X
+3343(fonts,)X
+3598(and)X
+3776(colors)X
+859 1338(\(XCLOS\))N
+1261([Mar88],)X
+603 1491(\(3\))N
+859(a)X
+926(low-level)X
+1314(POSTGRES)X
+1817(interface)X
+2179(\(libpq\))X
+2465([Wen89],)X
+603 1644(\(4\))N
+859(a)X
+926(persistent)X
+1319(CLOS)X
+1588(interface)X
+1950(to)X
+2049(POSTGRES)X
+2552(\(SOH\))X
+2831([Wan88],)X
+603 1797(\(5\))N
+859(two)X
+1066(INGRES)X
+1475(query)X
+1757(language)X
+2168(interfaces)X
+2606(\(CLING/QUEL)X
+3277(and)X
+3478(CLING/SQL\))X
+859 1917([ChR89],)N
+603 2070(\(6\))N
+859(two)X
+1027(versions)X
+1371(of)X
+1475(the)X
+1617(toolkit,)X
+1917(and)X
+603 2223(\(7\))N
+859(two)X
+1027(versions)X
+1371(of)X
+1475(the)X
+1617(framework.)X
+555 2376(The)N
+733(\256rst)X
+910(version)X
+1221(of)X
+1329(the)X
+1475(toolkit)X
+1755(used)X
+1959(a)X
+2030(heavyweight)X
+2550(abstraction)X
+3001(for)X
+3141(a)X
+3212(\256eld)X
+3411(that)X
+3583(was)X
+3759(imple-)X
+555 2496(mented)N
+875(by)X
+1007(one)X
+1182(or)X
+1298(more)X
+1532(X)X
+1637(windows.)X
+2067(For)X
+2236(example,)X
+2622(a)X
+2700(labeled,)X
+3038(type-in)X
+3346(\256eld)X
+3552(used)X
+3763(two)X
+3942(X)X
+555 2616(windows:)N
+959(one)X
+1129(for)X
+1272(the)X
+1421(label)X
+1640(and)X
+1810(one)X
+1980(for)X
+2123(the)X
+2272(\256eld.)X
+2522(A)X
+2622(third)X
+2835(window)X
+3175(was)X
+3355(created)X
+3665(that)X
+3840(con-)X
+555 2736(tained)N
+825(these)X
+1057(two)X
+1235(windows)X
+1615(when)X
+1857(the)X
+2009(form)X
+2230(was)X
+2413(being)X
+2661(edited)X
+2931(so)X
+3049(the)X
+3200(user)X
+3393(could)X
+3640(select)X
+3893(the)X
+555 2856(\256eld)N
+763(with)X
+971(a)X
+1051(mouse)X
+1339(and)X
+1515(move)X
+1766(it)X
+1857(to)X
+1968(a)X
+2047(new)X
+2243(location.)X
+2638(Unfortunately,)X
+3238(this)X
+3413(abstraction)X
+3872(and)X
+555 2976 0.2548(implementation)AN
+1185(were)X
+1396(too)X
+1543(inef\256cient.)X
+755 3129(The)N
+948(current)X
+1264(toolkit)X
+1559(provides)X
+1933(widget)X
+2238(and)X
+2420(gadget)X
+2720(abstractions)X
+3222(that)X
+3409(can)X
+3585(be)X
+3718(used)X
+3936(to)X
+555 3249(implement)N
+1046(\256elds.)X
+1380(Gadgets)X
+1772(are)X
+1967(used)X
+2220(to)X
+2372(implement)X
+2862(display-only)X
+3420(entities)X
+3776(which)X
+555 3369(signi\256cantly)N
+1057(reduces)X
+1377(the)X
+1521(number)X
+1841(of)X
+1947(X)X
+2041(windows)X
+2412(that)X
+2582(have)X
+2789(to)X
+2889(be)X
+3005(created)X
+3309(and)X
+3473(mapped)X
+3803(when)X
+555 3489(calling)N
+847(a)X
+919(PO.)X
+1118(Decorative)X
+1570(trim)X
+1760(is)X
+1853(an)X
+1973(example)X
+2329(of)X
+2438(a)X
+2510(display-only)X
+3019(entity)X
+3267(\(e.g.,)X
+3490(the)X
+3636(\257oor)X
+3845(plan)X
+555 3609(in)N
+671(the)X
+830(department)X
+1305(panel\).)X
+1635(A)X
+1745(label)X
+1974(abstraction)X
+2438(was)X
+2628(added)X
+2899(to)X
+3014(widgets)X
+3353(and)X
+3532(gadgets)X
+3866(that)X
+555 3729(stored)N
+830(the)X
+988(appropriate)X
+1467(data)X
+1668(about)X
+1922(the)X
+2080(label)X
+2308(in)X
+2423(one)X
+2602(slot.)X
+2829(The)X
+3019(label)X
+3247(is)X
+3350(represented)X
+3833(by)X
+3968(a)X
+555 3849(display)N
+866(function)X
+1220(parameter)X
+1639(list)X
+1790(to)X
+1898(minimize)X
+2296(the)X
+2447(overhead)X
+2833(of)X
+2946(printing)X
+3283(the)X
+3433(label.)X
+3701(In)X
+3813(addi-)X
+555 3969(tion,)N
+763(the)X
+915(geometry)X
+1312(management)X
+1838(abstraction)X
+2294(and)X
+2466(constraint)X
+2879(system)X
+3179(were)X
+3399(implemented)X
+3936(in)X
+555 4089(this)N
+718(version.)X
+755 4242(The)N
+959(\256rst)X
+1162(version)X
+1499(of)X
+1633(the)X
+1804(application)X
+2286(framework)X
+2761(treated)X
+3077(\256elds)X
+3338(and)X
+3530(variables)X
+3931(as)X
+555 4362(separate)N
+897(entities)X
+1202(and)X
+1366(implemented)X
+1895(a)X
+1963(customized)X
+2427(propagation)X
+2912(system)X
+3204(to)X
+3304(synchronize)X
+3794(them.)X
+555 4482(And,)N
+777(an)X
+901(interpreter)X
+1336(was)X
+1518(required)X
+1872(to)X
+1980(execute)X
+2307(procedural)X
+2751(code.)X
+2989(The)X
+3171(system)X
+3470(was)X
+3651(too)X
+3806(slow.)X
+555 4602(This)N
+765(problem)X
+1125(was)X
+1313(accentuated)X
+1808(by)X
+1942(performance)X
+2467(problems)X
+2863(that)X
+3046(we)X
+3196(encountered)X
+3705(in)X
+3818(early)X
+555 4722(implementations)N
+1236(of)X
+1354(PCL)X
+1568(which)X
+1841(implements)X
+2329(CLOS)X
+2612(and)X
+2789(the)X
+2945(inherent)X
+3299(speed)X
+3556(of)X
+3674(the)X
+3830(Sun-)X
+555 4842(3/75's)N
+819(and)X
+982(DEC)X
+1198(Microvax-II's)X
+1761(that)X
+1930(we)X
+2066(were)X
+2277(using)X
+2509(at)X
+2603(the)X
+2745(time.)X
+755 4995(The)N
+935(current)X
+1238(framework)X
+1690(treats)X
+1929(\256eld)X
+2129(names)X
+2404(as)X
+2513(variables,)X
+2914(directly)X
+3238(executes)X
+3599(procedural)X
+555 5115(code,)N
+809(and)X
+996(uses)X
+1209(a)X
+1300(better)X
+1568 0.2548(implementation)AX
+2222(of)X
+3 f
+2350(P)X
+9 s
+2409(ICASSO)X
+1 f
+12 s
+2725(objects.)X
+3093(The)X
+3290(parameter)X
+3723(passing)X
+555 5235(model)N
+833(was)X
+1019(also)X
+1211(introduced)X
+1659(in)X
+1770(this)X
+1945(version.)X
+2312(Of)X
+2449(course,)X
+2760(performance)X
+3283(was)X
+3468(helped)X
+3761(by)X
+3893(the)X
+555 5355(improved)N
+957(implementations)X
+1633(of)X
+1746(PCL)X
+1955(and)X
+2127(the)X
+2278(move)X
+2525(to)X
+2633(Sun)X
+2815(SPARCStation's)X
+3493(and)X
+3664(DECSta-)X
+555 5475(tion)N
+736(3100's.)X
+1076(Run-time)X
+1470(space)X
+1714(is)X
+1808(currently)X
+2186(a)X
+2259(problem)X
+2610(since)X
+2838(Common)X
+3226(Lisp)X
+3427(has)X
+3585(never)X
+3829(been)X
+555 5595(particularly)N
+1038(space)X
+1290(ef\256cient)X
+1644(and)X
+1821(RISC)X
+2072(architectures)X
+2603(have)X
+2822(almost)X
+3116(doubled)X
+3463(the)X
+3618(code)X
+3837(size.)X
+555 5715(However,)N
+964(we)X
+1109(believe)X
+1421(the)X
+1572(trade-off)X
+1942(of)X
+2055(space)X
+2302(for)X
+2447(CPU)X
+2666(speed)X
+2918(is)X
+3015(reasonable)X
+3460(since)X
+3690(memory)X
+3 f
+2235 6048(21)N
+
+22 p
+%%Page: 22 22
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(prices)N
+818(are)X
+969(rapidly)X
+1275(decreasing.)X
+1768(The)X
+1951(current)X
+2256 0.2548(implementation)AX
+2894(requires)X
+3236(16)X
+3364(to)X
+3471(32)X
+3599(megabytes)X
+555 912(of)N
+659(main)X
+876(memory)X
+1221(for)X
+1357(most)X
+1568(applications.)X
+3 f
+755 1065(P)N
+9 s
+814(ICASSO)X
+1 f
+12 s
+1106(has)X
+1258(been)X
+1464(used)X
+1664(to)X
+1763(implement)X
+2200(several)X
+2497(applications)X
+2987(including:)X
+603 1218(\(1\))N
+859(a)X
+926(facility)X
+1224(management)X
+1741(tool)X
+1915(\(FMTOOL\))X
+2397([RoS89],)X
+603 1371(\(2\))N
+859(a)X
+926(recipe)X
+1186(generator)X
+1574(for)X
+1710(process)X
+2022(engineers)X
+2415(\(RGTOOL\))X
+2892([Lin89a],)X
+603 1524(\(3\))N
+859(an)X
+974(educational)X
+1443(tool)X
+1617(to)X
+1716(teach)X
+1944(Lisp)X
+2139(programming)X
+2687(\(Robbie-the-Robot\),)X
+3494(and)X
+603 1677(\(4\))N
+859(a)X
+926(direct)X
+1170(manipulation)X
+1703(forms)X
+1951(editor.)X
+555 1830(A)N
+655(screen)X
+932(dump)X
+1181(of)X
+1291(the)X
+1439(facility)X
+1743(management)X
+2266(tool)X
+2446(is)X
+2540(shown)X
+2820(in)X
+2925(\256gure)X
+3179(12.)X
+3353(The)X
+3533(frame)X
+3788(in)X
+3893(the)X
+555 1950(upper)N
+809(left)X
+973(corner)X
+1254(shows)X
+1528(a)X
+1606(\257oor)X
+1821(plan)X
+2021(of)X
+2135(the)X
+2287(Berkeley)X
+2669(Microlab.)X
+3104(The)X
+3288(panel)X
+3531(in)X
+3640(the)X
+3792(upper)X
+555 2070(right)N
+767(corner)X
+1043(contains)X
+1394(two)X
+1568(hierarchical)X
+2054(browsers)X
+2430(that)X
+2605(list)X
+2753(the)X
+2901(equipment)X
+3338(in)X
+3443(the)X
+3591(laboratory.)X
+555 2190(Users)N
+802(can)X
+965(select)X
+1214(equipment)X
+1650(by)X
+1775(pointing)X
+2125(at)X
+2224(it)X
+2307(with)X
+2507(the)X
+2654(mouse)X
+2934(in)X
+3037(the)X
+3183(frame)X
+3436(or)X
+3544(by)X
+3668(selecting)X
+555 2310(it)N
+634(in)X
+734(the)X
+876(panel)X
+1109(and)X
+1272(pressing)X
+1616(the)X
+3 f
+11 s
+1756(Add)X
+1 f
+12 s
+1941(button.)X
+2259(The)X
+2433(frame)X
+2682(and)X
+2845(panel)X
+3078(are)X
+3220(synchronized)X
+3757(so)X
+3866(that)X
+555 2430(the)N
+702(equipment)X
+1138(is)X
+1231(highlighted)X
+1699(in)X
+1803(the)X
+1950(frame)X
+2204(and)X
+2372(moved)X
+2662(to)X
+2765(the)X
+2911(hierarchical)X
+3395(browser)X
+3732(labeled)X
+555 2550(``)N
+3 f
+619(Selected:)X
+1 f
+988('')X
+1084(regardless)X
+1506(of)X
+1618(how)X
+1815(it)X
+1901(is)X
+1997(selected.)X
+2388(The)X
+2570(panels)X
+2848(on)X
+2976(the)X
+3126(bottom)X
+3430(contain)X
+3745(lists)X
+3931(of)X
+555 2670(utilities)N
+883(\(e.g.,)X
+1116(oxygen,)X
+1461 0.3187(electrical,)AX
+1878(and)X
+2054(water)X
+2305(lines\))X
+2556(and)X
+2732(lots)X
+2908(processed)X
+3324(in)X
+3436(the)X
+3591(laboratory.)X
+555 2790(The)N
+731(novel)X
+971(feature)X
+1265(of)X
+1371(the)X
+1515(interface)X
+1879(is)X
+1969(that)X
+2140(it)X
+2220(allows)X
+2496(arbitrary)X
+2853(queries)X
+3156(to)X
+3256(be)X
+3372(entered)X
+3681(and)X
+3845(exe-)X
+555 2910(cuted)N
+798(without)X
+1126(requiring)X
+1513(the)X
+1665(user)X
+1859(to)X
+1968(type)X
+2168(commands)X
+2619(in)X
+2728(a)X
+2805(query)X
+3057(language)X
+3438(like)X
+3616(SQL.)X
+3878(For)X
+555 3030(example,)N
+934(the)X
+1080(query)X
+1327(``list)X
+1537(lots)X
+1703(processed)X
+2109(by)X
+2232(equipment)X
+2666(connected)X
+3084(to)X
+3186(the)X
+3331(oxygen)X
+3641(line'')X
+3877(can)X
+555 3150(be)N
+671(speci\256ed)X
+1038(by)X
+1159(selecting)X
+1527(the)X
+1670(oxygen)X
+1978(line)X
+2147(in)X
+2246(the)X
+2388(utility)X
+2643(panel,)X
+2900(selecting)X
+3267(the)X
+3409(equipment)X
+3840(con-)X
+555 3270(nected)N
+832(to)X
+932(it)X
+1011(by)X
+1132(an)X
+1247(operation)X
+1635(in)X
+1734(the)X
+3 f
+11 s
+1874(Select)X
+1 f
+12 s
+2118(menu,)X
+2380(and)X
+2543(selecting)X
+2910(lots)X
+3073(processed)X
+3476(by)X
+3596(that)X
+3765(equip-)X
+555 3390(ment)N
+776(by)X
+900(another)X
+1217(operation)X
+1609(in)X
+1712(the)X
+1857(same)X
+2082(menu.)X
+2371(All)X
+2521(data)X
+2709(is)X
+2800(stored)X
+3062(in)X
+3164(an)X
+3282(INGRES)X
+3655(database.)X
+555 3510(This)N
+760(application)X
+1223(requires)X
+1566(approximately)X
+2156(3,000)X
+2405(lines)X
+2620(of)X
+2733(code)X
+2948(in)X
+3 f
+3056(P)X
+9 s
+3115(ICASSO)X
+1 f
+12 s
+3383(.)X
+3464(It)X
+3556(was)X
+3738(written)X
+555 3630(by)N
+675(one)X
+838(of)X
+942(the)X
+1084(authors)X
+1391(\(Smith\))X
+1709(in)X
+1808(approximately)X
+2389(two)X
+2557(weeks.)X
+755 3783(The)N
+3 f
+945(P)X
+9 s
+1004(ICASSO)X
+1 f
+12 s
+1311(toolkit)X
+1602(and)X
+1780(framework)X
+2241(contains)X
+2601(approximately)X
+3197(35,000)X
+3500(lines)X
+3721(of)X
+3840(Lisp)X
+555 3903(code)N
+780(of)X
+903(which)X
+1181(only)X
+1395(3,000)X
+1654(lines)X
+1879(are)X
+2040(required)X
+2404(to)X
+2522(implement)X
+2978(the)X
+3139(framework.)X
+3652(We)X
+3829(have)X
+555 4023(recently)N
+901(ported)X
+1182(the)X
+1335(system)X
+1637(to)X
+1747(X11)X
+1947(and)X
+2121(are)X
+2273(now)X
+2472(using)X
+2714(the)X
+2866(CLX)X
+3092(interface)X
+3464([ScL89].)X
+3861(The)X
+555 4143(system)N
+846(is)X
+934(being)X
+1172(distributed)X
+1608(to)X
+1707(adventurous)X
+2201(users)X
+2422(at)X
+2516(other)X
+2738(sites.)X
+3 f
+14 s
+555 4359(9.)N
+695(Conclusion)X
+1 f
+12 s
+755 4512(The)N
+3 f
+937(P)X
+9 s
+996(ICASSO)X
+1 f
+12 s
+1295(application)X
+1755(framework)X
+2208(provides)X
+2570(higher)X
+2847(level)X
+3066(abstractions)X
+3557(for)X
+3700(creating)X
+555 4632(user)N
+750(interfaces.)X
+1207(Familiar)X
+1568(programming)X
+2126(language)X
+2508(constructs)X
+2932(\(e.g.,)X
+3161(lexically)X
+3528(scoped)X
+3829(vari-)X
+555 4752(ables,)N
+809(call/return)X
+1238(semantics,)X
+1674(and)X
+1845(parameter)X
+2263(passing\))X
+2615(are)X
+2764(used)X
+2971(to)X
+3077(specify)X
+3386(procedural)X
+3829(code)X
+555 4872(and)N
+731(control-\257ow.)X
+1291(A)X
+1397(simple)X
+1691(constraint)X
+2107(system)X
+2410(is)X
+2510(used)X
+2722(to)X
+2833(synchronize)X
+3334(variables)X
+3718(and)X
+3893(the)X
+555 4992(toolkit)N
+844(widgets)X
+1180(through)X
+1516(which)X
+1788(they)X
+1991(are)X
+2146(displayed)X
+2552(to)X
+2664(the)X
+2819(user)X
+3016(and)X
+3191(to)X
+3302(trigger)X
+3595(other)X
+3829(code)X
+555 5112(when)N
+800(appropriate.)X
+1324(Several)X
+1650(applications)X
+2153(have)X
+2372(been)X
+2590(developed)X
+3022(using)X
+3266(the)X
+3420(toolkit)X
+3708(and)X
+3883(our)X
+555 5232(experience)N
+997(thus)X
+1181(far)X
+1312(has)X
+1464(been)X
+1670(positive.)X
+3 f
+14 s
+1818 5525(Acknowledgements)N
+12 s
+2235 6048(22)N
+
+23 p
+%%Page: 23 23
+12 s 0 xH 0 xS 3 f
+1 f
+10 f
+555 888(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+11 s
+1 f
+1541 4584(Figure)N
+1793(12:)X
+12 s
+1930(A)X
+2023(Semiconductor)X
+2630(Facility)X
+2949(Management)X
+3476(Tool.)X
+10 f
+555 4704(hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh)N
+1 f
+555 5040(Many)N
+811(people)X
+1100(have)X
+1314(worked)X
+1633(on)X
+1760(the)X
+1909(design)X
+2191(and)X
+2361 0.2548(implementation)AX
+2998(of)X
+3 f
+3109(P)X
+9 s
+3168(ICASSO)X
+1 f
+12 s
+3436(.)X
+3515(Dave)X
+3749(Martin)X
+555 5160(developed)N
+980(the)X
+1127(XCL)X
+1348(package)X
+1693(and)X
+1861(the)X
+2008(original)X
+2337(CLOS)X
+2611(abstractions)X
+3099(for)X
+3239(the)X
+3385(X)X
+3482(Window)X
+3841(Sys-)X
+555 5280(tem.)N
+785(Donald)X
+1105(Chinn,)X
+1401(Ken)X
+1597(Whaley,)X
+1957(and)X
+2132(Scott)X
+2366(Hauck)X
+2653(worked)X
+2977(on)X
+3109(the)X
+3263(early)X
+3492(infrastructure)X
+555 5400(and)N
+721(the)X
+866(\256rst)X
+1042(version)X
+1351(of)X
+1457(the)X
+1601(toolkit.)X
+1927(Scott)X
+2151(Luebking)X
+2546(extended)X
+2920(the)X
+3064(toolkit)X
+3342(and)X
+3507(implemented)X
+555 5520(the)N
+702(\256rst)X
+880(version)X
+1192(of)X
+1301(the)X
+1448(framework.)X
+1947(The)X
+2126(current)X
+2428(version)X
+2740(of)X
+2849(the)X
+2996(toolkit)X
+3276(and)X
+3443(framework)X
+3893(are)X
+555 5640(major)N
+804(revisions)X
+1175(of)X
+1279(these)X
+1501(earlier)X
+1772(systems.)X
+2148(We)X
+2306(also)X
+2485(want)X
+2696(to)X
+2795(thank)X
+3033(our)X
+3185(early)X
+3402(users,)X
+3647(including)X
+555 5760(Beverly)N
+906(Becker,)X
+1249(Jeff)X
+1439(Goh,)X
+1674(William)X
+2036(Hunter,)X
+2372(K.K.)X
+2603(Lin,)X
+2806(and)X
+2990(Lay-Peng)X
+3409(Ong)X
+3619(who)X
+3829(have)X
+3 f
+2235 6048(23)N
+
+24 p
+%%Page: 24 24
+12 s 0 xH 0 xS 3 f
+1 f
+555 792(suffered)N
+898(from)X
+1113(a)X
+1184(buggy,)X
+1476(slow)X
+1685(system)X
+1980(that)X
+2153(never)X
+2395(seemed)X
+2712(to)X
+2815(work)X
+3040(as)X
+3148(well)X
+3341(for)X
+3480(them)X
+3700(as)X
+3807(it)X
+3888(did)X
+555 912(for)N
+691(us.)X
+3 f
+2235 6048(24)N
+
+25 p
+%%Page: 25 25
+12 s 0 xH 0 xS 3 f
+14 s
+2020 812(References)N
+1 f
+12 s
+555 1118([Bar86])N
+1035(P.)X
+1143(S.)X
+1251(Barth,)X
+1519(``An)X
+1730(Object-Oriented)X
+2386(Approach)X
+2795(to)X
+2900(Graphical)X
+3310(Interfaces'',)X
+2 f
+3808(ACM)X
+1035 1238(Trans.)N
+1306(on)X
+1426(Graphics)X
+1807(5)X
+1 f
+(,)S
+1903(2)X
+1975(\(Apr.)X
+2204(1986\).)X
+555 1391([ChR89])N
+1035(D.)X
+1169(Charness)X
+1562(and)X
+1742(L.)X
+1866(Rowe,)X
+2 f
+2155(CLING/SQL)X
+2675(-)X
+2748(Common)X
+3135(LISP)X
+3368(to)X
+3483(INGRES/SQL)X
+1035 1511(Interface)N
+1 f
+1383(,)X
+1431(Computer)X
+1840(Science)X
+2164(Division)X
+9 f
+2519(-)X
+1 f
+2596(EECS,)X
+2879(U.C.)X
+3084(Berkeley,)X
+3480(Dec.)X
+3683(1989.)X
+555 1664([Gol83])N
+1035(A.)X
+1187(Goldberg,)X
+2 f
+1633(Smalltalk-80:)X
+2216(The)X
+2418(Interactive)X
+2894(Programming)X
+3490(Environment)X
+1 f
+3987(,)X
+1035 1784(Addison)N
+1384(Wesley,)X
+1721(Reading,)X
+2090(MA,)X
+2292(May)X
+2492(1983.)X
+555 1937([Kee88])N
+1035(S.)X
+1138(Keene,)X
+2 f
+1434(Object-Oriented)X
+2091(Programming)X
+2655(in)X
+2756(Common)X
+3127(Lisp)X
+1 f
+3292(,)X
+3341(Addison-Wesley,)X
+1035 2057(1988.)N
+555 2210([Koe90])N
+1035(J.)X
+1155(Konstan)X
+1534(and)X
+1732(et.)X
+1850(al.,)X
+3 f
+2027(P)X
+10 s
+2086(ICASSO)X
+2 f
+12 s
+2442(Reference)X
+2887(Manual)X
+3 f
+3186(,)X
+1 f
+3268(Computer)X
+3711(Science)X
+1035 2330(Division)N
+9 f
+1390(-)X
+1 f
+1467(EECS,)X
+1750(U.C.)X
+1955(Berkeley,)X
+2351(May)X
+2551(1990.)X
+555 2483([KrP88])N
+1035(G.)X
+1162(E.)X
+1279(Krasner)X
+1617(and)X
+1789(S.)X
+1899(T.)X
+2015(Pope,)X
+2 f
+2264(A)X
+2356(Description)X
+2843(of)X
+2951(the)X
+3102(Model-View-Controller)X
+1035 2603(User)N
+1262(Interface)X
+1650(Paradigm)X
+2074(in)X
+2189(the)X
+2347(Smalltalk-80)X
+2879(Systems)X
+1 f
+(,)S
+3247(ParcPlace)X
+3667(Systems,)X
+1035 2723(Aug.)N
+1248(1988.)X
+555 2876([Lin89a])N
+1035(K.)X
+1152(K.)X
+1269(Lin,)X
+1451(personal)X
+1801(communication,)X
+2449(Nov.)X
+2662(1989.)X
+555 3029([Lin89b])N
+1035(M.)X
+1211(A.)X
+1371(Linton,)X
+1718(``Composing)X
+2291(User)X
+2538(Interfaces)X
+2984(with)X
+3221(InterViews'',)X
+2 f
+3802(IEEE)X
+1035 3149(Computer)N
+1 f
+1419(,)X
+1467(Feb.)X
+1659(1989.)X
+555 3302([Mae89])N
+1035(J.)X
+1160(H.)X
+1317(Maloney)X
+1723(and)X
+1926(et.)X
+2044(al.,)X
+2226(``Constraint)X
+2755(Technology)X
+3279(for)X
+3455(User-Interface)X
+1035 3422(Construction)N
+1566(in)X
+1675(Thinglab)X
+2056(II'',)X
+2 f
+2241(Proc.)X
+2485(OOPSLA)X
+2875('89)X
+1 f
+3003(,)X
+3060(New)X
+3274(Orleans,)X
+3630(LA)X
+3791(,)X
+3848(Oct.)X
+1035 3542(1989.)N
+555 3695([Mar87])N
+1035(D.)X
+1177(C.)X
+1314(Martin,)X
+2 f
+1649(XCL)X
+1874(-)X
+1955(Common)X
+2350(LISP)X
+2591(X)X
+2699(Interface)X
+3095(\(Protocol)X
+3512(Version)X
+3859(10\))X
+1 f
+3987(,)X
+1035 3815(Computer)N
+1444(Science)X
+1768(Division)X
+9 f
+2123(-)X
+1 f
+2200(EECS,)X
+2483(U.C.)X
+2688(Berkeley,)X
+3084(Apr.)X
+3281(1987.)X
+555 3968([Mar88])N
+1035(D.)X
+1162(C.)X
+1284(Martin,)X
+2 f
+1604(X/Common)X
+2070(LISP)X
+2296(Object)X
+2587(System)X
+2888(Interface)X
+1 f
+3236(,)X
+3293(Computer)X
+3711(Science)X
+1035 4088(Division)N
+9 f
+1390(-)X
+1 f
+1467(EECS,)X
+1750(U.C.)X
+1955(Berkeley,)X
+2351(June)X
+2551(1988.)X
+555 4241([Mye89])N
+1035(B.)X
+1164(Myers)X
+1450(and)X
+1630(et.)X
+1748(al.,)X
+2 f
+1907(The)X
+2092(Garnet)X
+2405(Toolkit)X
+2719(Reference)X
+3146(Manuals:)X
+3555(Support)X
+3899(for)X
+1035 4361(Highly)N
+1347(Interactive,)X
+1839(Graphical)X
+2284(User)X
+2520(Interfaces)X
+2955(in)X
+3080(Lisp)X
+1 f
+3245(,)X
+3319(Technical)X
+3749(Report)X
+1035 4481(CMU,)N
+1301(Pittsburgh,)X
+1744(PA-CS-89-196,)X
+2367(Carnegie-Mellon)X
+3049(University,)X
+3503(Nov.)X
+3716(1989.)X
+555 4634([RoS89])N
+1035(L.)X
+1155(A.)X
+1285(Rowe)X
+1546(and)X
+1722(B.)X
+1847(Smith,)X
+2138(``A)X
+2307(Facility)X
+2638(Management)X
+3177(Tool)X
+3395(\(Video)X
+3698(Tape\)'',)X
+2 f
+1035 4754(DARPA/SRC)N
+1562(CIM-IC)X
+1890(Workshop)X
+1 f
+2279(,)X
+2327(Ann)X
+2516(Arbor,)X
+2793(MI,)X
+2958(Aug.)X
+3171(1989.)X
+555 4907([ScG86])N
+1035(R.)X
+1159(W.)X
+1310(Schei\257er)X
+1688(and)X
+1863(J.)X
+1960(Gettys,)X
+2270(``The)X
+2519(X)X
+2623(Window)X
+2989(System'',)X
+2 f
+3395(ACM)X
+3633(Trans.)X
+3915(on)X
+1035 5027(Graphics)N
+1416(5)X
+1 f
+(,)S
+1512(2)X
+1584(\(Apr.)X
+1813(1986\).)X
+555 5180([ScL89])N
+1035(R.)X
+1180(W.)X
+1352(Schei\257er)X
+1750(and)X
+1945(O.)X
+2094(LaMott,)X
+2 f
+2463(CLX)X
+2695(Programmer's)X
+3315(Reference)X
+1 f
+3701(,)X
+3781(Texas)X
+1035 5300(Instruments,)N
+1537(1989.)X
+555 5453([Sch86])N
+1035(K.)X
+1152(J.)X
+1237(Schmucker,)X
+1718(``MacApp:)X
+2169(An)X
+2310(Application)X
+2789(Framework'',)X
+2 f
+3344(Byte)X
+1 f
+3516(,)X
+3564(Aug.)X
+3777(1986.)X
+555 5606([Wan88])N
+1035(Y.)X
+1176(Wang,)X
+2 f
+1478(The)X
+1670(Picasso)X
+2017(Shared)X
+2337(Object)X
+2642(Hierarchy)X
+1 f
+3037(,)X
+3108(MS)X
+3293(Report,)X
+3626(Computer)X
+1035 5726(Science)N
+1359(Division)X
+9 f
+1714(-)X
+1 f
+1791(EECS,)X
+2074(U.C.)X
+2279(Berkeley,)X
+2675(June)X
+2875(1988.)X
+3 f
+2235 6048(25)N
+
+26 p
+%%Page: 26 26
+12 s 0 xH 0 xS 3 f
+1 f
+555 792([Wen89])N
+1035(S.)X
+1155(Wensel,)X
+1511(``POSTGRES)X
+2097(Reference)X
+2531(Manual'',)X
+2 f
+2956(Electronics)X
+3438(Research)X
+3838(Lab.)X
+1035 912(Technical)N
+1439(Report)X
+1725(M88/20)X
+2048(\(Revised\))X
+1 f
+2412(,)X
+2460(Apr.)X
+2657(1989.)X
+3 f
+2235 6048(26)N
+
+26 p
+%%Trailer
+xt
+
+xs

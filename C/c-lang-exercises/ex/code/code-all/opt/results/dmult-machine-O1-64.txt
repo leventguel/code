@@ -1,0 +1,9 @@
+Count = 20000, Ghz = 2.50
+Function 'list' (Traversing Singly-Linked List) 75602 cycles, 21653 nsecs, 3.78 cycles/element
+Function 'array_u1p1S' (Array.  Unroll 1x.  Parallel 1x, Standard associativity) 105335 cycles, 30169 nsecs, 5.27 cycles/element
+Function 'array_u5p5S' (Array.  Unroll 5x.  Parallel 5x, Standard associativity) 24221 cycles, 6937 nsecs, 1.21 cycles/element
+Function 'array_u5p1S' (Array.  Unroll 5x.  Parallel 1x, Standard associativity) 104082 cycles, 29810 nsecs, 5.20 cycles/element
+Function 'array_u5p1A' (Array.  Unroll 5x.  Parallel 1x, Modified associativity) 24224 cycles, 6938 nsecs, 1.21 cycles/element
+Function 'sse_u1p1' (2x SSE.  Unroll 1x.  Parallel 1x.) 114057 cycles, 32667 nsecs, 5.70 cycles/element
+Function 'sse_u5p5' (2x SSE.  Unroll 5x.  Parallel 5x.) 15426 cycles, 4418 nsecs, 0.77 cycles/element
+Function 'sse_u8p8' (2x SSE.  Unroll 8x.  Parallel 8x.) 16113 cycles, 4615 nsecs, 0.81 cycles/element

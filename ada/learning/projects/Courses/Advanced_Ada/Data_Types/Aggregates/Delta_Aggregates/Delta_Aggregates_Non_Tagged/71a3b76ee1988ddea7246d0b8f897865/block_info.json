@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 2561,
+    "line_end": 2604,
+    "text": "package Points is\n\n   type Point_3D is record\n      X : Float;\n      Y : Float;\n      Z : Float;\n   end record;\n\n   procedure Display (P : Point_3D);\n\nend Points;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\npackage body Points is\n\n   procedure Display (P : Point_3D) is\n   begin\n      Put_Line (\"(X => \" & P.X'Image\n                & \", Y => \" & P.Y'Image\n                & \", Z => \" & P.Z'Image & \")\");\n   end Display;\n\nend Points;\n\npragma Ada_2022;\n\nwith Points; use Points;\n\nprocedure Show_Points is\n   P1, P2, P3 : Point_3D;\nbegin\n   P1 := (X => 0.5, Y => 0.7, Z => 0.3);\n   Display (P1);\n\n   P2 := (P1 with delta X => 1.0);\n   Display (P2);\n\n   P3 := (P1 with delta X => 0.2, Y => 0.3);\n   Display (P3);\nend Show_Points;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Delta_Aggregates.Delta_Aggregates_Non_Tagged",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "points.ads",
+        "points.adb",
+        "show_points.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_points.adb",
+    "text_hash": "d8da954f9b920ec21ba2cea0aeb42a113a50e293f8ba3728105b4f0514fc39b4174b54b098ae58333749d4a2de2c07ca2984f7e2e0883285f6c4f44bd7828011",
+    "text_hash_short": "71a3b76ee1988ddea7246d0b8f897865"
+}

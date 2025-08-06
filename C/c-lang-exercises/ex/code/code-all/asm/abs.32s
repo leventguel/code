@@ -1,0 +1,266 @@
+	.file	"abs.c"
+	.text
+	.globl	absdiff
+	.type	absdiff, @function
+absdiff:
+.LFB39:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	movl	%edx, %ebx
+	subl	%ecx, %ebx
+	movl	%ecx, %eax
+	subl	%edx, %eax
+	cmpl	%edx, %ecx
+	cmovl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE39:
+	.size	absdiff, .-absdiff
+	.globl	gotodiff
+	.type	gotodiff, @function
+gotodiff:
+.LFB40:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	movl	%ecx, %ebx
+	subl	%edx, %ebx
+	movl	%edx, %eax
+	subl	%ecx, %eax
+	cmpl	%edx, %ecx
+	cmovge	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L7:
+	.cfi_endproc
+.LFE40:
+	.size	gotodiff, .-gotodiff
+	.globl	absdiff2
+	.type	absdiff2, @function
+absdiff2:
+.LFB41:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	movl	%edx, %ebx
+	subl	%ecx, %ebx
+	movl	%ecx, %eax
+	subl	%edx, %eax
+	cmpl	%edx, %ecx
+	cmovl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE41:
+	.size	absdiff2, .-absdiff2
+	.globl	cmovdiff
+	.type	cmovdiff, @function
+cmovdiff:
+.LFB42:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %edx
+	movl	12(%esp), %ecx
+	movl	%edx, %ebx
+	subl	%ecx, %ebx
+	movl	%ecx, %eax
+	subl	%edx, %eax
+	cmpl	%edx, %ecx
+	cmovle	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE42:
+	.size	cmovdiff, .-cmovdiff
+	.globl	absdiff_e
+	.type	absdiff_e, @function
+absdiff_e:
+.LFB43:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	movl	%edx, %ebx
+	subl	%ecx, %ebx
+	movl	%ecx, %eax
+	subl	%edx, %eax
+	cmpl	%edx, %ecx
+	cmovl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE43:
+	.size	absdiff_e, .-absdiff_e
+	.globl	absdiff_se
+	.type	absdiff_se, @function
+absdiff_se:
+.LFB44:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	8(%esp), %eax
+	movl	12(%esp), %edx
+	movl	%eax, %ecx
+	subl	%edx, %ecx
+	cmpl	%edx, %eax
+	jge	.L21
+	addl	$1, lcount@GOTOFF(%ebx)
+	subl	%eax, %edx
+	movl	%edx, %ecx
+.L21:
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE44:
+	.size	absdiff_se, .-absdiff_se
+	.globl	gotodiff_alt
+	.type	gotodiff_alt, @function
+gotodiff_alt:
+.LFB45:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ecx
+	movl	12(%esp), %edx
+	movl	%edx, %ebx
+	subl	%ecx, %ebx
+	movl	%ecx, %eax
+	subl	%edx, %eax
+	cmpl	%edx, %ecx
+	cmovl	%ebx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L27:
+	.cfi_endproc
+.LFE45:
+	.size	gotodiff_alt, .-gotodiff_alt
+	.section	.rodata.str1.4,"aMS",@progbits,1
+	.align 4
+.LC0:
+	.string	"x = %d, y = %d, |x-y| = (%d,%d,%d)\n"
+	.text
+	.globl	main
+	.type	main, @function
+main:
+.LFB46:
+	.cfi_startproc
+	leal	4(%esp), %ecx
+	.cfi_def_cfa 1, 0
+	andl	$-16, %esp
+	pushl	-4(%ecx)
+	pushl	%ebp
+	movl	%esp, %ebp
+	.cfi_escape 0x10,0x5,0x2,0x75,0
+	pushl	%edi
+	pushl	%esi
+	pushl	%ebx
+	pushl	%ecx
+	.cfi_escape 0xf,0x3,0x75,0x70,0x6
+	.cfi_escape 0x10,0x7,0x2,0x75,0x7c
+	.cfi_escape 0x10,0x6,0x2,0x75,0x78
+	.cfi_escape 0x10,0x3,0x2,0x75,0x74
+	subl	$12, %esp
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	4(%ecx), %edi
+	pushl	$10
+	pushl	$0
+	pushl	4(%edi)
+	call	strtol@PLT
+	movl	%eax, %esi
+	addl	$12, %esp
+	pushl	$10
+	pushl	$0
+	pushl	8(%edi)
+	call	strtol@PLT
+	addl	$12, %esp
+	movl	%eax, %ecx
+	subl	%esi, %ecx
+	movl	%esi, %edx
+	subl	%eax, %edx
+	cmpl	%eax, %esi
+	cmovl	%ecx, %edx
+.L31:
+	pushl	%edx
+	pushl	%edx
+	pushl	%edx
+	pushl	%eax
+	pushl	%esi
+	leal	.LC0@GOTOFF(%ebx), %eax
+	pushl	%eax
+	pushl	$1
+	call	__printf_chk@PLT
+	addl	$32, %esp
+	movl	$0, %eax
+	leal	-16(%ebp), %esp
+	popl	%ecx
+	.cfi_restore 1
+	.cfi_def_cfa 1, 0
+	popl	%ebx
+	.cfi_restore 3
+	popl	%esi
+	.cfi_restore 6
+	popl	%edi
+	.cfi_restore 7
+	popl	%ebp
+	.cfi_restore 5
+	leal	-4(%ecx), %esp
+	.cfi_def_cfa 4, 4
+	ret
+	.cfi_endproc
+.LFE46:
+	.size	main, .-main
+	.globl	lcount
+	.bss
+	.align 4
+	.type	lcount, @object
+	.size	lcount, 4
+lcount:
+	.zero	4
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB50:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE50:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,21 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/main.gpr
+20240225201801 b7c92a3a7af50c7a236dfec9b46a8901
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/week.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/week-child.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Child_Packages/e2f5c6ad3a92da4cb04ee7ec12293df4/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

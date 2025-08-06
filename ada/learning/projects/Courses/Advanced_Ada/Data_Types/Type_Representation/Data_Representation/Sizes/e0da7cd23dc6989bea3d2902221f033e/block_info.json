@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types_representation.rst",
+    "line_start": 158,
+    "line_end": 192,
+    "text": "package Custom_Types is\n\n   type UInt_7 is range 0 .. 127;\n\n   type UInt_7_S32 is range 0 .. 127\n     with Size => 32;\n\nend Custom_Types;\n\nwith Ada.Text_IO;  use Ada.Text_IO;\n\nwith Custom_Types; use Custom_Types;\n\nprocedure Show_Sizes is\n   V1 : UInt_7;\n   V2 : UInt_7_S32;\nbegin\n   Put_Line (\"UInt_7'Size:            \"\n             & UInt_7'Size'Image);\n   Put_Line (\"UInt_7'Object_Size:     \"\n             & UInt_7'Object_Size'Image);\n   Put_Line (\"V1'Size:                \"\n             & V1'Size'Image);\n   New_Line;\n\n   Put_Line (\"UInt_7_S32'Size:        \"\n             & UInt_7_S32'Size'Image);\n   Put_Line (\"UInt_7_S32'Object_Size: \"\n             & UInt_7_S32'Object_Size'Image);\n   Put_Line (\"V2'Size:                \"\n             & V2'Size'Image);\nend Show_Sizes;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Type_Representation.Data_Representation.Sizes",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "custom_types.ads",
+        "show_sizes.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_sizes.adb",
+    "text_hash": "1f4be2cb526a19b5c3974c89554b16f680a8728389a726ee8bff2b2aa49f916882d7c3cf43e17b31ba0658bccc181cb1da366865e21ff95067c64f6d7257dc91",
+    "text_hash_short": "e0da7cd23dc6989bea3d2902221f033e"
+}

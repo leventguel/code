@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Week/ea54077d4ae165b28ae8facfe8ba2db7/main.gpr
+20240225201801 75a31923290893cc19d1dd4d829d9ea2
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Week/ea54077d4ae165b28ae8facfe8ba2db7/week.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Week/ea54077d4ae165b28ae8facfe8ba2db7/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Week/ea54077d4ae165b28ae8facfe8ba2db7/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Week/ea54077d4ae165b28ae8facfe8ba2db7/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

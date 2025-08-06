@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 3330,
+    "line_end": 3343,
+    "text": "!using_string_literal.adb\nwith Ada.Text_IO;       use Ada.Text_IO;\nwith Activation_States; use Activation_States;\n\nprocedure Using_String_Literal is\n   S1 : constant Activation_State := On;\n   S2 : constant Activation_State := \"On\";\nbegin\n   Put_Line (Activation_State'Image (S1));\n   Put_Line (Activation_State'Image (S2));\nend Using_String_Literal;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.User-Defined_Literals.Activation_States",
+    "main_file": "using_string_literal.adb",
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "using_string_literal.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "using_string_literal.adb",
+    "text_hash": "45386a86786cff2f1d9a4caf2fa4273bf5df1d593ec1375055f2ea1106ba4517440bd337e19be96b70b24dd82016c9ac44d56d4a239722195e55bd2904ca9c30",
+    "text_hash_short": "6ca6aa79b88058801688fc2dfb186091"
+}

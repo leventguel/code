@@ -1,0 +1,165 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
+RV NO_FLOATING_POINT
+RV NO_IO
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_ATTRIBUTES
+
+U terminal_interface.curses.text_io.fixed_io%b  terminal_interface-curses-text_io-fixed_io.adb  56a9ae66 NE OO PK GE
+W ada%s			ada.ads			ada.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.fixed_aux%s
+Z ada.text_io.fixed_io%s
+Z ada.text_io.float_aux%s
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z interfaces%s		interfac.ads		interfac.ali
+W system%s		system.ads		system.ali
+Z system.img_fixed_128%s  s-imfi128.ads		s-imfi128.ali
+Z system.img_fixed_32%s	s-imfi32.ads		s-imfi32.ali
+Z system.img_fixed_64%s	s-imfi64.ads		s-imfi64.ali
+Z system.img_lflt%s	s-imglfl.ads		s-imglfl.ali
+Z system.img_util%s	s-imguti.adb		s-imguti.ali
+Z system.val_fixed_128%s  s-vafi128.ads		s-vafi128.ali
+Z system.val_fixed_32%s	s-vafi32.ads		s-vafi32.ali
+Z system.val_fixed_64%s	s-vafi64.ads		s-vafi64.ali
+Z system.val_lflt%s	s-vallfl.ads		s-vallfl.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.text_io%s  terminal_interface-curses-text_io.adb  terminal_interface-curses-text_io.ali
+W terminal_interface.curses.text_io.aux%s  terminal_interface-curses-text_io-aux.adb  terminal_interface-curses-text_io-aux.ali
+
+U terminal_interface.curses.text_io.fixed_io%s  terminal_interface-curses-text_io-fixed_io.ads  bb0f279a BN EE NE OO PK GE
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+Z ada.text_io.fixed_io%s
+W terminal_interface.curses.text_io%s  terminal_interface-curses-text_io.adb  terminal_interface-curses-text_io.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tifiau.ads		20231029155739 c7e1e581 ada.text_io.fixed_aux%s
+D a-tifiau.adb		20231029155739 7fa0782d ada.text_io.fixed_aux%b
+D a-tifiio.ads		20231029155739 afb79382 ada.text_io.fixed_io%s
+D a-tifiio.adb		20231029155739 326a42ab ada.text_io.fixed_io%b
+D a-tiflau.ads		20231029155739 40ab5f5e ada.text_io.float_aux%s
+D a-tiflau.adb		20231029155739 1a734a41 ada.text_io.float_aux%b
+D a-tigeau.ads		20231029155739 e643cdf3 ada.text_io.generic_aux%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D system.ads		20231029155739 a2da961d system%s
+D s-arit128.ads		20231029155739 4add960c system.arith_128%s
+D s-arit32.ads		20231029155739 6d8c80a6 system.arith_32%s
+D s-arit64.ads		20231029155739 5f88d2b0 system.arith_64%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-imagef.ads		20231029155739 019cdf69 system.image_f%s
+D s-imager.ads		20231029155739 500b11a9 system.image_r%s
+D s-imageu.ads		20231029155739 525c30c6 system.image_u%s
+D s-imfi128.ads		20231029155739 4482fc8f system.img_fixed_128%s
+D s-imfi32.ads		20231029155739 eb29698b system.img_fixed_32%s
+D s-imfi64.ads		20231029155739 dbac59b3 system.img_fixed_64%s
+D s-imglfl.ads		20231029155739 59c0865c system.img_lflt%s
+D s-imgllu.ads		20231029155739 e025ba90 system.img_llu%s
+D s-imguti.ads		20231029155739 6b7a7f2f system.img_util%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-powlfl.ads		20231029155739 241b984d system.powten_lflt%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-vafi128.ads		20231029155739 41ba1fd5 system.val_fixed_128%s
+D s-vafi32.ads		20231029155739 ea663670 system.val_fixed_32%s
+D s-vafi64.ads		20231029155739 2ff3dc11 system.val_fixed_64%s
+D s-vallfl.ads		20231029155739 a92e3e95 system.val_lflt%s
+D s-valrea.ads		20231029155739 8ddc6624 system.val_real%s
+D s-valuef.ads		20231029155739 44d93748 system.value_f%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-text_io.ads  20200202233434 821d74f8 terminal_interface.curses.text_io%s
+D terminal_interface-curses-text_io-aux.ads  20200202233434 462e84fb terminal_interface.curses.text_io.aux%s
+D terminal_interface-curses-text_io-fixed_io.ads  20200202233434 39125362 terminal_interface.curses.text_io.fixed_io%s
+D terminal_interface-curses-text_io-fixed_io.adb  20200202233434 8761ac92 terminal_interface.curses.text_io.fixed_io%b
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [fixed_io terminal_interface__curses__text_io 45 43 none]
+X 1 ada.ads
+16K9*Ada 20e8 60|42r6 48r25
+X 9 a-textio.ads
+58K13*Text_IO 725e16 60|42w10 48r29
+87I12*Field{integer}
+X 12 a-tifiio.ads
+26k21*Fixed_IO 92e25 60|48r37
+80U14 Put 60|63s13[48]
+X 18 interfac.ads
+55I9*Integer_64<long_long_integer>
+63I9*Integer_128<long_long_long_integer>
+X 22 s-arit128.ads
+44I12*Int128{18|63I9}
+54V13*Multiply_With_Ovflo_Check128{44I12} 55i<c,__gnat_mulv128>22
+X 24 s-arit64.ads
+44I12*Int64{18|55I9}
+54V13*Multiply_With_Ovflo_Check64{44I12} 55i<c,__gnat_mulv64>22
+X 44 s-stoele.ads
+104M9*Integer_Address
+X 55 terminal_interface.ads
+43K9*Terminal_Interface 48e23 59|45r9 67r5 60|43r6 45r14 47r24 76r5
+X 56 terminal_interface-curses.ads
+48K28*Curses 55|43k9 56|2103e30 59|45r28 67r24 60|43r25 45r33 47r43 76r24
+56M9*Window<44|104M9> 59|52r14 60|51r14
+X 57 terminal_interface-curses-text_io.ads
+45K35*Text_IO 56|48k28 57|137e38 59|45r35 67r31 60|43r32 45r40 47r50 76r31
+51I12*Field{9|87I12} 59|47r19 48r19 49r19 54r14 55r14 56r14 60r14 61r14 62r14
+. 60|53r14 54r14 55r14 57r26 58r13 69r14 70r14 71r14
+63V13*Get_Window{56|56M9} 60|73s12
+X 58 terminal_interface-curses-text_io-aux.ads
+43K51*Aux 56e42 60|43w40 47r58
+49U14*Put_Buf 60|64s11
+X 59 terminal_interface-curses-text_io-fixed_io.ads
+43O9 Num 47r28 48r28 53r14 59r14 60|48r47 52r14 68r14
+45k43*Fixed_IO 57|45k35 59|43z9 67l39 67e47 60|45b48 76l39 76t47
+47i4*Default_Fore{57|51I12} 54r23 60r23 60|53r23 69r23
+48i4*Default_Aft{57|51I12} 55r23 61r23 60|54r23 70r23
+49i4*Default_Exp{57|51I12} 56r23 62r23 60|55r23 71r23
+51U14*Put 52>7 53>7 54>7 55>7 56>7 60|50b14 65l8 65t11 73s7
+52m7 Win{56|56M9} 60|51b7 64r20
+53*7 Item{43O9} 60|52b7 63r23
+54i7 Fore{57|51I12} 60|53b7 58r22
+55i7 Aft{57|51I12} 60|54b7 58r33 63r29
+56i7 Exp{57|51I12} 60|55b7 60r10 61r27 63r34
+58U14*Put 59>7 60>7 61>7 62>7 60|67b14 74l8 74t11
+59*7 Item{43O9} 60|68b7 73r24
+60i7 Fore{57|51I12} 60|69b7 73r30
+61i7 Aft{57|51I12} 60|70b7 73r36
+62i7 Exp{57|51I12} 60|71b7 73r41
+X 60 terminal_interface-curses-text_io-fixed_io.adb
+47K12 Aux=47:58 64r7
+48K12 FIXIO[12|26] 63r7
+57a7 Buf{string} 63m18 64r25
+58i7 Len{57|51I12} 61m10 61r17 64r30
+

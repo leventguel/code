@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=Sieve3
+comment1.params=args
+comment1.target=void\ main(java.lang.String[])
+comment2.params=original\ size
+comment2.target=java.util.List\ splitArrayList(java.util.ArrayList,\ int)
+comment3.params=listOfPrimes
+comment3.target=void\ displayResults(java.util.ArrayList)
+comment4.params=
+comment4.target=int\ getLimitFromUser()
+comment5.params=upperlimit
+comment5.target=java.util.ArrayList\ applySieve(int)
+numComments=6

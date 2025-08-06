@@ -1,0 +1,18 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/mysql_affected_rows.c
+mysql/mysql.h
+-
+stdio.h
+-
+string.h
+-
+stdlib.h
+-
+

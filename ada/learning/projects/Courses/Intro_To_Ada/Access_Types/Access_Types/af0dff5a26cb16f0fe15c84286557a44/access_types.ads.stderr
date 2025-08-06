@@ -1,0 +1,2 @@
+access_types.ads:9:24: error: expected type "Date_Acc_2" defined at line 6
+access_types.ads:9:24: error: found type "Date_Acc" defined at line 5

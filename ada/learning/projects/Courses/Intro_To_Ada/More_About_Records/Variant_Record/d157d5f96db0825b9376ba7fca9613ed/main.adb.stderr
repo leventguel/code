@@ -1,0 +1,2 @@
+main.adb:6:05: warning: component not present in subtype of "Expr" defined at line 4 [enabled by default]
+main.adb:6:05: warning: Constraint_Error will be raised at run time [enabled by default]

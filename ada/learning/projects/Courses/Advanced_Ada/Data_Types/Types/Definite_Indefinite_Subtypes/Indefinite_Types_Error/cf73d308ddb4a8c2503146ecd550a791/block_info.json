@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 974,
+    "line_end": 987,
+    "text": "package Unconstrained_Types is\n\n   type Integer_Array is\n     array (Positive range <>) of Integer;\n\n   type Simple_Record (Arr : Integer_Array) is\n   record\n      L : Natural := Arr'Length;\n   end record;\n\nend Unconstrained_Types;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.Definite_Indefinite_Subtypes.Indefinite_Types_Error",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-expect-compile-error"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "unconstrained_types.ads"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "1eb6cdca8ea3d08ac58d236cb5d5121769bf1d6cff7956ee475009420fa34588d047b5f9d21803dc2c4751fe4332044ca11b58aec510208a9956ddbe5a557993",
+    "text_hash_short": "cf73d308ddb4a8c2503146ecd550a791"
+}

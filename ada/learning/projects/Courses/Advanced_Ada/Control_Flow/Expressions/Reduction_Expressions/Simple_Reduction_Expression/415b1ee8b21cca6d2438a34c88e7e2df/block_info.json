@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/control_flow/expressions.rst",
+    "line_start": 999,
+    "line_end": 1016,
+    "text": "!show_reduction_expression.adb\nwith Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Show_Reduction_Expression is\n   A : array (1 .. 3) of Integer;\n   I : Integer;\nbegin\n   A := [2, 3, 4];\n   I := A'Reduce (\"*\", 1);\n\n   Put_Line (\"A = \"\n             & A'Image);\n   Put_Line (\"I = \"\n             & I'Image);\nend Show_Reduction_Expression;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Control_Flow.Expressions.Reduction_Expressions.Simple_Reduction_Expression",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnatX",
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_reduction_expression.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_reduction_expression.adb",
+    "text_hash": "253a8196d552ef66c66064e84bef030c37a597d5e79d6539db1129a205b0ad03be38b96e9ad1f04fd7ad526347003d45d212e33cb20657234d8cded3581f864d",
+    "text_hash_short": "415b1ee8b21cca6d2438a34c88e7e2df"
+}

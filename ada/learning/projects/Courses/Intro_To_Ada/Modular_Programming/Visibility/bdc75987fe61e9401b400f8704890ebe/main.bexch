@@ -1,0 +1,21 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/main.gpr
+20240225201801 497a517080061968534a9c600697d8df
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/book.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/book-additional_operations.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Modular_Programming/Visibility/bdc75987fe61e9401b400f8704890ebe/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

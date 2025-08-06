@@ -1,0 +1,213 @@
+	.file	"fact.c"
+	.text
+	.globl	fact_do
+	.type	fact_do, @function
+fact_do:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+.L2:
+	imull	%edi, %eax
+	subl	$1, %edi
+	cmpl	$1, %edi
+	jg	.L2
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fact_do, .-fact_do
+	.globl	fact_while
+	.type	fact_while, @function
+fact_while:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	cmpl	$1, %edi
+	jle	.L7
+	movl	$1, %eax
+.L6:
+	imull	%edi, %eax
+	subl	$1, %edi
+	cmpl	$1, %edi
+	jne	.L6
+	ret
+.L7:
+	movl	$1, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	fact_while, .-fact_while
+	.globl	fact_for
+	.type	fact_for, @function
+fact_for:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	cmpl	$1, %edi
+	jle	.L12
+	addl	$1, %edi
+	movl	$1, %edx
+	movl	$2, %eax
+.L11:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%edi, %eax
+	jne	.L11
+.L9:
+	movl	%edx, %eax
+	ret
+.L12:
+	movl	$1, %edx
+	jmp	.L9
+	.cfi_endproc
+.LFE2:
+	.size	fact_for, .-fact_for
+	.globl	fact_for_while
+	.type	fact_for_while, @function
+fact_for_while:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	cmpl	$1, %edi
+	jle	.L17
+	addl	$1, %edi
+	movl	$1, %edx
+	movl	$2, %eax
+.L16:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%edi, %eax
+	jne	.L16
+.L14:
+	movl	%edx, %eax
+	ret
+.L17:
+	movl	$1, %edx
+	jmp	.L14
+	.cfi_endproc
+.LFE3:
+	.size	fact_for_while, .-fact_for_while
+	.globl	fact_for_do
+	.type	fact_for_do, @function
+fact_for_do:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	movl	$1, %edx
+.L20:
+	cmpl	$1, %edi
+	jle	.L19
+	addl	$1, %edi
+	movl	$2, %eax
+.L21:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%edi, %eax
+	jne	.L21
+.L19:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	fact_for_do, .-fact_for_do
+	.globl	fact_do_goto
+	.type	fact_do_goto, @function
+fact_do_goto:
+.LFB5:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+.L25:
+	imull	%edi, %eax
+	subl	$1, %edi
+	cmpl	$1, %edi
+	jg	.L25
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	fact_do_goto, .-fact_do_goto
+	.globl	fact_while_goto
+	.type	fact_while_goto, @function
+fact_while_goto:
+.LFB6:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+.L28:
+	cmpl	$1, %edi
+	jle	.L27
+.L29:
+	imull	%edi, %eax
+	subl	$1, %edi
+	cmpl	$1, %edi
+	jne	.L29
+.L27:
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	fact_while_goto, .-fact_while_goto
+	.globl	fact_for_goto
+	.type	fact_for_goto, @function
+fact_for_goto:
+.LFB7:
+	.cfi_startproc
+	endbr64
+	movl	$1, %edx
+.L33:
+	cmpl	$1, %edi
+	jle	.L32
+	addl	$1, %edi
+	movl	$2, %eax
+.L34:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%edi, %eax
+	jne	.L34
+.L32:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	fact_for_goto, .-fact_for_goto
+	.globl	rfact
+	.type	rfact, @function
+rfact:
+.LFB8:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+	cmpl	$1, %edi
+	jg	.L44
+	ret
+.L44:
+	pushq	%rbx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movl	%edi, %ebx
+	leal	-1(%rdi), %edi
+	call	rfact
+	imull	%ebx, %eax
+	popq	%rbx
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE8:
+	.size	rfact, .-rfact
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

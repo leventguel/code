@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__undetected_imperial_metric_error.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Undetected_Imperial_Metric_Error/cdb8f949c69f3c480502b859dac298ee/main.gpr
+20240225201804 7f550cc23551aaa97566881ca7248be8
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Undetected_Imperial_Metric_Error/cdb8f949c69f3c480502b859dac298ee/undetected_imperial_metric_error.o
+[GENERATED SOURCE FILES]
+b__undetected_imperial_metric_error.ads
+b__undetected_imperial_metric_error.adb
+b__undetected_imperial_metric_error.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Undetected_Imperial_Metric_Error/cdb8f949c69f3c480502b859dac298ee/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Undetected_Imperial_Metric_Error/cdb8f949c69f3c480502b859dac298ee/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

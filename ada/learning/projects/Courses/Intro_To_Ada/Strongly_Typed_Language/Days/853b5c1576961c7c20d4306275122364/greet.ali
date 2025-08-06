@@ -1,0 +1,67 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IO
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+
+U greet%b		greet.adb		b44499bf NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+
+D ada.ads		20240202205717 76789da1 ada%s
+D a-except.ads		20240202205717 2a7d8d70 ada.exceptions%s
+D a-ioexce.ads		20240202205717 40018c65 ada.io_exceptions%s
+D a-stream.ads		20240202205717 119b8fb3 ada.streams%s
+D a-string.ads		20240202205717 90ac6797 ada.strings%s
+D a-sttebu.ads		20240202205717 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20240202205717 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20240202205717 9eaa38c6 ada.tags%s
+D a-textio.ads		20240202205717 5c2c6153 ada.text_io%s
+D a-unccon.ads		20240202205717 0e9b276f ada.unchecked_conversion%s
+D greet.adb		20240225201804 e868f8ec greet%b
+D interfac.ads		20240202205717 15f799c2 interfaces%s
+D i-cstrea.ads		20240202205717 e53d8b8e interfaces.c_streams%s
+D system.ads		20240202205717 426dafb8 system%s
+D s-crtl.ads		20240202205717 8a0692f8 system.crtl%s
+D s-exctab.ads		20240202205717 91bef6ef system.exception_table%s
+D s-ficobl.ads		20240202205717 dc5161d4 system.file_control_block%s
+D s-parame.ads		20240202205717 d494a4a6 system.parameters%s
+D s-putima.ads		20240202205717 17291fe4 system.put_images%s
+D s-secsta.ads		20240202205717 578279f5 system.secondary_stack%s
+D s-soflin.ads		20240202205717 df77073e system.soft_links%s
+D s-stache.ads		20240202205717 0b81c1fe system.stack_checking%s
+D s-stalib.ads		20240202205717 1c9580f6 system.standard_library%s
+D s-stoele.ads		20240202205717 ab5468e4 system.storage_elements%s
+D s-stoele.adb		20240202205717 8f5a9db6 system.storage_elements%b
+D s-traent.ads		20240202205717 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20240202205717 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20240202205717 d9032363 system.wch_con%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Days/853b5c1576961c7c20d4306275122364/main.adc  20240225201804 00000000
+G a e
+G c Z b b [greet standard 3 11 none]
+X 1 ada.ads
+16K9*Ada 20e8 11|1r6 1r23
+X 9 a-textio.ads
+58K13*Text_IO 787e16 11|1w10 1r27
+X 11 greet.adb
+3U11*Greet 3b11 14l5 14t10
+4E9 Days 6e35 9r6
+4n18 Monday{4E9}
+4n26 Tuesday{4E9}
+4n35 Wednesday{4E9}
+5n18 Thursday{4E9}
+5n28 Friday{4E9}
+6n18 Saturday{4E9} 9r17
+6n28 Sunday{4E9} 9r29
+8E9 Weekend_Days<4E9>
+

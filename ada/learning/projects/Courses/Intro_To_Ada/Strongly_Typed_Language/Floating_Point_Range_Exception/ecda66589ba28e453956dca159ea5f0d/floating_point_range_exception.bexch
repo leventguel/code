@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__floating_point_range_exception.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Range_Exception/ecda66589ba28e453956dca159ea5f0d/main.gpr
+20240225201804 69adcb9537a1c413f8a35debaa05f50a
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Range_Exception/ecda66589ba28e453956dca159ea5f0d/floating_point_range_exception.o
+[GENERATED SOURCE FILES]
+b__floating_point_range_exception.ads
+b__floating_point_range_exception.adb
+b__floating_point_range_exception.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Range_Exception/ecda66589ba28e453956dca159ea5f0d/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Range_Exception/ecda66589ba28e453956dca159ea5f0d/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

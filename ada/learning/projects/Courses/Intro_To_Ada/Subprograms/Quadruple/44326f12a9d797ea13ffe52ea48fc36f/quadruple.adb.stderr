@@ -1,0 +1,2 @@
+quadruple.adb:14:04: error: cannot use call to function "Double" as a statement
+quadruple.adb:14:04: error: return value of a function call cannot be ignored

@@ -1,0 +1,167 @@
+	.file	"fp-funs-4.2.c"
+	.text
+	.globl	funct1
+	.type	funct1, @function
+funct1:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movaps	%xmm0, %xmm3
+	pxor	%xmm0, %xmm0
+	cvtsi2ssl	%edi, %xmm0
+	pxor	%xmm2, %xmm2
+	cvtsi2ssq	%rsi, %xmm2
+	addss	%xmm3, %xmm2
+	divss	%xmm2, %xmm0
+	cvtss2sd	%xmm0, %xmm0
+	subsd	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	funct1, .-funct1
+	.globl	funct2
+	.type	funct2, @function
+funct2:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	pxor	%xmm2, %xmm2
+	cvtsi2ssl	%edi, %xmm2
+	mulss	%xmm1, %xmm2
+	cvtss2sd	%xmm2, %xmm2
+	pxor	%xmm1, %xmm1
+	cvtsi2sdq	%rsi, %xmm1
+	divsd	%xmm1, %xmm0
+	subsd	%xmm0, %xmm2
+	movapd	%xmm2, %xmm0
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	funct2, .-funct2
+	.globl	funct3
+	.type	funct3, @function
+funct3:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	movapd	%xmm0, %xmm2
+	movss	(%rdx), %xmm1
+	pxor	%xmm0, %xmm0
+	cvtsi2sdl	(%rdi), %xmm0
+	comisd	%xmm0, %xmm2
+	jbe	.L8
+	pxor	%xmm0, %xmm0
+	cvtsi2ssq	%rsi, %xmm0
+	mulss	%xmm1, %xmm0
+	cvtss2sd	%xmm0, %xmm0
+	ret
+.L8:
+	pxor	%xmm0, %xmm0
+	cvtsi2ssq	%rsi, %xmm0
+	addss	%xmm1, %xmm1
+	addss	%xmm1, %xmm0
+	cvtss2sd	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	funct3, .-funct3
+	.globl	d_max
+	.type	d_max, @function
+d_max:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	maxsd	%xmm0, %xmm1
+	movapd	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	d_max, .-d_max
+	.globl	f_max
+	.type	f_max, @function
+f_max:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	maxss	%xmm0, %xmm1
+	movaps	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	f_max, .-f_max
+	.globl	dz
+	.type	dz, @function
+dz:
+.LFB5:
+	.cfi_startproc
+	endbr64
+	movq	$0x000000000, (%rdi)
+	pxor	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	dz, .-dz
+	.globl	simplefun
+	.type	simplefun, @function
+simplefun:
+.LFB6:
+	.cfi_startproc
+	endbr64
+	andpd	.LC1(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	simplefun, .-simplefun
+	.globl	simplefun2
+	.type	simplefun2, @function
+simplefun2:
+.LFB7:
+	.cfi_startproc
+	endbr64
+	pxor	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	simplefun2, .-simplefun2
+	.globl	simplefun3
+	.type	simplefun3, @function
+simplefun3:
+.LFB8:
+	.cfi_startproc
+	endbr64
+	xorpd	.LC2(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE8:
+	.size	simplefun3, .-simplefun3
+	.section	.rodata.cst16,"aM",@progbits,16
+	.align 16
+.LC1:
+	.long	-1
+	.long	2147483647
+	.long	0
+	.long	0
+	.align 16
+.LC2:
+	.long	0
+	.long	-2147483648
+	.long	0
+	.long	0
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

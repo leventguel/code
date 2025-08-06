@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__decimal_fixed_point_types.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Types/6b1f6bfa555031b831aa872187c8bee9/main.gpr
+20240225201800 731528fa13ccc90780cc53d7a493755b
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Types/6b1f6bfa555031b831aa872187c8bee9/decimal_fixed_point_types.o
+[GENERATED SOURCE FILES]
+b__decimal_fixed_point_types.ads
+b__decimal_fixed_point_types.adb
+b__decimal_fixed_point_types.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Types/6b1f6bfa555031b831aa872187c8bee9/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Types/6b1f6bfa555031b831aa872187c8bee9/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

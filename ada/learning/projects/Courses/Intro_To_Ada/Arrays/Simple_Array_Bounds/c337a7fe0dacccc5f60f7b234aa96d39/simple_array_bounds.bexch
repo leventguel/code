@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__simple_array_bounds.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Simple_Array_Bounds/c337a7fe0dacccc5f60f7b234aa96d39/main.gpr
+20240225201759 a57858d0b4e93813c2c11072f6aa8818
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Simple_Array_Bounds/c337a7fe0dacccc5f60f7b234aa96d39/simple_array_bounds.o
+[GENERATED SOURCE FILES]
+b__simple_array_bounds.ads
+b__simple_array_bounds.adb
+b__simple_array_bounds.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Simple_Array_Bounds/c337a7fe0dacccc5f60f7b234aa96d39/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Simple_Array_Bounds/c337a7fe0dacccc5f60f7b234aa96d39/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

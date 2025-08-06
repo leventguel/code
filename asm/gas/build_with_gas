@@ -1,0 +1,5 @@
+as -o hello2_gas.o hello2.s
+ld -o hello2_gas hello2_gas.o
+
+as -32 -o hello32_gas.o hello32.s
+ld -melf_i386 -o hello32_gas hello32_gas.o

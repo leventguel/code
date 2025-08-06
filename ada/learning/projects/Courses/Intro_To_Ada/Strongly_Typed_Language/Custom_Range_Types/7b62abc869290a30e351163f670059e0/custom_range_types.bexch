@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__custom_range_types.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Range_Types/7b62abc869290a30e351163f670059e0/main.gpr
+20240225201804 012cb711b170a3f02ec70afac8ce235c
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Range_Types/7b62abc869290a30e351163f670059e0/custom_range_types.o
+[GENERATED SOURCE FILES]
+b__custom_range_types.ads
+b__custom_range_types.adb
+b__custom_range_types.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Range_Types/7b62abc869290a30e351163f670059e0/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Range_Types/7b62abc869290a30e351163f670059e0/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

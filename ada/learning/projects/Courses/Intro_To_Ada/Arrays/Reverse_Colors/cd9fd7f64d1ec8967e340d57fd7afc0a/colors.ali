@@ -1,0 +1,41 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+
+U colors%b		colors.adb		e989b924 NE OO PK
+
+U colors%s		colors.ads		3eac84cd EE NE OO PK
+
+D colors.ads		20240225201800 3eac84cd colors%s
+D colors.adb		20240225201800 d7253de9 colors%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/main.adc  20240225201800 00000000
+G a e
+G c Z s b [reverse_it colors 12 14 none]
+G c Z s s [color_arrayIP colors 9 9 none]
+X 1 colors.ads
+1K9*Colors 14l5 14e11 2|1b14 23l5 23t11
+3E9*Color 7e25 10r35 2|10r23 11r23 13r23
+3n19*Black{3E9}
+4n19*Red{3E9}
+5n19*Green{3E9}
+6n19*Blue{3E9}
+7n19*White{3E9}
+9A9*Color_Array(3E9)<integer> 12r37 2|3r37
+12U14*Reverse_It 12=26 2|3b14 21l8 21t18
+12a26 X{9A9} 2|3b26 6r16 7r17 7r26 12m23 12r23 14m23 14r23 14r26 14r35
+X 2 colors.adb
+6i11 I{integer} 12r26 14r45
+10e13 Tmp{1|3E9} 16m13 18r24
+11e13 X_Left=12:23{1|3E9} 16r24 17r13
+13e13 X_Right=14:23{1|3E9} 17r24 18r13
+

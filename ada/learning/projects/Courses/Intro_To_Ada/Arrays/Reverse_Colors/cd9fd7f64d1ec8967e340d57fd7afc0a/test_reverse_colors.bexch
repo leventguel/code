@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__test_reverse_colors.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/main.gpr
+20240225201800 4922880a4ec4332c342ec5e79a1f0168
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/colors.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/test_reverse_colors.o
+[GENERATED SOURCE FILES]
+b__test_reverse_colors.ads
+b__test_reverse_colors.adb
+b__test_reverse_colors.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Reverse_Colors/cd9fd7f64d1ec8967e340d57fd7afc0a/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

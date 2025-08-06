@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="iso-8859-15"?>
+<cframe xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:noNamespaceSchemaLocation='config_jaxb.xsd'>
+  <ctitle>XML-Beispiel</ctitle>
+  <cfont size="11">Arial</cfont>
+  <cfgcolor>0</cfgcolor>
+  <cbgcolor>16777215</cbgcolor>
+</cframe>

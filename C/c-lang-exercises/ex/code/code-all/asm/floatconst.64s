@@ -1,0 +1,234 @@
+	.file	"floatconst.c"
+	.text
+	.globl	circum
+	.type	circum, @function
+circum:
+.LFB39:
+	.cfi_startproc
+	endbr64
+	mulsd	.LC0(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE39:
+	.size	circum, .-circum
+	.globl	area
+	.type	area, @function
+area:
+.LFB40:
+	.cfi_startproc
+	endbr64
+	movapd	%xmm0, %xmm1
+	mulsd	.LC1(%rip), %xmm0
+	mulsd	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE40:
+	.size	area, .-area
+	.globl	cel2fahr
+	.type	cel2fahr, @function
+cel2fahr:
+.LFB41:
+	.cfi_startproc
+	endbr64
+	mulsd	.LC2(%rip), %xmm0
+	addsd	.LC3(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE41:
+	.size	cel2fahr, .-cel2fahr
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.LC5:
+	.string	"lo = %u (0x%x)\n"
+.LC6:
+	.string	"hi = %u (0x%x)\n"
+.LC7:
+	.string	"exp = %d (0x%x)\n"
+.LC8:
+	.string	"hi_frac = %d (0x%x)\n"
+.LC9:
+	.string	"frac = %llu (0x%llx)\n"
+.LC10:
+	.string	"frac_val = %.15g\n"
+.LC11:
+	.string	"val = %.15g\n"
+	.text
+	.globl	decode
+	.type	decode, @function
+decode:
+.LFB42:
+	.cfi_startproc
+	endbr64
+	pushq	%r13
+	.cfi_def_cfa_offset 16
+	.cfi_offset 13, -16
+	pushq	%r12
+	.cfi_def_cfa_offset 24
+	.cfi_offset 12, -24
+	pushq	%rbp
+	.cfi_def_cfa_offset 32
+	.cfi_offset 6, -32
+	pushq	%rbx
+	.cfi_def_cfa_offset 40
+	.cfi_offset 3, -40
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 64
+	movl	%edi, %edx
+	movl	%esi, %ebx
+	movl	%esi, %ebp
+	shrl	$20, %ebp
+	movl	%esi, %r13d
+	andl	$1048575, %r13d
+	movq	%r13, %rax
+	salq	$32, %rax
+	movabsq	$4503599627370496, %rcx
+	addq	%rcx, %rax
+	movl	%edi, %ecx
+	leaq	(%rax,%rcx), %r12
+	pxor	%xmm0, %xmm0
+	cvtsi2sdq	%r12, %xmm0
+	mulsd	.LC4(%rip), %xmm0
+	movsd	%xmm0, 8(%rsp)
+	movl	%edi, %ecx
+	leaq	.LC5(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%ebx, %ecx
+	movl	%ebx, %edx
+	leaq	.LC6(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%ebp, %ecx
+	movl	%ebp, %edx
+	leaq	.LC7(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%r13d, %ecx
+	movl	%r13d, %edx
+	leaq	.LC8(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movq	%r12, %rcx
+	movq	%r12, %rdx
+	leaq	.LC9(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movsd	8(%rsp), %xmm0
+	leaq	.LC10(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	leal	-1023(%rbp), %ecx
+	movl	$1, %eax
+	sall	%cl, %eax
+	pxor	%xmm0, %xmm0
+	cvtsi2sdl	%eax, %xmm0
+	mulsd	8(%rsp), %xmm0
+	leaq	.LC11(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	addq	$24, %rsp
+	.cfi_def_cfa_offset 40
+	popq	%rbx
+	.cfi_def_cfa_offset 32
+	popq	%rbp
+	.cfi_def_cfa_offset 24
+	popq	%r12
+	.cfi_def_cfa_offset 16
+	popq	%r13
+	.cfi_def_cfa_offset 8
+	ret
+	.cfi_endproc
+.LFE42:
+	.size	decode, .-decode
+	.globl	main
+	.type	main, @function
+main:
+.LFB43:
+	.cfi_startproc
+	endbr64
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	pushq	%rbx
+	.cfi_def_cfa_offset 24
+	.cfi_offset 3, -24
+	subq	$8, %rsp
+	.cfi_def_cfa_offset 32
+	movq	%rsi, %rbx
+	movl	$1074340347, %esi
+	movl	$1413754136, %ebp
+	cmpl	$3, %edi
+	je	.L12
+.L9:
+	movl	%ebp, %edi
+	call	decode
+	movl	$0, %eax
+	addq	$8, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 24
+	popq	%rbx
+	.cfi_def_cfa_offset 16
+	popq	%rbp
+	.cfi_def_cfa_offset 8
+	ret
+.L12:
+	.cfi_restore_state
+	movq	8(%rbx), %rdi
+	movl	$0, %edx
+	movl	$0, %esi
+	call	strtoul@PLT
+	movl	%eax, %ebp
+	movq	16(%rbx), %rdi
+	movl	$0, %edx
+	movl	$0, %esi
+	call	strtoul@PLT
+	movl	%eax, %esi
+	jmp	.L9
+	.cfi_endproc
+.LFE43:
+	.size	main, .-main
+	.section	.rodata.cst8,"aM",@progbits,8
+	.align 8
+.LC0:
+	.long	1413754136
+	.long	1075388923
+	.align 8
+.LC1:
+	.long	1413754136
+	.long	1074340347
+	.align 8
+.LC2:
+	.long	-858993459
+	.long	1073532108
+	.align 8
+.LC3:
+	.long	0
+	.long	1077936128
+	.align 8
+.LC4:
+	.long	0
+	.long	1018167296
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

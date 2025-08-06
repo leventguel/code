@@ -1,0 +1,7 @@
+#!/usr/bin/env wish
+package require Tk
+button .b -text "Show Console" -command {console show}
+button .c -text "Message" -command {puts "My Message"}
+pack .b .c
+
+console hide

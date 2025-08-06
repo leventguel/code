@@ -1,0 +1,87 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -g
+A -gnatwe
+A -gnaty
+A -gnato
+A -g
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_ENUMERATION_MAPS
+RV NO_EXCEPTIONS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_OBSOLESCENT_FEATURES
+
+U instructions%b	instructions.adb	b6afbd5d NE OO PK
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W except%s		except.ads		except.ali
+W screen_output%s	screen_output.adb	screen_output.ali
+W stack%s		stack.adb		stack.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+W values%s		values.adb		values.ali
+
+U instructions%s	instructions.ads	93c2718e EE NE OO PK
+
+D ada.ads		20210520051130 76789da1 ada%s
+D a-except.ads		20210520051127 946f3014 ada.exceptions%s
+D a-unccon.ads		20210520051129 0e9b276f ada.unchecked_conversion%s
+D except.ads		20221219122733 0f98304b except%s
+D instructions.ads	20221219122733 93c2718e instructions%s
+D instructions.adb	20221219122733 73e978b1 instructions%b
+D interfac.ads		20210520051131 edec285f interfaces%s
+D i-c.ads		20210520051131 d9beded9 interfaces.c%s
+D matrix_binding.ads	20221219122733 37793d64 matrix_binding%s
+D screen_output.ads	20221219122733 4ad55ea7 screen_output%s
+D stack.ads		20221219122733 b0c2a3e5 stack%s
+D system.ads		20210520051134 a2da961d system%s
+D s-exctab.ads		20210520051131 54135002 system.exception_table%s
+D s-parame.ads		20210520051133 4752c4cb system.parameters%s
+D s-secsta.ads		20210520051133 9b3ab94b system.secondary_stack%s
+D s-stalib.ads		20210520051133 472fbca8 system.standard_library%s
+D s-stoele.ads		20210520051133 2dc34a04 system.storage_elements%s
+D s-traent.ads		20210520051133 26a8d361 system.traceback_entries%s
+D values.ads		20221219122733 a30b796b values%s
+G a e
+G c Z s b [read instructions 8 13 none]
+G c Z s b [process instructions 12 14 none]
+G r c none [process instructions 12 14 none] [clear stack 25 14 none]
+G r c none [process instructions 12 14 none] [msg screen_output 5 14 none]
+G r c none [process instructions 12 14 none] [empty stack 22 13 none]
+G r c none [process instructions 12 14 none] [top stack 28 13 none]
+G r c none [process instructions 12 14 none] [to_string values 11 13 none]
+X 4 except.ads
+3K9*Except 15e11 6|1w6 29r13 53r19
+8X4*Exit_SDC 6|53r26
+11X4*User_Error 6|29r20
+X 5 instructions.ads
+3K9*Instructions 17E9 19l5 19e17 6|6b14 58l5 58t17
+5E9*Instruction 8r41 12r27 17c9 17e44 6|12r41 17r16 22r13 36r27
+8V13*Read{5E9} 8>19 6|12b13 30l8 30t12
+8a19 Word{string} 6|12b19 22r37
+12U14*Process 12>23 6|36b14 56l8 56t15
+12e23 I{5E9} 6|36b23 38r12
+17n25 Clear{5E9} 6|39r15
+17n32 Print{5E9} 6|42r15
+17n39 Quit{5E9} 6|52r15
+X 6 instructions.adb
+17e11 I{5|5E9} 22r32 23r20
+X 10 screen_output.ads
+3K9*Screen_Output 6|2w6 43r13 47r16 49r16 10|26e18
+5U14*Msg 6|43s27 47s30 49s30
+5b51 End_Line{boolean} 6|44r49
+X 11 stack.ads
+6K9*Stack 6|3w6 40r13 46r16 49r53 11|36e10
+22V13*Empty{boolean} 6|46s22
+25U14*Clear 6|40s19
+28V13*Top{19|8P9} 6|49s59
+X 19 values.ads
+6K9*Values 6|4w6 49r35 19|39e11
+8P9*Value
+11V13*To_String{string} 6|49s42
+

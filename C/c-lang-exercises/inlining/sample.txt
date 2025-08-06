@@ -1,0 +1,17 @@
+$ cat a.c
+int foo(void) { return 1; }
+
+$ cat b.c
+#include <stdio.h>
+inline int foo(void) { return 2; }
+int main(void) {
+  printf("%d\n", foo());
+}
+
+$ gcc -o tmp a.c b.c
+$ ./tmp
+1
+
+$ gcc -o tmp a.c b.c -O2
+$ ./tmp
+2

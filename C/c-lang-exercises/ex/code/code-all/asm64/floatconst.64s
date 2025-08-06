@@ -1,0 +1,243 @@
+	.file	"floatconst.c"
+	.text
+	.p2align 4
+	.globl	circum
+	.type	circum, @function
+circum:
+.LFB27:
+	.cfi_startproc
+	endbr64
+	mulsd	.LC0(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE27:
+	.size	circum, .-circum
+	.p2align 4
+	.globl	area
+	.type	area, @function
+area:
+.LFB28:
+	.cfi_startproc
+	endbr64
+	movapd	%xmm0, %xmm1
+	movsd	.LC1(%rip), %xmm0
+	mulsd	%xmm1, %xmm0
+	mulsd	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE28:
+	.size	area, .-area
+	.p2align 4
+	.globl	cel2fahr
+	.type	cel2fahr, @function
+cel2fahr:
+.LFB29:
+	.cfi_startproc
+	endbr64
+	mulsd	.LC2(%rip), %xmm0
+	addsd	.LC3(%rip), %xmm0
+	ret
+	.cfi_endproc
+.LFE29:
+	.size	cel2fahr, .-cel2fahr
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.LC5:
+	.string	"lo = %u (0x%x)\n"
+.LC6:
+	.string	"hi = %u (0x%x)\n"
+.LC7:
+	.string	"exp = %d (0x%x)\n"
+.LC8:
+	.string	"hi_frac = %d (0x%x)\n"
+.LC9:
+	.string	"frac = %llu (0x%llx)\n"
+.LC10:
+	.string	"frac_val = %.15g\n"
+.LC11:
+	.string	"val = %.15g\n"
+	.text
+	.p2align 4
+	.globl	decode
+	.type	decode, @function
+decode:
+.LFB30:
+	.cfi_startproc
+	endbr64
+	pushq	%r15
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+	movl	%esi, %r15d
+	pxor	%xmm0, %xmm0
+	pxor	%xmm1, %xmm1
+	pushq	%r14
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	movl	%esi, %r14d
+	shrl	$20, %r15d
+	movl	%edi, %edx
+	andl	$1048575, %r14d
+	pushq	%r13
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	leal	-1023(%r15), %ecx
+	movl	%esi, %r13d
+	pushq	%r12
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	movq	%r14, %r12
+	movabsq	$4503599627370496, %rax
+	leaq	.LC5(%rip), %rsi
+	salq	$32, %r12
+	addq	%rax, %r12
+	movl	%edi, %eax
+	addq	%rax, %r12
+	movl	$1, %eax
+	subq	$24, %rsp
+	.cfi_def_cfa_offset 64
+	sall	%cl, %eax
+	cvtsi2sdq	%r12, %xmm0
+	movl	%edi, %ecx
+	movl	$1, %edi
+	mulsd	.LC4(%rip), %xmm0
+	cvtsi2sdl	%eax, %xmm1
+	xorl	%eax, %eax
+	mulsd	%xmm0, %xmm1
+	movsd	%xmm0, 8(%rsp)
+	movsd	%xmm1, (%rsp)
+	call	__printf_chk@PLT
+	movl	%r13d, %ecx
+	movl	%r13d, %edx
+	movl	$1, %edi
+	leaq	.LC6(%rip), %rsi
+	xorl	%eax, %eax
+	call	__printf_chk@PLT
+	movl	%r15d, %ecx
+	movl	%r15d, %edx
+	movl	$1, %edi
+	leaq	.LC7(%rip), %rsi
+	xorl	%eax, %eax
+	call	__printf_chk@PLT
+	movl	%r14d, %ecx
+	movl	%r14d, %edx
+	movl	$1, %edi
+	leaq	.LC8(%rip), %rsi
+	xorl	%eax, %eax
+	call	__printf_chk@PLT
+	movq	%r12, %rcx
+	movq	%r12, %rdx
+	movl	$1, %edi
+	leaq	.LC9(%rip), %rsi
+	xorl	%eax, %eax
+	call	__printf_chk@PLT
+	movsd	8(%rsp), %xmm0
+	movl	$1, %edi
+	leaq	.LC10(%rip), %rsi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movsd	(%rsp), %xmm1
+	addq	$24, %rsp
+	.cfi_def_cfa_offset 40
+	leaq	.LC11(%rip), %rsi
+	popq	%r12
+	.cfi_def_cfa_offset 32
+	movl	$1, %edi
+	popq	%r13
+	.cfi_def_cfa_offset 24
+	movl	$1, %eax
+	popq	%r14
+	.cfi_def_cfa_offset 16
+	movapd	%xmm1, %xmm0
+	popq	%r15
+	.cfi_def_cfa_offset 8
+	jmp	__printf_chk@PLT
+	.cfi_endproc
+.LFE30:
+	.size	decode, .-decode
+	.section	.text.startup,"ax",@progbits
+	.p2align 4
+	.globl	main
+	.type	main, @function
+main:
+.LFB31:
+	.cfi_startproc
+	endbr64
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	pushq	%rbx
+	.cfi_def_cfa_offset 24
+	.cfi_offset 3, -24
+	subq	$8, %rsp
+	.cfi_def_cfa_offset 32
+	cmpl	$3, %edi
+	je	.L12
+	movl	$1074340347, %esi
+	movl	$1413754136, %ebp
+.L8:
+	movl	%ebp, %edi
+	call	decode
+	addq	$8, %rsp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 24
+	xorl	%eax, %eax
+	popq	%rbx
+	.cfi_def_cfa_offset 16
+	popq	%rbp
+	.cfi_def_cfa_offset 8
+	ret
+.L12:
+	.cfi_restore_state
+	movq	8(%rsi), %rdi
+	movq	%rsi, %rbx
+	xorl	%edx, %edx
+	xorl	%esi, %esi
+	call	strtoul@PLT
+	movq	16(%rbx), %rdi
+	xorl	%esi, %esi
+	xorl	%edx, %edx
+	movl	%eax, %ebp
+	call	strtoul@PLT
+	movl	%eax, %esi
+	jmp	.L8
+	.cfi_endproc
+.LFE31:
+	.size	main, .-main
+	.section	.rodata.cst8,"aM",@progbits,8
+	.align 8
+.LC0:
+	.long	1413754136
+	.long	1075388923
+	.align 8
+.LC1:
+	.long	1413754136
+	.long	1074340347
+	.align 8
+.LC2:
+	.long	-858993459
+	.long	1073532108
+	.align 8
+.LC3:
+	.long	0
+	.long	1077936128
+	.align 8
+.LC4:
+	.long	0
+	.long	1018167296
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

@@ -1,0 +1,110 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P ZX
+
+RN
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+
+U terminal_interface.curses.text_io.aux%b  terminal_interface-curses-text_io-aux.adb  7b78238a NE OO PK
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W terminal_interface.curses.text_io%s  terminal_interface-curses-text_io.adb  terminal_interface-curses-text_io.ali
+
+U terminal_interface.curses.text_io.aux%s  terminal_interface-curses-text_io-aux.ads  c433f003 EE NE OO PK
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W terminal_interface.curses.text_io%s  terminal_interface-curses-text_io.adb  terminal_interface-curses-text_io.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-text_io.ads  20200202233434 821d74f8 terminal_interface.curses.text_io%s
+D terminal_interface-curses-text_io-aux.ads  20200202233434 462e84fb terminal_interface.curses.text_io.aux%s
+D terminal_interface-curses-text_io-aux.adb  20200202233434 3d56a771 terminal_interface.curses.text_io.aux%b
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [put_buf terminal_interface__curses__text_io__aux 49 14 none] [get_size terminal_interface__curses 1399 14 none]
+G r c none [put_buf terminal_interface__curses__text_io__aux 49 14 none] [put terminal_interface__curses__text_io 116 14 none]
+G r c none [put_buf terminal_interface__curses__text_io__aux 49 14 none] [get_cursor_position terminal_interface__curses 1415 14 none]
+G r c none [put_buf terminal_interface__curses__text_io__aux 49 14 none] [new_line terminal_interface__curses__text_io 87 14 none]
+X 9 a-textio.ads
+87I12*Field{integer}
+X 24 s-stoele.ads
+104M9*Integer_Address
+X 29 terminal_interface.ads
+43K9*Terminal_Interface 48e23 32|43r17 56r5 33|43r14 129r5
+X 30 terminal_interface-curses.ads
+48K28*Curses 29|43k9 30|2103e30 32|43r36 56r24 33|43r33 129r24
+56M9*Window<24|104M9> 32|50r16 33|46r16
+57m4*Null_Window{56M9} 33|109r29
+59I9*Line_Position<integer> 33|57r13
+60I9*Column_Position<integer> 33|58r13 92r24
+62I12*Line_Count{59I9} 33|55r13
+64I12*Column_Count{60I9} 33|56r13 76r16
+1399U14*Get_Size 33|75s13
+1415U14*Get_Cursor_Position 33|91s16
+X 31 terminal_interface-curses-text_io.ads
+45K35*Text_IO 30|48k28 31|137e38 32|43r43 56r31 33|43r40 129r31
+51I12*Field{9|87I12} 32|52r16 33|48r16 52r13 53r13 54r13 60r36 62r36
+87U14*New_Line 33|93s19
+116U14*Put 33|88s22 95s16 101s22
+135X4*Layout_Error 33|78r25
+X 32 terminal_interface-curses-text_io-aux.ads
+43K51*Aux 31|45k35 32|56l39 56e42 33|43b48 129l39 129t42
+49U14*Put_Buf 50>7 51>7 52>7 53>7 54>7 33|45b14 127l8 127t15
+50m7 Win{30|56M9} 33|46b7 75r23 88r27 91r37 93r29 95r21 101r27 109r22
+51a7 Buf{string} 33|47b7 95r26 112r24 113r23 119r15 120r24 121r23 124r17
+. 125r25
+52i7 Width{31|51I12} 33|48b7 54r22
+53b7 Signal{boolean} 33|49b7 77r19
+54b7 Ljust{boolean} 33|50b7 83r40 96r36 110r10
+X 33 terminal_interface-curses-text_io-aux.adb
+52i7 L{31|51I12} 111m10 113r28 114m13 114r18 116r17 119m10 121r28 122m13
+. 122r18 124r30 125r18
+53i7 Len{31|51I12} 65r13 67r21 69r16 71r21 74r28 76r30 83r19 85r58 92r41
+. 96r19 98r58 116m10 117r21 124m10
+54i7 W{31|51I12} 66r16 67m16 69r22 71m16 74r35 83r25 85r54 96r25 98r54
+55i7 LC{30|62I12} 75m28
+56i7 CC{30|64I12} 75m32 76r37 92r49
+57i7 Y{30|59I9} 91m42
+58i7 X{30|60I9} 91m45 92r20
+60U17 Output 60>25 60>31 62b17 106l11 106t17 117s10 125s10
+60i25 From{31|51I12} 62b25 95r31
+60i31 To{31|51I12} 62b31 95r39
+85a22 Filler{string} 88r32
+98a22 Filler{string} 101r32
+112i14 I{integer}
+120i14 I{integer}
+

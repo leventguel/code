@@ -1,0 +1,1 @@
+/usr/bin/cc   -rdynamic CMakeFiles/mysql_affected_rows.dir/mysql_affected_rows.o  -o mysql_affected_rows  -lmariadbclient 

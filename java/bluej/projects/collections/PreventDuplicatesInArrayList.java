@@ -1,0 +1,37 @@
+
+/**
+ * Write a description of class PreventDuplicatesInArrayList here.
+ * 
+ * Prevent duplicate elements in ArrayList
+ * 
+ * @author (your name)
+ * @version (a version number or a date)
+ */
+
+import java.util.Scanner;
+import java.util.Collections;
+import java.util.ArrayList;
+
+public class PreventDuplicatesInArrayList
+{
+  public static void main(String[] args) {
+    ArrayList<String> people = new ArrayList();
+    // add some names
+    Scanner kb = new Scanner(System.in);
+    System.out.println("enter names followed"
+                      + "by the word stop: ");
+                      
+    String name = kb.next();
+
+    while (!name.equals("stop")) {
+      if (!people.contains(name))
+        people.add(name);
+    name = kb.next();
+    }
+    Collections.sort(people);
+    // display the names in people
+    for (String p: people) {
+      System.out.print(p + "  ");
+    }
+  }
+}

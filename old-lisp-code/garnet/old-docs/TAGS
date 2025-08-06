@@ -1,0 +1,750 @@
+
+aggregadgets/aggregadgets-manual.mss,298
+function which 578,21795
+function within 593,22397
+function described 812,31030
+functionality:1405,55635
+function makes 2499,99590
+programmer 2745,109865
+programmers 2991,119472
+                function is 3288,131954
+functions 3418,138051
+function may 3422,138203
+functions.3638,147870
+
+aggregadgets/creditetc.mss,13
+@Center{1,0
+
+apps/apps.mss,51
+      Programming 135,4243
+Programming 369,11978
+
+apps/old-apps.mss,22
+Programming 266,8415
+
+c32/c32-manual.mss,23
+function to 323,14938
+
+cover/manual-cover.mss,394
+@device(1,0
+@make(2,20
+@define(3,34
+@style(5,129
+@style(6,149
+@begin(9,202
+@graphic(10,239
+@blankspace(12,347
+that have slots for inserts.  These two pages are @i(15,457
+@end(20,665
+@end(21,678
+@newpage(24,693
+@center[@graphic(25,704
+@begin(26,768
+@end(30,827
+@blankspace(33,842
+@begin(35,863
+@tabset(36,907
+@newcolumn(43,1036
+@graphic(44,1049
+@begin(46,1116
+@end(48,1167
+
+debug/debug-manual.mss,91
+Function results 52,1437
+functions 344,13842
+functions 613,23755
+function to 671,26382
+
+demos/demoguide.mss,79
+procedure discussed 70,2507
+program showing 427,16638
+function to 626,23353
+
+gadgets/gadgets-manual.mss,523
+procedure for 481,18472
+functions.598,23863
+functionality 1128,42392
+function exactly 1213,46276
+Programmers 2151,82391
+function might 3064,123022
+procedures 3332,135756
+function specified 3743,153243
+function is 3744,153313
+programmer.3772,154638
+functions 3896,160118
+functions 4088,167883
+functions 4091,168095
+functions 4095,168279
+FUNCTIONS 4560,187128
+functions 4660,191185
+Programmers 5165,211594
+function is 6938,281938
+function that 6953,282645
+functions 6989,284157
+function must 7987,323162
+
+gilt/gilt-manual.mss,21
+functions 656,24896
+
+hints/hints.mss,37
+programs 25,654
+functions 148,6491
+
+index/index.mss,9386
+@make(1,0
+@disable(2,15
+@LibraryFile(3,40
+@include(4,61
+@String(5,87
+@set(7,136
+@index<Bugs 11,177
+@set(14,232
+@set(20,301
+@set(31,493
+@set(42,658
+@set(54,874
+@set(68,1131
+@set(75,1232
+@set(80,1283
+@set(85,1344
+@set(91,1430
+@set(104,1659
+@index<Garnet-debug 108,1718
+@index<Garnet-gadgets 109,1749
+@index<Inter 110,1782
+@index<Kr 111,1806
+@index<Opal 112,1827
+@set(116,1910
+@index<Gilt 119,1938
+@index<Lapidary 120,1961
+@set(122,1997
+@set(128,2066
+@set(133,2123
+@index<Garnet-Debug 136,2151
+@index<Garnet-Gadgets 137,2182
+@index<Inter 138,2215
+@index<KR 139,2239
+@index<Opal 141,2284
+@set(145,2360
+@set(157,2559
+@set(169,2749
+@set(174,2815
+@set(180,2898
+@set(186,2981
+@set(191,3035
+@set(197,3110
+@set(202,3166
+@set(208,3242
+@set(224,3527
+@set(232,3647
+@set(251,4109
+@set(261,4293
+@set(268,4412
+@set(280,4649
+@index<Is-a-p 283,4679
+@set(288,4768
+@set(295,4867
+@set(305,5169
+@set(320,5516
+@set(329,5673
+@set(337,5795
+@set(343,5876
+@set(349,5945
+@index<Is-a-p 355,6058
+@set(359,6158
+@index<Aggregate(363,6214
+@index<Bitmap(364,6246
+@index<Color(365,6275
+@index<Cons 366,6303
+@index<Direction(367,6323
+@index<Filling-style(371,6428
+@index<Font(372,6464
+@index<Integer 374,6509
+@index<Keyword 377,6577
+@index<Kr-boolean 379,6622
+@index<Line-style(380,6648
+@index<List 381,6681
+@index<Null 382,6701
+@index<Number 383,6721
+@index<Schema 385,6771
+@index<String 386,6793
+@index<T 387,6815
+@index<Window(389,6853
+@set(391,6890
+@set(401,7071
+@set(410,7234
+@set(419,7410
+@set(431,7611
+@set(445,8051
+@set(453,8197
+@set(459,8284
+@set(466,8391
+@set(473,8503
+@set(481,8644
+@set(490,8813
+@set(498,8950
+@set(507,9093
+@set(515,9227
+@set(525,9435
+@set(535,9638
+@set(548,9945
+@set(554,10041
+@set(560,10126
+@set(565,10191
+@set(570,10284
+@set(579,10418
+@set(590,10566
+@index<Parent 598,10713
+@index<Window 600,10750
+@set(602,10781
+@set(628,11217
+@set(639,11371
+@set(659,11743
+@set(664,11806
+@set(684,12098
+@set(699,12332
+@index<Line-style 710,12517
+@set(717,12639
+@set(730,12865
+@index<Motif-739,13016
+@index<Motif-740,13048
+@index<Motif-741,13080
+@index<Motif-742,13113
+@set(749,13249
+@set(762,13461
+@set(768,13550
+@set(784,13818
+@set(797,14002
+@set(812,14214
+@set(817,14266
+@set(847,14859
+@set(859,15138
+@index<Center 863,15191
+@index<Left 867,15290
+@index<Right 869,15338
+@set(875,15448
+@index<Word wrap 884,15604
+@set(890,15924
+@set(901,16110
+@set(916,16398
+@index<Word wrap 920,16451
+@set(922,16498
+@set(939,16900
+@set(949,17131
+@set(963,17426
+@set(981,17791
+@set(991,17965
+@set(1000,18157
+@set(1005,18230
+@set(1014,18385
+@set(1027,18648
+@set(1034,18816
+@set(1044,18992
+@set(1059,19237
+@set(1071,19490
+@set(1076,19556
+@set(1081,19622
+@set(1088,19718
+@set(1096,19875
+@set(1111,20096
+@set(1125,20343
+@index<Cursor 1130,20422
+@set(1137,20577
+@set(1143,20662
+@set(1153,20842
+@set(1162,20996
+@set(1174,21185
+@set(1184,21358
+@set(1191,21454
+@set(1197,21527
+@set(1206,21676
+@set(1213,21767
+@set(1219,21847
+@set(1224,21940
+@index<Box 1227,21970
+@index<Selected 1232,22086
+@set(1239,22401
+@set(1248,22691
+@set(1263,22996
+@set(1269,23102
+@set(1277,23226
+@index<1280,23256
+@index<Box 1290,23475
+@set(1303,23697
+@set(1312,23864
+@index<1321,24023
+@set(1326,24231
+@index<Element 1330,24284
+@set(1336,24397
+@set(1345,24632
+@set(1361,24981
+@index<1364,25011
+@set(1375,25306
+@index<States 1379,25354
+@set(1381,25395
+@set(1393,25689
+@index<Slots 1401,25817
+@set(1408,25956
+@set(1422,26217
+@set(1436,26524
+@index<Interim Feedback 1443,26635
+@index<Interim-Selected 1444,26672
+@index<Obj-Over 1446,26729
+@index<Visible 1447,26753
+@set(1455,27157
+@index<Final Feedback 1458,27187
+@index<Selected 1461,27266
+@set(1463,27299
+@set(1476,27606
+@index<Numbers 1484,27723
+@index<Selected 1485,27763
+@set(1490,27894
+@set(1496,27980
+@index<Final Feedback 1499,28010
+@index<Interim Feedback 1500,28047
+@index<Interim-Selected 1501,28086
+@index<Obj-Over 1502,28118
+@index<Selected 1504,28159
+@set(1507,28265
+@set(1519,28628
+@set(1524,28696
+@index<Box 1527,28726
+@index<Points 1530,28790
+@set(1537,29087
+@set(1542,29147
+@set(1549,29238
+@index<Obj-Over 1557,29366
+@index<Visible 1558,29390
+@set(1561,29498
+@set(1571,29639
+@set(1577,29769
+@set(1589,30031
+@index<Box 1592,30061
+@index<Points 1594,30109
+@index<Visible 1595,30131
+@set(1599,30303
+@set(1604,30367
+@index<Angle 1607,30397
+@set(1609,30427
+@index<Angle 1612,30457
+@index<Obj-Over 1614,30505
+@set(1620,30717
+@set(1626,30793
+@set(1632,30887
+@index<Cursor-index 1636,30946
+@index<String 1640,31044
+@set(1642,31075
+@index<Box 1645,31105
+@index<Cursor-index 1646,31124
+@index<String 1648,31184
+@index<Visible 1649,31206
+@set(1652,31309
+@set(1663,31696
+@set(1670,31804
+@set(1677,31948
+@set(1684,32069
+@set(1691,32173
+@set(1714,32834
+@index<Classifier 1717,32864
+@set(1723,33085
+@set(1730,33235
+@index<Timer-handler slot 1739,33408
+@set(1741,33456
+@set(1753,33697
+@set(1762,33856
+@index<Active 1765,33886
+@index<Interactors 1769,33984
+@index<Stop-when 1772,34090
+@set(1774,34142
+@set(1783,34363
+@set(1806,34718
+@set(1819,35119
+@set(1827,35339
+@set(1835,35481
+@set(1847,35776
+@set(1855,36009
+@set(1863,36240
+@set(1869,36369
+@set(1875,36504
+@index<Windows 1887,36715
+@set(1889,36761
+@set(1894,36854
+@set(1901,36972
+@set(1906,37035
+@set(1913,37133
+@set(1918,37206
+@set(1926,37364
+@set(1931,37423
+@set(1937,37614
+@set(1943,37799
+@index<Values 1947,37848
+@set(1949,37888
+@set(1959,38085
+@set(1964,38152
+@index<Modify 1967,38182
+@index<Modify 1968,38224
+@index<Omit 1969,38249
+@set(1971,38297
+@set(1977,38383
+@set(1986,38530
+@index<Modify 1996,38716
+@set(2001,38807
+@set(2009,38954
+@set(2014,39070
+@set(2019,39137
+@set(2026,39250
+@set(2034,39394
+@set(2039,39450
+@set(2047,39591
+@set(2055,39729
+@set(2068,40012
+@set(2080,40233
+@set(2086,40320
+@set(2097,40521
+@set(2106,40659
+@set(2111,40723
+@set(2117,40824
+@set(2123,40908
+@set(2130,41003
+@set(2142,41223
+@set(2149,41330
+@set(2157,41492
+@set(2163,41612
+@set(2170,41718
+@set(2177,41819
+@set(2188,41996
+@set(2195,42085
+@set(2201,42166
+@set(2207,42242
+@set(2213,42316
+@set(2223,42470
+@set(2230,42575
+@set(2235,42635
+@set(2241,42723
+@set(2246,42788
+@set(2252,42873
+@set(2257,42925
+@set(2262,42996
+@set(2267,43058
+@set(2275,43175
+@set(2281,43296
+@set(2289,43426
+@set(2297,43588
+@set(2307,43788
+@set(2319,44025
+@set(2326,44163
+@set(2333,44284
+@set(2338,44356
+@set(2343,44426
+@set(2351,44566
+@set(2356,44640
+@set(2361,44711
+@set(2368,44812
+@set(2374,44896
+@set(2379,44958
+@set(2386,45081
+@set(2393,45214
+@set(2402,45379
+@set(2409,45500
+@set(2414,45571
+@set(2423,45745
+@set(2429,45828
+@set(2436,45964
+@set(2445,46127
+@set(2453,46291
+@set(2459,46378
+@set(2467,46531
+@set(2472,46589
+@set(2477,46655
+@set(2486,46842
+@set(2491,46916
+@set(2500,47096
+@set(2511,47287
+@set(2517,47374
+@set(2523,47460
+@set(2540,47855
+@set(2550,48055
+@set(2557,48175
+@set(2562,48238
+@set(2568,48331
+@set(2573,48391
+@set(2579,48477
+@set(2584,48543
+@set(2589,48609
+@set(2595,48704
+@set(2600,48771
+@set(2605,48829
+@set(2610,48905
+@set(2615,48973
+@set(2620,49034
+@set(2625,49136
+@set(2631,49274
+@set(2638,49400
+@set(2645,49542
+@set(2651,49644
+@set(2656,49710
+@set(2662,49808
+@set(2667,49888
+@set(2674,50042
+@set(2679,50113
+@set(2684,50174
+@set(2689,50245
+@index<Garnet-debug 2692,50275
+@set(2695,50331
+@set(2703,50454
+@index<Object View 2707,50517
+@set(2710,50585
+@index<Dependency View 2713,50615
+@set(2715,50663
+@set(2726,50809
+@set(2738,50969
+@index<Windows 2745,51072
+@set(2747,51118
+@set(2758,51287
+@set(2764,51376
+@set(2772,51510
+@set(2780,51655
+@set(2789,51791
+@set(2798,51927
+@set(2803,51989
+@set(2811,52124
+@set(2821,52285
+@set(2829,52419
+@set(2854,52936
+@set(2871,53259
+@set(2893,53664
+@set(2927,54502
+@set(2942,54770
+@set(2947,54822
+@index<Do-Go 2950,54852
+@index<Do-Stop 2951,54873
+@set(2957,54998
+@set(2962,55061
+@index<Duplicate 2965,55091
+@index<To Bottom 2966,55119
+@index<To Top 2967,55147
+@set(2969,55181
+@index<Align.2972,55211
+@index<Delete All 2973,55238
+@index<Delete Selected 2974,55267
+@index<Undo Last Delete 2975,55301
+@set(2977,55345
+@index<Known-as 2980,55375
+@index<Properties.2981,55402
+@set(2983,55443
+@index<Save.2988,55509
+@set(2990,55544
+@index<Read.2993,55574
+@set(2995,55609
+@index<Build 2999,55658
+@index<Run 3001,55699
+@set(3003,55730
+@index<OK-Apply-Cancel gadget 3006,55760
+@index<OK-Cancel gadget 3007,55801
+@index<Pop-Up Dialog Boxes 3008,55836
+@index<Set-Initial-Value 3009,55876
+@index<Show-In-Window 3010,55912
+@index<Show-In-Window-And-Wait 3011,55945
+@set(3013,55996
+@index<Destroy-Gadget-Window 3016,56026
+@index<Function-For-OK 3017,56066
+@index<Gadget-Values 3018,56100
+@index<Value-Of 3019,56132
+@set(3021,56168
+@index<Gilt-ref slot 3024,56198
+@set(3026,56239
+@set(3031,56305
+@set(3037,56388
+@set(3042,56459
+@set(3047,56530
+@set(3052,56596
+@set(3067,56825
+@set(3075,56975
+@set(3087,57268
+@set(3099,57465
+@set(3105,57536
+@set(3119,57752
+@set(3128,57900
+@set(3133,57958
+@set(3141,58083
+@set(3155,58320
+@set(3160,58379
+@set(3165,58444
+@set(3173,58609
+@set(3179,58689
+@set(3185,58763
+@set(3190,58819
+@set(3195,58884
+@set(3200,58952
+@set(3205,59020
+
+inter/inter-manual.mss,318
+programmer 64,2175
+function is 312,13883
+procedure to 859,37949
+function just 2871,128982
+functions.3851,173017
+programmer 4104,183514
+function will 4478,199079
+procedure to 4577,202451
+programmers 4657,206023
+functions 5016,222168
+programmers 5124,227118
+function from 5311,234813
+procedures 5608,243747
+
+kr/kr-manual.mss,366
+programming)116,4770
+programming 126,5290
+programming@1006,42065
+function returns 1318,54700
+function to 1922,75155
+function is 2155,83503
+functions 2170,84098
+function has 2202,85354
+programming 2263,88275
+function returns 2451,96838
+functions 2482,97988
+functions 2495,98567
+function returns 2542,100347
+program to 2639,103806
+functions,3821,148985
+
+lapidary/lapidary-manual.bak.mss,44
+function of 596,23652
+functions 597,23719
+
+lapidary/lapidary-manual.mss,44
+function of 623,24401
+functions 624,24468
+
+opal/opal-manual.mss,519
+Programming 28,649
+functions 520,21555
+function supplied 1219,47298
+functions 1234,47878
+functions 2111,80433
+functions 2161,82510
+functions 2188,83578
+functions 2190,83720
+functions 2415,92430
+function returns 2539,97226
+functions 2569,98356
+functions 2577,98882
+functions 2599,99719
+functions.2628,100924
+function will 2869,110192
+functions 4206,168437
+functions 4344,174130
+programs.4450,178603
+functions 4463,179140
+function for 4788,194373
+function from 5045,204405
+functionality 5094,206330
+
+overview/garnetpapers.mss,110
+Programming 97,4327
+Programming 98,4387
+Programming,104,4699
+Programming 229,10173
+Programming]284,12622
+
+overview/overview.mss,110
+programming.116,4756
+programmer 153,6748
+programs 198,8676
+program loads 1056,43522
+functions 1307,53396
+
+refman/refman.mss,1266
+@device(1,0
+@Make(2,20
+@disable(3,35
+@LibraryFile(4,60
+@String(5,81
+@Use(6,121
+@style(7,155
+@begin(9,224
+@begin(10,242
+@graphic(12,337
+@blankspace(13,407
+@Bg(14,429
+@blankspace(16,487
+@b(17,509
+@BlankSpace(21,714
+@end(24,766
+@Center(26,782
+@Blankspace(29,866
+@begin(31,891
+@Blankspace(37,1197
+@include(38,1221
+@end(39,1245
+@end(40,1256
+@PageHeading(43,1282
+@PageHeading(44,1335
+@blankspace(45,1388
+@center[@bg(46,1410
+@begin(47,1433
+draw pictures of @i(66,2687
+are currently in production, such as Jade 67,2766
+@End(75,3171
+@Blankspace(77,3183
+@b(78,3203
+@Heading(84,3410
+@blankspace(85,3446
+@Begin(86,3469
+@End(92,3810
+@include(94,3825
+@Begin(96,3852
+@End(98,3939
+@begin(99,3953
+@tabclear(100,3968
+@tabset(101,3980
+@b{102,3998
+@b{105,4124
+@b{108,4239
+@b{111,4339
+@b{127,5010
+@b{133,5219
+@b{136,5323
+@b{139,5421
+@b{142,5565
+@b{146,5791
+@b{149,5930
+@b{152,6048
+@end(154,6163
+@begin(156,6177
+@include(157,6193
+@include(158,6225
+@include(159,6249
+@include(160,6281
+@include(161,6308
+@include(162,6339
+@include(163,6372
+@include(164,6419
+@include(165,6456
+@include(166,6489
+@include(167,6519
+@include(168,6555
+@include(169,6586
+@include(170,6615
+@include(171,6654
+@end(172,6680
+@comment(174,6695
+
+sampleprog/sampleprog.mss,46
+program is 20,435
+program implements 36,856
+
+tour/tour.mss,83
+program with 21,527
+programmer 218,8858
+programs 241,10050
+functions.257,10624
+
+tutorial/packages.mss,36
+programmer 8,294
+programs 31,1483
+
+tutorial/tutorial.mss,24
+function is 2189,95073

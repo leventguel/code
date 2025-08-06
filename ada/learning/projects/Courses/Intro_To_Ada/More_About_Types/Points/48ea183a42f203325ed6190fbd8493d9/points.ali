@@ -1,0 +1,32 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+RV NO_ELABORATION_CODE
+
+U points%s		points.ads		ba99c14b EE OO PK
+
+D points.ads		20240225201802 ba99c14b points%s
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Types/Points/48ea183a42f203325ed6190fbd8493d9/main.adc  20240225201802 00000000
+G a e
+G c Z s s [pointIP points 2 9 none]
+G c Z s s [point_arrayIP points 6 9 none]
+X 1 points.ads
+1K9*Points 19l5 19e11
+2R9*Point 4e14 7r35 10r15 13r15
+3i7*X{integer}
+3i10*Y{integer}
+6A9*Point_Array(2R9)<integer> 15r15 16r15
+10r4*Origin{2R9}
+13r4*Origin_2{2R9}
+15a4*Points_1{6A9}
+16a4*Points_2{6A9}
+

@@ -1,0 +1,23 @@
+#!/usr/bin/env wish
+package require Tk
+proc value_dialog {string} {
+   set w [toplevel .[clock seconds]]
+   wm resizable $w 0 0
+   wm title $w "Value request"
+   label  $w.l -text $string
+   entry  $w.e -textvar $w -bg white
+   bind $w.e <Return> {set done 1}
+   button $w.ok     -text OK     -command {set done 1}
+   button $w.c      -text Clear  -command "set $w {}"
+   button $w.cancel -text Cancel -command "set $w {}; set done 1"
+   grid $w.l  -    -        -sticky news
+   grid $w.e  -    -        -sticky news
+   grid $w.ok $w.c $w.cancel
+   vwait done
+   destroy $w
+   set ::$w
+}
+set test [value_dialog "Give me a value please:"]
+puts test:$test
+pack [ label .l -text "Value: '$test' " ]
+destroy test

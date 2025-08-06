@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2443,
+    "line_end": 2471,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nwith Ada.Numerics.Big_Numbers.Big_Reals;\nuse  Ada.Numerics.Big_Numbers.Big_Reals;\n\nprocedure Show_Big_Real_Big_Integer_Conversion\nis\n   I  : Integer;\n   BI : Big_Integer;\n   BR : Big_Real;\n\nbegin\n   I  := 12345;\n   BR := To_Real (I);\n   Put_Line (\"BR (from I):  \" & BR'Image);\n\n   BI := 123456;\n   BR := To_Big_Real (BI);\n   Put_Line (\"BR (from BI): \" & BR'Image);\n\nend Show_Big_Real_Big_Integer_Conversion;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Big_Real_Big_Integer_Conversion",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_big_real_big_integer_conversion.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_big_real_big_integer_conversion.adb",
+    "text_hash": "3317c14ab8d2f4b4e05ea33adc97e58288a76ede2f114f440f041eb613bc21b77bbed919e2756c21f68a996a22de517dd87c553264933534b1d35ab1f545244f",
+    "text_hash_short": "9a217c0551bc80269596d7217d2be879"
+}

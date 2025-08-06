@@ -1,0 +1,121 @@
+	.file	"structure.c"
+	.text
+	.globl	copy
+	.type	copy, @function
+copy:
+.LFB0:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	(%eax), %edx
+	movl	%edx, 4(%eax)
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	copy, .-copy
+	.globl	set_i
+	.type	set_i, @function
+set_i:
+.LFB1:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	movl	%edx, (%eax)
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	set_i, .-set_i
+	.globl	set_a_ele
+	.type	set_a_ele, @function
+set_a_ele:
+.LFB2:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	movl	12(%esp), %ecx
+	movl	%ecx, 8(%eax,%edx,4)
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	set_a_ele, .-set_a_ele
+	.globl	set_p
+	.type	set_p, @function
+set_p:
+.LFB3:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	movl	%edx, 20(%eax)
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	set_p, .-set_p
+	.globl	find_a
+	.type	find_a, @function
+find_a:
+.LFB4:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.ax
+	addl	$_GLOBAL_OFFSET_TABLE_, %eax
+	movl	4(%esp), %edx
+	movl	8(%esp), %ecx
+	movl	%edx, p@GOTOFF(%eax)
+	movl	%ecx, j@GOTOFF(%eax)
+	movl	%edx, q@GOTOFF(%eax)
+	movl	%ecx, k@GOTOFF(%eax)
+	leal	8(%edx,%ecx,4), %eax
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	find_a, .-find_a
+	.globl	link_p
+	.type	link_p, @function
+link_p:
+.LFB5:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	4(%eax), %edx
+	addl	(%eax), %edx
+	leal	8(%eax,%edx,4), %edx
+	movl	%edx, 20(%eax)
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	link_p, .-link_p
+	.globl	k
+	.bss
+	.align 4
+	.type	k, @object
+	.size	k, 4
+k:
+	.zero	4
+	.globl	j
+	.align 4
+	.type	j, @object
+	.size	j, 4
+j:
+	.zero	4
+	.globl	q
+	.align 4
+	.type	q, @object
+	.size	q, 4
+q:
+	.zero	4
+	.globl	p
+	.align 4
+	.type	p, @object
+	.size	p, 4
+p:
+	.zero	4
+	.section	.text.__x86.get_pc_thunk.ax,"axG",@progbits,__x86.get_pc_thunk.ax,comdat
+	.globl	__x86.get_pc_thunk.ax
+	.hidden	__x86.get_pc_thunk.ax
+	.type	__x86.get_pc_thunk.ax, @function
+__x86.get_pc_thunk.ax:
+.LFB6:
+	.cfi_startproc
+	movl	(%esp), %eax
+	ret
+	.cfi_endproc
+.LFE6:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,215 @@
+	.file	"optfuns.c"
+	.text
+	.globl	select
+	.type	select, @function
+select:
+.LFB0:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	40(%esp), %ecx
+	movl	%gs:20, %edx
+	movl	%edx, 12(%esp)
+	xorl	%edx, %edx
+	movl	32(%esp), %edx
+	movl	%edx, 4(%esp)
+	movl	36(%esp), %edx
+	movl	%edx, 8(%esp)
+	movl	$0, %eax
+	cmpl	$1, %ecx
+	jbe	.L6
+.L1:
+	movl	12(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L7
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 4
+	ret
+.L6:
+	.cfi_restore_state
+	movl	4(%esp,%ecx,4), %eax
+	.p2align 4,,3
+	jmp	.L1
+.L7:
+	.p2align 4,,5
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE0:
+	.size	select, .-select
+	.globl	test_select
+	.type	test_select, @function
+test_select:
+.LFB1:
+	.cfi_startproc
+	movl	$6, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	test_select, .-test_select
+	.globl	fact_recur
+	.type	fact_recur, @function
+fact_recur:
+.LFB2:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	%ebx, 24(%esp)
+	.cfi_offset 3, -8
+	movl	32(%esp), %ebx
+	movl	$1, %eax
+	testl	%ebx, %ebx
+	jne	.L13
+.L9:
+	movl	24(%esp), %ebx
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L13:
+	.cfi_restore_state
+	leal	-1(%ebx), %eax
+	movl	%eax, (%esp)
+	call	fact_recur
+	imull	%ebx, %eax
+	jmp	.L9
+	.cfi_endproc
+.LFE2:
+	.size	fact_recur, .-fact_recur
+	.globl	fact_tail
+	.type	fact_tail, @function
+fact_tail:
+.LFB3:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	32(%esp), %edx
+	movl	36(%esp), %eax
+	testl	%edx, %edx
+	jne	.L17
+.L15:
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 4
+	ret
+.L17:
+	.cfi_restore_state
+	imull	%edx, %eax
+	movl	%eax, 4(%esp)
+	decl	%edx
+	movl	%edx, (%esp)
+	call	fact_tail
+	jmp	.L15
+	.cfi_endproc
+.LFE3:
+	.size	fact_tail, .-fact_tail
+	.globl	fact_tail_call
+	.type	fact_tail_call, @function
+fact_tail_call:
+.LFB4:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	movl	$1, 4(%esp)
+	movl	32(%esp), %eax
+	movl	%eax, (%esp)
+	call	fact_tail
+	addl	$28, %esp
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	fact_tail_call, .-fact_tail_call
+	.globl	fact_itail
+	.type	fact_itail, @function
+fact_itail:
+.LFB5:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	testl	%eax, %eax
+	je	.L21
+.L22:
+	imull	%eax, %edx
+	decl	%eax
+	jne	.L22
+.L21:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	fact_itail, .-fact_itail
+	.globl	fact_iter1
+	.type	fact_iter1, @function
+fact_iter1:
+.LFB6:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L27
+	movl	$1, %edx
+.L26:
+	imull	%eax, %edx
+	decl	%eax
+	jne	.L26
+.L24:
+	movl	%edx, %eax
+	ret
+.L27:
+	movl	$1, %edx
+	jmp	.L24
+	.cfi_endproc
+.LFE6:
+	.size	fact_iter1, .-fact_iter1
+	.globl	fact_iter2
+	.type	fact_iter2, @function
+fact_iter2:
+.LFB7:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	$1, %edx
+	cmpl	$1, %eax
+	jbe	.L29
+	movl	%eax, %edx
+.L31:
+	decl	%eax
+	imull	%eax, %edx
+	cmpl	$1, %eax
+	jne	.L31
+.L29:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	fact_iter2, .-fact_iter2
+	.globl	fact_iter3
+	.type	fact_iter3, @function
+fact_iter3:
+.LFB8:
+	.cfi_startproc
+	movl	4(%esp), %ecx
+	movl	$1, %eax
+	testl	%ecx, %ecx
+	je	.L34
+	cmpl	$1, %ecx
+	je	.L39
+	movl	$1, %edx
+.L37:
+	imull	%edx, %eax
+	incl	%edx
+	cmpl	%edx, %ecx
+	jne	.L37
+.L36:
+	imull	%ecx, %eax
+.L34:
+	ret
+.L39:
+	movl	%ecx, %eax
+	jmp	.L36
+	.cfi_endproc
+.LFE8:
+	.size	fact_iter3, .-fact_iter3
+	.hidden	__stack_chk_fail_local
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

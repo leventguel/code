@@ -1,0 +1,23 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_FLOATING_POINT
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U measurements%s	measurements.ads	0416e82b NE OO PK
+
+D measurements.ads	20240225201800 0416e82b measurements%s
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Variable_Renaming/4426aeaa364cb5cf10ff40e1bccb9757/main.adc  20240225201800 00000000
+G a e
+X 1 measurements.ads
+1K9*Measurements 7l5 7e17
+3F12*Degree_Celsius{float} 5r26
+5f4*Current_Temperature{3F12}
+

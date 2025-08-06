@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__mutually_recursive_subprograms.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Mutually_Recursive_Subprograms/5ee030cdecc6c4aea8916cbb763e8526/main.gpr
+20240225201804 bfe3fe77ef37171e41fce7de79249568
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Mutually_Recursive_Subprograms/5ee030cdecc6c4aea8916cbb763e8526/mutually_recursive_subprograms.o
+[GENERATED SOURCE FILES]
+b__mutually_recursive_subprograms.ads
+b__mutually_recursive_subprograms.adb
+b__mutually_recursive_subprograms.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Mutually_Recursive_Subprograms/5ee030cdecc6c4aea8916cbb763e8526/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Mutually_Recursive_Subprograms/5ee030cdecc6c4aea8916cbb763e8526/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

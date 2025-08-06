@@ -1,0 +1,473 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_LOCAL_ALLOCATORS
+RV NO_NESTED_FINALIZATION
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_ATTRIBUTES
+
+U ncurses2.m%b		ncurses2-m.adb		4e3120bf NE OO PK IL
+W ada%s			ada.ads			ada.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.latin_1%s  a-chlat1.ads	a-chlat1.ali
+W ada.command_line%s	a-comlin.adb		a-comlin.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.strings%s		a-string.ads		a-string.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.strings.unbounded%s  a-strunb.adb		a-strunb.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+W ncurses2.acs_and_scroll%s  ncurses2-acs_and_scroll.adb  ncurses2-acs_and_scroll.ali
+W ncurses2.acs_display%s  ncurses2-acs_display.adb  ncurses2-acs_display.ali
+W ncurses2.attr_test%s	ncurses2-attr_test.adb	ncurses2-attr_test.ali
+W ncurses2.color_edit%s	ncurses2-color_edit.adb	ncurses2-color_edit.ali
+W ncurses2.color_test%s	ncurses2-color_test.adb	ncurses2-color_test.ali
+W ncurses2.demo_forms%s	ncurses2-demo_forms.adb	ncurses2-demo_forms.ali
+W ncurses2.demo_pad%s	ncurses2-demo_pad.adb	ncurses2-demo_pad.ali
+W ncurses2.demo_panels%s  ncurses2-demo_panels.adb  ncurses2-demo_panels.ali
+W ncurses2.flushinp_test%s  ncurses2-flushinp_test.adb  ncurses2-flushinp_test.ali
+W ncurses2.getch_test%s	ncurses2-getch_test.adb	ncurses2-getch_test.ali
+W ncurses2.getopt%s	ncurses2-getopt.adb	ncurses2-getopt.ali
+W ncurses2.menu_test%s	ncurses2-menu_test.adb	ncurses2-menu_test.ali
+W ncurses2.overlap_test%s  ncurses2-overlap_test.adb  ncurses2-overlap_test.ali
+W ncurses2.slk_test%s	ncurses2-slk_test.adb	ncurses2-slk_test.ali
+W ncurses2.test_sgr_attributes%s  ncurses2-test_sgr_attributes.adb  ncurses2-test_sgr_attributes.ali
+W ncurses2.trace_set%s	ncurses2-trace_set.adb	ncurses2-trace_set.ali
+W ncurses2.util%s	ncurses2-util.adb	ncurses2-util.ali
+Z system%s		system.ads		system.ali
+Z system.finalization_masters%s  s-finmas.adb	s-finmas.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+Z system.storage_elements%s  s-stoele.adb	s-stoele.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.trace%s  terminal_interface-curses-trace.adb  terminal_interface-curses-trace.ali
+
+U ncurses2.m%s		ncurses2-m.ads		a48e0aa6 EE NE OO PK IL
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-comlin.ads		20231029155739 4aa66568 ada.command_line%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-finali.ads		20231029155739 bf4f806b ada.finalization%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-strmap.ads		20231029155739 5a88892a ada.strings.maps%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-strunb.ads		20231029155739 03325227 ada.strings.unbounded%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tigeau.ads		20231029155739 e643cdf3 ada.text_io.generic_aux%s
+D a-tiinau.ads		20231029155739 1c79f78d ada.text_io.integer_aux%s
+D a-tiinau.adb		20231029155739 89004916 ada.text_io.integer_aux%b
+D a-tiinio.ads		20231029155739 390edddb ada.text_io.integer_io%s
+D a-tiinio.adb		20231029155739 b79731f4 ada.text_io.integer_io%b
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D ncurses2.ads		20200202233434 49526333 ncurses2%s
+D ncurses2-acs_and_scroll.ads  20200202233434 b6093665 ncurses2.acs_and_scroll%s
+D ncurses2-acs_display.ads  20200202233434 c4f8b3f5 ncurses2.acs_display%s
+D ncurses2-attr_test.ads  20200202233434 5033a92f ncurses2.attr_test%s
+D ncurses2-color_edit.ads  20200202233434 d91c99d5 ncurses2.color_edit%s
+D ncurses2-color_test.ads  20200202233434 1352d6a0 ncurses2.color_test%s
+D ncurses2-demo_forms.ads  20200202233434 3b771470 ncurses2.demo_forms%s
+D ncurses2-demo_pad.ads	20200202233434 9a79884d ncurses2.demo_pad%s
+D ncurses2-demo_panels.ads  20200202233434 d53e2af0 ncurses2.demo_panels%s
+D ncurses2-flushinp_test.ads  20200202233434 c25c7b42 ncurses2.flushinp_test%s
+D ncurses2-getch_test.ads  20200202233434 cdcdaab0 ncurses2.getch_test%s
+D ncurses2-getopt.ads	20200202233434 182507ae ncurses2.getopt%s
+D ncurses2-m.ads	20200202233434 eddc6995 ncurses2.m%s
+D ncurses2-m.adb	20200202233434 d9fe80fb ncurses2.m%b
+D ncurses2-menu_test.ads  20200202233434 a16e10c8 ncurses2.menu_test%s
+D ncurses2-overlap_test.ads  20200202233434 cebdaeb3 ncurses2.overlap_test%s
+D ncurses2-slk_test.ads	20200202233434 bef9d931 ncurses2.slk_test%s
+D ncurses2-test_sgr_attributes.ads  20200202233434 18353bf4 ncurses2.test_sgr_attributes%s
+D ncurses2-trace_set.ads  20200202233434 2f60e2e2 ncurses2.trace_set%s
+D ncurses2-util.ads	20200202233434 c110bb86 ncurses2.util%s
+D system.ads		20231029155739 a2da961d system%s
+D s-atocou.ads		20231029155739 b45c2d8d system.atomic_counters%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-finmas.ads		20231029155739 1ab4dba8 system.finalization_masters%s
+D s-finroo.ads		20231029155739 4ff27390 system.finalization_root%s
+D s-imageb.ads		20231029155739 3953e0e6 system.image_b%s
+D s-imagei.ads		20231029155739 0d3f86a7 system.image_i%s
+D s-imagew.ads		20231029155739 9d2dd267 system.image_w%s
+D s-imgbiu.ads		20231029155739 0a8e1c41 system.img_biu%s
+D s-imgint.ads		20231029155739 bdb6f5ec system.img_int%s
+D s-imgllb.ads		20231029155739 47d0db9f system.img_llb%s
+D s-imglli.ads		20231029155739 3723d9ff system.img_lli%s
+D s-imglllb.ads		20231029155739 30212eed system.img_lllb%s
+D s-imgllli.ads		20231029155739 5cf3dc07 system.img_llli%s
+D s-imglllw.ads		20231029155739 9e2b0560 system.img_lllw%s
+D s-imgllw.ads		20231029155739 bf9c9c15 system.img_llw%s
+D s-imgwiu.ads		20231029155739 912a95f2 system.img_wiu%s
+D s-memory.ads		20231029155739 597d6634 system.memory%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stalib.adb		20231029155739 977290bf system.standard_library%b
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-stopoo.ads		20231029155739 e9fa2dd8 system.storage_pools%s
+D s-stratt.ads		20231029155739 7bdda3fa system.stream_attributes%s
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-valint.ads		20231029155739 e7fcadb7 system.val_int%s
+D s-vallli.ads		20231029155739 0767e6f3 system.val_lli%s
+D s-valllli.ads		20231029155739 f758e795 system.val_llli%s
+D s-vallllu.ads		20231029155739 87566fa4 system.val_lllu%s
+D s-valllu.ads		20231029155739 660d930f system.val_llu%s
+D s-valuns.ads		20231029155739 dac7b45d system.val_uns%s
+D s-valuei.ads		20231029155739 978dd0a6 system.value_i%s
+D s-valueu.ads		20231029155739 7b8fccf5 system.value_u%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-trace.ads  20240520203433 80ac1c07 terminal_interface.curses.trace%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [main ncurses2__m 43 13 none]
+G c Z b b [to_trace ncurses2__m 80 13 none]
+G c Z b b [usage ncurses2__m 81 14 none]
+G c Z b b [set_terminal_modes ncurses2__m 82 14 none]
+G c Z b b [do_single_test ncurses2__m 83 13 none]
+G c Z b b [rip_footer ncurses2__m 156 13 none]
+G c Z b b [rip_header ncurses2__m 175 13 none]
+G c Z b b [get ncurses2__m__myio 51 14 305_4]
+G c Z b b [get ncurses2__m__myio 59 14 305_4]
+G c Z b b [put ncurses2__m__myio 68 14 305_4]
+G c Z b b [put ncurses2__m__myio 80 14 305_4]
+G c Z b b [get ncurses2__m__myio 90 14 305_4]
+G c Z b b [put ncurses2__m__myio 97 14 305_4]
+G c Z b b [get ncurses2__m__myio__aux_int 52 14 48_4_305_4]
+G c Z b b [gets ncurses2__m__myio__aux_int 57 14 48_4_305_4]
+G c Z b b [put ncurses2__m__myio__aux_int 62 14 48_4_305_4]
+G c Z b b [puts ncurses2__m__myio__aux_int 68 14 48_4_305_4]
+G c Z b b [get ncurses2__m__myio__aux_lli 52 14 56_4_305_4]
+G c Z b b [gets ncurses2__m__myio__aux_lli 57 14 56_4_305_4]
+G c Z b b [put ncurses2__m__myio__aux_lli 62 14 56_4_305_4]
+G c Z b b [puts ncurses2__m__myio__aux_lli 68 14 56_4_305_4]
+G c Z b b [get ncurses2__m__myio__aux_llli 52 14 64_4_305_4]
+G c Z b b [gets ncurses2__m__myio__aux_llli 57 14 64_4_305_4]
+G c Z b b [put ncurses2__m__myio__aux_llli 62 14 64_4_305_4]
+G c Z b b [puts ncurses2__m__myio__aux_llli 68 14 64_4_305_4]
+G r c none [main ncurses2__m 43 13 none] [qgetopt ncurses2__getopt 50 14 none]
+G r c none [main ncurses2__m 43 13 none] [rip_off_lines terminal_interface__curses 1960 14 none]
+G r c none [main ncurses2__m 43 13 none] [trace_on terminal_interface__curses__trace 115 14 none]
+G r c none [main ncurses2__m 43 13 none] [init_soft_label_keys terminal_interface__curses 1670 14 none]
+G r c none [main ncurses2__m 43 13 none] [init_screen terminal_interface__curses 657 14 none]
+G r c none [main ncurses2__m 43 13 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [main ncurses2__m 43 13 none] [set_background terminal_interface__curses 1279 14 none]
+G r c none [main ncurses2__m 43 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [main ncurses2__m 43 13 none] [start_color terminal_interface__curses 1878 14 none]
+G r c none [main ncurses2__m 43 13 none] [use_default_colors terminal_interface__curses 2004 14 none]
+G r c none [main ncurses2__m 43 13 none] [assume_default_colors terminal_interface__curses 2009 14 none]
+G r c none [main ncurses2__m 43 13 none] [set_raw_mode terminal_interface__curses 1063 14 none]
+G r c none [main ncurses2__m 43 13 none] [set_cbreak_mode terminal_interface__curses 1057 14 none]
+G r c none [main ncurses2__m 43 13 none] [set_echo_mode terminal_interface__curses 1069 14 none]
+G r c none [main ncurses2__m 43 13 none] [allow_scrolling terminal_interface__curses 1187 14 none]
+G r c none [main ncurses2__m 43 13 none] [use_insert_delete_line terminal_interface__curses 1159 14 none]
+G r c none [main ncurses2__m 43 13 none] [set_keypad_mode terminal_interface__curses 1081 14 none]
+G r c none [main ncurses2__m 43 13 none] [save_curses_mode terminal_interface__curses 1930 14 none]
+G r c none [main ncurses2__m 43 13 none] [end_windows terminal_interface__curses 666 14 none]
+G r c none [main ncurses2__m 43 13 none] [curses_version terminal_interface__curses 2019 13 none]
+G r c none [main ncurses2__m 43 13 none] [getch_test ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [attr_test ncurses2 43 20 none]
+G r c none [main ncurses2__m 43 13 none] [cannot ncurses2__util 64 14 none]
+G r c none [main ncurses2__m 43 13 none] [color_test ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [can_change_color terminal_interface__curses 1910 13 none]
+G r c none [main ncurses2__m 43 13 none] [color_edit ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [slk_test ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [acs_display ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [demo_panels ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [acs_and_scroll ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [flushinp_test ncurses2 44 20 none]
+G r c none [main ncurses2__m 43 13 none] [test_sgr_attributes ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [menu_test ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [demo_pad ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [demo_forms ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [overlap_test ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [trace_set ncurses2 42 20 none]
+G r c none [main ncurses2__m 43 13 none] [flush_input terminal_interface__curses 1809 14 none]
+G r c none [main ncurses2__m 43 13 none] [reset_curses_mode terminal_interface__curses 1936 14 none]
+G r c none [main ncurses2__m 43 13 none] [clear terminal_interface__curses 1251 14 none]
+G r c none [main ncurses2__m 43 13 none] [refresh terminal_interface__curses 1216 14 none]
+G r c none [main ncurses2__m 43 13 none] [curses_free_all terminal_interface__curses 2032 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [set_raw_mode terminal_interface__curses 1063 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [set_cbreak_mode terminal_interface__curses 1057 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [set_echo_mode terminal_interface__curses 1069 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [allow_scrolling terminal_interface__curses 1187 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [use_insert_delete_line terminal_interface__curses 1159 14 none]
+G r c none [set_terminal_modes ncurses2__m 82 14 none] [set_keypad_mode terminal_interface__curses 1081 14 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [getch_test ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [attr_test ncurses2 43 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [cannot ncurses2__util 64 14 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [color_test ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [can_change_color terminal_interface__curses 1910 13 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [color_edit ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [slk_test ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [acs_display ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [demo_panels ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [acs_and_scroll ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [flushinp_test ncurses2 44 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [test_sgr_attributes ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [menu_test ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [demo_pad ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [demo_forms ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [overlap_test ncurses2 42 20 none]
+G r c none [do_single_test ncurses2__m 83 13 none] [trace_set ncurses2 42 20 none]
+G r c none [rip_footer ncurses2__m 156 13 none] [set_background terminal_interface__curses 1279 14 none]
+G r c none [rip_footer ncurses2__m 156 13 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [rip_footer ncurses2__m 156 13 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [rip_footer ncurses2__m 156 13 none] [add terminal_interface__curses 824 14 none]
+G r c none [rip_footer ncurses2__m 156 13 none] [refresh_without_update terminal_interface__curses 1223 14 none]
+G r c none [rip_header ncurses2__m 175 13 none] [set_background terminal_interface__curses 1279 14 none]
+G r c none [rip_header ncurses2__m 175 13 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [rip_header ncurses2__m 175 13 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [rip_header ncurses2__m 175 13 none] [add terminal_interface__curses 824 14 none]
+G r c none [rip_header ncurses2__m 175 13 none] [refresh_without_update terminal_interface__curses 1223 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 38|51r6 51r23 53r6 55r6 55r28 57r6 197r11 305r24 402r21
+X 2 a-charac.ads
+16K13*Characters 18e19 38|53r10 402r25
+X 3 a-chlat1.ads
+18K24*Latin_1 296e27 38|53w21 402r36
+25e4*NUL{character} 38|402r44
+X 4 a-comlin.ads
+36K13*Command_Line 144e21 38|55w10 55r32
+39V13*Argument_Count{natural} 38|313s22
+52V13*Argument{string} 38|313r38
+X 9 a-string.ads
+16K13*Strings 35e16 38|57r10 197r15
+X 12 a-strunb.ads
+83K21*Unbounded 765e26 38|57w18 197r23
+88R9*Unbounded_String<6|43R9> 744e15 38|199r51
+104V13*To_Unbounded_String{88R9} 38|201s13 202s13 203s13 204s13 206s13 208s13
+. 210s13 212s13 214s13 216s13
+117V13*To_String{string} 38|221s36
+X 15 a-textio.ads
+58K13*Text_IO 725e16 38|51w10 51r27 305r28
+65P9*File_Type
+177V13*Standard_Error{65P9} 38|221s20
+206U14*Flush 38|400s10
+379U14*Get 38|408s13
+463U14*Put 38|399s10
+496U14*Put_Line 38|221s10
+506U14*Put_Line 38|377s7 380s10 381s10 382s10 383s10 384s10 385s10 386s10
+. 387s10 388s10 389s10 390s10 391s10 392s10 393s10 394s10 395s10 396s10 397s10
+. 426s19 427s19 429s19 431s19
+X 19 a-tiinio.ads
+46k21*Integer_IO 108e27 38|305r36
+90U14 Get 38|322s21[305] 323s21[305] 328s21[305] 339s21[305] 341s21[305]
+X 25 ncurses2.ads
+43K9*ncurses2 45e13 37|42r9 44r5 38|59r6 59r25 60r6 61r6 62r6 63r6 64r6 65r6
+. 66r6 67r6 68r6 69r6 70r6 71r6 72r6 73r6 74r6 76r6 76r27 78r14 446r5
+X 26 ncurses2-acs_and_scroll.ads
+42U20*acs_and_scroll 38|67w15 266s13
+X 27 ncurses2-acs_display.ads
+42U20*acs_display 38|66w15 262s13
+X 28 ncurses2-attr_test.ads
+43U20*attr_test 38|61w15 244s13
+X 29 ncurses2-color_edit.ads
+42U20*color_edit 38|64w15 257s16
+X 30 ncurses2-color_test.ads
+42U20*color_test 38|62w15 249s16
+X 31 ncurses2-demo_forms.ads
+42U20*demo_forms 38|72w15 276s13
+X 32 ncurses2-demo_pad.ads
+42U20*demo_pad 38|71w15 274s13
+X 33 ncurses2-demo_panels.ads
+42U20*demo_panels 38|63w15 264s13
+X 34 ncurses2-flushinp_test.ads
+44U20*flushinp_test 38|68w15 268s13
+X 35 ncurses2-getch_test.ads
+42U20*getch_test 38|60w15 242s13
+X 36 ncurses2-getopt.ads
+43K18*getopt 61e20 38|76w15 76r36 300r13
+45P9*stringa(string) 38|300r20
+50U14*Qgetopt 38|313s10
+X 37 ncurses2-m.ads
+42K18*m 25|43k9 37|44l14 44e15 38|78b23 446l14 446t15
+43V13*main{integer} 38|310b13 444l8 444t12
+X 38 ncurses2-m.adb
+80V13 To_trace{89|46R9} 80>23 85b13 152l8 152t16 352s25
+80i23 n{integer} 85b23 90r12 94r15
+81U14 usage 195b14 225l8 225t13 330s19 343s16
+82U14 Set_Terminal_Modes 227b14 234l8 234t26 371s7 420s16
+83V13 Do_Single_Test{boolean} 83>29 238b13 286l8 286t22 418s16
+83e29 c{character} 238b29 240r12
+86r7 a{89|46R9} 92m10 98m10 103m10 108m10 113m10 118m10 123m10 128m10 133m10
+. 138m10 143m10 148m10 151r14
+87i7 m{integer} 90m7 91r14 96m7 97r14 101m7 102r14 106m7 107r14 111m7 112r14
+. 116m7 117r14 121m7 122r14 126m7 127r14 131m7 132r14 136m7 137r14 141m7
+. 142r14 146m7 147r14
+88i7 rest{integer} 94m7 96r12 100m7 100r15 101r12 105m7 105r15 106r12 110m7
+. 110r15 111r12 115m7 115r15 116r12 120m7 120r15 121r12 125m7 125r15 126r12
+. 130m7 130r15 131r12 135m7 135r15 136r12 140m7 140r15 141r12 145m7 145r15
+. 146r12
+156V13 rip_footer{integer} 157>25 158>25 159r26 161b13 173l8 173t18 335r35
+157m25 Win{88|56M9} 162b25 165r23 168r14 169r20 170r12 171r31
+158i25 Columns{88|64I12} 163b25 170r30
+175V13 rip_header{integer} 176>25 177>25 178r26 180b13 193l8 193t18 337r34
+176m25 Win{88|56M9} 181b25 184r23 187r14 188r20 189r12 191r31
+177i25 Columns{88|64I12} 182b25 189r30
+199a7 tbl(12|88R9) 220r16 221r47
+220i11 n{integer} 221r52
+236i4 nap_msec{integer} 264r26 339m38
+288e4 command{character} 402m10 411m13 418r32 425r19 440r20
+289e4 my_e_param{88|1662E9} 333m16 355r29
+290b4 assumed_colors{boolean} 321m16 366r16
+291b4 default_colors{boolean} 326m16 364r13
+292i4 default_fg{88|390I9} 322m47 322r47 367r36
+293i4 default_bg{88|390I9} 324m35 324r35 367r48
+297i4 c{integer} 313m19 315r20 316r31
+298e4 c2{character} 316m10 317r15
+299i4 optind{integer} 314m34 314r34
+300p4 optarg{36|45P9} 314m42 314r42 322r26 323r26 323r52 328r26 339r26 341r26
+302i4 length{integer} 322m60 323r38 324m48 328m44 339m48 341m50
+303i4 tmpi{integer} 328m38 329r19 333r57
+305K12 myio[19|46] 322r16 323r16 328r16 339r16 341r16
+307i4 save_trace{integer} 341m38 352r35
+308r4 save_trace_set{89|46R9} 352m7 353r17
+406e13 Ch{character} 408m18 411r24
+X 39 ncurses2-menu_test.ads
+42U20*menu_test 38|70w15 272s13
+X 40 ncurses2-overlap_test.ads
+42U20*overlap_test 38|73w15 278s13
+X 41 ncurses2-slk_test.ads
+42U20*slk_test 38|65w15 260s13
+X 42 ncurses2-test_sgr_attributes.ads
+42U20*test_sgr_attributes 38|69w15 270s13
+X 43 ncurses2-trace_set.ads
+42U20*trace_set 38|74w15 280s13
+X 44 ncurses2-util.ads
+46K18*util 38|59w15 59r34 44|77e18
+48e4*Blank{character} 38|358r39
+64U14*Cannot 38|247s16 253s16 255s16
+X 45 system.ads
+67M9*Address
+X 64 s-memory.ads
+53V13*Alloc{45|67M9} 103i<c,__gnat_malloc>22
+68U14*Free 104i<c,__gnat_free>22
+76V13*Realloc{45|67M9} 105i<c,__gnat_realloc>22
+X 71 s-stalib.adb
+89U14 Break_Start 90i<c,__gnat_break_start>22
+X 72 s-stoele.ads
+104M9*Integer_Address
+X 87 terminal_interface.ads
+43K9*Terminal_Interface 38|48r6 48r37 49r6 49r43 87|48e23
+X 88 terminal_interface-curses.ads
+48K28*Curses 38|48w25 48r56 49r25 49r62 88|2103e30
+56M9*Window<72|104M9> 38|157r31 162r31 176r31 181r31
+60I9*Column_Position<integer>
+64I12*Column_Count{60I9} 38|158r35 163r35 177r35 182r35
+390I9*Color_Number<short_integer> 38|292r17 293r17
+397i4*Black{390I9} 38|293r33
+404i4*White{390I9} 38|292r33
+410I9*Color_Pair<short_integer> 38|360r39
+422b10*Reverse_Video{boolean} 38|166m38 185m38
+486r4*Normal_Video{418R9} 38|359r39
+490r10*Attr{418R9} 38|166m29 185m29 359m30
+491i10*Color{410I9} 38|167m29 186m29 360m30
+492e10*Ch{character} 38|165m29 184m29 358m30
+522X4*Curses_Exception 38|437r18
+645V13*Standard_Window{56M9} 38|268s28
+657U14*Init_Screen 38|357s7
+666U14*End_Windows 38|374s7 424s16 437s38
+682U14*Move_Cursor 38|169s7 188s7
+824U14*Add 38|170s7 189s7
+1057U14*Set_Cbreak_Mode 38|229s7
+1057b31 SwitchOn{boolean} 38|229r24
+1063U14*Set_Raw_Mode 38|228s7
+1063b28 SwitchOn{boolean} 38|228r21
+1069U14*Set_Echo_Mode 38|230s7
+1069b29 SwitchOn{boolean} 38|230r22
+1081U14*Set_KeyPad_Mode 38|233s7
+1082b31 SwitchOn{boolean} 38|233r24
+1159U14*Use_Insert_Delete_Line 38|232s7
+1161b7 Do_Idl{boolean} 38|232r31
+1187U14*Allow_Scrolling 38|231s7
+1189b7 Mode{boolean} 38|231r24
+1216U14*Refresh 38|423s16
+1223U14*Refresh_Without_Update 38|171s7 191s7
+1245U14*Erase 38|168s7 187s7
+1251U14*Clear 38|422s16
+1279U14*Set_Background 38|165s7 184s7 358s7
+1281r7 Ch{488R9} 38|358r23
+1662E9*Soft_Label_Key_Format 38|289r17 333r30 88|1665e55
+1663n35*Four_Four{1662E9} 38|289r42
+1670U14*Init_Soft_Label_Keys 38|355s7
+1809U14*Flush_Input 38|419s16
+1878U14*Start_Color 38|363s10
+1897V13*Has_Colors{boolean} 38|246s20 252s20 362s10
+1910V13*Can_Change_Color{boolean} 38|254s23
+1927n25*Curses{1927E9} 38|372r25 421r35
+1930U14*Save_Curses_Mode 38|372s7
+1936U14*Reset_Curses_Mode 38|421s16
+1960U14*Rip_Off_Lines 38|335s16 337s16
+2004U14*Use_Default_Colors 38|365s13
+2009U14*Assume_Default_Colors 38|367s13
+2019V13*Curses_Version{string} 38|377s33
+2032U14*Curses_Free_All 38|442s7
+X 89 terminal_interface-curses-trace.ads
+43K35*Trace 38|49w32 49r69 89|125e36
+46R9*Trace_Attribute_Set 38|80r43 85r43 86r11 308r21 89|61e17
+48b10*Times{boolean} 38|92m12
+49b10*Tputs{boolean} 38|98m12
+50b10*Update{boolean} 38|103m12
+51b10*Cursor_Move{boolean} 38|108m12
+52b10*Character_Output{boolean} 38|113m12
+53b10*Calls{boolean} 38|118m12
+54b10*Virtual_Puts{boolean} 38|123m12
+55b10*Input_Events{boolean} 38|128m12
+56b10*TTY_State{boolean} 38|133m12
+57b10*Internal_Calls{boolean} 38|138m12
+58b10*Character_Calls{boolean} 38|143m12
+59b10*Termcap_TermInfo{boolean} 38|148m12
+115U14*Trace_On 38|353s7
+

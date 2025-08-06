@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<Locations>
+  <Project>
+    <vfs_file>/home/inline/code/ada/tutorial/sdc.gpr</vfs_file>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project />
+      <vfs_file>/home/inline/code/ada/tutorial/sdc.gpr</vfs_file>
+    </file_marker>
+    <file_marker column=" 19" line=" 9" >
+      <vfs_project />
+      <vfs_file>/home/inline/code/ada/tutorial/sdc.gpr</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project />
+      <vfs_file>/home/inline/code/ada/tutorial/projects/prj1.gpr</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 9" >
+      <vfs_project />
+      <vfs_file>/home/inline/code/ada/tutorial/projects/prj1.gpr</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/sdc.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/sdc.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/instructions.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/instructions.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/tokens.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/tokens.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/values-operations.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/values-operations.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/values.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/values.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/except.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/input.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/input.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/screen_output.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/screen_output.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/sdc.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/sdc.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/stack.adb</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/stack.ads</vfs_file>
+    </file_marker>
+    <file_marker column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/struct/instructions.adb</vfs_file>
+    </file_marker>
+    <file_marker current="true" column=" 1" line=" 1" >
+      <vfs_project>/home/inline/code/ada/tutorial/sdc.gpr</vfs_project>
+      <vfs_file>/home/inline/code/ada/tutorial/common/except.ads</vfs_file>
+    </file_marker>
+  </Project>
+</Locations>

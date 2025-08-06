@@ -1,0 +1,121 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P ZX
+
+RN
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_STANDARD_STORAGE_POOLS
+
+U terminal_interface.curses.putwin%b  terminal_interface-curses-putwin.adb  21f64ee3 NE OO PK
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.streams%s		a-stream.adb		a-stream.ali
+W ada.streams.stream_io%s  a-ststio.adb		a-ststio.ali
+W ada.streams.stream_io.c_streams%s  a-ssicst.adb  a-ssicst.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c_streams%s  i-cstrea.adb		i-cstrea.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.aux%s  terminal_interface-curses-aux.adb  terminal_interface-curses-aux.ali
+
+U terminal_interface.curses.putwin%s  terminal_interface-curses-putwin.ads  47a876f7 EE NE OO PK
+W ada%s			ada.ads			ada.ali
+W ada.streams%s		a-stream.adb		a-stream.ali
+W ada.streams.stream_io%s  a-ststio.adb		a-ststio.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-ststio.ads		20231029155739 d6d358e8 ada.streams.stream_io%s
+D a-ssicst.ads		20231029155739 47610751 ada.streams.stream_io.c_streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrin.ads		20231029155739 341d0ddf interfaces.c.strings%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-aux.ads  20240520203433 5abb8217 terminal_interface.curses.aux%s
+D terminal_interface-curses-putwin.ads  20200202233434 4686625b terminal_interface.curses.putwin%s
+D terminal_interface-curses-putwin.adb  20200202233434 9f972270 terminal_interface.curses.putwin%b
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [put_window terminal_interface__curses__putwin 46 14 none]
+G c Z s b [get_window terminal_interface__curses__putwin 49 13 none]
+X 1 ada.ads
+16K9*Ada 20e8 33|42r6 47r33 49r33 34|42r6 49r24 53r33 64r32
+X 4 a-stream.ads
+36K13*Streams 87e16 33|42r10 47r37 49r37 34|42r10 49r28 53r37 64r36
+X 5 a-ststio.ads
+39K21*Stream_IO 224e26 33|42w18 47r45 49r45 34|42r18 49r36 53r45 64r44
+44P9*File_Type 33|47r55 49r55 34|53r55 64r54
+X 6 a-ssicst.ads
+38K31*C_Streams 53e36 34|42w28 49r46
+42V13*C_Stream{15|41M12} 34|57s46 69s42
+X 12 interfac.ads
+38K9*Interfaces 231e15 34|43r6 48r24
+X 13 i-c.ads
+35I9*int<integer>
+X 15 i-cstrea.ads
+37K20*C_Streams 315e25 34|43w17 48r35
+41M12*FILEs{17|50M12} 34|54r46 66r32
+X 16 system.ads
+67M9*Address
+X 17 s-crtl.ads
+50M12*FILEs{16|67M9}
+X 26 s-stoele.ads
+104M9*Integer_Address
+X 30 terminal_interface.ads
+43K9*Terminal_Interface 48e23 33|44r9 51r5 34|44r6 44r41 46r14 78r5
+X 31 terminal_interface-curses.ads
+48K28*Curses 30|43k9 31|2103e30 33|44r28 51r24 34|44r25 44r60 46r33 78r24
+56M9*Window<26|104M9> 33|46r33 49r73 34|52r33 54r30 65r32 66r46 69r20
+57m4*Null_Window{56M9} 34|71r14
+522X4*Curses_Exception 34|60r16 72r16
+X 32 terminal_interface-curses-aux.ads
+46K35*Aux 118e34 34|44w32 44r67
+49I12*C_Int{13|35I9} 34|50r13 54r60 57r20
+63i4*Curses_Ok{49I12} 34|59r15
+X 33 terminal_interface-curses-putwin.ads
+44K35*PutWin 31|48k28 33|51l31 51e37 34|46b40 78l31 78t37
+46U14*Put_Window 46>26 47>26 34|52b14 62l8 62t18
+46m26 Win{31|56M9} 34|52b26 57r37
+47p26 File{5|44P9} 34|53b26 57r56
+49V13*Get_Window{31|56M9} 49>25 34|64b13 76l8 76t18
+49p25 File{5|44P9} 34|64b25 69r52
+X 34 terminal_interface-curses-putwin.adb
+48K12 ICS=48:35 54r42 66r28
+49K12 ACS=49:46 57r42 69r38
+54V16*putwin{32|49I12} 54>24 54>38 55b<c,putwin>25 57s29
+54m24 Win{31|56M9}
+54m38 f{15|41M12}
+57i7 R{32|49I12} 59r10
+66V16*getwin{31|56M9} 66>24 67b<c,getwin>25 69s30
+66m24 f{15|41M12}
+69m7 W{31|56M9} 71r10 74r17
+

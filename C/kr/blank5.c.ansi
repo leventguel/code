@@ -1,0 +1,51 @@
+[00;34m/* Write a program to remove trailing blanks and tabs from each[m
+[00;34mline of input, and to delete entirely blank lines. */[m
+
+[00;35m#include <stdio.h>[m
+[00;35m#define MAXIMUM 1000[m
+
+[00;32mint[m [00;32mgetLine[m [00;00m([m[00;32mchar[m s[00;00m[],[m [00;32mint[m lim[00;00m);[m
+[00;32mvoid[m [00;32mremoveBlanks[m [00;00m([m[00;32mchar[m s[00;00m[],[m [00;32mint[m len[00;00m);[m
+
+[00;32mint[m
+[00;32mmain[m [00;00m()[m
+[00;00m{[m
+  [00;32mint[m len[00;00m;[m
+  [00;32mchar[m line[00;00m[[mMAXIMUM[00;00m];[m
+  [00;33mwhile[m [00;00m(([mlen [00;00m=[m [00;32mgetLine[m [00;00m([mline[00;00m,[m MAXIMUM[00;00m)) >[m [00;34m0[m[00;00m)[m
+    [00;00m{[m
+      [00;32mremoveBlanks[m [00;00m([mline[00;00m,[m len[00;00m);[m
+      [00;32mprintf[m [00;00m([m[00;31m"%s"[m[00;00m,[m line[00;00m);[m
+    [00;00m}[m
+
+  [00;33mreturn[m [00;34m0[m[00;00m;[m
+[00;00m}[m
+
+[00;32mint[m
+[00;32mgetLine[m [00;00m([m[00;32mchar[m s[00;00m[],[m [00;32mint[m lim[00;00m)[m
+[00;00m{[m
+  [00;32mint[m i[00;00m,[m c[00;00m;[m
+  [00;33mfor[m [00;00m([mi [00;00m=[m [00;34m0[m[00;00m;[m i [00;00m<[m lim [00;00m-[m [00;34m1[m [00;00m&& ([mc [00;00m=[m [00;32mgetchar[m [00;00m()) !=[m EOF [00;00m&&[m c [00;00m!=[m [00;31m'[m[00;35m\n[m[00;31m'[m[00;00m; ++[mi[00;00m)[m
+    s[00;00m[[mi[00;00m] =[m c[00;00m;[m
+
+  [00;33mif[m [00;00m([mc [00;00m==[m [00;31m'[m[00;35m\n[m[00;31m'[m[00;00m)[m
+    [00;00m{[m
+      s[00;00m[[mi[00;00m] =[m c[00;00m;[m
+      [00;00m++[mi[00;00m;[m
+    [00;00m}[m
+
+  s[00;00m[[mi[00;00m] =[m [00;31m'\0'[m[00;00m;[m
+  [00;33mreturn[m i[00;00m;[m
+[00;00m}[m
+
+[00;32mvoid[m
+[00;32mremoveBlanks[m [00;00m([m[00;32mchar[m s[00;00m[],[m [00;32mint[m len[00;00m)[m
+[00;00m{[m
+  [00;33mfor[m [00;00m([m[00;32mint[m i [00;00m=[m [00;34m0[m[00;00m;[m i [00;00m<=[m len[00;00m;[m i[00;00m++)[m
+    [00;00m{[m
+      [00;33mif[m [00;00m([ms[00;00m[[mi[00;00m] ==[m [00;31m' '[m [00;00m||[m s[00;00m[[mi[00;00m] ==[m [00;31m'[m[00;35m\t[m[00;31m'[m[00;00m)[m
+	s[00;00m[[mi[00;00m] =[m [00;31m'[m[00;35m\b[m[00;31m'[m[00;00m;[m
+      [00;33melse[m
+	i [00;00m=[m len [00;00m+[m [00;34m1[m[00;00m;[m
+    [00;00m}[m
+[00;00m}[m

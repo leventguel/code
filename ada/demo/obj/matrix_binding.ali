@@ -1,0 +1,107 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -g
+A -gnatwe
+A -gnaty
+A -gnato
+A -g
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U matrix_binding%b	matrix_binding.adb	d6707594 NE OO PK
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W interfaces.c.strings%s  i-cstrin.adb		i-cstrin.ali
+
+U matrix_binding%s	matrix_binding.ads	4c1d75a0 EE NE OO PK
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W system%s		system.ads		system.ali
+
+D ada.ads		20210520051130 76789da1 ada%s
+D a-unccon.ads		20210520051129 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20210520051131 edec285f interfaces%s
+D i-c.ads		20210520051131 d9beded9 interfaces.c%s
+D i-cstrin.ads		20210520051131 341d0ddf interfaces.c.strings%s
+D matrix_binding.ads	20221219122733 37793d64 matrix_binding%s
+D matrix_binding.adb	20221219122733 d514452f matrix_binding%b
+D system.ads		20210520051134 a2da961d system%s
+D s-exctab.ads		20210520051131 54135002 system.exception_table%s
+D s-parame.ads		20210520051133 4752c4cb system.parameters%s
+D s-stalib.ads		20210520051133 472fbca8 system.standard_library%s
+G a e
+G c Z s b [alloc matrix_binding 8 13 none]
+G c Z s b [set matrix_binding 11 14 none]
+G c Z s b [get matrix_binding 18 13 none]
+G c Z s b [print matrix_binding 24 13 none]
+G c Z s b [copy matrix_binding 27 13 none]
+G c Z s b [Oadd matrix_binding 30 13 none]
+G c Z s b [Omultiply matrix_binding 31 13 none]
+X 3 interfac.ads
+38K9*Interfaces 231e15 6|2r6 2r24 7|1r6 22r49 26r14
+X 4 i-c.ads
+18K20*C 237e17 6|2w17 2r35 7|1r17 22r60 26r25
+36I9*short<short_integer> 7|10r41 14r23 14r37
+X 5 i-cstrin.ads
+36K22*Strings 106e25 7|1w19 22r62 26r27
+47P9*chars_ptr 7|22r70
+74V13*Value{string} 7|26s35
+X 6 matrix_binding.ads
+4K9*Matrix_Binding 34l5 34e19 7|3b14 107l5 107t19
+6M9*Matrix_Type<8|67M9> 8r52 12r16 19r16 24r24 27r23 27r43 30r32 30r52 31r32
+. 31r52 7|9r52 10r55 21r24 22r29 34r16 40r19 55r16 60r19 73r23 73r43 74r28
+. 74r48 85r32 85r52 87r30 87r50 98r32 98r52 100r30 100r50
+8V13*Alloc{6M9} 8>20 8>26 7|9b13 15l8 15t13
+8i20 Rows{integer} 7|9b20 14r30
+8i26 Columns{integer} 7|9b26 14r44
+11U14*Set 12>7 13>7 14>7 15>7 7|33b14 48l8 48t11
+12m7 M{6M9} 7|34b7 47r14
+13i7 Row{integer} 7|35b7 47r17
+14i7 Column{integer} 7|36b7 47r22
+15i7 Value{integer} 7|37b7 47r30
+18V13*Get{integer} 19>7 20>7 21>7 7|54b13 67l8 67t11
+19m7 M{6M9} 7|55b7 66r21
+20i7 Row{integer} 7|56b7 66r24
+21i7 Column{integer} 7|57b7 66r29
+24V13*Print{string} 24>20 7|21b13 27l8 27t13
+24m20 M{6M9} 7|21b20 26r51
+27V13*Copy{6M9} 27>19 7|73b13 79l8 79t12
+27m19 M{6M9} 7|73b19 78r22
+30V14*"+"{6M9} 30>18 30>24 7|85b14 92l9 92t11
+30m18 Left{6M9} 7|85b18 91r21
+30m24 Right{6M9} 7|85b24 91r27
+31V14*"*"{6M9} 31>18 31>24 7|98b14 105l9 105t11
+31m18 Left{6M9} 7|98b18 104r21
+31m24 Right{6M9} 7|98b24 104r27
+X 7 matrix_binding.adb
+10V16*C_Alloc{6|6M9} 10>25 10>31 12b<c,matrixAlloc>25 14s14
+10i25 Rows{4|36I9}
+10i31 Columns{4|36I9}
+22V16*C_Print{5|47P9} 22>25 24b<c,matrixPrint>25 26s42
+22m25 M{6|6M9}
+39U17*C_Set 40>10 41>10 42>10 43>10 45b<c,matrixSet>25 47s7
+40m10 M{6|6M9}
+41i10 Row{integer}
+42i10 Column{integer}
+43i10 Value{integer}
+59V16*C_Get{integer} 60>10 61>10 62>10 64b<c,matrixGet>25 66s14
+60m10 M{6|6M9}
+61i10 Row{integer}
+62i10 Column{integer}
+74V16*C_Copy{6|6M9} 74>24 76b<c,matrixCopy>25 78s14
+74m24 M{6|6M9}
+87V16*C_Add{6|6M9} 87>23 87>26 88b<c,matrixAdd>25 91s14
+87m23 M{6|6M9}
+87m26 N{6|6M9}
+100V16*C_Mul{6|6M9} 100>23 100>26 102b<c,matrixMul>25 104s14
+100m23 M{6|6M9}
+100m26 N{6|6M9}
+X 8 system.ads
+37K9*System 6|1w6 6r28 8|154e11
+67M9*Address 6|6r35
+

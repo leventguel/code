@@ -1,0 +1,232 @@
+	.file	"cond.c"
+	.text
+	.p2align 4
+	.globl	max
+	.type	max, @function
+max:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	cmpl	%esi, %edi
+	movl	%esi, %eax
+	cmovge	%edi, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	max, .-max
+	.p2align 4
+	.globl	wa_max
+	.type	wa_max, @function
+wa_max:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	leal	17(%rsi), %edx
+	leal	23(%rdi), %eax
+	cmpl	%esi, %edi
+	cmovl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	wa_max, .-wa_max
+	.p2align 4
+	.globl	wm_max
+	.type	wm_max, @function
+wm_max:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	cmpl	%esi, %edi
+	jge	.L7
+	movl	%esi, %edi
+	sall	$4, %edi
+	leal	(%rdi,%rsi), %eax
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L7:
+	imull	$23, %edi, %eax
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	wm_max, .-wm_max
+	.p2align 4
+	.globl	wm_max2
+	.type	wm_max2, @function
+wm_max2:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %edx
+	movl	%edi, %eax
+	sall	$4, %edx
+	cmpl	%esi, %edi
+	cmovl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	wm_max2, .-wm_max2
+	.p2align 4
+	.globl	wm_max3
+	.type	wm_max3, @function
+wm_max3:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %edx
+	movl	%edi, %eax
+	sall	$4, %edx
+	addl	%esi, %edx
+	cmpl	%esi, %edi
+	cmovl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	wm_max3, .-wm_max3
+	.p2align 4
+	.globl	abs
+	.type	abs, @function
+abs:
+.LFB5:
+	.cfi_startproc
+	endbr64
+	movl	%edi, %eax
+	negl	%eax
+	cmovs	%edi, %eax
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	abs, .-abs
+	.p2align 4
+	.globl	cmul
+	.type	cmul, @function
+cmul:
+.LFB6:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %eax
+	imull	%edi, %eax
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	cmul, .-cmul
+	.p2align 4
+	.globl	cmul2
+	.type	cmul2, @function
+cmul2:
+.LFB7:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %eax
+	imull	%edi, %eax
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	cmul2, .-cmul2
+	.p2align 4
+	.globl	cdiv
+	.type	cdiv, @function
+cdiv:
+.LFB8:
+	.cfi_startproc
+	endbr64
+	movl	%esi, %r8d
+	testl	%esi, %esi
+	je	.L17
+	movl	%edi, %eax
+	cltd
+	idivl	%esi
+	movl	%eax, %r8d
+.L17:
+	movl	%r8d, %eax
+	ret
+	.cfi_endproc
+.LFE8:
+	.size	cdiv, .-cdiv
+	.p2align 4
+	.globl	cdiv2
+	.type	cdiv2, @function
+cdiv2:
+.LFB9:
+	.cfi_startproc
+	endbr64
+	movl	%edi, %eax
+	cltd
+	idivl	%esi
+	ret
+	.cfi_endproc
+.LFE9:
+	.size	cdiv2, .-cdiv2
+	.p2align 4
+	.globl	cread
+	.type	cread, @function
+cread:
+.LFB10:
+	.cfi_startproc
+	endbr64
+	xorl	%eax, %eax
+	testq	%rdi, %rdi
+	je	.L22
+	movl	(%rdi), %eax
+.L22:
+	ret
+	.cfi_endproc
+.LFE10:
+	.size	cread, .-cread
+	.p2align 4
+	.globl	se_max
+	.type	se_max, @function
+se_max:
+.LFB11:
+	.cfi_startproc
+	endbr64
+	movl	%edi, %eax
+	cmpl	%esi, %edi
+	jge	.L27
+	addl	$1, lcount(%rip)
+	movl	%esi, %eax
+.L27:
+	ret
+	.cfi_endproc
+.LFE11:
+	.size	se_max, .-se_max
+	.p2align 4
+	.globl	arith
+	.type	arith, @function
+arith:
+.LFB12:
+	.cfi_startproc
+	endbr64
+	testl	%edi, %edi
+	leal	3(%rdi), %eax
+	cmovns	%edi, %eax
+	sarl	$2, %eax
+	ret
+	.cfi_endproc
+.LFE12:
+	.size	arith, .-arith
+	.globl	lcount
+	.bss
+	.align 4
+	.type	lcount, @object
+	.size	lcount, 4
+lcount:
+	.zero	4
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

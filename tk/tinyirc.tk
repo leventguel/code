@@ -1,0 +1,44 @@
+#!/usr/bin/env wish
+package require Tk
+set ::server irc.libera.chat
+set ::chan   #c
+#set ::me     $tcl_platform(user)
+set ::me "wbooze"
+text .t -height 30 -wrap word -font {Sans 20}
+.t tag config bold   -font [linsert [.t cget -font] end bold]
+.t tag config italic -font [linsert [.t cget -font] end italic]
+.t tag config blue   -foreground blue
+entry .cmd
+pack .cmd -side bottom -fill x
+pack .t -fill both -expand 1
+bind .cmd <Return> post
+proc recv {} {
+    gets $::fd line
+    if {[regexp {:([^!]*)![^ ].* +PRIVMSG ([^ :]+) +:(.*)} $line -> \
+        nick target msg]} {
+        set tag ""
+        if [regexp {\001ACTION(.+)\001} $msg -> msg] {set tag italic}
+        if [in {azbridge ijchain} $nick] {regexp {<([^>]+)>(.+)} $msg -> nick msg}
+       .t insert end $nick\t bold $msg\n $tag
+    } else {.t insert end $line\n italic}
+    .t yview end
+}
+proc in {list element} {expr {[lsearch -exact $list $element]>=0}}
+proc post {} {
+    set msg [.cmd get]
+    if [regexp {^/me (.+)} $msg -> action] {set msg "\001ACTION $action\001"}
+    foreach line [split $msg \n] {send "PRIVMSG $::chan :$line"}
+    .cmd delete 0 end
+    set tag ""
+    if [regexp {\001ACTION(.+)\001} $msg -> msg] {set tag italic}
+    .t insert end $::me\t {bold blue} $msg\n [list blue $tag]
+    .t yview end
+}
+proc send str {puts $::fd $str; flush $::fd}
+set ::fd [socket $::server 6667]
+send "NICK $::me"
+send "USER $::me 0 * :PicoIRC user"
+send "NICKSERV identify EmplkdfLG898Zy@~#"
+send "JOIN $::chan"
+fileevent $::fd readable recv
+bind . <Escape> {exec wish $argv0 &; exit}

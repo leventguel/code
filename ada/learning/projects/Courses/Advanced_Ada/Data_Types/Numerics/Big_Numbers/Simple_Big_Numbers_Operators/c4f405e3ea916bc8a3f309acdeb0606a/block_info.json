@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2071,
+    "line_end": 2092,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nprocedure Show_Simple_Big_Numbers_Operators is\n   BI : Big_Integer;\nbegin\n   BI := 12345678901234567890;\n\n   Put_Line (\"BI: \" & BI'Image);\n\n   BI := -BI + BI / 2;\n   BI :=  BI - BI * 2;\n\n   Put_Line (\"BI: \" & BI'Image);\nend Show_Simple_Big_Numbers_Operators;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Simple_Big_Numbers_Operators",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_simple_big_numbers_operators.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_simple_big_numbers_operators.adb",
+    "text_hash": "467ca0036b9030eef9f3ed81b303ea613ac5fcb437142880a8c6bb614d778ba44a3415d1337b7434e6110702efdccd92f5014acc0da2b8b7acfcdce875e5f9b3",
+    "text_hash_short": "c4f405e3ea916bc8a3f309acdeb0606a"
+}

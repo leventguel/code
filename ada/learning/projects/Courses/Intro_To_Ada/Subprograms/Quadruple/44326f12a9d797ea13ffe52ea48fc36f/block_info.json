@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/subprograms.rst",
+    "line_start": 216,
+    "line_end": 237,
+    "text": "function Quadruple (I : Integer)\n                    return Integer is\n\n    function Double (I : Integer)\n                     return Integer is\n    begin\n       return I * 2;\n    end Double;\n\n   Res : Integer := Double (Double (I));\n   --               ^ Calling the Double\n   --                 function\nbegin\n   Double (I);\n   --  ERROR: cannot use call to function\n   --         \"Double\" as a statement\n\n   return Res;\nend Quadruple;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Subprograms.Quadruple",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-expect-compile-error"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "quadruple.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "quadruple.adb",
+    "text_hash": "3072b45d87393f564bb7b002b4eb2843317ca1a2430b9f4f3918f1faa3c4068eceeaf30c958c34ce5380f67185b5c1c44d070ea148f14ebe39a3478582f021a1",
+    "text_hash_short": "44326f12a9d797ea13ffe52ea48fc36f"
+}

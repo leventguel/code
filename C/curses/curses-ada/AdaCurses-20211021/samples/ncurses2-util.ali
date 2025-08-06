@@ -1,0 +1,332 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U ncurses2.util%b	ncurses2-util.adb	2997214f NE OO PK IL
+W ada%s			ada.ads			ada.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.handling%s  a-chahan.adb	a-chahan.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.strings%s		a-string.ads		a-string.ali
+Z ada.strings.bounded%s	a-strbou.adb		a-strbou.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W interfaces.c.strings%s  i-cstrin.adb		i-cstrin.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+W ncurses2.genericputs%s  ncurses2-genericputs.adb  ncurses2-genericputs.ali
+W system%s		system.ads		system.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+Z terminal_interface.curses.aux%s  terminal_interface-curses-aux.adb  terminal_interface-curses-aux.ali
+W terminal_interface.curses.trace%s  terminal_interface-curses-trace.adb  terminal_interface-curses-trace.ali
+
+U ncurses2.util%s	ncurses2-util.ads	f14b419c EE NE OO PK IL
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+W system%s		system.ads		system.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chahan.ads		20231029155739 0ce1b450 ada.characters.handling%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-strbou.ads		20231029155739 84c37afd ada.strings.bounded%s
+D a-strbou.adb		20231029155739 adb4aa70 ada.strings.bounded%b
+D a-strmap.ads		20231029155739 5a88892a ada.strings.maps%s
+D a-strsup.ads		20231029155739 a27dcb33 ada.strings.superbounded%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tigeau.ads		20231029155739 e643cdf3 ada.text_io.generic_aux%s
+D a-tiinau.ads		20231029155739 1c79f78d ada.text_io.integer_aux%s
+D a-tiinau.adb		20231029155739 89004916 ada.text_io.integer_aux%b
+D a-tiinio.ads		20231029155739 390edddb ada.text_io.integer_io%s
+D a-tiinio.adb		20231029155739 b79731f4 ada.text_io.integer_io%b
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrin.ads		20231029155739 341d0ddf interfaces.c.strings%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D ncurses2.ads		20200202233434 49526333 ncurses2%s
+D ncurses2-genericputs.ads  20200202233434 0639b31a ncurses2.genericputs%s
+D ncurses2-genericputs.adb  20200202233434 c3fa4fe1 ncurses2.genericputs%b
+D ncurses2-util.ads	20200202233434 c110bb86 ncurses2.util%s
+D ncurses2-util.adb	20200202233434 21a487ef ncurses2.util%b
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-imageb.ads		20231029155739 3953e0e6 system.image_b%s
+D s-imagei.ads		20231029155739 0d3f86a7 system.image_i%s
+D s-imagew.ads		20231029155739 9d2dd267 system.image_w%s
+D s-imgbiu.ads		20231029155739 0a8e1c41 system.img_biu%s
+D s-imgint.ads		20231029155739 bdb6f5ec system.img_int%s
+D s-imgllb.ads		20231029155739 47d0db9f system.img_llb%s
+D s-imglli.ads		20231029155739 3723d9ff system.img_lli%s
+D s-imglllb.ads		20231029155739 30212eed system.img_lllb%s
+D s-imgllli.ads		20231029155739 5cf3dc07 system.img_llli%s
+D s-imglllw.ads		20231029155739 9e2b0560 system.img_lllw%s
+D s-imgllw.ads		20231029155739 bf9c9c15 system.img_llw%s
+D s-imgwiu.ads		20231029155739 912a95f2 system.img_wiu%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-valint.ads		20231029155739 e7fcadb7 system.val_int%s
+D s-vallli.ads		20231029155739 0767e6f3 system.val_lli%s
+D s-valllli.ads		20231029155739 f758e795 system.val_llli%s
+D s-vallllu.ads		20231029155739 87566fa4 system.val_lllu%s
+D s-valllu.ads		20231029155739 660d930f system.val_llu%s
+D s-valuns.ads		20231029155739 dac7b45d system.val_uns%s
+D s-valuei.ads		20231029155739 978dd0a6 system.value_i%s
+D s-valueu.ads		20231029155739 7b8fccf5 system.value_u%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-aux.ads  20240520203433 5abb8217 terminal_interface.curses.aux%s
+D terminal_interface-curses-trace.ads  20240520203433 80ac1c07 terminal_interface.curses.trace%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [ctrl ncurses2__util 54 13 none]
+G c Z s b [ctrl ncurses2__util 56 13 none]
+G c Z s b [getchar ncurses2__util 58 13 none]
+G c Z s b [getchar ncurses2__util 60 14 none]
+G c Z s b [pause ncurses2__util 62 14 none]
+G c Z s b [cannot ncurses2__util 64 14 none]
+G c Z s b [shellout ncurses2__util 66 14 none]
+G c Z s s [get ncurses2__util__int_io 51 14 68_4]
+G c Z s s [get ncurses2__util__int_io 59 14 68_4]
+G c Z s s [put ncurses2__util__int_io 68 14 68_4]
+G c Z s s [put ncurses2__util__int_io 80 14 68_4]
+G c Z s s [get ncurses2__util__int_io 90 14 68_4]
+G c Z s s [put ncurses2__util__int_io 97 14 68_4]
+G c Z s s [get ncurses2__util__int_io__aux_int 52 14 48_4_68_4]
+G c Z s s [gets ncurses2__util__int_io__aux_int 57 14 48_4_68_4]
+G c Z s s [put ncurses2__util__int_io__aux_int 62 14 48_4_68_4]
+G c Z s s [puts ncurses2__util__int_io__aux_int 68 14 48_4_68_4]
+G c Z s s [get ncurses2__util__int_io__aux_lli 52 14 56_4_68_4]
+G c Z s s [gets ncurses2__util__int_io__aux_lli 57 14 56_4_68_4]
+G c Z s s [put ncurses2__util__int_io__aux_lli 62 14 56_4_68_4]
+G c Z s s [puts ncurses2__util__int_io__aux_lli 68 14 56_4_68_4]
+G c Z s s [get ncurses2__util__int_io__aux_llli 52 14 64_4_68_4]
+G c Z s s [gets ncurses2__util__int_io__aux_llli 57 14 64_4_68_4]
+G c Z s s [put ncurses2__util__int_io__aux_llli 62 14 64_4_68_4]
+G c Z s s [puts ncurses2__util__int_io__aux_llli 68 14 64_4_68_4]
+G c Z s b [is_digit ncurses2__util 70 13 none]
+G c Z s b [p ncurses2__util 72 14 none]
+G c Z s b [code_to_char ncurses2__util 74 13 none]
+G c Z s b [ctoi ncurses2__util 75 13 none]
+G r c none [getchar ncurses2__util 58 13 none] [get_keystroke terminal_interface__curses 922 13 none]
+G r c none [getchar ncurses2__util 58 13 none] [trace_put terminal_interface__curses__trace 119 14 none]
+G r c none [getchar ncurses2__util 58 13 none] [trace_on terminal_interface__curses__trace 115 14 none]
+G r c none [getchar ncurses2__util 60 14 none] [get_keystroke terminal_interface__curses 922 13 none]
+G r c none [getchar ncurses2__util 60 14 none] [trace_put terminal_interface__curses__trace 119 14 none]
+G r c none [getchar ncurses2__util 60 14 none] [trace_on terminal_interface__curses__trace 115 14 none]
+G r c none [getchar ncurses2__util 60 14 none] [beep terminal_interface__curses 1041 14 none]
+G r c none [pause ncurses2__util 62 14 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [pause ncurses2__util 62 14 none] [lines terminal_interface__curses 551 13 none]
+G r c none [pause ncurses2__util 62 14 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [pause ncurses2__util 62 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [pause ncurses2__util 62 14 none] [get_keystroke terminal_interface__curses 922 13 none]
+G r c none [pause ncurses2__util 62 14 none] [trace_put terminal_interface__curses__trace 119 14 none]
+G r c none [pause ncurses2__util 62 14 none] [trace_on terminal_interface__curses__trace 115 14 none]
+G r c none [pause ncurses2__util 62 14 none] [beep terminal_interface__curses 1041 14 none]
+G r i none [cannot ncurses2__util 64 14 none] [genericputs ncurses2 55 18 none]
+G r c none [cannot ncurses2__util 64 14 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [cannot ncurses2__util 64 14 none] [add terminal_interface__curses 699 14 none]
+G r c none [cannot ncurses2__util 64 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [cannot ncurses2__util 64 14 none] [lines terminal_interface__curses 551 13 none]
+G r c none [cannot ncurses2__util 64 14 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [cannot ncurses2__util 64 14 none] [get_keystroke terminal_interface__curses 922 13 none]
+G r c none [cannot ncurses2__util 64 14 none] [trace_put terminal_interface__curses__trace 119 14 none]
+G r c none [cannot ncurses2__util 64 14 none] [trace_on terminal_interface__curses__trace 115 14 none]
+G r c none [cannot ncurses2__util 64 14 none] [beep terminal_interface__curses 1041 14 none]
+G r c none [shellout ncurses2__util 66 14 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [shellout ncurses2__util 66 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [shellout ncurses2__util 66 14 none] [save_curses_mode terminal_interface__curses 1930 14 none]
+G r c none [shellout ncurses2__util 66 14 none] [end_windows terminal_interface__curses 666 14 none]
+G r c none [shellout ncurses2__util 66 14 none] [add terminal_interface__curses 699 14 none]
+G r c none [shellout ncurses2__util 66 14 none] [refresh terminal_interface__curses 1216 14 none]
+G r c none [p ncurses2__util 72 14 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [p ncurses2__util 72 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [p ncurses2__util 72 14 none] [add terminal_interface__curses 699 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 30|45r6 68r26 31|43r6 43r23 50r6 159r17
+X 2 a-charac.ads
+16K13*Characters 18e19 31|50r10 159r21
+X 3 a-chahan.ads
+36K24*Handling 160e28 31|50w21 159r32
+50V13*Is_Digit{boolean} 31|159s41
+X 9 a-strbou.ads
+58R12 Bounded_String<12|47R9> 31|122r17[28|56[31|118]]
+202V17 "&"{58R12[28|56[31|118]]} 31|129s36[28|56[31|118]] 129s51[28|56[31|118]]
+210V17 "&"{58R12[28|56[31|118]]} 31|129s29[28|56[31|118]]
+X 16 a-textio.ads
+58K13*Text_IO 725e16 30|45w10 68r30 31|43w10 43r27
+X 20 a-tiinio.ads
+46k21*Integer_IO 108e27 30|68r38
+X 23 interfac.ads
+38K9*Interfaces 231e15 31|47r6 48r6 113r11 114r11 134r11
+X 24 i-c.ads
+18K20*C 237e17 31|47w17 48r17 113r22 114r22 134r22
+62M9*size_t 31|124r16 136r16
+79E9*char<character>
+86A9*char_array(79E9)<62M9> 31|115r28 117r14 135r13 137r29
+99U14*To_C 31|126s7 140s7
+X 25 i-cstrin.ads
+36K22*Strings 106e25 31|48w19 114r24
+47P9*chars_ptr 31|115r48
+X 27 ncurses2.ads
+43K9*ncurses2 45e13 30|46r9 77r5 31|52r6 54r14 118r24 186r5
+X 28 ncurses2-genericputs.ads
+55k18*genericPuts 73e25 31|52w15 118r33
+56K12 BS[9|52] 31|120r13[118] 122r14[118]
+70U14 myAdd 31|129s7[118]
+70r21 Str{9|58R12[56[31|118]]} 31|129r14[118]
+72U14 Fill_String 31|127s7[118]
+X 30 ncurses2-util.ads
+46K18*util 27|43k9 30|77l14 77e18 31|54b23 186l14 186t18
+48e4*Blank{character} 50r13
+49r4*Blank2{68|488R9}
+52e4*newl{character} 31|128r18 149r21 166r18
+54V13*CTRL{68|67I9} 54>19 31|58b13 63l8 63t12 80s17
+54e19 c{character} 31|58b19 60r29
+56V13*CTRL{character} 56>19 31|65b13 70l8 70t12
+56e19 c{character} 31|65b19 67r44
+58V13*Getchar{68|67I9} 58>22 31|75b13 96l8 96t15 100s10
+58m22 win{68|56M9} 31|75b22 79r27
+60U14*Getchar 60>23 31|98b14 103l8 103t15 109s7
+60m23 win{68|56M9} 31|98b23 100r19
+62U14*Pause 31|105b14 110l8 110t13 130s7
+64U14*Cannot 64>22 31|112b14 131l8 131t14
+64a22 s{string} 31|112b22 129r53
+66U14*ShellOut 66>24 31|133b14 152l8 152t16
+66b24 message{boolean} 31|133b24 141r10 147r10
+68K12*Int_IO[20|46]
+70V13*Is_Digit{boolean} 70>23 31|154b13 161l8 161t16
+70i23 c{68|67I9} 31|154b23 156r10 159r66
+72U14*P 72>17 31|163b14 167l8 167t9
+72a17 s{string} 31|163b17 165r19
+74V13*Code_To_Char{character} 74>27 31|169b13 177l8 177t20
+74i27 c{68|67I9} 31|169b27 171r10 175r32
+75V13*ctoi{integer} 75>19 31|181b13 184l8 184t12
+75e19 c{character} 31|181b19 183r29
+X 31 ncurses2-util.adb
+72r4 save_trace{70|46R9} 83m13 87r38
+76i7 c{68|67I9} 79m7 80r13 95r14
+115V16*getenv{25|47P9} 115>24 116b<c,getenv>25 127s20
+115a24 x{24|86A9}
+117a7 tmp1{24|86A9} 126m21 127r28
+118K15 p[28|55] 119r11 120r11
+122r7 tmpb{9|58R12[28|56[31|118]]} 127m35 129r31
+124m7 Length{24|62M9} 126m27
+135a7 Txt{24|86A9} 140m19 146r15
+136m7 Length{24|62M9} 140m25
+137U17*system 137>25 138b<c,system>25 146s7
+137a25 x{24|86A9}
+X 54 s-stoele.ads
+104M9*Integer_Address
+X 67 terminal_interface.ads
+43K9*Terminal_Interface 30|43r6 43r37 31|45r6 45r43 67|48e23
+X 68 terminal_interface-curses.ads
+48K28*Curses 30|43w25 43r56 31|45r25 45r62 68|2103e30
+56M9*Window<54|104M9> 30|58r28 60r29 31|75r28 98r29
+59I9*Line_Position<integer>
+60I9*Column_Position<integer>
+62I12*Line_Count{59I9}
+67I9*Key_Code<integer> 30|54r41 58r62 70r27 74r31 31|58r41 75r62 76r11 154r27
+. 169r31
+72I12*Real_Key_Code{67I9}
+410I9*Color_Pair<short_integer> 30|50r51
+486r4*Normal_Video{418R9} 30|50r28
+488R9*Attributed_Character 30|49r22 68|493e17
+490r10*Attr{418R9} 30|50m20
+491i10*Color{410I9} 30|50m42
+492e10*Ch{character} 30|50m7
+551V13*Lines{62I12} 31|107s28
+645V13*Standard_Window{56M9} 30|58s38 60s39 31|75s38 98s39
+666U14*End_Windows 31|145s7
+682U14*Move_Cursor 31|107s7
+683i27 Line{59I9} 31|107r20
+684i27 Column{60I9} 31|107r39
+699U14*Add 31|128s7 149s10 166s7
+700e19 Ch{character} 31|128r12 149r15 166r12
+824U14*Add 31|108s7 142s10 148s10 165s7
+825a19 Str{string} 31|108r12 142r15 148r15 165r12
+922V13*Get_Keystroke{72I12} 31|79s12
+1041U14*Beep 31|101s10
+1216U14*Refresh 31|151s7
+1927n25*Curses{1927E9} 31|144r33
+1930U14*Save_Curses_Mode 31|144s7
+1930e32 Mode{1927E9} 31|144r25
+X 70 terminal_interface-curses-trace.ads
+43K35*Trace 31|45w32 45r69 70|125e36
+46R9*Trace_Attribute_Set 31|72r17 70|61e17
+97r4*Trace_Disable{46R9} 31|82r38 85r38 90r38
+115U14*Trace_On 31|89s10
+119U14*Trace_Put 31|84s13 91s13
+122r4*Current_Trace_Setting{46R9} 31|82r13 83r27 85m13 87m13 89r20 90r13
+

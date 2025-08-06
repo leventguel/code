@@ -1,0 +1,3570 @@
+.Ltext0:
+combine1:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$24, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	movq	%fs:40, %rax
+	movq	%rax, 8(%rsp)
+	xorl	%eax, %eax
+	movl	$0x3f800000, (%rsi)
+	movl	$0, %ebx
+	leaq	4(%rsp), %r13
+	jmp	.L2
+.L3:
+	movq	%r13, %rdx
+	movq	%rbx, %rsi
+	movq	%r12, %rdi
+	call	get_vec_element@PLT
+	movss	0(%rbp), %xmm0
+	mulss	4(%rsp), %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$1, %rbx
+.L2:
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	cmpq	%rbx, %rax
+	jg	.L3
+	movq	8(%rsp), %rax
+	subq	%fs:40, %rax
+	jne	.L6
+	addq	$24, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L6:
+	call	__stack_chk_fail@PLT
+combine2:
+	endbr64
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	movq	%fs:40, %rax
+	movq	%rax, 8(%rsp)
+	xorl	%eax, %eax
+	call	vec_length@PLT
+	movl	$0x3f800000, 0(%rbp)
+	testq	%rax, %rax
+	jle	.L7
+	movq	%rax, %r12
+	movl	$0, %ebx
+	leaq	4(%rsp), %r14
+.L9:
+	movq	%r14, %rdx
+	movq	%rbx, %rsi
+	movq	%r13, %rdi
+	call	get_vec_element@PLT
+	movss	0(%rbp), %xmm0
+	mulss	4(%rsp), %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$1, %rbx
+	cmpq	%rbx, %r12
+	jne	.L9
+.L7:
+	movq	8(%rsp), %rax
+	subq	%fs:40, %rax
+	jne	.L13
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	ret
+
+.L13:
+	call	__stack_chk_fail@PLT
+combine4b:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %rbx
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	testq	%rax, %rax
+	jle	.L18
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L17
+.L16:
+	addq	$1, %rdx
+	cmpq	%rdx, %rax
+	je	.L15
+.L17:
+	testq	%rdx, %rdx
+	js	.L16
+	cmpq	%rdx, (%rbx)
+	jle	.L16
+	movq	8(%rbx), %rcx
+	mulss	(%rcx,%rdx,4), %xmm0
+	jmp	.L16
+.L18:
+	movss	.LC0(%rip), %xmm0
+.L15:
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+combine3:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %rbp
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %r12
+	movq	%rbp, %rdi
+	call	get_vec_start@PLT
+	movl	$0x3f800000, (%rbx)
+	testq	%r12, %r12
+	jle	.L21
+	movq	%rax, %rdx
+	leaq	(%rax,%r12,4), %rax
+.L23:
+	movss	(%rbx), %xmm0
+	mulss	(%rdx), %xmm0
+	movss	%xmm0, (%rbx)
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L23
+.L21:
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+combine3w:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %rbp
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %r12
+	movq	%rbp, %rdi
+	call	get_vec_start@PLT
+	testq	%r12, %r12
+	jle	.L26
+	movq	%rax, %rdx
+	leaq	(%rax,%r12,4), %rax
+	movss	.LC0(%rip), %xmm0
+.L28:
+	mulss	(%rdx), %xmm0
+	movss	%xmm0, (%rbx)
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L28
+.L26:
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+combine4:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %rbx
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%rbx, %rdi
+	call	get_vec_start@PLT
+	testq	%rbp, %rbp
+	jle	.L34
+	movq	%rax, %rdx
+	leaq	(%rax,%rbp,4), %rax
+	movss	.LC0(%rip), %xmm0
+.L33:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L33
+.L32:
+	movss	%xmm0, (%r12)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L34:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L32
+combine4p:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %rbx
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	movq	%rbx, %rdi
+	call	get_vec_start@PLT
+	leaq	(%rax,%r12,4), %rdx
+	cmpq	%rdx, %rax
+	jnb	.L40
+	movss	.LC0(%rip), %xmm0
+.L39:
+	mulss	(%rax), %xmm0
+	addq	$4, %rax
+	cmpq	%rax, %rdx
+	ja	.L39
+.L38:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L40:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L38
+combine5:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %rbx
+	jle	.L48
+	movq	%rax, %rdx
+	leaq	-2(%rbx), %rsi
+	shrq	%rsi
+	leaq	8(%rax,%rsi,8), %rcx
+	movss	.LC0(%rip), %xmm0
+.L45:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	addq	$8, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L45
+	leaq	2(%rsi,%rsi), %rdx
+.L44:
+	cmpq	%rdx, %rbx
+	jle	.L46
+.L47:
+	mulss	(%rax,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jne	.L47
+.L46:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L48:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L44
+unroll3a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-2(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L57
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+.L54:
+	mulss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm0
+	mulss	8(%rax,%rdx,4), %xmm0
+	addq	$3, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L54
+.L53:
+	cmpq	%rdx, %rbp
+	jle	.L55
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L56:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L56
+.L55:
+	movss	%xmm0, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L57:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L53
+combine5p:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	leaq	(%rbx,%rax,4), %rcx
+	leaq	-4(%rcx), %rdx
+	cmpq	%rdx, %rbx
+	jnb	.L66
+	movq	%rbx, %rax
+	movss	.LC0(%rip), %xmm0
+.L63:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	addq	$8, %rax
+	cmpq	%rax, %rdx
+	ja	.L63
+	movq	%rcx, %rax
+	subq	%rbx, %rax
+	leaq	-5(%rax), %rax
+	shrq	$3, %rax
+	leaq	8(%rbx,%rax,8), %rbx
+.L62:
+	cmpq	%rbx, %rcx
+	jbe	.L64
+	mulss	(%rbx), %xmm0
+	leaq	4(%rbx), %rax
+	cmpq	%rax, %rcx
+	jbe	.L64
+	mulss	4(%rbx), %xmm0
+.L64:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L66:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L62
+unroll2aw_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %rbx
+	jle	.L74
+	movq	%rax, %rdx
+	leaq	-2(%rbx), %rsi
+	shrq	%rsi
+	leaq	8(%rax,%rsi,8), %rcx
+	movss	.LC0(%rip), %xmm0
+.L71:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	addq	$8, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L71
+	leaq	2(%rsi,%rsi), %rdx
+.L70:
+	cmpq	%rdx, %rbx
+	jle	.L72
+.L73:
+	mulss	(%rax,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jne	.L73
+.L72:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L74:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L70
+unroll4a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$3, %rbx
+	jle	.L83
+	movq	%rax, %rdx
+	leaq	-4(%rbx), %rsi
+	shrq	$2, %rsi
+	movq	%rsi, %rcx
+	salq	$4, %rcx
+	leaq	16(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm0
+.L80:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	mulss	8(%rdx), %xmm0
+	mulss	12(%rdx), %xmm0
+	addq	$16, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L80
+	leaq	4(,%rsi,4), %rdx
+.L79:
+	cmpq	%rdx, %rbx
+	jle	.L81
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbx,4), %rax
+.L82:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L82
+.L81:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L83:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L79
+unroll5a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-4(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L92
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+.L89:
+	mulss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm0
+	mulss	8(%rax,%rdx,4), %xmm0
+	mulss	12(%rax,%rdx,4), %xmm0
+	mulss	16(%rax,%rdx,4), %xmm0
+	addq	$5, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L89
+.L88:
+	cmpq	%rdx, %rbp
+	jle	.L90
+.L91:
+	mulss	(%rax,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbp
+	jne	.L91
+.L90:
+	movss	%xmm0, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L92:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L88
+unroll6a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-5(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L101
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %ecx
+.L98:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	mulss	8(%rdx), %xmm0
+	mulss	12(%rdx), %xmm0
+	mulss	16(%rdx), %xmm0
+	mulss	20(%rdx), %xmm0
+	addq	$6, %rcx
+	addq	$24, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L98
+.L97:
+	cmpq	%rcx, %rbp
+	jle	.L99
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L100:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L100
+.L99:
+	movss	%xmm0, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L101:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %ecx
+	jmp	.L97
+unroll8a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rcx
+	cmpq	$7, %rbx
+	jle	.L110
+	leaq	-8(%rbx), %rsi
+	shrq	$3, %rsi
+	movq	%rsi, %rdx
+	salq	$5, %rdx
+	leaq	32(%rax,%rdx), %rdx
+	movss	.LC0(%rip), %xmm0
+.L107:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	mulss	8(%rax), %xmm0
+	mulss	12(%rax), %xmm0
+	mulss	16(%rax), %xmm0
+	mulss	20(%rax), %xmm0
+	mulss	24(%rax), %xmm0
+	mulss	28(%rax), %xmm0
+	addq	$32, %rax
+	cmpq	%rdx, %rax
+	jne	.L107
+	leaq	8(,%rsi,8), %rax
+.L106:
+	cmpq	%rax, %rbx
+	jle	.L108
+	leaq	(%rcx,%rax,4), %rax
+	leaq	(%rcx,%rbx,4), %rdx
+.L109:
+	mulss	(%rax), %xmm0
+	addq	$4, %rax
+	cmpq	%rdx, %rax
+	jne	.L109
+.L108:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L110:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %eax
+	jmp	.L106
+unroll16a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rsi
+	cmpq	$15, %rbx
+	jle	.L119
+	leaq	-16(%rbx), %rdx
+	shrq	$4, %rdx
+	movq	%rdx, %rcx
+	salq	$6, %rcx
+	leaq	64(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm0
+.L116:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	mulss	8(%rax), %xmm0
+	mulss	12(%rax), %xmm0
+	mulss	16(%rax), %xmm0
+	mulss	20(%rax), %xmm0
+	mulss	24(%rax), %xmm0
+	mulss	28(%rax), %xmm0
+	mulss	32(%rax), %xmm0
+	mulss	36(%rax), %xmm0
+	mulss	40(%rax), %xmm0
+	mulss	44(%rax), %xmm0
+	mulss	48(%rax), %xmm0
+	mulss	52(%rax), %xmm0
+	mulss	56(%rax), %xmm0
+	mulss	60(%rax), %xmm0
+	addq	$64, %rax
+	cmpq	%rcx, %rax
+	jne	.L116
+	addq	$1, %rdx
+	salq	$4, %rdx
+.L115:
+	cmpq	%rdx, %rbx
+	jle	.L117
+	leaq	(%rsi,%rdx,4), %rax
+	leaq	(%rsi,%rbx,4), %rdx
+.L118:
+	mulss	(%rax), %xmm0
+	addq	$4, %rax
+	cmpq	%rdx, %rax
+	jne	.L118
+.L117:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L119:
+	movss	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L115
+unroll2_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rdx
+	movq	%rbx, %rcx
+	shrq	$63, %rcx
+	leaq	(%rbx,%rcx), %rax
+	andl	$1, %eax
+	subq	%rcx, %rax
+	movslq	%eax, %rsi
+	subq	%rax, %rbx
+	salq	$2, %rbx
+	leaq	(%rdx,%rbx), %rcx
+	cmpq	%rcx, %rdx
+	jnb	.L128
+	movq	%rdx, %rax
+	movss	.LC0(%rip), %xmm0
+.L125:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	addq	$8, %rax
+	cmpq	%rax, %rcx
+	ja	.L125
+	subq	$1, %rbx
+	shrq	$3, %rbx
+	leaq	8(%rdx,%rbx,8), %rdx
+.L124:
+	leaq	(%rcx,%rsi,4), %rax
+	cmpq	%rdx, %rax
+	jbe	.L126
+.L127:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L127
+.L126:
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L128:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L124
+unroll3_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-8(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L137
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm0
+.L134:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	mulss	8(%rdx), %xmm0
+	addq	$12, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L134
+.L133:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L135
+.L136:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L136
+.L135:
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L137:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm0
+	jmp	.L133
+unroll4_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-12(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L146
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm0
+.L143:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	mulss	8(%rdx), %xmm0
+	mulss	12(%rdx), %xmm0
+	addq	$16, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L143
+	leaq	-13(%rsi), %rdx
+	andq	$-16, %rdx
+	leaq	16(%rax,%rdx), %rdx
+.L142:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L144
+.L145:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L145
+.L144:
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L146:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm0
+	jmp	.L142
+unroll8_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rdx
+	movq	%rbp, %rcx
+	sarq	$63, %rcx
+	shrq	$61, %rcx
+	leaq	0(%rbp,%rcx), %rax
+	andl	$7, %eax
+	subq	%rcx, %rax
+	movslq	%eax, %rcx
+	subq	%rax, %rbp
+	salq	$2, %rbp
+	leaq	(%rdx,%rbp), %rsi
+	cmpq	%rsi, %rdx
+	jnb	.L155
+	movq	%rdx, %rax
+	movss	.LC0(%rip), %xmm0
+.L152:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	mulss	8(%rax), %xmm0
+	mulss	12(%rax), %xmm0
+	mulss	16(%rax), %xmm0
+	mulss	20(%rax), %xmm0
+	mulss	24(%rax), %xmm0
+	mulss	28(%rax), %xmm0
+	addq	$32, %rax
+	cmpq	%rax, %rsi
+	ja	.L152
+	subq	$1, %rbp
+	andq	$-32, %rbp
+	leaq	32(%rdx,%rbp), %rdx
+.L151:
+	leaq	(%rsi,%rcx,4), %rax
+	cmpq	%rdx, %rax
+	jbe	.L153
+.L154:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L154
+.L153:
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L155:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L151
+unroll16_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rdx
+	movq	%rbp, %rcx
+	sarq	$63, %rcx
+	shrq	$60, %rcx
+	leaq	0(%rbp,%rcx), %rax
+	andl	$15, %eax
+	subq	%rcx, %rax
+	movslq	%eax, %rdi
+	subq	%rax, %rbp
+	leaq	0(,%rbp,4), %rcx
+	leaq	(%rdx,%rcx), %rsi
+	cmpq	%rsi, %rdx
+	jnb	.L164
+	movq	%rdx, %rax
+	movss	.LC0(%rip), %xmm0
+.L161:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm0
+	mulss	8(%rax), %xmm0
+	mulss	12(%rax), %xmm0
+	mulss	16(%rax), %xmm0
+	mulss	20(%rax), %xmm0
+	mulss	24(%rax), %xmm0
+	mulss	28(%rax), %xmm0
+	mulss	32(%rax), %xmm0
+	mulss	36(%rax), %xmm0
+	mulss	40(%rax), %xmm0
+	mulss	44(%rax), %xmm0
+	mulss	48(%rax), %xmm0
+	mulss	52(%rax), %xmm0
+	mulss	56(%rax), %xmm0
+	mulss	60(%rax), %xmm0
+	addq	$64, %rax
+	cmpq	%rax, %rsi
+	ja	.L161
+	subq	$1, %rcx
+	andq	$-64, %rcx
+	leaq	64(%rdx,%rcx), %rdx
+.L160:
+	leaq	(%rsi,%rdi,4), %rax
+	cmpq	%rdx, %rax
+	jbe	.L162
+.L163:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L163
+.L162:
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L164:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L160
+combine6:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %rbx
+	jle	.L173
+	movq	%rax, %rdx
+	leaq	-2(%rbx), %rsi
+	shrq	%rsi
+	leaq	8(%rax,%rsi,8), %rcx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+.L170:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm1
+	addq	$8, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L170
+	leaq	2(%rsi,%rsi), %rdx
+.L169:
+	cmpq	%rdx, %rbx
+	jle	.L171
+.L172:
+	mulss	(%rax,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jne	.L172
+.L171:
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L173:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L169
+unroll4x2a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$3, %rbp
+	jle	.L182
+	movq	%rax, %rdx
+	leaq	-4(%rbp), %rsi
+	shrq	$2, %rsi
+	movq	%rsi, %rcx
+	salq	$4, %rcx
+	leaq	16(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+.L179:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm1
+	mulss	8(%rdx), %xmm0
+	mulss	12(%rdx), %xmm1
+	addq	$16, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L179
+	leaq	4(,%rsi,4), %rdx
+.L178:
+	cmpq	%rdx, %rbp
+	jle	.L180
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L181:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L181
+.L180:
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L182:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L178
+unroll8x2a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	movq	%rax, %rcx
+	cmpq	$7, %rbp
+	jle	.L191
+	leaq	-8(%rbp), %rsi
+	shrq	$3, %rsi
+	movq	%rsi, %rdx
+	salq	$5, %rdx
+	leaq	32(%rax,%rdx), %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+.L188:
+	mulss	(%rax), %xmm0
+	mulss	4(%rax), %xmm1
+	mulss	8(%rax), %xmm0
+	mulss	12(%rax), %xmm1
+	mulss	16(%rax), %xmm0
+	mulss	20(%rax), %xmm1
+	mulss	24(%rax), %xmm0
+	mulss	28(%rax), %xmm1
+	addq	$32, %rax
+	cmpq	%rdx, %rax
+	jne	.L188
+	leaq	8(,%rsi,8), %rax
+.L187:
+	cmpq	%rax, %rbp
+	jle	.L189
+	leaq	(%rcx,%rax,4), %rax
+	leaq	(%rcx,%rbp,4), %rdx
+.L190:
+	mulss	(%rax), %xmm0
+	addq	$4, %rax
+	cmpq	%rdx, %rax
+	jne	.L190
+.L189:
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L191:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+	movl	$0, %eax
+	jmp	.L187
+unroll3x3a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-2(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L200
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+.L197:
+	mulss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm2
+	mulss	8(%rax,%rdx,4), %xmm1
+	addq	$3, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L197
+.L196:
+	cmpq	%rdx, %r12
+	jle	.L198
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L199:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L199
+.L198:
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L200:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L196
+unroll4x4a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$3, %rbx
+	jle	.L209
+	movq	%rax, %rdx
+	leaq	-4(%rbx), %rsi
+	shrq	$2, %rsi
+	movq	%rsi, %rcx
+	salq	$4, %rcx
+	leaq	16(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+.L206:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm3
+	mulss	8(%rdx), %xmm2
+	mulss	12(%rdx), %xmm1
+	addq	$16, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L206
+	leaq	4(,%rsi,4), %rdx
+.L205:
+	cmpq	%rdx, %rbx
+	jle	.L207
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbx,4), %rax
+.L208:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L208
+.L207:
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L209:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L205
+unroll8x4a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$7, %rbp
+	jle	.L218
+	movq	%rax, %rdx
+	leaq	-8(%rbp), %rsi
+	shrq	$3, %rsi
+	movq	%rsi, %rcx
+	salq	$5, %rcx
+	leaq	32(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+.L215:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm3
+	mulss	8(%rdx), %xmm2
+	mulss	12(%rdx), %xmm1
+	mulss	16(%rdx), %xmm0
+	mulss	20(%rdx), %xmm3
+	mulss	24(%rdx), %xmm2
+	mulss	28(%rdx), %xmm1
+	addq	$32, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L215
+	leaq	8(,%rsi,8), %rdx
+.L214:
+	cmpq	%rdx, %rbp
+	jle	.L216
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L217:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L217
+.L216:
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L218:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L214
+unroll12x6a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-11(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L227
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+.L224:
+	mulss	(%rdx), %xmm0
+	mulss	24(%rdx), %xmm0
+	mulss	4(%rdx), %xmm5
+	mulss	28(%rdx), %xmm5
+	mulss	8(%rdx), %xmm3
+	mulss	32(%rdx), %xmm3
+	mulss	12(%rdx), %xmm4
+	mulss	36(%rdx), %xmm4
+	mulss	16(%rdx), %xmm2
+	mulss	40(%rdx), %xmm2
+	mulss	20(%rdx), %xmm1
+	mulss	44(%rdx), %xmm1
+	addq	$12, %rcx
+	addq	$48, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L224
+.L223:
+	cmpq	%rcx, %r12
+	jle	.L225
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L226:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L226
+.L225:
+	mulss	%xmm5, %xmm0
+	mulss	%xmm4, %xmm3
+	mulss	%xmm3, %xmm0
+	mulss	%xmm1, %xmm2
+	mulss	%xmm2, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L227:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+	jmp	.L223
+unroll12x12a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-11(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L236
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm8
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm9
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm10
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm11
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+.L233:
+	mulss	(%rdx), %xmm0
+	mulss	24(%rdx), %xmm4
+	mulss	4(%rdx), %xmm11
+	mulss	28(%rdx), %xmm8
+	mulss	8(%rdx), %xmm6
+	mulss	32(%rdx), %xmm3
+	mulss	12(%rdx), %xmm10
+	mulss	36(%rdx), %xmm7
+	mulss	16(%rdx), %xmm5
+	mulss	40(%rdx), %xmm2
+	mulss	20(%rdx), %xmm9
+	mulss	44(%rdx), %xmm1
+	addq	$12, %rcx
+	addq	$48, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L233
+.L232:
+	cmpq	%rcx, %r12
+	jle	.L234
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L235:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L235
+.L234:
+	mulss	%xmm11, %xmm0
+	mulss	%xmm10, %xmm6
+	mulss	%xmm6, %xmm0
+	mulss	%xmm9, %xmm5
+	mulss	%xmm5, %xmm0
+	mulss	%xmm8, %xmm4
+	mulss	%xmm4, %xmm0
+	mulss	%xmm7, %xmm3
+	mulss	%xmm3, %xmm0
+	mulss	%xmm1, %xmm2
+	mulss	%xmm2, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L236:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm8
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm9
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm10
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm11
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+	jmp	.L232
+unroll5x5a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-4(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L245
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+.L242:
+	mulss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm4
+	mulss	8(%rax,%rdx,4), %xmm3
+	mulss	12(%rax,%rdx,4), %xmm2
+	mulss	16(%rax,%rdx,4), %xmm1
+	addq	$5, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L242
+.L241:
+	cmpq	%rdx, %r12
+	jle	.L243
+.L244:
+	mulss	(%rax,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %r12
+	jne	.L244
+.L243:
+	mulss	%xmm4, %xmm0
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L245:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L241
+unroll6x6a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-5(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L254
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+.L251:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm5
+	mulss	8(%rdx), %xmm4
+	mulss	12(%rdx), %xmm3
+	mulss	16(%rdx), %xmm2
+	mulss	20(%rdx), %xmm1
+	addq	$6, %rcx
+	addq	$24, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L251
+.L250:
+	cmpq	%rcx, %r12
+	jle	.L252
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L253:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L253
+.L252:
+	mulss	%xmm5, %xmm0
+	mulss	%xmm4, %xmm0
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L254:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+	jmp	.L250
+unroll8x8a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$7, %rbp
+	jle	.L263
+	movq	%rax, %rdx
+	leaq	-8(%rbp), %rsi
+	shrq	$3, %rsi
+	movq	%rsi, %rcx
+	salq	$5, %rcx
+	leaq	32(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm0
+.L260:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm7
+	mulss	8(%rdx), %xmm6
+	mulss	12(%rdx), %xmm5
+	mulss	16(%rdx), %xmm4
+	mulss	20(%rdx), %xmm3
+	mulss	24(%rdx), %xmm2
+	mulss	28(%rdx), %xmm1
+	addq	$32, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L260
+	leaq	8(,%rsi,8), %rdx
+.L259:
+	cmpq	%rdx, %rbp
+	jle	.L261
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L262:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L262
+.L261:
+	mulss	%xmm7, %xmm0
+	mulss	%xmm6, %xmm0
+	mulss	%xmm5, %xmm0
+	mulss	%xmm4, %xmm0
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L263:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm0
+	movl	$0, %edx
+	jmp	.L259
+unroll10x10a_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	leaq	-9(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L272
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm8
+	movaps	%xmm1, %xmm9
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+.L269:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm9
+	mulss	8(%rdx), %xmm8
+	mulss	12(%rdx), %xmm7
+	mulss	16(%rdx), %xmm6
+	mulss	20(%rdx), %xmm5
+	mulss	24(%rdx), %xmm4
+	mulss	28(%rdx), %xmm3
+	mulss	32(%rdx), %xmm2
+	mulss	36(%rdx), %xmm1
+	addq	$10, %rcx
+	addq	$40, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L269
+.L268:
+	cmpq	%rcx, %r12
+	jle	.L270
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L271:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L271
+.L270:
+	mulss	%xmm9, %xmm0
+	mulss	%xmm8, %xmm0
+	mulss	%xmm7, %xmm0
+	mulss	%xmm6, %xmm0
+	mulss	%xmm5, %xmm0
+	mulss	%xmm4, %xmm0
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L272:
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm8
+	movaps	%xmm1, %xmm9
+	movaps	%xmm1, %xmm0
+	movl	$0, %ecx
+	jmp	.L268
+unrollx2as_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	movq	%rax, %rbx
+	shrq	$63, %rbx
+	addq	%rax, %rbx
+	sarq	%rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %r12
+	jle	.L281
+	leaq	(%rax,%rbx,4), %rcx
+	movss	.LC0(%rip), %xmm0
+	movaps	%xmm0, %xmm1
+	movl	$0, %edx
+.L278:
+	mulss	(%rax,%rdx,4), %xmm1
+	mulss	(%rcx,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L278
+.L277:
+	addq	%rbx, %rbx
+	cmpq	%rbx, %r12
+	jle	.L279
+	leaq	(%rax,%rbx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L280:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L280
+.L279:
+	mulss	%xmm0, %xmm1
+	movss	%xmm1, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L281:
+	movss	.LC0(%rip), %xmm0
+	movaps	%xmm0, %xmm1
+	jmp	.L277
+unroll8x2_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-28(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L290
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+.L287:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm1
+	mulss	8(%rdx), %xmm0
+	mulss	12(%rdx), %xmm1
+	mulss	16(%rdx), %xmm0
+	mulss	20(%rdx), %xmm1
+	mulss	24(%rdx), %xmm0
+	mulss	28(%rdx), %xmm1
+	addq	$32, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L287
+	leaq	-29(%rsi), %rdx
+	andq	$-32, %rdx
+	leaq	32(%rax,%rdx), %rdx
+.L286:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L288
+.L289:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L289
+.L288:
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L290:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm0
+	jmp	.L286
+unroll9x3_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-32(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L299
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm0
+.L296:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm2
+	mulss	8(%rdx), %xmm1
+	mulss	12(%rdx), %xmm0
+	mulss	16(%rdx), %xmm2
+	mulss	20(%rdx), %xmm1
+	mulss	24(%rdx), %xmm0
+	mulss	28(%rdx), %xmm2
+	mulss	32(%rdx), %xmm1
+	addq	$36, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L296
+.L295:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L297
+.L298:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L298
+.L297:
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L299:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm0
+	jmp	.L295
+unroll8x4_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-28(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L308
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+.L305:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm3
+	mulss	8(%rdx), %xmm2
+	mulss	12(%rdx), %xmm1
+	mulss	16(%rdx), %xmm0
+	mulss	20(%rdx), %xmm3
+	mulss	24(%rdx), %xmm2
+	mulss	28(%rdx), %xmm1
+	addq	$32, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L305
+	leaq	-29(%rsi), %rdx
+	andq	$-32, %rdx
+	leaq	32(%rax,%rdx), %rdx
+.L304:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L306
+.L307:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L307
+.L306:
+	mulss	%xmm3, %xmm0
+	mulss	%xmm2, %xmm0
+	mulss	%xmm1, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L308:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm0
+	jmp	.L304
+unroll8x8_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbx
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	leaq	0(,%rbp,4), %rsi
+	leaq	-28(%rax,%rsi), %rcx
+	cmpq	%rcx, %rax
+	jnb	.L317
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm3
+.L314:
+	mulss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm5
+	mulss	8(%rdx), %xmm1
+	mulss	12(%rdx), %xmm4
+	mulss	16(%rdx), %xmm3
+	mulss	28(%rdx), %xmm2
+	addq	$32, %rdx
+	cmpq	%rdx, %rcx
+	ja	.L314
+	leaq	-29(%rsi), %rcx
+	movq	%rcx, %rdx
+	andq	$-32, %rdx
+	leaq	32(%rax,%rdx), %rdx
+	andq	$-32, %rcx
+	movss	20(%rax,%rcx), %xmm6
+	mulss	24(%rax,%rcx), %xmm6
+.L313:
+	addq	%rsi, %rax
+	cmpq	%rdx, %rax
+	jbe	.L315
+.L316:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rdx, %rax
+	ja	.L316
+.L315:
+	mulss	%xmm5, %xmm0
+	mulss	%xmm1, %xmm0
+	mulss	%xmm4, %xmm0
+	mulss	%xmm3, %xmm0
+	mulss	%xmm6, %xmm0
+	mulss	%xmm2, %xmm0
+	movss	%xmm0, (%rbx)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L317:
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm1
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm0
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm3
+	jmp	.L313
+combine7:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %rbx
+	jle	.L326
+	movq	%rax, %rdx
+	leaq	-2(%rbx), %rsi
+	shrq	%rsi
+	leaq	8(%rax,%rsi,8), %rcx
+	movss	.LC0(%rip), %xmm1
+.L323:
+	movss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	mulss	%xmm0, %xmm1
+	addq	$8, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L323
+	leaq	2(%rsi,%rsi), %rdx
+.L322:
+	cmpq	%rdx, %rbx
+	jle	.L324
+.L325:
+	mulss	(%rax,%rdx,4), %xmm1
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jne	.L325
+.L324:
+	movss	%xmm1, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L326:
+	movss	.LC0(%rip), %xmm1
+	movl	$0, %edx
+	jmp	.L322
+unroll3aa_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-2(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L335
+	movss	.LC0(%rip), %xmm1
+	movl	$0, %edx
+.L332:
+	movss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm0
+	mulss	8(%rax,%rdx,4), %xmm0
+	mulss	%xmm0, %xmm1
+	addq	$3, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L332
+.L331:
+	cmpq	%rdx, %rbp
+	jle	.L333
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L334:
+	mulss	(%rdx), %xmm1
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L334
+.L333:
+	movss	%xmm1, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L335:
+	movss	.LC0(%rip), %xmm1
+	movl	$0, %edx
+	jmp	.L331
+unroll4aa_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$3, %rbx
+	jle	.L344
+	movq	%rax, %rdx
+	leaq	-4(%rbx), %rsi
+	shrq	$2, %rsi
+	movq	%rsi, %rcx
+	salq	$4, %rcx
+	leaq	16(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm2
+.L341:
+	movss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	movss	8(%rdx), %xmm1
+	mulss	12(%rdx), %xmm1
+	mulss	%xmm1, %xmm0
+	mulss	%xmm0, %xmm2
+	addq	$16, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L341
+	leaq	4(,%rsi,4), %rdx
+.L340:
+	cmpq	%rdx, %rbx
+	jle	.L342
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbx,4), %rax
+.L343:
+	mulss	(%rdx), %xmm2
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L343
+.L342:
+	movss	%xmm2, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L344:
+	movss	.LC0(%rip), %xmm2
+	movl	$0, %edx
+	jmp	.L340
+unroll5aa_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-4(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L353
+	movss	.LC0(%rip), %xmm2
+	movl	$0, %edx
+.L350:
+	movss	(%rax,%rdx,4), %xmm0
+	mulss	4(%rax,%rdx,4), %xmm0
+	movss	8(%rax,%rdx,4), %xmm1
+	mulss	12(%rax,%rdx,4), %xmm1
+	mulss	%xmm1, %xmm0
+	mulss	16(%rax,%rdx,4), %xmm0
+	mulss	%xmm0, %xmm2
+	addq	$5, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L350
+.L349:
+	cmpq	%rdx, %rbp
+	jle	.L351
+.L352:
+	mulss	(%rax,%rdx,4), %xmm2
+	addq	$1, %rdx
+	cmpq	%rdx, %rbp
+	jne	.L352
+.L351:
+	movss	%xmm2, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L353:
+	movss	.LC0(%rip), %xmm2
+	movl	$0, %edx
+	jmp	.L349
+unroll6aa_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %r12
+	call	vec_length@PLT
+	movq	%rax, %rbp
+	leaq	-5(%rax), %rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	testq	%rbx, %rbx
+	jle	.L362
+	movq	%rax, %rdx
+	movss	.LC0(%rip), %xmm2
+	movl	$0, %ecx
+.L359:
+	movss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	movss	8(%rdx), %xmm1
+	mulss	12(%rdx), %xmm1
+	mulss	%xmm1, %xmm0
+	movss	16(%rdx), %xmm1
+	mulss	20(%rdx), %xmm1
+	mulss	%xmm1, %xmm0
+	mulss	%xmm0, %xmm2
+	addq	$6, %rcx
+	addq	$24, %rdx
+	cmpq	%rcx, %rbx
+	jg	.L359
+.L358:
+	cmpq	%rcx, %rbp
+	jle	.L360
+	leaq	(%rax,%rcx,4), %rdx
+	leaq	(%rax,%rbp,4), %rax
+.L361:
+	mulss	(%rdx), %xmm2
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L361
+.L360:
+	movss	%xmm2, (%r12)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L362:
+	movss	.LC0(%rip), %xmm2
+	movl	$0, %ecx
+	jmp	.L358
+unroll8aa_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	get_vec_start@PLT
+	cmpq	$7, %rbx
+	jle	.L371
+	movq	%rax, %rdx
+	leaq	-8(%rbx), %rsi
+	shrq	$3, %rsi
+	movq	%rsi, %rcx
+	salq	$5, %rcx
+	leaq	32(%rax,%rcx), %rcx
+	movss	.LC0(%rip), %xmm3
+.L368:
+	movss	(%rdx), %xmm0
+	mulss	4(%rdx), %xmm0
+	movss	8(%rdx), %xmm1
+	mulss	12(%rdx), %xmm1
+	mulss	%xmm1, %xmm0
+	movss	16(%rdx), %xmm1
+	mulss	20(%rdx), %xmm1
+	movss	24(%rdx), %xmm2
+	mulss	28(%rdx), %xmm2
+	mulss	%xmm2, %xmm1
+	mulss	%xmm1, %xmm0
+	mulss	%xmm0, %xmm3
+	addq	$32, %rdx
+	cmpq	%rcx, %rdx
+	jne	.L368
+	leaq	8(,%rsi,8), %rdx
+.L367:
+	cmpq	%rdx, %rbx
+	jle	.L369
+	leaq	(%rax,%rdx,4), %rdx
+	leaq	(%rax,%rbx,4), %rax
+.L370:
+	mulss	(%rdx), %xmm3
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L370
+.L369:
+	movss	%xmm3, 0(%rbp)
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L371:
+	movss	.LC0(%rip), %xmm3
+	movl	$0, %edx
+	jmp	.L367
+simd_v1_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	testb	$15, %bl
+	je	.L383
+	testl	%eax, %eax
+	je	.L383
+	movss	.LC0(%rip), %xmm0
+.L377:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm0
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L376
+	testl	%edx, %edx
+	jne	.L377
+.L376:
+	cmpl	$3, %edx
+	jbe	.L384
+	subl	$4, %edx
+	movl	%edx, %ecx
+	shrl	$2, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$4, %rax
+	addq	%rbx, %rax
+.L380:
+	movaps	(%rsp), %xmm1
+	mulps	(%rbx), %xmm1
+	movaps	%xmm1, (%rsp)
+	addq	$16, %rbx
+	cmpq	%rax, %rbx
+	jne	.L380
+	sall	$2, %ecx
+	subl	%ecx, %edx
+.L379:
+	testl	%edx, %edx
+	je	.L381
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L382:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm0
+	cmpq	%rdx, %rax
+	jne	.L382
+.L381:
+	movq	(%rsp), %rax
+	movd	%eax, %xmm3
+	mulss	%xmm3, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm4
+	mulss	%xmm4, %xmm0
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L383:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L376
+.L384:
+	movq	%rbx, %rax
+	jmp	.L379
+simd_v2_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	movaps	(%rsp), %xmm1
+	testb	$15, %bl
+	je	.L397
+	testl	%eax, %eax
+	je	.L397
+	movss	.LC0(%rip), %xmm0
+.L391:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm0
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L390
+	testl	%edx, %edx
+	jne	.L391
+.L390:
+	cmpl	$7, %edx
+	jbe	.L398
+	subl	$8, %edx
+	movl	%edx, %ecx
+	shrl	$3, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$5, %rax
+	addq	%rbx, %rax
+	movaps	%xmm1, %xmm2
+.L394:
+	mulps	(%rbx), %xmm1
+	mulps	16(%rbx), %xmm2
+	addq	$32, %rbx
+	cmpq	%rax, %rbx
+	jne	.L394
+	sall	$3, %ecx
+	subl	%ecx, %edx
+.L393:
+	testl	%edx, %edx
+	je	.L395
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L396:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm0
+	cmpq	%rdx, %rax
+	jne	.L396
+.L395:
+	mulps	%xmm2, %xmm1
+	movaps	%xmm1, (%rsp)
+	movq	(%rsp), %rax
+	movd	%eax, %xmm3
+	mulss	%xmm3, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm4
+	mulss	%xmm4, %xmm0
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L397:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L390
+.L398:
+	movq	%rbx, %rax
+	movaps	%xmm1, %xmm2
+	jmp	.L393
+simd_v4_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	movaps	(%rsp), %xmm1
+	testb	$15, %bl
+	je	.L411
+	testl	%eax, %eax
+	je	.L411
+	movss	.LC0(%rip), %xmm0
+.L405:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm0
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L404
+	testl	%edx, %edx
+	jne	.L405
+.L404:
+	cmpl	$15, %edx
+	jbe	.L412
+	subl	$16, %edx
+	movl	%edx, %ecx
+	shrl	$4, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$6, %rax
+	addq	%rbx, %rax
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm4
+.L408:
+	mulps	(%rbx), %xmm1
+	mulps	16(%rbx), %xmm4
+	mulps	32(%rbx), %xmm2
+	mulps	48(%rbx), %xmm3
+	addq	$64, %rbx
+	cmpq	%rax, %rbx
+	jne	.L408
+	sall	$4, %ecx
+	subl	%ecx, %edx
+.L407:
+	testl	%edx, %edx
+	je	.L409
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L410:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm0
+	cmpq	%rdx, %rax
+	jne	.L410
+.L409:
+	mulps	%xmm4, %xmm1
+	mulps	%xmm3, %xmm2
+	mulps	%xmm2, %xmm1
+	movaps	%xmm1, (%rsp)
+	movq	(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm0
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L411:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L404
+.L412:
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm4
+	movq	%rbx, %rax
+	jmp	.L407
+simd_v8_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	movaps	(%rsp), %xmm1
+	testb	$15, %bl
+	je	.L425
+	testl	%eax, %eax
+	je	.L425
+	movss	.LC0(%rip), %xmm0
+.L419:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm0
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L418
+	testl	%edx, %edx
+	jne	.L419
+.L418:
+	cmpl	$31, %edx
+	jbe	.L426
+	subl	$32, %edx
+	movl	%edx, %ecx
+	shrl	$5, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$7, %rax
+	addq	%rbx, %rax
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm8
+.L422:
+	mulps	(%rbx), %xmm1
+	mulps	16(%rbx), %xmm8
+	mulps	32(%rbx), %xmm4
+	mulps	48(%rbx), %xmm7
+	mulps	64(%rbx), %xmm3
+	mulps	80(%rbx), %xmm6
+	mulps	96(%rbx), %xmm2
+	mulps	112(%rbx), %xmm5
+	subq	$-128, %rbx
+	cmpq	%rax, %rbx
+	jne	.L422
+	sall	$5, %ecx
+	subl	%ecx, %edx
+.L421:
+	testl	%edx, %edx
+	je	.L423
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L424:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm0
+	cmpq	%rdx, %rax
+	jne	.L424
+.L423:
+	mulps	%xmm8, %xmm1
+	mulps	%xmm7, %xmm4
+	mulps	%xmm4, %xmm1
+	mulps	%xmm6, %xmm3
+	mulps	%xmm3, %xmm1
+	mulps	%xmm5, %xmm2
+	mulps	%xmm2, %xmm1
+	movaps	%xmm1, (%rsp)
+	movq	(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm0
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm2
+	mulss	%xmm2, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L425:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L418
+.L426:
+	movq	%rbx, %rax
+	movaps	%xmm1, %xmm5
+	movaps	%xmm1, %xmm2
+	movaps	%xmm1, %xmm6
+	movaps	%xmm1, %xmm3
+	movaps	%xmm1, %xmm7
+	movaps	%xmm1, %xmm4
+	movaps	%xmm1, %xmm8
+	jmp	.L421
+simd_v12_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	movaps	(%rsp), %xmm0
+	testb	$15, %bl
+	je	.L439
+	testl	%eax, %eax
+	je	.L439
+	movss	.LC0(%rip), %xmm1
+.L433:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm1
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L432
+	testl	%edx, %edx
+	jne	.L433
+.L432:
+	movl	%edx, %eax
+	cmpl	$47, %edx
+	jbe	.L440
+	movaps	%xmm0, %xmm7
+	movaps	%xmm0, %xmm2
+	movaps	%xmm0, %xmm8
+	movaps	%xmm0, %xmm3
+	movaps	%xmm0, %xmm9
+	movaps	%xmm0, %xmm4
+	movaps	%xmm0, %xmm10
+	movaps	%xmm0, %xmm5
+	movaps	%xmm0, %xmm11
+	movaps	%xmm0, %xmm6
+	movaps	%xmm0, %xmm12
+.L436:
+	mulps	(%rbx), %xmm0
+	mulps	16(%rbx), %xmm12
+	mulps	32(%rbx), %xmm6
+	mulps	48(%rbx), %xmm11
+	mulps	64(%rbx), %xmm5
+	mulps	80(%rbx), %xmm10
+	mulps	96(%rbx), %xmm4
+	mulps	112(%rbx), %xmm9
+	mulps	128(%rbx), %xmm3
+	mulps	144(%rbx), %xmm8
+	mulps	160(%rbx), %xmm2
+	mulps	176(%rbx), %xmm7
+	addq	$192, %rbx
+	subl	$48, %eax
+	cmpl	$47, %eax
+	ja	.L436
+	movl	%eax, %edx
+.L435:
+	testl	%edx, %edx
+	je	.L437
+	movl	%edx, %edx
+	leaq	(%rbx,%rdx,4), %rax
+.L438:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm1
+	cmpq	%rax, %rbx
+	jne	.L438
+.L437:
+	mulps	%xmm12, %xmm0
+	mulps	%xmm11, %xmm6
+	mulps	%xmm6, %xmm0
+	mulps	%xmm10, %xmm5
+	mulps	%xmm5, %xmm0
+	mulps	%xmm9, %xmm4
+	mulps	%xmm4, %xmm0
+	mulps	%xmm8, %xmm3
+	mulps	%xmm3, %xmm0
+	mulps	%xmm7, %xmm2
+	mulps	%xmm2, %xmm0
+	movaps	%xmm0, (%rsp)
+	movq	(%rsp), %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm1
+	shrq	$32, %rax
+	movd	%eax, %xmm2
+	mulss	%xmm2, %xmm1
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm3
+	mulss	%xmm3, %xmm1
+	shrq	$32, %rax
+	movd	%eax, %xmm4
+	mulss	%xmm4, %xmm1
+	movss	%xmm1, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L439:
+	movss	.LC0(%rip), %xmm1
+	jmp	.L432
+.L440:
+	movaps	%xmm0, %xmm7
+	movaps	%xmm0, %xmm2
+	movaps	%xmm0, %xmm8
+	movaps	%xmm0, %xmm3
+	movaps	%xmm0, %xmm9
+	movaps	%xmm0, %xmm4
+	movaps	%xmm0, %xmm10
+	movaps	%xmm0, %xmm5
+	movaps	%xmm0, %xmm11
+	movaps	%xmm0, %xmm6
+	movaps	%xmm0, %xmm12
+	jmp	.L435
+simd_v2a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	testb	$15, %bl
+	je	.L453
+	testl	%eax, %eax
+	je	.L453
+	movss	.LC0(%rip), %xmm0
+.L447:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm0
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L446
+	testl	%edx, %edx
+	jne	.L447
+.L446:
+	cmpl	$7, %edx
+	jbe	.L454
+	subl	$8, %edx
+	movl	%edx, %ecx
+	shrl	$3, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$5, %rax
+	addq	%rbx, %rax
+.L450:
+	movaps	(%rbx), %xmm1
+	mulps	16(%rbx), %xmm1
+	mulps	(%rsp), %xmm1
+	movaps	%xmm1, (%rsp)
+	addq	$32, %rbx
+	cmpq	%rax, %rbx
+	jne	.L450
+	sall	$3, %ecx
+	subl	%ecx, %edx
+.L449:
+	testl	%edx, %edx
+	je	.L451
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L452:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm0
+	cmpq	%rdx, %rax
+	jne	.L452
+.L451:
+	movq	(%rsp), %rax
+	movd	%eax, %xmm4
+	mulss	%xmm4, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm0
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm0
+	shrq	$32, %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm0
+	movss	%xmm0, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L453:
+	movss	.LC0(%rip), %xmm0
+	jmp	.L446
+.L454:
+	movq	%rbx, %rax
+	jmp	.L449
+simd_v4a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	testb	$15, %bl
+	je	.L467
+	testl	%eax, %eax
+	je	.L467
+	movss	.LC0(%rip), %xmm1
+.L461:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm1
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L460
+	testl	%edx, %edx
+	jne	.L461
+.L460:
+	cmpl	$15, %edx
+	jbe	.L468
+	subl	$16, %edx
+	movl	%edx, %ecx
+	shrl	$4, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$6, %rax
+	addq	%rbx, %rax
+.L464:
+	movaps	(%rbx), %xmm0
+	mulps	16(%rbx), %xmm0
+	movaps	32(%rbx), %xmm2
+	mulps	48(%rbx), %xmm2
+	mulps	%xmm2, %xmm0
+	mulps	(%rsp), %xmm0
+	movaps	%xmm0, (%rsp)
+	addq	$64, %rbx
+	cmpq	%rax, %rbx
+	jne	.L464
+	sall	$4, %ecx
+	subl	%ecx, %edx
+.L463:
+	testl	%edx, %edx
+	je	.L465
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L466:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm1
+	cmpq	%rdx, %rax
+	jne	.L466
+.L465:
+	movq	(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm1
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm1
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm1
+	shrq	$32, %rax
+	movd	%eax, %xmm4
+	mulss	%xmm4, %xmm1
+	movss	%xmm1, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L467:
+	movss	.LC0(%rip), %xmm1
+	jmp	.L460
+.L468:
+	movq	%rbx, %rax
+	jmp	.L463
+simd_v8a_combine:
+	endbr64
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$16, %rsp
+	movq	%rdi, %r12
+	movq	%rsi, %rbp
+	call	get_vec_start@PLT
+	movq	%rax, %rbx
+	movq	%r12, %rdi
+	call	vec_length@PLT
+	movl	%eax, %edx
+	movq	$0, (%rsp)
+	movq	$0, 8(%rsp)
+	movq	(%rsp), %rcx
+	movabsq	$-4294967296, %rdi
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movabsq	$4575657221408423936, %rsi
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, (%rsp)
+	movq	8(%rsp), %rcx
+	andq	%rdi, %rcx
+	orq	$1065353216, %rcx
+	movl	%ecx, %ecx
+	orq	%rsi, %rcx
+	movq	%rcx, 8(%rsp)
+	testb	$15, %bl
+	je	.L481
+	testl	%eax, %eax
+	je	.L481
+	movss	.LC0(%rip), %xmm2
+.L475:
+	addq	$4, %rbx
+	mulss	-4(%rbx), %xmm2
+	subl	$1, %edx
+	testb	$15, %bl
+	je	.L474
+	testl	%edx, %edx
+	jne	.L475
+.L474:
+	cmpl	$31, %edx
+	jbe	.L482
+	subl	$32, %edx
+	movl	%edx, %ecx
+	shrl	$5, %ecx
+	leal	1(%rcx), %eax
+	movl	%eax, %eax
+	salq	$7, %rax
+	addq	%rbx, %rax
+.L478:
+	movaps	(%rbx), %xmm0
+	mulps	16(%rbx), %xmm0
+	movaps	32(%rbx), %xmm1
+	mulps	48(%rbx), %xmm1
+	mulps	%xmm1, %xmm0
+	movaps	64(%rbx), %xmm1
+	mulps	80(%rbx), %xmm1
+	movaps	96(%rbx), %xmm3
+	mulps	112(%rbx), %xmm3
+	mulps	%xmm3, %xmm1
+	mulps	%xmm1, %xmm0
+	mulps	(%rsp), %xmm0
+	movaps	%xmm0, (%rsp)
+	subq	$-128, %rbx
+	cmpq	%rax, %rbx
+	jne	.L478
+	sall	$5, %ecx
+	subl	%ecx, %edx
+.L477:
+	testl	%edx, %edx
+	je	.L479
+	movl	%edx, %edx
+	leaq	(%rax,%rdx,4), %rdx
+.L480:
+	addq	$4, %rax
+	mulss	-4(%rax), %xmm2
+	cmpq	%rdx, %rax
+	jne	.L480
+.L479:
+	movq	(%rsp), %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm2
+	shrq	$32, %rax
+	movd	%eax, %xmm7
+	mulss	%xmm7, %xmm2
+	movq	8(%rsp), %rax
+	movd	%eax, %xmm5
+	mulss	%xmm5, %xmm2
+	shrq	$32, %rax
+	movd	%eax, %xmm6
+	mulss	%xmm6, %xmm2
+	movss	%xmm2, 0(%rbp)
+	addq	$16, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	ret
+
+.L481:
+	movss	.LC0(%rip), %xmm2
+	jmp	.L474
+.L482:
+	movq	%rbx, %rax
+	jmp	.L477
+unroll4x2as_combine:
+	endbr64
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movq	%rdi, %r13
+	movq	%rsi, %rbp
+	call	vec_length@PLT
+	movq	%rax, %r12
+	movq	%rax, %rbx
+	shrq	$63, %rbx
+	addq	%rax, %rbx
+	sarq	%rbx
+	movq	%r13, %rdi
+	call	get_vec_start@PLT
+	cmpq	$1, %r12
+	jle	.L492
+	leaq	(%rax,%rbx,4), %rcx
+	movss	.LC0(%rip), %xmm0
+	movaps	%xmm0, %xmm1
+	movl	$0, %edx
+.L489:
+	mulss	(%rax,%rdx,4), %xmm1
+	mulss	(%rcx,%rdx,4), %xmm0
+	addq	$1, %rdx
+	cmpq	%rdx, %rbx
+	jg	.L489
+.L488:
+	addq	%rbx, %rbx
+	cmpq	%rbx, %r12
+	jle	.L490
+	leaq	(%rax,%rbx,4), %rdx
+	leaq	(%rax,%r12,4), %rax
+.L491:
+	mulss	(%rdx), %xmm0
+	addq	$4, %rdx
+	cmpq	%rax, %rdx
+	jne	.L491
+.L490:
+	mulss	%xmm0, %xmm1
+	movss	%xmm1, 0(%rbp)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	popq	%r12
+	popq	%r13
+	ret
+
+.L492:
+	movss	.LC0(%rip), %xmm0
+	movaps	%xmm0, %xmm1
+	jmp	.L488
+register_combiners:
+	endbr64
+	pushq	%rbx
+	leaq	combine1_descr(%rip), %rdx
+	leaq	combine1(%rip), %rbx
+	movq	%rbx, %rsi
+	movq	%rbx, %rdi
+	call	add_combiner@PLT
+	leaq	combine2_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine2(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine3_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine3(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine3w_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine3w(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine4_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine4(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine4b_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine4b(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine4p_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine4p(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine5_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine5(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine5p_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine5p(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll2aw_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll2aw_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll3a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll3a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll4a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll4a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll5a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll5a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll6a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll6a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll16a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll16a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll2_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll2_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll3_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll3_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll4_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll4_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll16_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll16_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine6_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine6(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll4x2a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll4x2a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x2a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x2a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll3x3a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll3x3a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll4x4a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll4x4a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll5x5a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll5x5a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll6x6a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll6x6a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x4a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x4a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x8a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x8a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll10x10a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll10x10a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll12x6a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll12x6a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll12x12a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll12x12a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x2_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x2_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x4_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x4_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8x8_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8x8_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll9x3_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll9x3_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unrollx2as_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unrollx2as_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	combine7_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	combine7(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll3aa_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll3aa_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll4aa_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll4aa_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll5aa_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll5aa_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll6aa_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll6aa_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	unroll8aa_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	unroll8aa_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v1_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v1_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v2_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v2_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v4_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v4_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v8_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v8_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v12_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v12_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v2a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v2a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v4a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v4a_combine(%rip), %rdi
+	call	add_combiner@PLT
+	leaq	simd_v8a_descr(%rip), %rdx
+	movq	%rbx, %rsi
+	leaq	simd_v8a_combine(%rip), %rbx
+	movq	%rbx, %rdi
+	call	add_combiner@PLT
+	movsd	.LC1(%rip), %xmm1
+	movsd	.LC2(%rip), %xmm0
+	movq	%rbx, %rdi
+	call	log_combiner@PLT
+	popq	%rbx
+	ret
+
+simd_v8a_descr:
+simd_v4a_descr:
+simd_v2a_descr:
+simd_v12_descr:
+simd_v8_descr:
+simd_v4_descr:
+simd_v2_descr:
+simd_v1_descr:
+unroll8aa_descr:
+unroll6aa_descr:
+unroll5aa_descr:
+unroll4aa_descr:
+unroll3aa_descr:
+combine7_descr:
+unroll8x8_descr:
+unroll8x4_descr:
+unroll9x3_descr:
+unroll8x2_descr:
+unroll4x2as_descr:
+unrollx2as_descr:
+unroll10x10a_descr:
+unroll8x8a_descr:
+unroll6x6a_descr:
+unroll5x5a_descr:
+unroll12x12a_descr:
+unroll12x6a_descr:
+unroll8x4a_descr:
+unroll4x4a_descr:
+unroll3x3a_descr:
+unroll8x2a_descr:
+unroll4x2a_descr:
+combine6_descr:
+unroll16_descr:
+unroll8_descr:
+unroll4_descr:
+unroll3_descr:
+unroll2_descr:
+unroll16a_descr:
+unroll8a_descr:
+unroll6a_descr:
+unroll5a_descr:
+unroll4a_descr:
+unroll2aw_descr:
+combine5p_descr:
+unroll3a_descr:
+combine5_descr:
+combine4p_descr:
+combine4b_descr:
+combine4_descr:
+combine3w_descr:
+combine3_descr:
+combine2_descr:
+combine1_descr:
+.Letext0:
+.Ldebug_info0:
+.Ldebug_abbrev0:
+.Ldebug_loc2:
+.Ldebug_loc0:
+.Ldebug_loc3:
+.Ldebug_ranges0:
+.Ldebug_ranges2:
+.Ldebug_ranges3:
+.Ldebug_line0:
+0:
+1:
+2:
+3:
+4:

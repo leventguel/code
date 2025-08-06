@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 3403,
+    "line_end": 3444,
+    "text": "!silly_records.ads\npackage Silly_Records is\n\n   type Silly is record\n      X : Integer;\n      Y : Float;\n   end record\n     with String_Literal => To_Silly;\n\n   function To_Silly (S : Wide_Wide_String)\n                      return Silly;\nend Silly_Records;\n\n!silly_records.adb\npackage body Silly_Records is\n\n   function To_Silly (S : Wide_Wide_String)\n                      return Silly\n   is\n   begin\n      if S = \"Magic\" then\n         return (X => 42, Y => 42.0);\n      else\n         return (X => 0, Y => 0.0);\n      end if;\n   end To_Silly;\n\nend Silly_Records;\n\n!silly_magic.adb\nwith Ada.Text_IO;   use Ada.Text_IO;\nwith Silly_Records; use Silly_Records;\n\nprocedure Silly_Magic is\n   R1 : Silly;\nbegin\n   R1 := \"Magic\";\n   Put_Line (R1.X'Image & \", \" & R1.Y'Image);\nend Silly_Magic;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.User-Defined_Literals.Record_Literals",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "silly_records.ads",
+        "silly_records.adb",
+        "silly_magic.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "silly_magic.adb",
+    "text_hash": "0988a2b6f3ba0f4096bca5e9912e79a74473f0457fbcfb76ceda5fb865e68576950a4063121695c6452552edbddd721330ec1f45729d6fbf38ddbf4dd1361a75",
+    "text_hash_short": "2a077045f058a8d5c09c43f66fc128be"
+}

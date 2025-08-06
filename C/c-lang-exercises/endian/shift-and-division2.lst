@@ -1,0 +1,151 @@
+   1              		.file	"shift-and-division2.c"
+   2              	# GNU C17 (Ubuntu 11.4.0-1ubuntu1~22.04) version 11.4.0 (x86_64-linux-gnu)
+   3              	#	compiled by GNU C version 11.4.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl v
+   4              	
+   5              	# GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+   6              	# options passed: -mtune=generic -march=x86-64 -g -O0 -fsanitize-recover=all -fsanitize=shift,shift
+   7              		.text
+   8              	.Ltext0:
+   9              		.file 0 "/home/inline/data/home/inline/code/C/c-lang-exercises/endian" "shift-and-division2.c"
+  10              		.globl	a
+  11              		.data
+  12              		.align 4
+  15              	a:
+  16 0000 FFFFFFFF 		.long	-1
+  17              		.globl	c
+  18              		.bss
+  19              		.align 4
+  22              	c:
+  23 0000 00000000 		.zero	4
+  24              		.globl	d
+  25              		.align 4
+  28              	d:
+  29 0004 00000000 		.zero	4
+  30              		.section	.rodata
+  31              	.LC0:
+  32 0000 25642025 		.string	"%d %d %d\n"
+  32      64202564 
+  32      0A00
+  33              		.text
+  34              		.globl	main
+  36              	main:
+  37              	.LFB0:
+  38              		.file 1 "shift-and-division2.c"
+   1:shift-and-division2.c **** #include <stdio.h>
+   2:shift-and-division2.c **** 
+   3:shift-and-division2.c **** int a = -1;
+   4:shift-and-division2.c **** int c, d;
+   5:shift-and-division2.c **** 
+   6:shift-and-division2.c **** int main(void)
+   7:shift-and-division2.c **** {
+  39              		.loc 1 7 1
+  40              		.cfi_startproc
+  41 0000 F30F1EFA 		endbr64	
+  42 0004 55       		pushq	%rbp	#
+  43              		.cfi_def_cfa_offset 16
+  44              		.cfi_offset 6, -16
+  45 0005 4889E5   		movq	%rsp, %rbp	#,
+  46              		.cfi_def_cfa_register 6
+  47              	# shift-and-division2.c:8:   c = a >> 1;
+   8:shift-and-division2.c ****   c = a >> 1;
+  48              		.loc 1 8 9
+  49 0008 8B050000 		movl	a(%rip), %eax	# a, a.0_7
+  49      0000
+  50 000e D1F8     		sarl	%eax	# _1
+  51              	# shift-and-division2.c:8:   c = a >> 1;
+  52              		.loc 1 8 5
+  53 0010 89050000 		movl	%eax, c(%rip)	# _1, c
+  53      0000
+  54              	# shift-and-division2.c:9:   d = a / 2;
+   9:shift-and-division2.c ****   d = a / 2;
+  55              		.loc 1 9 5
+  56 0016 8B050000 		movl	a(%rip), %eax	# a, a.1_9
+  56      0000
+  57              	# shift-and-division2.c:9:   d = a / 2;
+  58              		.loc 1 9 9
+  59 001c 89C2     		movl	%eax, %edx	# a.1_9, tmp91
+  60 001e C1EA1F   		shrl	$31, %edx	#, tmp91
+  61 0021 01D0     		addl	%edx, %eax	# tmp91, tmp92
+  62 0023 D1F8     		sarl	%eax	# tmp93
+  63              	# shift-and-division2.c:9:   d = a / 2;
+  64              		.loc 1 9 5
+  65 0025 89050000 		movl	%eax, d(%rip)	# _3, d
+  65      0000
+  66              	# shift-and-division2.c:10:   printf("%d %d %d\n", a, c, d);
+  10:shift-and-division2.c ****   printf("%d %d %d\n", a, c, d);
+  67              		.loc 1 10 3
+  68 002b 8B0D0000 		movl	d(%rip), %ecx	# d, d.2_4
+  68      0000
+  69 0031 8B150000 		movl	c(%rip), %edx	# c, c.3_5
+  69      0000
+  70 0037 8B050000 		movl	a(%rip), %eax	# a, a.4_6
+  70      0000
+  71 003d 89C6     		movl	%eax, %esi	# a.4_6,
+  72 003f 488D0500 		leaq	.LC0(%rip), %rax	#, tmp94
+  72      000000
+  73 0046 4889C7   		movq	%rax, %rdi	# tmp94,
+  74 0049 B8000000 		movl	$0, %eax	#,
+  74      00
+  75 004e E8000000 		call	printf@PLT	#
+  75      00
+  76              	# shift-and-division2.c:11:   return 0;
+  11:shift-and-division2.c ****   return 0;
+  77              		.loc 1 11 10
+  78 0053 B8000000 		movl	$0, %eax	#, _12
+  78      00
+  79              	# shift-and-division2.c:12: }
+  12:shift-and-division2.c **** }
+  80              		.loc 1 12 1
+  81 0058 5D       		popq	%rbp	#
+  82              		.cfi_def_cfa 7, 8
+  83 0059 C3       		ret	
+  84              		.cfi_endproc
+  85              	.LFE0:
+  87              		.section	.rodata
+  88              	.LC1:
+  89 000a 73686966 		.string	"shift-and-division2.c"
+  89      742D616E 
+  89      642D6469 
+  89      76697369 
+  89      6F6E322E 
+  90              		.section	.data.rel.local,"aw"
+  91              		.align 32
+  94              	.Lubsan_data1:
+  95              	# <anonymous>:
+  96              	# __filename:
+  97 0000 00000000 		.quad	.LC1
+  97      00000000 
+  98              	# __line:
+  99 0008 0A000000 		.long	10
+ 100              	# __column:
+ 101 000c 03000000 		.long	3
+ 102              	# <anonymous>:
+ 103              	# __filename:
+ 104 0010 00000000 		.quad	0
+ 104      00000000 
+ 105              	# __line:
+ 106 0018 00000000 		.long	0
+ 107              	# __column:
+ 108 001c 00000000 		.long	0
+ 109              	# <anonymous>:
+ 110 0020 01000000 		.long	1
+ 111 0024 00000000 		.zero	4
+ 112              		.text
+ 113              	.Letext0:
+ 114              		.file 2 "/usr/x86_64-linux-gnu/include/stdio.h"
+ 407              		.section	.note.gnu.property,"a"
+ 408              		.align 8
+ 409 0000 04000000 		.long	1f - 0f
+ 410 0004 10000000 		.long	4f - 1f
+ 411 0008 05000000 		.long	5
+ 412              	0:
+ 413 000c 474E5500 		.string	"GNU"
+ 414              	1:
+ 415              		.align 8
+ 416 0010 020000C0 		.long	0xc0000002
+ 417 0014 04000000 		.long	3f - 2f
+ 418              	2:
+ 419 0018 03000000 		.long	0x3
+ 420              	3:
+ 421 001c 00000000 		.align 8
+ 422              	4:

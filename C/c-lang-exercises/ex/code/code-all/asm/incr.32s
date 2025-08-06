@@ -1,0 +1,178 @@
+	.file	"incr.c"
+	.text
+	.globl	simple
+	.type	simple, @function
+simple:
+.LFB39:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	(%edx), %eax
+	addl	8(%esp), %eax
+	movl	%eax, (%edx)
+	ret
+	.cfi_endproc
+.LFE39:
+	.size	simple, .-simple
+	.globl	simple_l
+	.type	simple_l, @function
+simple_l:
+.LFB40:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	(%edx), %eax
+	addl	8(%esp), %eax
+	movl	%eax, (%edx)
+	ret
+	.cfi_endproc
+.LFE40:
+	.size	simple_l, .-simple_l
+	.globl	call_simple
+	.type	call_simple, @function
+call_simple:
+.LFB41:
+	.cfi_startproc
+	movl	$98, %eax
+	ret
+	.cfi_endproc
+.LFE41:
+	.size	call_simple, .-call_simple
+	.globl	call_simple_l
+	.type	call_simple_l, @function
+call_simple_l:
+.LFB42:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.dx
+	addl	$_GLOBAL_OFFSET_TABLE_, %edx
+	movl	gval1@GOTOFF(%edx), %eax
+	addl	$12, %eax
+	movl	%eax, gval1@GOTOFF(%edx)
+	addl	gval2@GOTOFF(%edx), %eax
+	ret
+	.cfi_endproc
+.LFE42:
+	.size	call_simple_l, .-call_simple_l
+	.globl	post_incr
+	.type	post_incr, @function
+post_incr:
+.LFB43:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	(%edx), %eax
+	movl	%eax, %ecx
+	addl	8(%esp), %ecx
+	movl	%ecx, (%edx)
+	ret
+	.cfi_endproc
+.LFE43:
+	.size	post_incr, .-post_incr
+	.globl	post_incr_l
+	.type	post_incr_l, @function
+post_incr_l:
+.LFB44:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	(%edx), %eax
+	movl	%eax, %ecx
+	addl	8(%esp), %ecx
+	movl	%ecx, (%edx)
+	ret
+	.cfi_endproc
+.LFE44:
+	.size	post_incr_l, .-post_incr_l
+	.globl	main
+	.type	main, @function
+main:
+.LFB46:
+	.cfi_startproc
+	pushl	%ebp
+	.cfi_def_cfa_offset 8
+	.cfi_offset 5, -8
+	movl	%esp, %ebp
+	.cfi_def_cfa_register 5
+	pushl	%edi
+	pushl	%esi
+	pushl	%ebx
+	andl	$-16, %esp
+	subl	$16, %esp
+	.cfi_offset 7, -12
+	.cfi_offset 6, -16
+	.cfi_offset 3, -20
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	leal	val@GOTOFF(%ebx), %esi
+	leal	val_l@GOTOFF(%ebx), %edi
+	leal	2048(%esi), %eax
+	movl	%eax, 12(%esp)
+.L8:
+	call	random@PLT
+	movl	%eax, (%esi)
+	movl	%eax, (%edi)
+	addl	$4, %esi
+	addl	$4, %edi
+	cmpl	12(%esp), %esi
+	jne	.L8
+	movl	$0, %eax
+	leal	-12(%ebp), %esp
+	popl	%ebx
+	.cfi_restore 3
+	popl	%esi
+	.cfi_restore 6
+	popl	%edi
+	.cfi_restore 7
+	popl	%ebp
+	.cfi_restore 5
+	.cfi_def_cfa 4, 4
+	ret
+	.cfi_endproc
+.LFE46:
+	.size	main, .-main
+	.globl	val_l
+	.bss
+	.align 32
+	.type	val_l, @object
+	.size	val_l, 2048
+val_l:
+	.zero	2048
+	.globl	val
+	.align 32
+	.type	val, @object
+	.size	val, 2048
+val:
+	.zero	2048
+	.globl	gval2
+	.data
+	.align 4
+	.type	gval2, @object
+	.size	gval2, 4
+gval2:
+	.long	763
+	.globl	gval1
+	.align 4
+	.type	gval1, @object
+	.size	gval1, 4
+gval1:
+	.long	567
+	.section	.text.__x86.get_pc_thunk.dx,"axG",@progbits,__x86.get_pc_thunk.dx,comdat
+	.globl	__x86.get_pc_thunk.dx
+	.hidden	__x86.get_pc_thunk.dx
+	.type	__x86.get_pc_thunk.dx, @function
+__x86.get_pc_thunk.dx:
+.LFB49:
+	.cfi_startproc
+	movl	(%esp), %edx
+	ret
+	.cfi_endproc
+.LFE49:
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB50:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE50:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,24 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_FIXED_POINT
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U normalized_adapted_fixed_point_type%b  normalized_adapted_fixed_point_type.adb  cf98ff18 NE OO SU
+
+D normalized_adapted_fixed_point_type.adb  20240225201800 cf98ff18 normalized_adapted_fixed_point_type%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Normalized_Adapted_Fixed_Point_Type/3421800bb47b282d601a51d276944f62/main.adc  20240225201800 00000000
+G a e
+G c Z b b [normalized_adapted_fixed_point_type standard 1 11 none]
+X 1 normalized_adapted_fixed_point_type.adb
+1U11*Normalized_Adapted_Fixed_Point_Type 1b11 7l5 7t40
+2O9 TQ31
+

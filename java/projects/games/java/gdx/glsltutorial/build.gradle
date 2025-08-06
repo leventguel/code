@@ -1,0 +1,48 @@
+allprojects {
+    apply plugin: "idea"
+    apply plugin: "eclipse"
+
+    version = '1.0'
+    ext {
+        appName = 'GLSLTutorial'
+        gdxVersion = '1.13.1'
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://oss.sonatype.org/content/repositories/releases/" }
+    }
+}
+
+project(":core") {
+    apply plugin: "java"
+
+    dependencies {
+        implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        implementation "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+        
+        // Add LWJGL explicitly
+        implementation "org.lwjgl:lwjgl:3.3.2"
+        implementation "org.lwjgl:lwjgl-glfw:3.3.2"
+        implementation "org.lwjgl:lwjgl-opengl:3.3.2"
+    }
+}
+
+project(":desktop") {
+    apply plugin: "java"
+
+    dependencies {
+        implementation project(":core")
+        implementation "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        implementation "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+    }
+}
+
+tasks.eclipse.doLast {
+    delete ".project"
+}

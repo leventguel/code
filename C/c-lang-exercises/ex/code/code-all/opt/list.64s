@@ -1,0 +1,425 @@
+.Ltext0:
+list_len:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L4
+	movl	$0, %eax
+.L3:
+	addl	$1, %eax
+	movq	(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L3
+	ret
+
+.L4:
+	movl	$0, %eax
+	ret
+
+list_len_clear:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L9
+	movl	$0, %eax
+.L8:
+	movl	$0, 8(%rdi)
+	movq	(%rdi), %rdi
+	addl	$1, %eax
+	testq	%rdi, %rdi
+	jne	.L8
+	ret
+
+.L9:
+	movl	$0, %eax
+	ret
+
+list_sum_clear:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L14
+	movl	$0, %eax
+.L13:
+	addl	8(%rdi), %eax
+	movl	$0, 8(%rdi)
+	movq	(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L13
+	ret
+
+.L14:
+	movl	$0, %eax
+	ret
+
+list_sum:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L19
+	movl	$0, %eax
+.L18:
+	addl	8(%rdi), %eax
+	movq	(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L18
+	ret
+
+.L19:
+	movl	$0, %eax
+	ret
+
+list_sum2:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L24
+	movl	$0, %eax
+.L23:
+	movq	%rdi, %rdx
+	movq	(%rdi), %rdi
+	addl	8(%rdx), %eax
+	testq	%rdi, %rdi
+	jne	.L23
+	ret
+
+.L24:
+	movl	$0, %eax
+	ret
+
+pipe_sum2:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L29
+	movl	$0, %eax
+.L28:
+	movq	%rdi, %rdx
+	movq	(%rdi), %rdi
+	addl	8(%rdx), %eax
+	testq	%rdi, %rdi
+	jne	.L28
+	ret
+
+.L29:
+	movl	$0, %eax
+	ret
+
+rlist_len:
+	endbr64
+	movl	$0, %eax
+	testq	%rdi, %rdi
+	je	.L35
+	subq	$8, %rsp
+	movq	(%rdi), %rdi
+	call	rlist_len
+	addl	$1, %eax
+	addq	$8, %rsp
+	ret
+
+.L35:
+	ret
+
+rlist_sum:
+	endbr64
+	movl	$0, %eax
+	testq	%rdi, %rdi
+	je	.L42
+	pushq	%rbx
+	movq	%rdi, %rbx
+	movq	(%rdi), %rdi
+	call	rlist_sum
+	addl	8(%rbx), %eax
+	popq	%rbx
+	ret
+
+.L42:
+	ret
+
+list_copy:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L45
+	testq	%rsi, %rsi
+	je	.L45
+.L47:
+	movl	8(%rdi), %eax
+	movl	%eax, 8(%rsi)
+	movq	(%rdi), %rdi
+	movq	(%rsi), %rsi
+	testq	%rdi, %rdi
+	je	.L45
+	testq	%rsi, %rsi
+	jne	.L47
+.L45:
+	ret
+
+plist_copy:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L50
+	testq	%rsi, %rsi
+	je	.L50
+.L52:
+	movq	%rsi, %rax
+	movq	(%rsi), %rsi
+	movq	%rdi, %rdx
+	movq	(%rdi), %rdi
+	movl	8(%rdx), %edx
+	movl	%edx, 8(%rax)
+	testq	%rdi, %rdi
+	je	.L50
+	testq	%rsi, %rsi
+	jne	.L52
+.L50:
+	ret
+
+plist_copy2:
+	endbr64
+	testq	%rdi, %rdi
+	je	.L55
+	testq	%rsi, %rsi
+	je	.L55
+.L57:
+	movq	%rdi, %rdx
+	movq	(%rdi), %rdi
+	movq	%rsi, %rax
+	movq	(%rsi), %rsi
+	movl	8(%rdx), %edx
+	movl	%edx, 8(%rax)
+	testq	%rdi, %rdi
+	je	.L55
+	testq	%rsi, %rsi
+	jne	.L57
+.L55:
+	ret
+
+stationary_copy:
+	endbr64
+	movl	$1024, %eax
+.L61:
+	movl	8(%rdi), %edx
+	movl	%edx, 8(%rsi)
+	subl	$1, %eax
+	jne	.L61
+	ret
+
+test:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	leal	-1(%rdi), %ebx
+	leaq	main_list(%rip), %rdi
+	movslq	%ebx, %rbx
+	salq	$4, %rbx
+	addq	%rdi, %rbx
+	movq	(%rbx), %rbp
+	movq	$0, (%rbx)
+	movslq	myindex(%rip), %rdx
+	leaq	test_fun(%rip), %rax
+	call	*(%rax,%rdx,8)
+	movq	%rbp, (%rbx)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+test2a:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	leal	-1(%rdi), %ebx
+	leaq	main_list(%rip), %rdi
+	movslq	%ebx, %rbx
+	salq	$4, %rbx
+	addq	%rdi, %rbx
+	movq	(%rbx), %rbp
+	movq	$0, (%rbx)
+	movslq	myindex(%rip), %rdx
+	movq	%rdi, %rsi
+	leaq	test2_fun(%rip), %rax
+	call	*(%rax,%rdx,8)
+	movq	%rbp, (%rbx)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+test2b:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	leal	-1(%rdi), %ebx
+	leaq	main_list(%rip), %rdi
+	movslq	%ebx, %rbx
+	salq	$4, %rbx
+	addq	%rdi, %rbx
+	movq	(%rbx), %rbp
+	movq	$0, (%rbx)
+	movslq	myindex(%rip), %rdx
+	movq	main_list(%rip), %rsi
+	leaq	test2_fun(%rip), %rax
+	call	*(%rax,%rdx,8)
+	movq	%rbp, (%rbx)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+test2c:
+	endbr64
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	leal	-1(%rdi), %ebx
+	leaq	main_list(%rip), %rsi
+	movslq	%ebx, %rbx
+	salq	$4, %rbx
+	addq	%rsi, %rbx
+	movq	(%rbx), %rbp
+	movq	$0, (%rbx)
+	movslq	myindex(%rip), %rdx
+	movq	main_list(%rip), %rdi
+	leaq	test2_fun(%rip), %rax
+	call	*(%rax,%rdx,8)
+	movq	%rbp, (%rbx)
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+mylink:
+	endbr64
+	leal	-1(%rdi), %ecx
+	testl	%ecx, %ecx
+	jle	.L72
+	leaq	16+main_list(%rip), %rax
+	movl	%ecx, %edi
+	movl	$0, %edx
+.L73:
+	movl	%edx, -8(%rax)
+	addl	$1, %edx
+	movq	%rax, -16(%rax)
+	addq	$16, %rax
+	cmpl	%edi, %edx
+	jne	.L73
+.L72:
+	movslq	%ecx, %rdx
+	salq	$4, %rdx
+	leaq	main_list(%rip), %rax
+	addq	%rdx, %rax
+	movl	%ecx, 8(%rax)
+	movq	$0, (%rax)
+	ret
+
+run_test:
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movl	%edi, %ebx
+	movl	$1024, %edi
+	call	mylink
+	movslq	%ebx, %rbp
+	leaq	main_list(%rip), %rdi
+	leaq	test_fun(%rip), %rax
+	call	*(%rax,%rbp,8)
+	movl	%eax, %r8d
+	leaq	test_descr(%rip), %rax
+	movq	(%rax,%rbp,8), %rdx
+	movl	$1024, %ecx
+	leaq	.LC0(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%ebx, myindex(%rip)
+	movl	$1024, %esi
+	leaq	test(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC1(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+run_test2:
+	pushq	%rbp
+	pushq	%rbx
+	subq	$8, %rsp
+	movl	%edi, %ebp
+	movl	%esi, %ebx
+	movl	$1024, %edi
+	call	mylink
+	movslq	%ebx, %rbx
+	leaq	case2_descr(%rip), %rax
+	movq	(%rax,%rbx,8), %rcx
+	movslq	%ebp, %rdx
+	leaq	test2_descr(%rip), %rax
+	movq	(%rax,%rdx,8), %rdx
+	leaq	.LC2(%rip), %rsi
+	movl	$1, %edi
+	movl	$0, %eax
+	call	__printf_chk@PLT
+	movl	%ebp, myindex(%rip)
+	leaq	case_fun(%rip), %rax
+	movq	(%rax,%rbx,8), %rdi
+	movl	$1024, %esi
+	call	find_cpe@PLT
+	leaq	.LC1(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+
+main:
+	endbr64
+	pushq	%rbx
+	movl	$0, %ebx
+.L80:
+	movl	%ebx, %edi
+	call	run_test
+	addl	$1, %ebx
+	cmpl	$8, %ebx
+	jne	.L80
+	movl	$0, %ebx
+.L81:
+	movl	$0, %esi
+	movl	%ebx, %edi
+	call	run_test2
+	movl	$1, %esi
+	movl	%ebx, %edi
+	call	run_test2
+	movl	$2, %esi
+	movl	%ebx, %edi
+	call	run_test2
+	addl	$1, %ebx
+	cmpl	$4, %ebx
+	jne	.L81
+	movl	$0, %eax
+	popq	%rbx
+	ret
+
+case2_descr:
+case_fun:
+test2_descr:
+test2_fun:
+test_descr:
+test_fun:
+main_list:
+.Letext0:
+.Ldebug_info0:
+.Ldebug_abbrev0:
+.Ldebug_loc2:
+.Ldebug_loc0:
+.Ldebug_loc3:
+.Ldebug_ranges0:
+.Ldebug_ranges2:
+.Ldebug_ranges3:
+.Ldebug_line0:
+0:
+1:
+2:
+3:
+4:

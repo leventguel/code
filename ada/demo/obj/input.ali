@@ -1,0 +1,234 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -g
+A -gnatwe
+A -gnaty
+A -gnato
+A -g
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_FLOATING_POINT
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_OBSOLESCENT_FEATURES
+
+U input%b		input.adb		3bd2cc91 NE OO PK
+W ada%s			ada.ads			ada.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.handling%s  a-chahan.adb	a-chahan.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.float_aux%s
+Z ada.text_io.float_io%s
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W except%s		except.ads		except.ali
+W system%s		system.ads		system.ali
+Z system.fat_flt%s	s-fatflt.ads		s-fatflt.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_flt%s	s-imgflt.ads		s-imgflt.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_lflt%s	s-imglfl.ads		s-imglfl.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_llf%s	s-imgllf.ads		s-imgllf.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_util%s	s-imguti.adb		s-imguti.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.val_flt%s	s-valflt.ads		s-valflt.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lflt%s	s-vallfl.ads		s-vallfl.ali
+Z system.val_llf%s	s-valllf.ads		s-valllf.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+
+U input%s		input.ads		53dbdc1d EE NE OO PK
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+
+D ada.ads		20210520051130 76789da1 ada%s
+D a-charac.ads		20210520051127 2d3ec45b ada.characters%s
+D a-chahan.ads		20210520051127 0ce1b450 ada.characters.handling%s
+D a-except.ads		20210520051127 946f3014 ada.exceptions%s
+D a-ioexce.ads		20210520051127 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20210520051128 119b8fb3 ada.streams%s
+D a-string.ads		20210520051128 90ac6797 ada.strings%s
+D a-sttebu.ads		20210520051128 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20210520051128 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20210520051129 9eaa38c6 ada.tags%s
+D a-textio.ads		20210520051129 aef4d56d ada.text_io%s
+D a-tiflau.ads		20210520051129 40ab5f5e ada.text_io.float_aux%s
+D a-tiflau.adb		20210520051129 1a734a41 ada.text_io.float_aux%b
+D a-tiflio.ads		20210520051129 fcca4daa ada.text_io.float_io%s
+D a-tiflio.adb		20210520051129 46ae63e6 ada.text_io.float_io%b
+D a-tigeau.ads		20210520051129 e643cdf3 ada.text_io.generic_aux%s
+D a-tiinau.ads		20210520051129 1c79f78d ada.text_io.integer_aux%s
+D a-tiinau.adb		20210520051129 89004916 ada.text_io.integer_aux%b
+D a-tiinio.ads		20210520051129 390edddb ada.text_io.integer_io%s
+D a-tiinio.adb		20210520051129 b79731f4 ada.text_io.integer_io%b
+D a-unccon.ads		20210520051129 0e9b276f ada.unchecked_conversion%s
+D except.ads		20221219122733 0f98304b except%s
+D input.ads		20221219122733 53dbdc1d input%s
+D input.adb		20221219122733 c58441fa input%b
+D interfac.ads		20210520051131 edec285f interfaces%s
+D i-cstrea.ads		20210520051131 e53d8b8e interfaces.c_streams%s
+D system.ads		20210520051134 a2da961d system%s
+D s-crtl.ads		20210520051131 0ebbdb71 system.crtl%s
+D s-exctab.ads		20210520051131 54135002 system.exception_table%s
+D s-fatflt.ads		20210520051131 11beb392 system.fat_flt%s
+D s-fatgen.ads		20210520051131 d28c6cfe system.fat_gen%s
+D s-ficobl.ads		20210520051131 078245e4 system.file_control_block%s
+D s-imageb.ads		20210520051132 3953e0e6 system.image_b%s
+D s-imagei.ads		20210520051132 0d3f86a7 system.image_i%s
+D s-imager.ads		20210520051132 500b11a9 system.image_r%s
+D s-imageu.ads		20210520051132 525c30c6 system.image_u%s
+D s-imagew.ads		20210520051132 9d2dd267 system.image_w%s
+D s-imgbiu.ads		20210520051132 0a8e1c41 system.img_biu%s
+D s-imgflt.ads		20210520051132 78689de8 system.img_flt%s
+D s-imgint.ads		20210520051132 bdb6f5ec system.img_int%s
+D s-imglfl.ads		20210520051132 59c0865c system.img_lflt%s
+D s-imgllb.ads		20210520051132 47d0db9f system.img_llb%s
+D s-imgllf.ads		20210520051132 39f1d16c system.img_llf%s
+D s-imglli.ads		20210520051132 3723d9ff system.img_lli%s
+D s-imglllb.ads		20210520051132 30212eed system.img_lllb%s
+D s-imgllli.ads		20210520051132 5cf3dc07 system.img_llli%s
+D s-imglllw.ads		20210520051132 9e2b0560 system.img_lllw%s
+D s-imgllu.ads		20210520051132 e025ba90 system.img_llu%s
+D s-imgllw.ads		20210520051132 bf9c9c15 system.img_llw%s
+D s-imguns.ads		20210520051132 0e4da2ac system.img_uns%s
+D s-imguti.ads		20210520051132 6b7a7f2f system.img_util%s
+D s-imgwiu.ads		20210520051132 912a95f2 system.img_wiu%s
+D s-parame.ads		20210520051133 4752c4cb system.parameters%s
+D s-powflt.ads		20210520051133 46f7a1b9 system.powten_flt%s
+D s-powlfl.ads		20210520051133 241b984d system.powten_lflt%s
+D s-powllf.ads		20210520051133 9900c89e system.powten_llf%s
+D s-putima.ads		20210520051133 4e095881 system.put_images%s
+D s-secsta.ads		20210520051133 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20210520051133 a7318a92 system.soft_links%s
+D s-stache.ads		20210520051133 a37c21ec system.stack_checking%s
+D s-stalib.ads		20210520051133 472fbca8 system.standard_library%s
+D s-stoele.ads		20210520051133 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20210520051133 ed88f8fb system.storage_elements%b
+D s-traent.ads		20210520051133 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20210520051133 2b077493 system.unsigned_types%s
+D s-valflt.ads		20210520051133 d738ba7d system.val_flt%s
+D s-valint.ads		20210520051133 e7fcadb7 system.val_int%s
+D s-vallfl.ads		20210520051133 a92e3e95 system.val_lflt%s
+D s-valllf.ads		20210520051133 ce309699 system.val_llf%s
+D s-vallli.ads		20210520051133 0767e6f3 system.val_lli%s
+D s-valllli.ads		20210520051133 f758e795 system.val_llli%s
+D s-vallllu.ads		20210520051133 87566fa4 system.val_lllu%s
+D s-valllu.ads		20210520051133 660d930f system.val_llu%s
+D s-valrea.ads		20210520051133 8ddc6624 system.val_real%s
+D s-valuns.ads		20210520051133 dac7b45d system.val_uns%s
+D s-valuei.ads		20210520051133 978dd0a6 system.value_i%s
+D s-valueu.ads		20210520051133 7b8fccf5 system.value_u%s
+D s-wchcon.ads		20210520051134 1b7d22d2 system.wch_con%s
+D unchconv.ads		20210520051134 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [next_word input 5 13 none]
+G c Z s b [read_number input 12 14 none]
+G c Z s b [skip_line input 22 14 none]
+G c Z s b [current_line input 25 13 none]
+G c Z s b [column_number input 28 13 none]
+G c Z s b [line_number input 31 13 none]
+G c Z b b [get_char input 33 13 none]
+G c Z b b [end_line input 36 13 none]
+G c Z b b [read_new_line input 41 14 none]
+G c Z b b [skip_spaces input 44 14 none]
+G c Z b b [unread_char input 48 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 24|1r6 3r6 3r23 140r30 141r30 158r15 172r15 200r22 212r16 216r10
+. 225r7 227r10 227r39 228r10
+X 2 a-charac.ads
+16K13*Characters 18e19 24|1r10 200r26
+X 3 a-chahan.ads
+36K24*Handling 160e28 24|1w21 200r37
+68V13*To_Upper{character} 24|200s46
+X 11 a-textio.ads
+58K13*Text_IO 725e16 24|3w10 3r27 140r34 141r34 158r19 172r19 212r20 216r14
+. 225r11 227r14 227r43 228r14
+65P9*File_Type
+183P9*File_Access(65P9) 24|212r28
+185V13*Standard_Input{183P9} 24|227s51
+189V13*Current_Input{183P9} 24|227s22
+313V13*End_Of_File{boolean} 24|216s22
+479U14*Get_Line 24|225s19
+506U14*Put_Line 24|228s22
+546X4*Data_Error 24|158r27 172r27
+X 14 a-tiflio.ads
+46k21*Float_IO 112e25 24|141r42
+93U14 Get 24|164s18[141]
+94a7 From{string} 24|164r23[141]
+95f7 Item{float} 24|164r34[141]
+96i7 Last{positive} 24|164r45[141]
+X 19 a-tiinio.ads
+46k21*Integer_IO 108e27 24|140r42
+90U14 Get 24|150s17[140]
+91a7 From{string} 24|150r22[140]
+92i7 Item{integer} 24|150r33[140]
+93i7 Last{positive} 24|150r44[140]
+X 22 except.ads
+3K9*Except 15e11 24|2w6 217r16
+8X4*Exit_SDC 24|217r23
+X 23 input.ads
+3K9*Input 34l5 34e10 24|5b14 186r7 258r26 264r7 280l5 280t10
+5V13*Next_Word{string} 24|182b13 205l8 205t17
+11E9*Number_Kind 11e60 16r15 24|133r15
+11n25*No_Number{11E9} 24|146r12
+11n36*Int_Number{11E9} 24|153r18
+11n48*Real_Number{11E9} 24|167r18
+12U14*Read_Number 13>7 14<7 15<7 16<7 24|129b14 176l8 176t19
+13a7 S{string} 24|130b7 150r30 152r20 164r31 166r20
+14i7 I{integer} 24|131b7 137r29 150m41
+15f7 R{float} 24|132b7 138r29 164m42
+16e7 K{11E9} 24|133b7 146m7 153m13 167m13
+22U14*Skip_Line 24|244b14 247l8 247t17
+25V13*Current_Line{string} 24|82b13 85l8 85t20
+28V13*Column_Number{natural} 24|58b13 76l8 76t21
+31V13*Line_Number{natural} 24|120b13 123l8 123t19
+X 24 input.adb
+11E12 Printable_Character{character} 189r34 259r36
+15N4 Line_Size 16r30
+16a4 Line{string} 68r13 84r14 84r20 110r12 189r13 196r24 214r21 225m29 228r32
+. 228r38 235m7 273r28 276r24
+19i4 First_Char{positive} 67r21 93r26 110r18 111m7 111r21 188r16 189r19 190m10
+. 190r24 196r39 214m7 246m7 273r10 274m10 274r24 276m10
+23i4 Last_Char{natural} 84r34 93r14 225m35 228r52 234m7 234r20 235r13 246r21
+26i4 Line_Num{natural} 122r14 237m7 237r19
+33V13 Get_Char{character} 100b13 114l8 114t16 258s32
+36V13 End_Line{boolean} 36>23 91b13 94l8 94t16 106s10
+36i23 N{positive} 91b23 93r40
+41U14 Read_New_Line 107s10 211b14 238l8 238t21
+44U14 Skip_Spaces 186s13 253b14 265l8 265t19
+48U14 Unread_Char 48>27 264s13 271b14 278l8 278t19
+48i27 N{positive} 271b27 273r23 274r37
+59i7 Col{natural} 69m13 69r20 71m13 71r20 71r31 75r14
+67i11 I{integer} 68r19
+101e7 C{character} 110m7 113r14
+140K15 Int_Io[19|46] 150r10
+141K15 Real_Io[14|46] 164r10
+143i7 Last{positive} 150m52 152r13 164m53 166r13
+148q7 Try_Integer 160l11 160e22
+162q7 Try_Float 174l11 174e20
+183i7 Start{natural} 188m7 196r30
+196a10 S{string} 199r19 200m13 200r56 203r17
+199i14 I{integer} 200r16 200r59
+254e7 Current_Char{character} 258m10 259r20
+

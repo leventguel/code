@@ -1,0 +1,106 @@
+	.file	"while.c"
+	.text
+	.globl	loop_while_old
+	.type	loop_while_old, @function
+loop_while_old:
+.LFB0:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %eax
+	movl	12(%esp), %ebx
+	movl	%eax, %ecx
+	movl	$0, %edx
+.L2:
+	addl	%eax, %ecx
+	subl	%ebx, %eax
+	addl	%ebx, %edx
+	cmpl	$255, %edx
+	jle	.L2
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	loop_while_old, .-loop_while_old
+	.globl	loop_while_old_goto
+	.type	loop_while_old_goto, @function
+loop_while_old_goto:
+.LFB1:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %eax
+	movl	12(%esp), %ebx
+	movl	%eax, %ecx
+	movl	$0, %edx
+.L6:
+	addl	%eax, %ecx
+	subl	%ebx, %eax
+	addl	%ebx, %edx
+	cmpl	$255, %edx
+	jle	.L6
+	movl	%ecx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	loop_while_old_goto, .-loop_while_old_goto
+	.globl	loop_while
+	.type	loop_while, @function
+loop_while:
+.LFB2:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %ecx
+	cmpl	%ecx, %eax
+	jge	.L12
+	addl	%ecx, %eax
+	addl	%ecx, %ecx
+	movl	$1, %edx
+.L11:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%ecx, %eax
+	jne	.L11
+.L9:
+	movl	%edx, %eax
+	ret
+.L12:
+	movl	$1, %edx
+	jmp	.L9
+	.cfi_endproc
+.LFE2:
+	.size	loop_while, .-loop_while
+	.globl	loop_while_goto
+	.type	loop_while_goto, @function
+loop_while_goto:
+.LFB3:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %ecx
+	movl	$1, %edx
+.L15:
+	cmpl	%ecx, %eax
+	jge	.L14
+	addl	%ecx, %eax
+	addl	%ecx, %ecx
+.L16:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%ecx, %eax
+	jne	.L16
+.L14:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	loop_while_goto, .-loop_while_goto
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

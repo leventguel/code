@@ -1,0 +1,19 @@
+	.file	"args.c"
+	.text
+	.globl	fun
+	.type	fun, @function
+fun:
+.LFB0:
+	.cfi_startproc
+	movsbl	8(%esp), %edx
+	movl	12(%esp), %eax
+	movl	%edx, (%eax)
+	movswl	4(%esp), %edx
+	movl	16(%esp), %eax
+	subl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fun, .-fun
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__floating_point_demo.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Demo/06998775497b68b742700138faecbb6a/main.gpr
+20240225201803 3752138341dd35f45aaba7004deacec3
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Demo/06998775497b68b742700138faecbb6a/floating_point_demo.o
+[GENERATED SOURCE FILES]
+b__floating_point_demo.ads
+b__floating_point_demo.adb
+b__floating_point_demo.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Demo/06998775497b68b742700138faecbb6a/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Floating_Point_Demo/06998775497b68b742700138faecbb6a/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

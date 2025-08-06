@@ -1,0 +1,42 @@
+/* Beispiel3714.java */
+
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class Beispiel3714
+extends JFrame
+implements ActionListener
+{
+  private JProgressBar pb;
+  private int          value = 0;
+
+  public Beispiel3714()
+  {
+    super("JProgressBar");
+    addWindowListener(new WindowClosingAdapter(true));
+    Container cp = getContentPane();
+    //Fortschrittsanzeige
+    pb = new JProgressBar(JProgressBar.HORIZONTAL, 0, 100);
+    pb.setStringPainted(true);
+    cp.add(pb, BorderLayout.NORTH);
+    //Weiter-Button
+    JButton button = new JButton("Weiter");
+    button.addActionListener(this);
+    cp.add(button, BorderLayout.SOUTH);
+  }
+
+  public void actionPerformed(ActionEvent event)
+  {
+    value = (value >= 100 ? 0 : value + 5);
+    pb.setValue(value);
+  }
+
+  public static void main(String[] args)
+  {
+    Beispiel3714 frame = new Beispiel3714();
+    frame.setLocation(100, 100);
+    frame.setSize(300, 150);
+    frame.setVisible(true);
+  }
+}

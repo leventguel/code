@@ -1,0 +1,2 @@
+main.adb:5:11: warning: value not in range of type "Standard.Integer" [enabled by default]
+main.adb:5:11: warning: Constraint_Error will be raised at run time [enabled by default]

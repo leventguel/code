@@ -1,0 +1,48 @@
+	.file	"continue-eg.c"
+	.text
+	.globl	loop1
+	.type	loop1, @function
+loop1:
+.LFB0:
+	.cfi_startproc
+	movl	$20, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	loop1, .-loop1
+	.globl	loop2
+	.type	loop2, @function
+loop2:
+.LFB1:
+	.cfi_startproc
+	movl	$0, %eax
+	jmp	.L3
+.L8:
+	addl	$1, %eax
+.L3:
+	movl	%eax, %edx
+	andl	$1, %edx
+.L4:
+	cmpl	$10, %eax
+	je	.L7
+	testl	%edx, %edx
+	je	.L8
+	jmp	.L4
+.L7:
+	movl	$45, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	loop2, .-loop2
+	.globl	loop32
+	.type	loop32, @function
+loop32:
+.LFB2:
+	.cfi_startproc
+	movl	$20, %eax
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	loop32, .-loop32
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

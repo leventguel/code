@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1504,
+    "line_end": 1519,
+    "text": "pragma Ada_2022;\n\nwith Points; use Points;\n\nprocedure Show_Array_Aggregates is\n   P : Point_3D;\nbegin\n   P := [1 => 4];\n   --  ERROR: value of components at indices\n   --         2 and 3 are missing\n\n   Display (P);\nend Show_Array_Aggregates;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-run-expect-failure"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_aggregates.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_aggregates.adb",
+    "text_hash": "29ca9ffb0a708f0d9f9626e519bfe3ba020c3bfa61d26daba19c8f0f794192b8c8874bbfd70a7006ec24e7ddead08b30b982a3e3a646697703676c3b722e4cdc",
+    "text_hash_short": "40d3a65f7fc0602782e548385ae07769"
+}

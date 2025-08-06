@@ -1,0 +1,93 @@
+
+p:     elf64-x86-64 dosya biçemi
+p
+mimari: i386:x86-64, seçenekler 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+başlangıç adresi 0x0000000000001060
+
+Yazılım Başlığı:
+    PHDR off    0x0000000000000040 vaddr 0x0000000000000040 paddr 0x0000000000000040 align 2**3
+         filesz 0x00000000000002d8 memsz 0x00000000000002d8 flags r--
+  INTERP off    0x0000000000000318 vaddr 0x0000000000000318 paddr 0x0000000000000318 align 2**0
+         filesz 0x000000000000001c memsz 0x000000000000001c flags r--
+    LOAD off    0x0000000000000000 vaddr 0x0000000000000000 paddr 0x0000000000000000 align 2**12
+         filesz 0x0000000000000608 memsz 0x0000000000000608 flags r--
+    LOAD off    0x0000000000001000 vaddr 0x0000000000001000 paddr 0x0000000000001000 align 2**12
+         filesz 0x0000000000000189 memsz 0x0000000000000189 flags r-x
+    LOAD off    0x0000000000002000 vaddr 0x0000000000002000 paddr 0x0000000000002000 align 2**12
+         filesz 0x00000000000000d8 memsz 0x00000000000000d8 flags r--
+    LOAD off    0x0000000000002df0 vaddr 0x0000000000003df0 paddr 0x0000000000003df0 align 2**12
+         filesz 0x0000000000000230 memsz 0x0000000000000240 flags rw-
+ DYNAMIC off    0x0000000000002e00 vaddr 0x0000000000003e00 paddr 0x0000000000003e00 align 2**3
+         filesz 0x00000000000001c0 memsz 0x00000000000001c0 flags rw-
+    NOTE off    0x0000000000000338 vaddr 0x0000000000000338 paddr 0x0000000000000338 align 2**3
+         filesz 0x0000000000000030 memsz 0x0000000000000030 flags r--
+    NOTE off    0x0000000000000368 vaddr 0x0000000000000368 paddr 0x0000000000000368 align 2**2
+         filesz 0x0000000000000044 memsz 0x0000000000000044 flags r--
+0x6474e553 off    0x0000000000000338 vaddr 0x0000000000000338 paddr 0x0000000000000338 align 2**3
+         filesz 0x0000000000000030 memsz 0x0000000000000030 flags r--
+EH_FRAME off    0x0000000000002004 vaddr 0x0000000000002004 paddr 0x0000000000002004 align 2**2
+         filesz 0x0000000000000034 memsz 0x0000000000000034 flags r--
+   STACK off    0x0000000000000000 vaddr 0x0000000000000000 paddr 0x0000000000000000 align 2**4
+         filesz 0x0000000000000000 memsz 0x0000000000000000 flags rw-
+   RELRO off    0x0000000000002df0 vaddr 0x0000000000003df0 paddr 0x0000000000003df0 align 2**0
+         filesz 0x0000000000000210 memsz 0x0000000000000210 flags r--
+
+Dinamik Bölüm:
+  NEEDED               libc.so.6
+  INIT                 0x0000000000001000
+  FINI                 0x000000000000117c
+  INIT_ARRAY           0x0000000000003df0
+  INIT_ARRAYSZ         0x0000000000000008
+  FINI_ARRAY           0x0000000000003df8
+  FINI_ARRAYSZ         0x0000000000000008
+  GNU_HASH             0x00000000000003b0
+  STRTAB               0x0000000000000468
+  SYMTAB               0x00000000000003d8
+  STRSZ                0x0000000000000088
+  SYMENT               0x0000000000000018
+  DEBUG                0x0000000000000000
+  PLTGOT               0x0000000000003fc0
+  RELA                 0x0000000000000530
+  RELASZ               0x00000000000000d8
+  RELAENT              0x0000000000000018
+  FLAGS                0x0000000000000008
+  FLAGS_1              0x0000000008000001
+  VERNEED              0x0000000000000500
+  VERNEEDNUM           0x0000000000000001
+  VERSYM               0x00000000000004f0
+  RELACOUNT            0x0000000000000004
+
+Sürüm Referansları:
+  libc.so.6'den isteniyor:
+    0x09691a75 0x00 03 GLIBC_2.2.5
+    0x069691b4 0x00 02 GLIBC_2.34
+
+Bölümler:
+Idx Name          Size      VMA               LMA               File off  Algn
+ 22 .data         00000020  0000000000004000  0000000000004000  00003000  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+SYMBOL TABLE:
+0000000000004000  w      .data	0000000000000000              data_start
+0000000000004020 g       .data	0000000000000000              _edata
+0000000000004000 g       .data	0000000000000000              __data_start
+0000000000004018 g     O .data	0000000000000008              bufp0
+0000000000004008 g     O .data	0000000000000000              .hidden __dso_handle
+0000000000004010 g     O .data	0000000000000008              buf
+0000000000004020 g     O .data	0000000000000000              .hidden __TMC_END__
+
+
+
+Disassembly of section .data:
+
+0000000000004000 <__data_start>:
+	...
+
+0000000000004008 <__dso_handle>:
+    4008:	08 40 00 00 00 00 00 00                             .@......
+
+0000000000004010 <buf>:
+    4010:	01 00 00 00 02 00 00 00                             ........
+
+0000000000004018 <bufp0>:
+    4018:	10 40 00 00 00 00 00 00                             .@......

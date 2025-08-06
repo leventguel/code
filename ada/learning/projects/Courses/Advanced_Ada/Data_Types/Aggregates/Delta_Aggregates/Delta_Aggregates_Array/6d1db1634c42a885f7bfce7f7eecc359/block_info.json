@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 2680,
+    "line_end": 2696,
+    "text": "pragma Ada_2022;\n\nwith Points; use Points;\n\nprocedure Show_Points is\n   P1, P3 : Point_3D;\nbegin\n   P1 := [0.5, 0.7, 0.3];\n   Display (P1);\n\n   P3 := [P1 with delta\n            P3'First + 1 .. P3'Last => 0.0];\n   Display (P3);\nend Show_Points;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Delta_Aggregates.Delta_Aggregates_Array",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_points.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_points.adb",
+    "text_hash": "abb3716888932afe6d6dd9c3472c9e4c7a843700268aed6b4359ce4cfdd4858029f2078d9dd6799b9b3efcffd97acc1960503ce8b5baa723aebb8b405b3ce0bd",
+    "text_hash_short": "6d1db1634c42a885f7bfce7f7eecc359"
+}

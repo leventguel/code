@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/user_defined_literals.rst",
+    "line_start": 26,
+    "line_end": 63,
+    "text": "!main.adb\npragma Ada_2022;\n\nwith Ada.Wide_Wide_Text_IO;\nwith Ada.Characters.Conversions;\n\nprocedure Main is\n\n   type My_Type (Length : Natural) is record\n      Value : Wide_Wide_String (1 .. Length);\n   end record\n     with String_Literal => From_String,\n       Real_Literal      => From_Real,\n       Integer_Literal   => From_Integer;\n\n   function From_String (Value : Wide_Wide_String) return My_Type is\n      ((Length => Value'Length, Value => Value));\n\n   function From_Real (Value : String) return My_Type is\n      ((Length => Value'Length,\n        Value  => Ada.Characters.Conversions.To_Wide_Wide_String (Value)));\n\n   function From_Integer (Value : String) return My_Type renames From_Real;\n\n   procedure Print (Self : My_Type) is\n   begin\n      Ada.Wide_Wide_Text_IO.Put_Line (Self.Value);\n   end Print;\n\nbegin\n   Print (\"Test \"\"string\"\"\");\n   Print (123);\n   Print (16#DEAD_BEEF#);\n   Print (2.99_792_458e+8);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.User_Defined_Literals",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "c49df3fd8fe62d2f856dc6acb796a5e34f3c238bea0caf16e1d43d16bce0cc754473b6620ab1230351711bcdd0ffd72950773d1126432a35675e5b6380ae33bf",
+    "text_hash_short": "3a4a12aa148b6845a1130e818e16c405"
+}

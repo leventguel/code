@@ -1,0 +1,117 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_ACCESS_SUBPROGRAMS
+RV NO_ALLOCATORS
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_LOCAL_ALLOCATORS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U ncurses2.getopt%b	ncurses2-getopt.adb	35f22409 NE OO PK IL
+W ada%s			ada.ads			ada.ali
+W ada.strings%s		a-string.ads		a-string.ali
+W ada.strings.bounded%s	a-strbou.adb		a-strbou.ali
+W ada.strings.fixed%s	a-strfix.adb		a-strfix.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+U ncurses2.getopt%s	ncurses2-getopt.ads	5177649d EE NE OO PK IL
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-strbou.ads		20231029155739 84c37afd ada.strings.bounded%s
+D a-strbou.adb		20231029155739 adb4aa70 ada.strings.bounded%b
+D a-strfix.ads		20231029155739 aeacf44c ada.strings.fixed%s
+D a-strmap.ads		20231029155739 5a88892a ada.strings.maps%s
+D a-strsup.ads		20231029155739 a27dcb33 ada.strings.superbounded%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D ncurses2.ads		20200202233434 49526333 ncurses2%s
+D ncurses2-getopt.ads	20200202233434 182507ae ncurses2.getopt%s
+D ncurses2-getopt.adb	20200202233434 a94c787b ncurses2.getopt%b
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [qgetopt ncurses2__getopt 50 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 22|46r6 47r6 48r6 48r23 74r25 108r12
+X 7 a-string.ads
+16K13*Strings 35e16 22|46r10 47r10 74r29 108r16
+X 8 a-strbou.ads
+45K21*Bounded 1281e24 22|47w18 74r37
+52k12*Generic_Bounded_Length 1279e30 22|74r45
+58R12 Bounded_String<12|47R9> 22|76r17[74]
+72V16 To_Bounded_String{58R12[22|74]} 22|84s18[74] 121s30[74] 129s30[74]
+. 144s30[74]
+82V16 To_String{string} 22|159s32[74]
+X 10 a-strfix.ads
+43K21*Fixed 1398e22 22|46w18 108r24
+237V13*Index{natural} 22|108s30
+X 16 a-textio.ads
+58K13*Text_IO 725e16 22|48w10 48r27
+65P9*File_Type
+177V13*Standard_Error{65P9} 22|111s23 133s29
+496U14*Put_Line 22|111s13 133s19
+X 20 ncurses2.ads
+43K9*ncurses2 45e13 21|43r9 61r5 22|50r14 164r5
+X 21 ncurses2-getopt.ads
+43K18*getopt 20|43k9 21|61l14 61e20 22|50b23 164l14 164t20
+45P9*stringa(string) 57r39 22|70r36
+47P9*stringfunc(string) 48>16 52r35 22|64r30
+48i16 n{positive}
+50U14*Qgetopt 50<23 51>23 52>23 53>23 54=23 57<23 22|62b14 162l8 162t15
+50i23 retval{integer} 22|62b23 80m10 90m13 97m13 158m10
+51i23 argc{integer} 22|63b23 79r10 132r31
+52p23 argv{47P9} 22|64b23 88r13 94r13 94r40 96r35 106r27 112r23 120r31 122r22
+. 122r49 128r31 130r22 130r49 134r29 144r49 150r27
+53a23 optstring{string} 22|66b23 108r37 117r13 118r16 136r22 136r33
+54i23 optind{integer} 22|67b23 79r17 88r19 94r19 94r46 95m13 95r23 96r41
+. 106r33 112r29 120r37 122r28 122r55 128r37 130r28 130r55 131m19 131r29 132r22
+. 134r35 143m19 143r29 144r55 145m19 145r29 150r33 151m16 151r26
+57p23 Optarg{45P9} 22|70b23 96m13 124m19 159m10
+X 22 ncurses2-getopt.adb
+52i4 nextchar{natural} 86r10 101m10 106r42 120r19 122r37 128r19 130r37 148m13
+. 150r16 152m16 154m16 154r28
+74K15 BS[8|52] 75r11
+76r7 optargx{8|58R12[74]} 84m7 121m19 129m19 144m19 159r43
+106e10 c{character} 108r61 110r25 112r64 113m13 135r67 137m22 139m22 158r35
+107i10 temp{natural} 110r13 117r24 118r27
+

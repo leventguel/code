@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="iso-8859-15"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+ <xs:element name="cframe">
+  <xs:complexType>
+   <xs:sequence>
+    <xs:element ref="ctitle"/>
+    <xs:element ref="cfont"/>
+    <xs:element ref="cfgcolor"/>
+    <xs:element ref="cbgcolor"/>
+   </xs:sequence>
+  </xs:complexType>
+ </xs:element>
+
+ <!-- Fenstertitel -->
+ <xs:element name="ctitle" type="xs:string"/>
+
+ <!-- Schriftart -->
+ <xs:element name="cfont">
+  <xs:complexType>
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+	    <xs:attribute name="size" type="xs:int" default="12"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+ </xs:element>
+
+ <!-- Vordergrundfarbe -->
+ <xs:element name="cfgcolor" type="xs:int"/>
+
+ <!-- Hintergrundfarbe -->
+ <xs:element name="cbgcolor" type="xs:int"/>
+ 
+</xs:schema>

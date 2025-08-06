@@ -1,0 +1,20 @@
+[GENERATED OBJECT FILE]
+b__main.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Record_Component_Renaming/905390bd02b8417039052218800975a3/main.gpr
+20240225201802 6c0a88361ba42d051a9989f2e1aa202c
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Record_Component_Renaming/905390bd02b8417039052218800975a3/dates.o
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Record_Component_Renaming/905390bd02b8417039052218800975a3/main.o
+[GENERATED SOURCE FILES]
+b__main.ads
+b__main.adb
+b__main.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Record_Component_Renaming/905390bd02b8417039052218800975a3/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Arrays/Record_Component_Renaming/905390bd02b8417039052218800975a3/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

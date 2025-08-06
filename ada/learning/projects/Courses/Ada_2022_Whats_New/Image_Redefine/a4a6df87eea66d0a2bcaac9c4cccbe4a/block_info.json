@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/image_redefine.rst",
+    "line_start": 22,
+    "line_end": 59,
+    "text": "!main.adb\npragma Ada_2022;\n\nwith Ada.Text_IO;\nwith Ada.Strings.Text_Buffers;\n\nprocedure Main is\n\n   type Source_Location is record\n      Line   : Positive;\n      Column : Positive;\n   end record\n     with Put_Image => My_Put_Image;\n\n   procedure My_Put_Image\n     (Output : in out Ada.Strings.Text_Buffers.Root_Buffer_Type'Class;\n      Value  : Source_Location);\n\n   procedure My_Put_Image\n     (Output : in out Ada.Strings.Text_Buffers.Root_Buffer_Type'Class;\n      Value  : Source_Location)\n   is\n      Line   : constant String := Value.Line'Image;\n      Column : constant String := Value.Column'Image;\n      Result : constant String :=\n        Line (2 .. Line'Last) & ':' & Column (2 .. Column'Last);\n   begin\n       Output.Put (Result);\n   end My_Put_Image;\n\n   Line_10 : constant Source_Location := (Line => 10, Column => 1);\n\nbegin\n   Ada.Text_IO.Put_Line (Line_10'Image);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Image_Redefine",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "011e712f74891b9e9135af354c1572d66df04b7011a719ea734f13dd30b731086c1b6f8b94e69b7bb1ffd0f5127b7de187f69d9130ac7ea00068a952aaaec1d3",
+    "text_hash_short": "a4a6df87eea66d0a2bcaac9c4cccbe4a"
+}

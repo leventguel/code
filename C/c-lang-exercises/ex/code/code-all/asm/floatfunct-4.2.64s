@@ -1,0 +1,158 @@
+	.file	"floatfunct-4.2.c"
+	.text
+	.globl	funct
+	.type	funct, @function
+funct:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	cvtss2sd	%xmm1, %xmm1
+	mulsd	%xmm0, %xmm1
+	pxor	%xmm0, %xmm0
+	cvtsi2sdl	%edi, %xmm0
+	divsd	%xmm0, %xmm2
+	subsd	%xmm2, %xmm1
+	movapd	%xmm1, %xmm0
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	funct, .-funct
+	.globl	find_range
+	.type	find_range, @function
+find_range:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	movl	$0, %eax
+	pxor	%xmm1, %xmm1
+	comiss	%xmm0, %xmm1
+	ja	.L3
+	ucomiss	%xmm1, %xmm0
+	jp	.L8
+	movl	$1, %eax
+	jne	.L8
+.L3:
+	ret
+.L8:
+	ucomiss	.LC0(%rip), %xmm0
+	setbe	%al
+	movzbl	%al, %eax
+	addl	$2, %eax
+	jmp	.L3
+	.cfi_endproc
+.LFE1:
+	.size	find_range, .-find_range
+	.globl	xfer
+	.type	xfer, @function
+xfer:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	pxor	%xmm0, %xmm0
+	cvtsi2ssl	ss1(%rip), %xmm0
+	movss	%xmm0, 16+si(%rip)
+	pxor	%xmm0, %xmm0
+	cvtsi2sdl	ss2(%rip), %xmm0
+	movsd	%xmm0, 24+si(%rip)
+	pxor	%xmm0, %xmm0
+	cvtsi2ssq	8+ss1(%rip), %xmm0
+	movss	%xmm0, 16+sl(%rip)
+	pxor	%xmm0, %xmm0
+	cvtsi2sdq	8+ss2(%rip), %xmm0
+	movsd	%xmm0, 24+sl(%rip)
+	cvttss2sil	16+ss1(%rip), %eax
+	movl	%eax, sf(%rip)
+	cvttss2siq	16+ss2(%rip), %rax
+	movq	%rax, 8+sf(%rip)
+	pxor	%xmm0, %xmm0
+	cvtss2sd	16+ss2(%rip), %xmm0
+	movsd	%xmm0, 24+sf(%rip)
+	cvttsd2sil	24+ss1(%rip), %eax
+	movl	%eax, sd(%rip)
+	cvttsd2siq	24+ss2(%rip), %rax
+	movq	%rax, 8+sd(%rip)
+	pxor	%xmm0, %xmm0
+	cvtsd2ss	24+ss1(%rip), %xmm0
+	movss	%xmm0, 16+sd(%rip)
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	xfer, .-xfer
+	.globl	copy_vals
+	.type	copy_vals, @function
+copy_vals:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	cvttss2sil	%xmm0, %eax
+	movl	%eax, (%rdx)
+	cvttsd2siq	%xmm1, %rax
+	movq	%rax, (%rcx)
+	cvtsd2ss	%xmm1, %xmm1
+	movss	%xmm1, (%r8)
+	pxor	%xmm0, %xmm0
+	cvtsi2sdq	%rsi, %xmm0
+	movsd	%xmm0, (%r9)
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	copy_vals, .-copy_vals
+	.globl	sd
+	.bss
+	.align 32
+	.type	sd, @object
+	.size	sd, 32
+sd:
+	.zero	32
+	.globl	sf
+	.align 32
+	.type	sf, @object
+	.size	sf, 32
+sf:
+	.zero	32
+	.globl	sl
+	.align 32
+	.type	sl, @object
+	.size	sl, 32
+sl:
+	.zero	32
+	.globl	si
+	.align 32
+	.type	si, @object
+	.size	si, 32
+si:
+	.zero	32
+	.globl	ss2
+	.align 32
+	.type	ss2, @object
+	.size	ss2, 32
+ss2:
+	.zero	32
+	.globl	ss1
+	.align 32
+	.type	ss1, @object
+	.size	ss1, 32
+ss1:
+	.zero	32
+	.section	.rodata.cst4,"aM",@progbits,4
+	.align 4
+.LC0:
+	.long	0
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

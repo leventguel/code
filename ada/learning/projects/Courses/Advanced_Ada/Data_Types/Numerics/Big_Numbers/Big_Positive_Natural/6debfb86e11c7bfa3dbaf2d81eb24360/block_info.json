@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 2605,
+    "line_end": 2623,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Numerics.Big_Numbers.Big_Integers;\nuse  Ada.Numerics.Big_Numbers.Big_Integers;\n\nprocedure Show_Big_Positive_Natural is\n   BI, D, N : Big_Integer;\nbegin\n   D  := 3;\n   N  := 2;\n   BI := Big_Natural (D / Big_Positive (N));\n\n   Put_Line (\"BI: \" & BI'Image);\nend Show_Big_Positive_Natural;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Big_Numbers.Big_Positive_Natural",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_big_positive_natural.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_big_positive_natural.adb",
+    "text_hash": "548b22cf7f7de69ba644268d27aa724452295d3f0b60b12dc4999f6279c9fc01a7ca2f6c29b77be5a1c869b5c580aad5b987311503874c19207b766368bd2d4e",
+    "text_hash_short": "6debfb86e11c7bfa3dbaf2d81eb24360"
+}

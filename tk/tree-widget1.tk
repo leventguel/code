@@ -1,0 +1,8 @@
+#!/usr/bin/env wish
+package require Tk
+package require BWidget
+pack [Tree .t]
+.t insert end root n1  -text hello
+.t insert end root n2  -text world
+.t insert end n2   n21 -text (fr:monde)
+.t insert end n2   n22 -text (de:Welt)

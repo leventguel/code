@@ -1,0 +1,230 @@
+.Ltext0:
+aprod:
+	endbr64
+	leal	-2(%rsi), %ecx
+	testl	%ecx, %ecx
+	jle	.L6
+	movq	%rdi, %rax
+	movsd	.LC0(%rip), %xmm0
+	movl	$0, %edx
+.L3:
+	mulsd	(%rax), %xmm0
+	mulsd	8(%rax), %xmm0
+	mulsd	16(%rax), %xmm0
+	addl	$3, %edx
+	addq	$24, %rax
+	cmpl	%ecx, %edx
+	jl	.L3
+.L2:
+	cmpl	%edx, %esi
+	jle	.L1
+	movslq	%edx, %rdx
+.L5:
+	mulsd	(%rdi,%rdx,8), %xmm0
+	addq	$1, %rdx
+	cmpl	%edx, %esi
+	jg	.L5
+.L1:
+	ret
+
+.L6:
+	movsd	.LC0(%rip), %xmm0
+	movl	$0, %edx
+	jmp	.L2
+aprod1:
+	endbr64
+	testl	%esi, %esi
+	jle	.L12
+	movl	$0, %eax
+	movsd	.LC0(%rip), %xmm0
+.L11:
+	mulsd	(%rdi,%rax,8), %xmm0
+	mulsd	8(%rdi,%rax,8), %xmm0
+	mulsd	16(%rdi,%rax,8), %xmm0
+	addq	$3, %rax
+	cmpl	%eax, %esi
+	jg	.L11
+	ret
+
+.L12:
+	movsd	.LC0(%rip), %xmm0
+	ret
+
+t1:
+	endbr64
+	movl	%edi, %esi
+	leaq	a(%rip), %rdi
+	call	aprod1
+	movsd	%xmm0, sink(%rip)
+	ret
+
+aprod2:
+	endbr64
+	testl	%esi, %esi
+	jle	.L18
+	movl	$0, %eax
+	movsd	.LC0(%rip), %xmm0
+.L17:
+	movsd	(%rdi,%rax,8), %xmm1
+	mulsd	8(%rdi,%rax,8), %xmm1
+	mulsd	%xmm1, %xmm0
+	mulsd	16(%rdi,%rax,8), %xmm0
+	addq	$3, %rax
+	cmpl	%eax, %esi
+	jg	.L17
+	ret
+
+.L18:
+	movsd	.LC0(%rip), %xmm0
+	ret
+
+t2:
+	endbr64
+	movl	%edi, %esi
+	leaq	a(%rip), %rdi
+	call	aprod2
+	movsd	%xmm0, sink(%rip)
+	ret
+
+aprod3:
+	endbr64
+	testl	%esi, %esi
+	jle	.L24
+	movl	$0, %eax
+	movsd	.LC0(%rip), %xmm1
+.L23:
+	movsd	(%rdi,%rax,8), %xmm0
+	mulsd	8(%rdi,%rax,8), %xmm0
+	mulsd	16(%rdi,%rax,8), %xmm0
+	mulsd	%xmm0, %xmm1
+	addq	$3, %rax
+	cmpl	%eax, %esi
+	jg	.L23
+.L21:
+	movapd	%xmm1, %xmm0
+	ret
+
+.L24:
+	movsd	.LC0(%rip), %xmm1
+	jmp	.L21
+t3:
+	endbr64
+	movl	%edi, %esi
+	leaq	a(%rip), %rdi
+	call	aprod3
+	movsd	%xmm0, sink(%rip)
+	ret
+
+aprod4:
+	endbr64
+	testl	%esi, %esi
+	jle	.L30
+	movl	$0, %eax
+	movsd	.LC0(%rip), %xmm1
+.L29:
+	movsd	8(%rdi,%rax,8), %xmm0
+	mulsd	16(%rdi,%rax,8), %xmm0
+	mulsd	(%rdi,%rax,8), %xmm0
+	mulsd	%xmm0, %xmm1
+	addq	$3, %rax
+	cmpl	%eax, %esi
+	jg	.L29
+.L27:
+	movapd	%xmm1, %xmm0
+	ret
+
+.L30:
+	movsd	.LC0(%rip), %xmm1
+	jmp	.L27
+t4:
+	endbr64
+	movl	%edi, %esi
+	leaq	a(%rip), %rdi
+	call	aprod4
+	movsd	%xmm0, sink(%rip)
+	ret
+
+aprod5:
+	endbr64
+	testl	%esi, %esi
+	jle	.L36
+	movl	$0, %eax
+	movsd	.LC0(%rip), %xmm0
+.L35:
+	mulsd	(%rdi,%rax,8), %xmm0
+	movsd	8(%rdi,%rax,8), %xmm1
+	mulsd	16(%rdi,%rax,8), %xmm1
+	mulsd	%xmm1, %xmm0
+	addq	$3, %rax
+	cmpl	%eax, %esi
+	jg	.L35
+	ret
+
+.L36:
+	movsd	.LC0(%rip), %xmm0
+	ret
+
+t5:
+	endbr64
+	movl	%edi, %esi
+	leaq	a(%rip), %rdi
+	call	aprod5
+	movsd	%xmm0, sink(%rip)
+	ret
+
+main:
+	endbr64
+	subq	$8, %rsp
+	movl	$1024, %esi
+	leaq	t1(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC1(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movl	$1024, %esi
+	leaq	t2(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC2(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movl	$1024, %esi
+	leaq	t3(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC3(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movl	$1024, %esi
+	leaq	t4(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC4(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movl	$1024, %esi
+	leaq	t5(%rip), %rdi
+	call	find_cpe@PLT
+	leaq	.LC5(%rip), %rsi
+	movl	$1, %edi
+	movl	$1, %eax
+	call	__printf_chk@PLT
+	movl	$0, %eax
+	addq	$8, %rsp
+	ret
+
+a:
+sink:
+.Letext0:
+.Ldebug_info0:
+.Ldebug_abbrev0:
+.Ldebug_loc2:
+.Ldebug_loc0:
+.Ldebug_loc3:
+.Ldebug_line0:
+0:
+1:
+2:
+3:
+4:

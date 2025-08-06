@@ -1,0 +1,6 @@
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/rebuild_cache.dir
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/edit_cache.dir
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/test.dir
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/mysql_debug.dir
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/mysql_affected_rows.dir
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/CMakeFiles/test_output.dir

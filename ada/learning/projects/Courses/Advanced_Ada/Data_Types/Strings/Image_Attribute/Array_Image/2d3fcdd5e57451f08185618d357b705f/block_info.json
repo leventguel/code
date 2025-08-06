@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/strings.rst",
+    "line_start": 1111,
+    "line_end": 1132,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Show_Array_Image is\n\n   type Float_Array is\n     array (Positive range <>) of Float;\n\n   FA_3C   : Float_Array (1 .. 3);\n   FA_Null : Float_Array (1 .. 0);\n\nbegin\n   FA_3C   := [1.0, 3.0, 2.0];\n   FA_Null := [];\n\n   Put_Line (\"FA_3C:   \" & FA_3C'Image);\n   Put_Line (\"FA_Null: \" & FA_Null'Image);\nend Show_Array_Image;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Strings.Image_Attribute.Array_Image",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_image.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_image.adb",
+    "text_hash": "ffcb17172ee62406dda786e6b0877821eb6bb1aa852ce256ea89eef889c3cd1aed6763de00c4924c7dfd64a8e87d149ac53b978075d7142916a05c488fb8a55a",
+    "text_hash_short": "2d3fcdd5e57451f08185618d357b705f"
+}

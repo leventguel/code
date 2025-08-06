@@ -1,0 +1,83 @@
+	.file	"decimal5.c"
+	.text
+	.globl	decimal5
+	.type	decimal5, @function
+decimal5:
+.LFB0:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %ebx
+	movl	%ebx, %eax
+	addl	$20, %ebx
+	movl	$0, %edx
+.L2:
+	leal	(%edx,%edx,4), %ecx
+	movl	(%eax), %edx
+	leal	(%edx,%ecx,2), %edx
+	addl	$4, %eax
+	cmpl	%ebx, %eax
+	jne	.L2
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	decimal5, .-decimal5
+	.globl	decimal5_opt_old
+	.type	decimal5_opt_old, @function
+decimal5_opt_old:
+.LFB1:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	8(%esp), %eax
+	leal	20(%eax), %ebx
+	movl	$0, %edx
+.L6:
+	leal	(%edx,%edx,4), %ecx
+	movl	(%eax), %edx
+	leal	(%edx,%ecx,2), %edx
+	addl	$4, %eax
+	cmpl	%ebx, %eax
+	jne	.L6
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	decimal5_opt_old, .-decimal5_opt_old
+	.globl	decimal5_opt
+	.type	decimal5_opt, @function
+decimal5_opt:
+.LFB2:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	movl	$0, %eax
+	movl	8(%esp), %ebx
+	movl	$0, %edx
+.L10:
+	leal	(%edx,%edx,4), %ecx
+	movl	(%ebx,%eax,4), %edx
+	leal	(%edx,%ecx,2), %edx
+	addl	$1, %eax
+	cmpl	$4, %eax
+	jle	.L10
+	movl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	decimal5_opt, .-decimal5_opt
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

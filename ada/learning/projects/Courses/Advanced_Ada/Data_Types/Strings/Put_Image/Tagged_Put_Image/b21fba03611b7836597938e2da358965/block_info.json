@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/strings.rst",
+    "line_start": 1572,
+    "line_end": 1656,
+    "text": "pragma Ada_2022;\n\nwith Ada.Strings.Text_Buffers;\n\npackage Tagged_Put_Image is\n\n   use Ada.Strings.Text_Buffers;\n\n   type T is tagged record\n      I : Integer;\n   end record\n     with Put_Image => Put_Image_T;\n\n   procedure Put_Image_T\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        T);\n\n   type T_Child_1 is new T with record\n      I1 : Integer;\n   end record;\n\n   type T_Child_2 is new T with null record;\n\n   type T_Child_3 is new T with record\n      I3 : Integer;\n   end record\n     with Put_Image => Put_Image_T_Child_3;\n\n   procedure Put_Image_T_Child_3\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        T_Child_3);\n\nend Tagged_Put_Image;\n\npackage body Tagged_Put_Image is\n\n   procedure Put_Image_T\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        T) is\n      pragma Unreferenced (Arg);\n   begin\n      Buffer.Wide_Wide_Put (\"Put_Image_T\");\n   end Put_Image_T;\n\n   procedure Put_Image_T_Child_3\n     (Buffer : in out Root_Buffer_Type'Class;\n      Arg    :        T_Child_3) is\n      pragma Unreferenced (Arg);\n   begin\n      Buffer.Wide_Wide_Put\n        (\"Put_Image_T_Child_3\");\n   end Put_Image_T_Child_3;\n\nend Tagged_Put_Image;\n\npragma Ada_2022;\n\nwith Ada.Text_IO;      use Ada.Text_IO;\n\nwith Tagged_Put_Image; use Tagged_Put_Image;\n\nprocedure Show_Tagged_Put_Image is\n   Obj_T         : T;\n   Obj_T_Child_1 : T_Child_1;\n   Obj_T_Child_2 : T_Child_2;\n   Obj_T_Child_3 : T_Child_3;\nbegin\n   Put_Line (\"T'Image :         \"\n             & Obj_T'Image);\n   Put_Line (\"--------------------\");\n   Put_Line (\"T_Child_1'Image : \"\n             & Obj_T_Child_1'Image);\n   Put_Line (\"--------------------\");\n   Put_Line (\"T_Child_2'Image : \"\n             & Obj_T_Child_2'Image);\n   Put_Line (\"--------------------\");\n   Put_Line (\"T_Child_3'Image : \"\n             & Obj_T_Child_3'Image);\n   Put_Line (\"--------------------\");\n   Put_Line (\"T'Class'Image :   \"\n             & T'Class (Obj_T_Child_1)'Image);\nend Show_Tagged_Put_Image;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Strings.Put_Image.Tagged_Put_Image",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "tagged_put_image.ads",
+        "tagged_put_image.adb",
+        "show_tagged_put_image.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_tagged_put_image.adb",
+    "text_hash": "1e6329745bb37d1dc516c22aa2c20315d1a724708292e4f51101f834d12766b92113b71a3b6cec04ad3e98d2cd3da463adac399b5bba86fb86c12dc4af235b45",
+    "text_hash_short": "b21fba03611b7836597938e2da358965"
+}

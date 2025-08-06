@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/whats-new-in-ada-2022/chapters/assignment_target.rst",
+    "line_start": 43,
+    "line_end": 68,
+    "text": "pragma Ada_2022;\nwith Ada.Text_IO;\n\nprocedure Main is\n\n   type Statistic is record\n      Count : Natural := 0;\n      Total : Float := 0.0;\n   end record;\n\n   My_Data : constant array (1 .. 5) of Float :=\n     [for J in 1 .. 5 => Float (J)];\n\n   Statistic_For_My_Data : Statistic;\n\nbegin\n   for Data of My_Data loop\n      Statistic_For_My_Data.Count := @ + 1;\n      Statistic_For_My_Data.Total := @ + Data;\n   end loop;\n\n   Ada.Text_IO.Put_Line (Statistic_For_My_Data'Image);\nend Main;\n",
+    "language": "ada",
+    "project": "Courses.Ada_2022_Whats_New.Assignment_Tagged_2",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "main.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "main.adb",
+    "text_hash": "11cf4548d00adefaafab04013dde37423a1a90778902a6c1a001e169dea43bdb03db91b5b6966d7b6d4264d7a253a10a5070c2e357293d08b1df15421f4fbc40",
+    "text_hash_short": "10dd019f4c09bc950895a93b3a88b778"
+}

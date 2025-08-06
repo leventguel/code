@@ -1,0 +1,26 @@
+(gdb) ------------------------------------ 
+display variables 
+
+10	  mov rbp,rsp
+$1 = 0
+11	  sub rsp,16
+$2 = 0
+12	  mov rax,9 			;set rax to 9
+13	  add [a],rax			;add rax to a
+14	  mov rax,[b]			;get b into rax
+15	  mov rax,10			;add 10 to rax
+16	  add rax,[a]			;add the contents of a
+17	  mov [sum],rax			;save the sum (rax) in sum
+18	  xor rax,rax
+19	  leave
+20	  ret
+a= 
+0x402000:	160
+b= 
+0x402008:	310
+a + b = 
+$3 = 470
+sum= 
+0x402010:	170
+
+ 

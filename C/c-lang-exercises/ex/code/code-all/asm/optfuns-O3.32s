@@ -1,0 +1,785 @@
+	.file	"optfuns-O3.c"
+	.text
+	.p2align 4
+	.globl	select
+	.type	select, @function
+select:
+.LFB0:
+	.cfi_startproc
+	subl	$28, %esp
+	.cfi_def_cfa_offset 32
+	xorl	%eax, %eax
+	movl	%gs:20, %edx
+	movl	%edx, 12(%esp)
+	movl	32(%esp), %edx
+	movl	40(%esp), %ecx
+	cmpl	$1, %ecx
+	movl	%edx, 4(%esp)
+	movl	36(%esp), %edx
+	movl	%edx, 8(%esp)
+	ja	.L1
+	movl	4(%esp,%ecx,4), %eax
+.L1:
+	movl	12(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L8
+	addl	$28, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 4
+	ret
+.L8:
+	.cfi_restore_state
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE0:
+	.size	select, .-select
+	.p2align 4
+	.globl	test_select
+	.type	test_select, @function
+test_select:
+.LFB1:
+	.cfi_startproc
+	movl	$6, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	test_select, .-test_select
+	.p2align 4
+	.globl	fact_recur
+	.type	fact_recur, @function
+fact_recur:
+.LFB2:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	movl	$1, %ecx
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	12(%esp), %edx
+	testl	%edx, %edx
+	je	.L10
+	leal	-1(%edx), %eax
+	movl	%edx, %esi
+	cmpl	$107, %eax
+	jbe	.L18
+	movd	%edx, %xmm5
+	pshufd	$0, %xmm5, %xmm2
+	paddd	.LC1@GOTOFF(%ebx), %xmm2
+	movl	%edx, %ecx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%ebx), %xmm1
+	shrl	$2, %ecx
+	movdqa	.LC2@GOTOFF(%ebx), %xmm3
+	.p2align 4
+	.p2align 3
+.L14:
+	movdqa	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm4
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm4
+	psrlq	$32, %xmm1
+	cmpl	%ecx, %eax
+	pmuludq	%xmm1, %xmm0
+	paddd	%xmm3, %xmm2
+	pshufd	$8, %xmm4, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	jne	.L14
+	movdqa	%xmm1, %xmm0
+	psrldq	$8, %xmm0
+	movl	%edx, %eax
+	movdqa	%xmm0, %xmm2
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm2
+	psrlq	$32, %xmm1
+	andl	$-4, %eax
+	pmuludq	%xmm1, %xmm0
+	pshufd	$8, %xmm2, %xmm1
+	subl	%eax, %edx
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	cmpl	%eax, %esi
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %ecx
+	je	.L10
+	leal	-1(%edx), %eax
+	jmp	.L17
+	.p2align 4,,10
+	.p2align 3
+.L23:
+	decl	%eax
+.L17:
+	movl	%edx, %ebx
+	movl	%eax, %edx
+	imull	%ebx, %ecx
+	testl	%eax, %eax
+	jne	.L23
+.L10:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	movl	%ecx, %eax
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L18:
+	.cfi_restore_state
+	movl	$1, %ecx
+	jmp	.L17
+	.cfi_endproc
+.LFE2:
+	.size	fact_recur, .-fact_recur
+	.p2align 4
+	.globl	fact_tail
+	.type	fact_tail, @function
+fact_tail:
+.LFB3:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.si
+	addl	$_GLOBAL_OFFSET_TABLE_, %esi
+	movl	12(%esp), %ecx
+	movl	16(%esp), %eax
+	testl	%ecx, %ecx
+	je	.L24
+	leal	-1(%ecx), %edx
+	movl	%ecx, %ebx
+	cmpl	$107, %edx
+	jbe	.L32
+	movd	%ecx, %xmm5
+	pshufd	$0, %xmm5, %xmm2
+	paddd	.LC1@GOTOFF(%esi), %xmm2
+	movl	%ecx, %edx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%esi), %xmm1
+	shrl	$2, %edx
+	movdqa	.LC2@GOTOFF(%esi), %xmm3
+	.p2align 4
+	.p2align 3
+.L28:
+	movdqa	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm4
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm4
+	psrlq	$32, %xmm1
+	cmpl	%edx, %eax
+	pmuludq	%xmm1, %xmm0
+	paddd	%xmm3, %xmm2
+	pshufd	$8, %xmm4, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	jne	.L28
+	movdqa	%xmm1, %xmm0
+	psrldq	$8, %xmm0
+	movl	16(%esp), %edx
+	movdqa	%xmm0, %xmm2
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm2
+	psrlq	$32, %xmm1
+	pmuludq	%xmm1, %xmm0
+	pshufd	$8, %xmm2, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %eax
+	imull	%edx, %eax
+	movl	%ecx, %edx
+	andl	$-4, %edx
+	subl	%edx, %ecx
+	cmpl	%edx, %ebx
+	je	.L24
+	leal	-1(%ecx), %edx
+	jmp	.L31
+	.p2align 4,,10
+	.p2align 3
+.L37:
+	decl	%edx
+.L31:
+	imull	%ecx, %eax
+	testl	%edx, %edx
+	movl	%edx, %ecx
+	jne	.L37
+.L24:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L32:
+	.cfi_restore_state
+	movl	16(%esp), %eax
+	jmp	.L31
+	.cfi_endproc
+.LFE3:
+	.size	fact_tail, .-fact_tail
+	.p2align 4
+	.globl	fact_tail_call
+	.type	fact_tail_call, @function
+fact_tail_call:
+.LFB4:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	movl	$1, %ecx
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	12(%esp), %edx
+	testl	%edx, %edx
+	je	.L38
+	leal	-1(%edx), %eax
+	movl	%edx, %esi
+	cmpl	$107, %eax
+	jbe	.L46
+	movd	%edx, %xmm5
+	pshufd	$0, %xmm5, %xmm2
+	paddd	.LC1@GOTOFF(%ebx), %xmm2
+	movl	%edx, %ecx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%ebx), %xmm1
+	shrl	$2, %ecx
+	movdqa	.LC2@GOTOFF(%ebx), %xmm3
+	.p2align 4
+	.p2align 3
+.L42:
+	movdqa	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm4
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm4
+	psrlq	$32, %xmm1
+	cmpl	%ecx, %eax
+	pmuludq	%xmm1, %xmm0
+	paddd	%xmm3, %xmm2
+	pshufd	$8, %xmm4, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	jne	.L42
+	movdqa	%xmm1, %xmm0
+	psrldq	$8, %xmm0
+	movl	%edx, %eax
+	movdqa	%xmm0, %xmm2
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm2
+	psrlq	$32, %xmm1
+	andl	$-4, %eax
+	pmuludq	%xmm1, %xmm0
+	pshufd	$8, %xmm2, %xmm1
+	subl	%eax, %edx
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	cmpl	%eax, %esi
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %ecx
+	je	.L38
+	leal	-1(%edx), %eax
+	jmp	.L45
+	.p2align 4,,10
+	.p2align 3
+.L51:
+	decl	%eax
+.L45:
+	imull	%edx, %ecx
+	testl	%eax, %eax
+	movl	%eax, %edx
+	jne	.L51
+.L38:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	movl	%ecx, %eax
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L46:
+	.cfi_restore_state
+	movl	$1, %ecx
+	jmp	.L45
+	.cfi_endproc
+.LFE4:
+	.size	fact_tail_call, .-fact_tail_call
+	.p2align 4
+	.globl	fact_itail
+	.type	fact_itail, @function
+fact_itail:
+.LFB5:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.si
+	addl	$_GLOBAL_OFFSET_TABLE_, %esi
+	movl	12(%esp), %ecx
+	testl	%ecx, %ecx
+	je	.L59
+	leal	-1(%ecx), %edx
+	movl	%ecx, %ebx
+	cmpl	$107, %edx
+	jbe	.L60
+	movd	%ecx, %xmm5
+	pshufd	$0, %xmm5, %xmm2
+	paddd	.LC1@GOTOFF(%esi), %xmm2
+	movl	%ecx, %edx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%esi), %xmm1
+	shrl	$2, %edx
+	movdqa	.LC2@GOTOFF(%esi), %xmm3
+	.p2align 4
+	.p2align 3
+.L55:
+	movdqa	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm4
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm4
+	psrlq	$32, %xmm1
+	cmpl	%edx, %eax
+	pmuludq	%xmm1, %xmm0
+	paddd	%xmm3, %xmm2
+	pshufd	$8, %xmm4, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	jne	.L55
+	movdqa	%xmm1, %xmm0
+	psrldq	$8, %xmm0
+	movl	16(%esp), %edx
+	movdqa	%xmm0, %xmm2
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm2
+	psrlq	$32, %xmm1
+	pmuludq	%xmm1, %xmm0
+	pshufd	$8, %xmm2, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %eax
+	imull	%edx, %eax
+	movl	%ecx, %edx
+	andl	$-4, %edx
+	subl	%edx, %ecx
+	cmpl	%edx, %ebx
+	je	.L52
+	leal	-1(%ecx), %edx
+	jmp	.L58
+	.p2align 4,,10
+	.p2align 3
+.L64:
+	decl	%edx
+.L58:
+	movl	%ecx, %ebx
+	movl	%edx, %ecx
+	imull	%ebx, %eax
+	testl	%edx, %edx
+	jne	.L64
+.L52:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L59:
+	.cfi_restore_state
+	movl	16(%esp), %eax
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L60:
+	.cfi_restore_state
+	movl	16(%esp), %eax
+	jmp	.L58
+	.cfi_endproc
+.LFE5:
+	.size	fact_itail, .-fact_itail
+	.p2align 4
+	.globl	fact_iter1
+	.type	fact_iter1, @function
+fact_iter1:
+.LFB6:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	12(%esp), %edx
+	testl	%edx, %edx
+	je	.L72
+	leal	-1(%edx), %eax
+	movl	%edx, %esi
+	cmpl	$107, %eax
+	jbe	.L73
+	movd	%edx, %xmm5
+	pshufd	$0, %xmm5, %xmm2
+	paddd	.LC1@GOTOFF(%ebx), %xmm2
+	movl	%edx, %ecx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%ebx), %xmm1
+	shrl	$2, %ecx
+	movdqa	.LC2@GOTOFF(%ebx), %xmm3
+	.p2align 4
+	.p2align 3
+.L68:
+	movdqa	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm4
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm4
+	psrlq	$32, %xmm1
+	cmpl	%ecx, %eax
+	pmuludq	%xmm1, %xmm0
+	paddd	%xmm3, %xmm2
+	pshufd	$8, %xmm4, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	jne	.L68
+	movdqa	%xmm1, %xmm0
+	psrldq	$8, %xmm0
+	movl	%edx, %eax
+	movdqa	%xmm0, %xmm2
+	psrlq	$32, %xmm0
+	pmuludq	%xmm1, %xmm2
+	psrlq	$32, %xmm1
+	andl	$-4, %eax
+	pmuludq	%xmm1, %xmm0
+	pshufd	$8, %xmm2, %xmm1
+	subl	%eax, %edx
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	cmpl	%eax, %esi
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %ecx
+	je	.L65
+	leal	-1(%edx), %eax
+	jmp	.L71
+	.p2align 4,,10
+	.p2align 3
+.L77:
+	decl	%eax
+.L71:
+	imull	%edx, %ecx
+	testl	%eax, %eax
+	movl	%eax, %edx
+	jne	.L77
+.L65:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	movl	%ecx, %eax
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L72:
+	.cfi_restore_state
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	movl	$1, %ecx
+	movl	%ecx, %eax
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L73:
+	.cfi_restore_state
+	movl	$1, %ecx
+	jmp	.L71
+	.cfi_endproc
+.LFE6:
+	.size	fact_iter1, .-fact_iter1
+	.p2align 4
+	.globl	fact_iter2
+	.type	fact_iter2, @function
+fact_iter2:
+.LFB7:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	movl	$1, %eax
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.si
+	addl	$_GLOBAL_OFFSET_TABLE_, %esi
+	movl	12(%esp), %ecx
+	cmpl	$1, %ecx
+	jbe	.L78
+	leal	-2(%ecx), %eax
+	leal	-1(%ecx), %edx
+	cmpl	$44, %eax
+	jbe	.L86
+	movd	%ecx, %xmm6
+	pshufd	$0, %xmm6, %xmm1
+	paddd	.LC1@GOTOFF(%esi), %xmm1
+	movl	%edx, %ebx
+	xorl	%eax, %eax
+	movdqa	.LC0@GOTOFF(%esi), %xmm4
+	shrl	$2, %ebx
+	movdqa	.LC2@GOTOFF(%esi), %xmm3
+	pcmpeqd	%xmm2, %xmm2
+	.p2align 4
+	.p2align 3
+.L81:
+	movdqa	%xmm1, %xmm0
+	paddd	%xmm2, %xmm0
+	incl	%eax
+	movdqa	%xmm0, %xmm5
+	psrlq	$32, %xmm0
+	pmuludq	%xmm4, %xmm5
+	psrlq	$32, %xmm4
+	cmpl	%ebx, %eax
+	pmuludq	%xmm4, %xmm0
+	paddd	%xmm3, %xmm1
+	pshufd	$8, %xmm5, %xmm4
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm4
+	jne	.L81
+	movdqa	%xmm4, %xmm0
+	psrldq	$8, %xmm0
+	movl	%edx, %ebx
+	movdqa	%xmm0, %xmm1
+	psrlq	$32, %xmm0
+	pmuludq	%xmm4, %xmm1
+	psrlq	$32, %xmm4
+	pshufd	$8, %xmm1, %xmm1
+	andl	$-4, %ebx
+	pmuludq	%xmm4, %xmm0
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrldq	$4, %xmm0
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %eax
+	imull	%ecx, %eax
+	subl	%ebx, %ecx
+	cmpl	%ebx, %edx
+	je	.L78
+	leal	-1(%ecx), %edx
+	jmp	.L84
+	.p2align 4,,10
+	.p2align 3
+.L90:
+	decl	%edx
+.L84:
+	imull	%edx, %eax
+	cmpl	$1, %edx
+	jne	.L90
+.L78:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.p2align 4,,10
+	.p2align 3
+.L86:
+	.cfi_restore_state
+	movl	%ecx, %eax
+	jmp	.L84
+	.cfi_endproc
+.LFE7:
+	.size	fact_iter2, .-fact_iter2
+	.p2align 4
+	.globl	fact_iter3
+	.type	fact_iter3, @function
+fact_iter3:
+.LFB8:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	movl	$1, %eax
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	12(%esp), %ecx
+	testl	%ecx, %ecx
+	je	.L91
+	cmpl	$1, %ecx
+	je	.L91
+	leal	-2(%ecx), %eax
+	leal	-1(%ecx), %esi
+	cmpl	$107, %eax
+	jbe	.L100
+	movl	%esi, %edx
+	xorl	%eax, %eax
+	movdqa	.LC3@GOTOFF(%ebx), %xmm3
+	shrl	$2, %edx
+	movdqa	.LC0@GOTOFF(%ebx), %xmm2
+	movdqa	.LC4@GOTOFF(%ebx), %xmm4
+	.p2align 4
+	.p2align 3
+.L95:
+	movdqa	%xmm3, %xmm1
+	movdqa	%xmm2, %xmm5
+	movdqa	%xmm2, %xmm0
+	pmuludq	%xmm1, %xmm5
+	psrlq	$32, %xmm0
+	psrlq	$32, %xmm1
+	incl	%eax
+	pmuludq	%xmm1, %xmm0
+	cmpl	%edx, %eax
+	pshufd	$8, %xmm5, %xmm1
+	pshufd	$8, %xmm0, %xmm0
+	movdqa	%xmm1, %xmm2
+	paddd	%xmm4, %xmm3
+	punpckldq	%xmm0, %xmm2
+	jne	.L95
+	movdqa	%xmm2, %xmm0
+	psrldq	$8, %xmm0
+	movl	%esi, %ebx
+	movdqa	%xmm0, %xmm1
+	psrlq	$32, %xmm0
+	pmuludq	%xmm2, %xmm1
+	psrlq	$32, %xmm2
+	andl	$-4, %ebx
+	pshufd	$8, %xmm1, %xmm1
+	pmuludq	%xmm2, %xmm0
+	cmpl	%ebx, %esi
+	pshufd	$8, %xmm0, %xmm0
+	punpckldq	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	leal	1(%ebx), %edx
+	psrldq	$4, %xmm0
+	pmuludq	%xmm1, %xmm0
+	movd	%xmm0, %eax
+	je	.L96
+	.p2align 4
+	.p2align 3
+.L97:
+	imull	%edx, %eax
+	incl	%edx
+	cmpl	%edx, %ecx
+	jne	.L97
+.L96:
+	imull	%ecx, %eax
+.L91:
+	popl	%ebx
+	.cfi_remember_state
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L100:
+	.cfi_restore_state
+	movl	$1, %edx
+	movl	$1, %eax
+	jmp	.L97
+	.cfi_endproc
+.LFE8:
+	.size	fact_iter3, .-fact_iter3
+	.section	.rodata.cst16,"aM",@progbits,16
+	.align 16
+.LC0:
+	.long	1
+	.long	1
+	.long	1
+	.long	1
+	.align 16
+.LC1:
+	.long	0
+	.long	-1
+	.long	-2
+	.long	-3
+	.align 16
+.LC2:
+	.long	-4
+	.long	-4
+	.long	-4
+	.long	-4
+	.align 16
+.LC3:
+	.long	1
+	.long	2
+	.long	3
+	.long	4
+	.align 16
+.LC4:
+	.long	4
+	.long	4
+	.long	4
+	.long	4
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB9:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE9:
+	.section	.text.__x86.get_pc_thunk.si,"axG",@progbits,__x86.get_pc_thunk.si,comdat
+	.globl	__x86.get_pc_thunk.si
+	.hidden	__x86.get_pc_thunk.si
+	.type	__x86.get_pc_thunk.si, @function
+__x86.get_pc_thunk.si:
+.LFB10:
+	.cfi_startproc
+	movl	(%esp), %esi
+	ret
+	.cfi_endproc
+.LFE10:
+	.hidden	__stack_chk_fail_local
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

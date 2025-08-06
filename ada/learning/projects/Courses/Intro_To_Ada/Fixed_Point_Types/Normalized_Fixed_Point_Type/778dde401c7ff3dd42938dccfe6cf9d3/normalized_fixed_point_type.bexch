@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__normalized_fixed_point_type.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Normalized_Fixed_Point_Type/778dde401c7ff3dd42938dccfe6cf9d3/main.gpr
+20240225201800 1f3a63d8c365bfb408d05a5d795a6f7c
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Normalized_Fixed_Point_Type/778dde401c7ff3dd42938dccfe6cf9d3/normalized_fixed_point_type.o
+[GENERATED SOURCE FILES]
+b__normalized_fixed_point_type.ads
+b__normalized_fixed_point_type.adb
+b__normalized_fixed_point_type.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Normalized_Fixed_Point_Type/778dde401c7ff3dd42938dccfe6cf9d3/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Normalized_Fixed_Point_Type/778dde401c7ff3dd42938dccfe6cf9d3/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

@@ -1,0 +1,1 @@
+/usr/bin/cc   -rdynamic CMakeFiles/test_output.dir/test_output.o  -o test_output 

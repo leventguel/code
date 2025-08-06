@@ -1,0 +1,130 @@
+   1              		.file	"shift-and-division.c"
+   2              	# GNU C17 (Ubuntu 11.4.0-1ubuntu1~22.04) version 11.4.0 (x86_64-linux-gnu)
+   3              	#	compiled by GNU C version 11.4.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl v
+   4              	
+   5              	# GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+   6              	# options passed: -mtune=generic -march=x86-64 -g -O0 -fsanitize-recover=all -fsanitize=shift,shift
+   7              		.text
+   8              	.Ltext0:
+   9              		.file 0 "/home/inline/data/home/inline/code/C/c-lang-exercises/endian" "shift-and-division.c"
+  10              		.section	.rodata
+  11              	.LC0:
+  12 0000 25642025 		.string	"%d %d %d\n"
+  12      64202564 
+  12      0A00
+  13              		.text
+  14              		.globl	main
+  16              	main:
+  17              	.LFB0:
+  18              		.file 1 "shift-and-division.c"
+   1:shift-and-division.c **** #include <stdio.h>
+   2:shift-and-division.c **** 
+   3:shift-and-division.c **** int main(void)
+   4:shift-and-division.c **** {
+  19              		.loc 1 4 1
+  20              		.cfi_startproc
+  21 0000 F30F1EFA 		endbr64	
+  22 0004 55       		pushq	%rbp	#
+  23              		.cfi_def_cfa_offset 16
+  24              		.cfi_offset 6, -16
+  25 0005 4889E5   		movq	%rsp, %rbp	#,
+  26              		.cfi_def_cfa_register 6
+  27 0008 4883EC10 		subq	$16, %rsp	#,
+  28              	# shift-and-division.c:5:   int a = -1;
+   5:shift-and-division.c ****   int a = -1;
+  29              		.loc 1 5 7
+  30 000c C745F4FF 		movl	$-1, -12(%rbp)	#, a
+  30      FFFFFF
+  31              	# shift-and-division.c:6:   int c = a >> 1; /* c == -1 */
+   6:shift-and-division.c ****   int c = a >> 1; /* c == -1 */
+  32              		.loc 1 6 13
+  33 0013 8B45F4   		movl	-12(%rbp), %eax	# a, a.0_2
+  34              	# shift-and-division.c:6:   int c = a >> 1; /* c == -1 */
+  35              		.loc 1 6 7
+  36 0016 D1F8     		sarl	%eax	# tmp86
+  37 0018 8945F8   		movl	%eax, -8(%rbp)	# tmp86, c
+  38              	# shift-and-division.c:7:   int d = a / 2; /* d == 0 */
+   7:shift-and-division.c ****   int d = a / 2; /* d == 0 */
+  39              		.loc 1 7 7
+  40 001b 8B45F4   		movl	-12(%rbp), %eax	# a, a.1_4
+  41 001e 89C2     		movl	%eax, %edx	# a.1_4, tmp87
+  42 0020 C1EA1F   		shrl	$31, %edx	#, tmp87
+  43 0023 01D0     		addl	%edx, %eax	# tmp87, tmp88
+  44 0025 D1F8     		sarl	%eax	# tmp89
+  45 0027 8945FC   		movl	%eax, -4(%rbp)	# tmp89, d
+  46              	# shift-and-division.c:9:   printf("%d %d %d\n", a, c, d);
+   8:shift-and-division.c **** 
+   9:shift-and-division.c ****   printf("%d %d %d\n", a, c, d);
+  47              		.loc 1 9 3
+  48 002a 8B4DFC   		movl	-4(%rbp), %ecx	# d, tmp90
+  49 002d 8B55F8   		movl	-8(%rbp), %edx	# c, tmp91
+  50 0030 8B45F4   		movl	-12(%rbp), %eax	# a, tmp92
+  51 0033 89C6     		movl	%eax, %esi	# tmp92,
+  52 0035 488D0500 		leaq	.LC0(%rip), %rax	#, tmp93
+  52      000000
+  53 003c 4889C7   		movq	%rax, %rdi	# tmp93,
+  54 003f B8000000 		movl	$0, %eax	#,
+  54      00
+  55 0044 E8000000 		call	printf@PLT	#
+  55      00
+  56              	# shift-and-division.c:10:   return 0;
+  10:shift-and-division.c ****   return 0;
+  57              		.loc 1 10 10
+  58 0049 B8000000 		movl	$0, %eax	#, _8
+  58      00
+  59              	# shift-and-division.c:11: }
+  11:shift-and-division.c **** }
+  60              		.loc 1 11 1
+  61 004e C9       		leave	
+  62              		.cfi_def_cfa 7, 8
+  63 004f C3       		ret	
+  64              		.cfi_endproc
+  65              	.LFE0:
+  67              		.section	.rodata
+  68              	.LC1:
+  69 000a 73686966 		.string	"shift-and-division.c"
+  69      742D616E 
+  69      642D6469 
+  69      76697369 
+  69      6F6E2E63 
+  70              		.section	.data.rel.local,"aw"
+  71              		.align 32
+  74              	.Lubsan_data1:
+  75              	# <anonymous>:
+  76              	# __filename:
+  77 0000 00000000 		.quad	.LC1
+  77      00000000 
+  78              	# __line:
+  79 0008 09000000 		.long	9
+  80              	# __column:
+  81 000c 03000000 		.long	3
+  82              	# <anonymous>:
+  83              	# __filename:
+  84 0010 00000000 		.quad	0
+  84      00000000 
+  85              	# __line:
+  86 0018 00000000 		.long	0
+  87              	# __column:
+  88 001c 00000000 		.long	0
+  89              	# <anonymous>:
+  90 0020 01000000 		.long	1
+  91 0024 00000000 		.zero	4
+  92              		.text
+  93              	.Letext0:
+  94              		.file 2 "/usr/x86_64-linux-gnu/include/stdio.h"
+ 384              		.section	.note.gnu.property,"a"
+ 385              		.align 8
+ 386 0000 04000000 		.long	1f - 0f
+ 387 0004 10000000 		.long	4f - 1f
+ 388 0008 05000000 		.long	5
+ 389              	0:
+ 390 000c 474E5500 		.string	"GNU"
+ 391              	1:
+ 392              		.align 8
+ 393 0010 020000C0 		.long	0xc0000002
+ 394 0014 04000000 		.long	3f - 2f
+ 395              	2:
+ 396 0018 03000000 		.long	0x3
+ 397              	3:
+ 398 001c 00000000 		.align 8
+ 399              	4:

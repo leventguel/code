@@ -1,0 +1,97 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -g
+A -gnatwe
+A -gnaty
+A -gnato
+A -g
+A -mtune=generic
+A -march=x86-64
+P SS ZX
+
+RN
+RV NO_EXCEPTIONS
+RV NO_LOCAL_ALLOCATORS
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_IMPLICIT_LOOPS
+RV NO_ELABORATION_CODE
+
+U stack%b		stack.adb		bc0fff5d OO PK
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W except%s		except.ads		except.ali
+W screen_output%s	screen_output.adb	screen_output.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+
+U stack%s		stack.ads		13c9da8e EE OO PK
+Z system%s		system.ads		system.ali
+Z system.exception_table%s  s-exctab.adb	s-exctab.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+W values%s		values.adb		values.ali
+
+D ada.ads		20210520051130 76789da1 ada%s
+D a-except.ads		20210520051127 946f3014 ada.exceptions%s
+D a-unccon.ads		20210520051129 0e9b276f ada.unchecked_conversion%s
+D except.ads		20221219122733 0f98304b except%s
+D interfac.ads		20210520051131 edec285f interfaces%s
+D i-c.ads		20210520051131 d9beded9 interfaces.c%s
+D matrix_binding.ads	20221219122733 37793d64 matrix_binding%s
+D screen_output.ads	20221219122733 4ad55ea7 screen_output%s
+D stack.ads		20221219122733 b0c2a3e5 stack%s
+D stack.adb		20221219122733 49803254 stack%b
+D system.ads		20210520051134 a2da961d system%s
+D s-conca2.ads		20210520051131 02a0d7d0 system.concat_2%s
+D s-exctab.ads		20210520051131 54135002 system.exception_table%s
+D s-parame.ads		20210520051133 4752c4cb system.parameters%s
+D s-secsta.ads		20210520051133 9b3ab94b system.secondary_stack%s
+D s-stalib.ads		20210520051133 472fbca8 system.standard_library%s
+D s-stoele.ads		20210520051133 2dc34a04 system.storage_elements%s
+D s-traent.ads		20210520051133 26a8d361 system.traceback_entries%s
+D values.ads		20221219122733 a30b796b values%s
+G a e
+G c Z s b [push stack 14 14 none]
+G c Z s b [pop stack 18 13 none]
+G c Z s b [empty stack 22 13 none]
+G c Z s b [clear stack 25 14 none]
+G c Z s b [top stack 28 13 none]
+G c Z s b [view stack 32 14 none]
+G c Z b b [TtabBIP stack 13 4 none]
+G r c none [push stack 14 14 none] [to_string values 11 13 none]
+G r c none [push stack 14 14 none] [debug_msg screen_output 9 14 none]
+G r c none [pop stack 18 13 none] [to_string values 11 13 none]
+G r c none [pop stack 18 13 none] [debug_msg screen_output 9 14 none]
+G r c none [view stack 32 14 none] [to_string values 11 13 none]
+G r c none [view stack 32 14 none] [msg screen_output 5 14 none]
+X 4 except.ads
+3K9*Except 15e11 10|1w6
+X 8 screen_output.ads
+3K9*Screen_Output 26e18 10|2w6 47r7 68r7 93r10 96r7
+5U14*Msg 10|93s24 96s21
+9U14*Debug_Msg 10|47s21 68s21
+X 9 stack.ads
+6K9*Stack 36l5 36e10 10|4b14 99l5 99t10
+8X4*Overflow 10|44r16
+11X4*Underflow 10|62r16 80r16
+14U14*Push 14>20 10|41b14 51l8 51t12
+14p20 V{19|8P9} 10|41b20 47r66 50r21
+18V13*Pop{19|8P9} 10|57b13 71l8 71t11
+22V13*Empty{boolean} 10|32b13 35l8 35t13 61s10 79s10
+25U14*Clear 10|23b14 26l8 26t13
+28V13*Top{19|8P9} 10|77b13 84l8 84t11
+32U14*View 10|90b14 97l8 97t12
+X 10 stack.adb
+10N4 Size 13r23
+13a4 Tab(19|8P9) 16r22 25r15 34r21 43r17 50m7 65r12 83r14 92r16 93r47
+16i4 Last{natural} 25m7 34r14 43r10 49m7 49r15 50r12 65r17 66m7 66r15 83r19
+. 92r29
+58p7 V{19|8P9} 65m7 68r66 70r14
+92i11 I{integer} 93r52
+X 19 values.ads
+6K9*Values 9|4w6 4r18 10|47r48 68r48 93r29 19|39e11
+8P9*Value 9|14r24 18r24 28r24 10|13r32 41r24 57r24 58r11 77r24
+11V13*To_String{string} 10|47s55 68s55 93s36
+

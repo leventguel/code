@@ -1,0 +1,324 @@
+V "GNAT Lib v2021"
+M P W=b
+A -O2
+A -g
+P SS ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_LOCAL_ALLOCATORS
+RV NO_NESTED_FINALIZATION
+RV NO_SECONDARY_STACK
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U ncurses2.acs_display%b  ncurses2-acs_display.adb  12612729 NE OO SU IL
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.strings%s		a-string.ads		a-string.ali
+Z ada.strings.bounded%s	a-strbou.adb		a-strbou.ali
+W ada.strings.fixed%s	a-strfix.adb		a-strfix.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.strings.unbounded%s  a-strunb.adb		a-strunb.ali
+Z ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+Z interfaces.c.strings%s  i-cstrin.adb		i-cstrin.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+W ncurses2.genericputs%s  ncurses2-genericputs.adb  ncurses2-genericputs.ali
+W ncurses2.util%s	ncurses2-util.adb	ncurses2-util.ali
+W system%s		system.ads		system.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.standard_library%s  s-stalib.adb	s-stalib.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+Z terminal_interface.curses.aux%s  terminal_interface-curses-aux.adb  terminal_interface-curses-aux.ali
+
+U ncurses2.acs_display%s  ncurses2-acs_display.ads  8daad0c6 EE NE OO SU IL
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ncurses2%s		ncurses2.ads		ncurses2.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-charac.ads		20231029155739 2d3ec45b ada.characters%s
+D a-chlat1.ads		20231029155739 66457d31 ada.characters.latin_1%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-finali.ads		20231029155739 bf4f806b ada.finalization%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-strbou.ads		20231029155739 84c37afd ada.strings.bounded%s
+D a-strbou.adb		20231029155739 adb4aa70 ada.strings.bounded%b
+D a-strfix.ads		20231029155739 aeacf44c ada.strings.fixed%s
+D a-strmap.ads		20231029155739 5a88892a ada.strings.maps%s
+D a-strsup.ads		20231029155739 a27dcb33 ada.strings.superbounded%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-strunb.ads		20231029155739 03325227 ada.strings.unbounded%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tigeau.ads		20231029155739 e643cdf3 ada.text_io.generic_aux%s
+D a-tiinau.ads		20231029155739 1c79f78d ada.text_io.integer_aux%s
+D a-tiinau.adb		20231029155739 89004916 ada.text_io.integer_aux%b
+D a-tiinio.ads		20231029155739 390edddb ada.text_io.integer_io%s
+D a-tiinio.adb		20231029155739 b79731f4 ada.text_io.integer_io%b
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrin.ads		20231029155739 341d0ddf interfaces.c.strings%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D ncurses2.ads		20200202233434 49526333 ncurses2%s
+D ncurses2-acs_display.ads  20200202233434 c4f8b3f5 ncurses2.acs_display%s
+D ncurses2-acs_display.adb  20200202233434 6bd3766f ncurses2.acs_display%b
+D ncurses2-genericputs.ads  20200202233434 0639b31a ncurses2.genericputs%s
+D ncurses2-genericputs.adb  20200202233434 c3fa4fe1 ncurses2.genericputs%b
+D ncurses2-util.ads	20200202233434 c110bb86 ncurses2.util%s
+D system.ads		20231029155739 a2da961d system%s
+D s-atocou.ads		20231029155739 b45c2d8d system.atomic_counters%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-finroo.ads		20231029155739 4ff27390 system.finalization_root%s
+D s-imageb.ads		20231029155739 3953e0e6 system.image_b%s
+D s-imagei.ads		20231029155739 0d3f86a7 system.image_i%s
+D s-imagew.ads		20231029155739 9d2dd267 system.image_w%s
+D s-imgbiu.ads		20231029155739 0a8e1c41 system.img_biu%s
+D s-imgint.ads		20231029155739 bdb6f5ec system.img_int%s
+D s-imgllb.ads		20231029155739 47d0db9f system.img_llb%s
+D s-imglli.ads		20231029155739 3723d9ff system.img_lli%s
+D s-imglllb.ads		20231029155739 30212eed system.img_lllb%s
+D s-imgllli.ads		20231029155739 5cf3dc07 system.img_llli%s
+D s-imglllw.ads		20231029155739 9e2b0560 system.img_lllw%s
+D s-imgllw.ads		20231029155739 bf9c9c15 system.img_llw%s
+D s-imgwiu.ads		20231029155739 912a95f2 system.img_wiu%s
+D s-memory.ads		20231029155739 597d6634 system.memory%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stalib.adb		20231029155739 977290bf system.standard_library%b
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-stratt.ads		20231029155739 7bdda3fa system.stream_attributes%s
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-valint.ads		20231029155739 e7fcadb7 system.val_int%s
+D s-vallli.ads		20231029155739 0767e6f3 system.val_lli%s
+D s-valllli.ads		20231029155739 f758e795 system.val_llli%s
+D s-vallllu.ads		20231029155739 87566fa4 system.val_lllu%s
+D s-valllu.ads		20231029155739 660d930f system.val_llu%s
+D s-valuns.ads		20231029155739 dac7b45d system.val_uns%s
+D s-valuei.ads		20231029155739 978dd0a6 system.value_i%s
+D s-valueu.ads		20231029155739 7b8fccf5 system.value_u%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-aux.ads  20240520203433 5abb8217 terminal_interface.curses.aux%s
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [acs_display ncurses2 42 20 none]
+G r c none [acs_display ncurses2 42 20 none] [standard_window terminal_interface__curses 645 13 none]
+G r c none [acs_display ncurses2 42 20 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [acs_display ncurses2 42 20 none] [switch_character_attribute terminal_interface__curses 977 14 none]
+G r c none [acs_display ncurses2 42 20 none] [add terminal_interface__curses 833 14 none]
+G r c none [acs_display ncurses2 42 20 none] [refresh terminal_interface__curses 1216 14 none]
+G r c none [acs_display ncurses2 42 20 none] [acs_map terminal_interface__curses 568 13 none]
+G r c none [acs_display ncurses2 42 20 none] [columns terminal_interface__curses 554 13 none]
+G r c none [acs_display ncurses2 42 20 none] [add terminal_interface__curses 694 14 none]
+G r c none [acs_display ncurses2 42 20 none] [ctoi ncurses2__util 75 13 none]
+G r i none [acs_display ncurses2 42 20 none] [genericputs ncurses2 55 18 none]
+G r c none [acs_display ncurses2 42 20 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [acs_display ncurses2 42 20 none] [add terminal_interface__curses 824 14 none]
+G r c none [acs_display ncurses2 42 20 none] [set_nodelay_mode terminal_interface__curses 1114 14 none]
+G r c none [acs_display ncurses2 42 20 none] [code_to_char ncurses2__util 74 13 none]
+G r c none [acs_display ncurses2 42 20 none] [add_with_immediate_echo terminal_interface__curses 728 14 none]
+G r c none [acs_display ncurses2 42 20 none] [getchar ncurses2__util 58 13 none]
+G r c none [acs_display ncurses2 42 20 none] [add terminal_interface__curses 699 14 none]
+G r c none [acs_display ncurses2 42 20 none] [nap_milli_seconds terminal_interface__curses 1977 14 none]
+G r c none [acs_display ncurses2 42 20 none] [lines terminal_interface__curses 551 13 none]
+G r c none [acs_display ncurses2 42 20 none] [pause ncurses2__util 62 14 none]
+G r c none [acs_display ncurses2 42 20 none] [end_windows terminal_interface__curses 666 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 31|47r6 48r6 66r11 108r13 109r48 140r7 141r42 142r39
+X 8 a-string.ads
+16K13*Strings 35e16 31|47r10 48r10 66r15 108r17 109r52 140r11 141r46 142r43
+29n30*Right{29E9} 31|109r60 141r54
+30n24*Left{30E9} 31|142r51
+X 9 a-strbou.ads
+58R12 Bounded_String<13|47R9> 31|69r17[32|56[31|63]]
+82V16 To_String{string} 31|83s21[32|56[31|63]] 86s21[32|56[31|63]] 106s56[32|56[31|63]]
+X 11 a-strfix.ads
+43K21*Fixed 1398e22 31|48w18 108r25 140r19
+50U14*Move 31|108s31 140s25
+53e7 Drop{8|30E9} 31|142r31
+54e7 Justify{8|29E9} 31|109r37 141r31
+X 15 a-strunb.ads
+83K21*Unbounded 765e26 31|47w18 66r23
+88R9*Unbounded_String<5|43R9> 744e15 31|68r14
+104V13*To_Unbounded_String{88R9} 31|75s15 106s21
+117V13*To_String{string} 31|87s19 108s37
+136U14*Append 31|83s7 84s7 86s7
+160V14*"&"{88R9} 31|77s23 79s23 81s20
+X 22 a-tiinio.ads
+97U14*Put 31|104s13[34|68]
+X 29 ncurses2.ads
+43K9*ncurses2 45e13 30|42r11 31|43r6 43r25 44r6 50r11 63r24 236r5
+X 30 ncurses2-acs_display.ads
+42U20*acs_display 29|43k9 31|50b20 236l14 236t25
+X 31 ncurses2-acs_display.adb
+53U14 show_upper_chars 53>32 60b14 128l8 128t24 220s13
+53i32 first{integer} 60b32 61r33 62r34 82r20 93r19 96r48 98r46
+54V14 show_1_acs{integer} 54>26 55>26 56>26 130b13 148l8 148t18 167s12 169s12
+. 171s12 173s12 175s12 176s12 177s12 178s12 179s12 181s12 182s12 183s12 184s12
+. 185s12 186s12 187s12 188s12 189s12 190s12 191s12 192s12 193s12 194s12 196s12
+. 197s12 198s12 199s12 200s12 201s12 203s12 204s12 205s12
+54i26 N{integer} 130b25 135r59 136r59 147r14
+55a26 name{string} 131b25 140r31
+56r26 code{76|488R9} 132b25 146r18
+58U14 show_acs_chars 150b14 210l8 210t22 218s13
+61b7 C1{boolean} 76r10 112r16 117r16
+62i7 last{integer} 85r20 93r28
+63K15 p[32|55] 64r11 65r11
+68r7 tmpa{15|88R9} 75m7 77m10 77r18 79m10 79r18 81m7 81r15 83m15 83r15 84m15
+. 84r15 86m15 86r15 87r30 106m13 108r48
+69r7 tmpb{9|58R12[32|56[31|63]]} 82m14 83r32 85m14 86r32 105m20 106r67
+93i11 code{integer} 96r41 98r39 104r24 105r26 115r68
+95i13 row{76|59I9} 110r26
+97i13 col{76|60I9} 110r41
+100a13 tmp3{string} 104m18 106r42
+101a13 tmpx{string} 108m55 111r25
+102i13 reply{76|67I9} 118m16 119r22 120r44 122m19
+134i7 height{integer} 135r65 136r63
+135i7 row{76|59I9} 143r20
+136i7 col{76|60I9} 143r35
+138a7 tmpx{string} 140m37 143r47
+151i7 n{integer} 167m7 169m7 169r24 171m7 171r24 173m7 173r24 175m7 175r24
+. 176m7 176r24 177m7 177r24 178m7 178r24 179m7 179r24 181m7 181r24 182m7
+. 182r24 183m7 183r24 184m7 184r24 185m7 185r24 186m7 186r24 187m7 187r24
+. 188m7 188r24 189m7 189r24 190m7 190r24 191m7 191r24 192m7 192r24 193m7
+. 193r24 194m7 194r24 196m7 196r24 197m7 197r24 198m7 198r24 199m7 199r24
+. 200m7 200r24 201m7 201r24 203m7 203r24 204m7 204r24 205m7 205r24 207r10
+212i4 c1{76|67I9} 229m7 230r26
+213e4 c{character} 216r12 220r37 230m7 231r17 231r28
+215l4 loop 232e12
+X 32 ncurses2-genericputs.ads
+55k18*genericPuts 31|44w15 63r33 32|73e25
+56K12 BS[9|52] 31|65r13[63] 69r14[63]
+65U14 myPut 31|82s7[63] 85s7[63] 105s13[63]
+X 34 ncurses2-util.ads
+46K18*util 31|43w15 43r34 34|77e18
+58V13*Getchar{76|67I9} 31|118s25 122s28 229s13
+62U14*Pause 31|233s4
+68K12*Int_IO[22|46] 31|51r8
+74V13*Code_To_Char{character} 31|115s44 120s30 230s12
+75V13*ctoi{integer} 31|220s31
+X 35 system.ads
+67M9*Address
+X 53 s-memory.ads
+53V13*Alloc{35|67M9} 103i<c,__gnat_malloc>22
+68U14*Free 104i<c,__gnat_free>22
+76V13*Realloc{35|67M9} 105i<c,__gnat_realloc>22
+X 60 s-stalib.adb
+89U14 Break_Start 90i<c,__gnat_break_start>22
+X 75 terminal_interface.ads
+43K9*Terminal_Interface 31|45r6 45r37 75|48e23
+X 76 terminal_interface-curses.ads
+48K28*Curses 31|45w25 45r56 76|2103e30
+59I9*Line_Position<integer> 31|95r28 96r20 135r22 135r39
+60I9*Column_Position<integer> 31|97r28 98r20 136r22 136r41
+62I12*Line_Count{59I9}
+64I12*Column_Count{60I9}
+67I9*Key_Code<integer> 31|102r21 115r58 212r9
+72I12*Real_Key_Code{67I9}
+77I12*Special_Key_Code{72I12}
+89i4*Key_None{77I12} 31|119r31
+425b10*Bold_Character{boolean} 31|73m19 90m19 155m19 159m44
+488R9*Attributed_Character 31|56r34 132r33 76|493e17
+551V13*Lines{62I12} 31|224s20 226s20
+554V13*Columns{64I12} 31|99s46 101s42 137s58 138s36
+566E12*ACS_Index{character}
+568V13*ACS_Map{488R9} 31|168s24 170s24 172s24 174s24 175s43 176s44 177s45
+. 178s42 180s24 181s48 182s46 183s46 184s46 185s42 186s48 187s41 188s45 189s41
+. 190s45 191s46 192s45 193s43 195s24 196s42 197s46 198s46 199s46 200s48 202s24
+. 203s37 204s44 205s43
+574e4*ACS_Upper_Left_Corner{566E12} 31|168r33
+576e4*ACS_Lower_Left_Corner{566E12} 31|170r33
+578e4*ACS_Upper_Right_Corner{566E12} 31|172r33
+580e4*ACS_Lower_Right_Corner{566E12} 31|174r33
+582e4*ACS_Left_Tee{566E12} 31|175r52
+584e4*ACS_Right_Tee{566E12} 31|176r53
+586e4*ACS_Bottom_Tee{566E12} 31|177r54
+588e4*ACS_Top_Tee{566E12} 31|178r51
+590e4*ACS_Horizontal_Line{566E12} 31|180r33
+592e4*ACS_Vertical_Line{566E12} 31|181r57
+594e4*ACS_Plus_Symbol{566E12} 31|182r55
+596e4*ACS_Scan_Line_1{566E12} 31|183r55
+598e4*ACS_Scan_Line_9{566E12} 31|184r55
+600e4*ACS_Diamond{566E12} 31|185r51
+602e4*ACS_Checker_Board{566E12} 31|186r57
+604e4*ACS_Degree{566E12} 31|187r50
+606e4*ACS_Plus_Minus{566E12} 31|188r54
+608e4*ACS_Bullet{566E12} 31|189r50
+610e4*ACS_Left_Arrow{566E12} 31|190r54
+612e4*ACS_Right_Arrow{566E12} 31|191r55
+614e4*ACS_Down_Arrow{566E12} 31|192r54
+616e4*ACS_Up_Arrow{566E12} 31|193r52
+618e4*ACS_Board_Of_Squares{566E12} 31|195r33
+620e4*ACS_Lantern{566E12} 31|196r51
+622e4*ACS_Solid_Block{566E12} 31|197r55
+624e4*ACS_Scan_Line_3{566E12} 31|198r55
+626e4*ACS_Scan_Line_7{566E12} 31|199r55
+628e4*ACS_Less_Or_Equal{566E12} 31|200r57
+630e4*ACS_Greater_Or_Equal{566E12} 31|202r33
+632e4*ACS_PI{566E12} 31|203r46
+634e4*ACS_Not_Equal{566E12} 31|204r53
+636e4*ACS_Sterling{566E12} 31|205r52
+666U14*End_Windows 31|235s4
+682U14*Move_Cursor 31|74s7
+683i27 Line{59I9} 31|74r20
+684i27 Column{60I9} 31|74r31
+694U14*Add 31|146s7
+695r19 Ch{488R9} 31|146r12
+699U14*Add 31|120s19
+700e19 Ch{character} 31|120r24
+728U14*Add_With_Immediate_Echo 31|115s13
+730e7 Ch{character} 31|115r38
+824U14*Add 31|87s7
+825a19 Str{string} 31|87r12
+833U14*Add 31|110s13 143s7 156s7 224s7 226s7
+834i19 Line{59I9} 31|110r18 143r12 156r12 224r12 226r12
+835i19 Column{60I9} 31|110r31 143r25 156r23 224r31 226r31
+836a19 Str{string} 31|111r18 143r40 157r12 225r12 227r12
+977U14*Switch_Character_Attribute 31|72s7 88s7 154s7 158s7
+979r7 Attr{418R9} 31|73r10 90r10 155r10 159r35
+980b7 On{boolean} 31|89r10 158r35
+1114U14*Set_NoDelay_Mode 31|113s16 124s16
+1116b7 Mode{boolean} 31|113r34 124r34
+1216U14*Refresh 31|91s7 161s7 228s7
+1245U14*Erase 31|71s7 153s7 234s4
+1977U14*Nap_Milli_Seconds 31|121s19
+

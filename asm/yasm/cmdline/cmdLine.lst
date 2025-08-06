@@ -1,0 +1,84 @@
+     1                                 %line 1+1 cmdLine.asm
+     2                                 [section .data]
+     3                                 LF equ 10
+     4                                 NULL equ 0
+     5                                 TRUE equ 1
+     6                                 FALSE equ 0
+     7                                 
+     8                                 EXIT_SUCCESS equ 0
+     9                                 
+    10                                 STDIN equ 0
+    11                                 STDOUT equ 1
+    12                                 STDERR equ 2
+    13                                 
+    14                                 SYS_read equ 0
+    15                                 SYS_write equ 1
+    16                                 SYS_open equ 2
+    17                                 SYS_close equ 3
+    18                                 SYS_fork equ 57
+    19                                 SYS_exit equ 60
+    20                                 SYS_creat equ 85
+    21                                 SYS_time equ 201
+    22                                 
+    23 00000000 0A00                   newLine db LF,NULL
+    24                                 
+    25                                 [section .text]
+    26                                 [global main]
+    27                                 main:
+    28                                 
+    29 00000000 4989FC                  mov r12,rdi
+    30 00000003 4989F5                  mov r13,rsi
+    31                                 
+    32                                 printArguments:
+    33 00000006 48C7C7[00000000]        mov rdi,newLine
+    34 0000000D E830000000              call printString
+    35                                 
+    36 00000012 48C7C300000000          mov rbx,0
+    37                                 
+    38                                 printLoop:
+    39 00000019 498B7CDD00              mov rdi, qword[r13+rbx*8]
+    40 0000001E E81F000000              call printString
+    41                                 
+    42 00000023 48C7C7[00000000]        mov rdi,newLine
+    43 0000002A E813000000              call printString
+    44                                 
+    45 0000002F 48FFC3                  inc rbx
+    46 00000032 4C39E3                  cmp rbx, r12
+    47 00000035 7CE0                    jl printLoop
+    48                                 
+    49                                 exampleDone:
+    50 00000037 48C7C03C000000          mov rax, SYS_exit
+    51 0000003E 48C7C700000000          mov rdi, EXIT_SUCCESS
+    52 00000045 0F05                    syscall
+    53                                 
+    54                                 [global printString]
+    55                                 printString:
+    56 00000047 55                      push rbp
+    57 00000048 4889E5                  mov rbp, rsp
+    58 0000004B 53                      push rbx
+    59                                 
+    60                                 
+    61 0000004C 4889FB                  mov rbx, rdi
+    62 0000004F 48C7C200000000          mov rdx, 0
+    63                                 
+    64                                 strCountLoop:
+    65 00000056 803B00                  cmp byte [rbx], NULL
+    66 00000059 7406                    je strCountDone
+    67 0000005B 48FFC2                  inc rdx
+    68 0000005E 48FFC3                  inc rbx
+    69 00000061 EBF1                    jmp strCountLoop
+    70                                 
+    71                                 strCountDone:
+    72 00000063 4883FA00                cmp rdx, 0
+    73 00000067 740F                    je prtDone
+    74                                 
+    75                                 
+    76 00000069 48C7C001000000          mov rax, SYS_write
+    77 00000070 4889FE                  mov rsi, rdi
+    78 00000073 BF01000000              mov edi, STDOUT
+    79 00000078 0F05                    syscall
+    80                                 
+    81                                 prtDone:
+    82 0000007A 5B                      pop rbx
+    83 0000007B 5D                      pop rbp
+    84 0000007C C3                      ret

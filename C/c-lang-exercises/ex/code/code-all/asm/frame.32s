@@ -1,0 +1,65 @@
+	.file	"frame.c"
+	.text
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.LC0:
+	.string	"%x %x"
+	.text
+	.globl	proc
+	.type	proc, @function
+proc:
+.LFB23:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$28, %esp
+	.cfi_def_cfa_offset 36
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	%gs:20, %eax
+	movl	%eax, 16(%esp)
+	xorl	%eax, %eax
+	leal	8(%esp), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 40
+	leal	16(%esp), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 44
+	leal	.LC0@GOTOFF(%ebx), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 48
+	call	__isoc99_scanf@PLT
+	movl	20(%esp), %eax
+	subl	24(%esp), %eax
+	addl	$16, %esp
+	.cfi_def_cfa_offset 32
+	movl	12(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L4
+	addl	$24, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+.L4:
+	.cfi_restore_state
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE23:
+	.size	proc, .-proc
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB24:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE24:
+	.hidden	__stack_chk_fail_local
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

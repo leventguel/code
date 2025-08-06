@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/numerics.rst",
+    "line_start": 394,
+    "line_end": 412,
+    "text": " with Ada.Text_IO;\n\n procedure Ada_Numeric_Literals is\n    Pi   : constant :=\n      3.14159_26535_89793_23846_26433_83279_50288_41971_69399_37510;\n\n    Pi2  : constant :=\n      3.14159265358979323846264338327950288419716939937510;\n\n    Z    : constant := Pi - Pi2;\n    pragma Assert (Z = 0.0);\n\n    use Ada.Text_IO;\n begin\n    Put_Line (\"Z = \" & Float'Image (Z));\n end Ada_Numeric_Literals;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Numerics.Numeric_Literals.Pi_Literals",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "nosyntax-check"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "ada_numeric_literals.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "ada_numeric_literals.adb",
+    "text_hash": "78148b5f7314561125c96b467d069a2e53671417e0fce990b444d5258c61759a525870f698be22ff355c2bb2202084a038f6afe674b78f979bd9fea2110cfa65",
+    "text_hash_short": "8f6516730fa98f08234b159488431aaf"
+}

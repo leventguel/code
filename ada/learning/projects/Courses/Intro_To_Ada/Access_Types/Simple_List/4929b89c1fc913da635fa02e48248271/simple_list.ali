@@ -1,0 +1,27 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U simple_list%s		simple_list.ads		bd23de45 NE OO PK
+
+D simple_list.ads	20240225201759 bd23de45 simple_list%s
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Access_Types/Simple_List/4929b89c1fc913da635fa02e48248271/main.adc  20240225201759 00000000
+G a e
+G c Z s s [nodeIP simple_list 9 9 none]
+X 1 simple_list.ads
+1K9*Simple_List 13l5 13e16
+2R9*Node 7r28 9c9 12e14
+7P9*Node_Acc(2R9) 11r20
+10i7*Content{natural}
+11p7*Prev{7P9}
+11p13*Next{7P9}
+

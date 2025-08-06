@@ -1,0 +1,233 @@
+	.file	"charbuf.c"
+	.text
+	.globl	len
+	.type	len, @function
+len:
+.LFB51:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$20, %esp
+	.cfi_def_cfa_offset 28
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	pushl	28(%esp)
+	.cfi_def_cfa_offset 32
+	call	strlen@PLT
+	addl	$24, %esp
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE51:
+	.size	len, .-len
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.LC0:
+	.string	"%d"
+	.text
+	.globl	iptoa
+	.type	iptoa, @function
+iptoa:
+.LFB52:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$20, %esp
+	.cfi_def_cfa_offset 28
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	movl	32(%esp), %eax
+	pushl	(%eax)
+	.cfi_def_cfa_offset 32
+	leal	.LC0@GOTOFF(%ebx), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 36
+	pushl	$-1
+	.cfi_def_cfa_offset 40
+	pushl	$1
+	.cfi_def_cfa_offset 44
+	pushl	44(%esp)
+	.cfi_def_cfa_offset 48
+	call	__sprintf_chk@PLT
+	addl	$40, %esp
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE52:
+	.size	iptoa, .-iptoa
+	.globl	intlen
+	.type	intlen, @function
+intlen:
+.LFB53:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	subl	$44, %esp
+	.cfi_def_cfa_offset 56
+	call	__x86.get_pc_thunk.si
+	addl	$_GLOBAL_OFFSET_TABLE_, %esi
+	movl	%gs:20, %eax
+	movl	%eax, 36(%esp)
+	xorl	%eax, %eax
+	movl	56(%esp), %eax
+	movl	%eax, 20(%esp)
+	leal	20(%esp), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 60
+	leal	28(%esp), %ebx
+	pushl	%ebx
+	.cfi_def_cfa_offset 64
+	call	iptoa
+	movl	%ebx, (%esp)
+	movl	%esi, %ebx
+	call	strlen@PLT
+	addl	$16, %esp
+	.cfi_def_cfa_offset 48
+	movl	28(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L8
+	addl	$36, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 12
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L8:
+	.cfi_restore_state
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE53:
+	.size	intlen, .-intlen
+	.globl	itoa
+	.type	itoa, @function
+itoa:
+.LFB54:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	subl	$20, %esp
+	.cfi_def_cfa_offset 28
+	call	__x86.get_pc_thunk.bx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ebx
+	pushl	32(%esp)
+	.cfi_def_cfa_offset 32
+	leal	.LC0@GOTOFF(%ebx), %eax
+	pushl	%eax
+	.cfi_def_cfa_offset 36
+	pushl	$-1
+	.cfi_def_cfa_offset 40
+	pushl	$1
+	.cfi_def_cfa_offset 44
+	pushl	44(%esp)
+	.cfi_def_cfa_offset 48
+	call	__sprintf_chk@PLT
+	addl	$40, %esp
+	.cfi_def_cfa_offset 8
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE54:
+	.size	itoa, .-itoa
+	.globl	storeint
+	.type	storeint, @function
+storeint:
+.LFB55:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	8(%esp), %eax
+	movl	%edx, (%eax)
+	ret
+	.cfi_endproc
+.LFE55:
+	.size	storeint, .-storeint
+	.globl	intlen2
+	.type	intlen2, @function
+intlen2:
+.LFB56:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	subl	$28, %esp
+	.cfi_def_cfa_offset 40
+	call	__x86.get_pc_thunk.si
+	addl	$_GLOBAL_OFFSET_TABLE_, %esi
+	movl	%gs:20, %eax
+	movl	%eax, 20(%esp)
+	xorl	%eax, %eax
+	pushl	40(%esp)
+	.cfi_def_cfa_offset 44
+	leal	12(%esp), %ebx
+	pushl	%ebx
+	.cfi_def_cfa_offset 48
+	call	itoa
+	movl	%ebx, (%esp)
+	movl	%esi, %ebx
+	call	strlen@PLT
+	addl	$16, %esp
+	.cfi_def_cfa_offset 32
+	movl	12(%esp), %edx
+	subl	%gs:20, %edx
+	jne	.L15
+	addl	$20, %esp
+	.cfi_remember_state
+	.cfi_def_cfa_offset 12
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+.L15:
+	.cfi_restore_state
+	call	__stack_chk_fail_local
+	.cfi_endproc
+.LFE56:
+	.size	intlen2, .-intlen2
+	.section	.text.__x86.get_pc_thunk.bx,"axG",@progbits,__x86.get_pc_thunk.bx,comdat
+	.globl	__x86.get_pc_thunk.bx
+	.hidden	__x86.get_pc_thunk.bx
+	.type	__x86.get_pc_thunk.bx, @function
+__x86.get_pc_thunk.bx:
+.LFB59:
+	.cfi_startproc
+	movl	(%esp), %ebx
+	ret
+	.cfi_endproc
+.LFE59:
+	.section	.text.__x86.get_pc_thunk.si,"axG",@progbits,__x86.get_pc_thunk.si,comdat
+	.globl	__x86.get_pc_thunk.si
+	.hidden	__x86.get_pc_thunk.si
+	.type	__x86.get_pc_thunk.si, @function
+__x86.get_pc_thunk.si:
+.LFB60:
+	.cfi_startproc
+	movl	(%esp), %esi
+	ret
+	.cfi_endproc
+.LFE60:
+	.hidden	__stack_chk_fail_local
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

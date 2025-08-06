@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1223,
+    "line_end": 1253,
+    "text": "package Points is\n\n   type Point_3D is array (1 .. 3) of Integer;\n\n   procedure Display (P : Point_3D);\n\nend Points;\n\npragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\npackage body Points is\n\n   procedure Display (P : Point_3D) is\n   begin\n      Put_Line (\"(X => \"\n                & Integer'Image (P (1))\n                & \",\");\n      Put_Line (\" Y => \"\n                & Integer'Image (P (2))\n                & \",\");\n      Put_Line (\" Z => \"\n                & Integer'Image (P (3))\n                & \")\");\n   end Display;\n\nend Points;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "points.ads",
+        "points.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "3294acb2d4ee653e85c1e2e8947fa63678bc3c7ab636f8ee4db15530eadc0f556fc3b41397e08fb2291dd64f9d7655c3c9147f49b8cf7039b68cc9ea89f9381e",
+    "text_hash_short": "7ed70d1c9685bc36900e1713619f3321"
+}

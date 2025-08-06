@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!-- Persistenz Descriptor zur Konfiguration -->
+<persistence>
+
+  <!-- Hinterlegen eines symbolischen Namens -->
+  <persistence-unit name="persistenceExample" 
+                    transaction-type="RESOURCE_LOCAL"> 
+
+    <!-- Zu verwendende Implementierung -->
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+
+    <!-- Persistierbare Klassen -->
+    <class>Verzeichnis</class> 
+
+    <!-- Konfiguration der Hibernate Implementierung -->
+    <properties>
+      <!-- Name des intern verwendeten JDBC-Treibers -->
+      <property name="hibernate.connection.driver_class"
+                value="org.hsqldb.jdbcDriver"/> 
+
+      <!-- URL der zu verwendenden Datenbank -->
+      <property name="hibernate.connection.url"
+                value="jdbc:hsqldb:hsqldbtest"/> 
+
+      <!-- SQL-Dialect, den Hibernate verwenden soll -->
+      <property name="hibernate.dialect"
+                value="org.hibernate.dialect.HSQLDialect"/>
+
+      <!-- Benutzername und Passwort; Standardwerte der HSQLDB -->
+      <property name="hibernate.connection.username" value="SA"/> 
+      <property name="hibernate.connection.password" value=""/> 
+
+      <!-- Flag, ob Tabellen automatisch erzeugt werden sollen -->
+      <property name="hibernate.hbm2ddl.auto" value="create"/> 
+
+      <!-- Flag, ob SQL-Statements ausgegeben werden sollen -->
+      <property name="hibernate.show_sql" value="true"/> 
+
+      <!-- Flag, ob SQL-Statements formatiert werden sollen -->
+      <property name="hibernate.format_sql" value="true"/> 
+    </properties>
+  </persistence-unit>
+</persistence>

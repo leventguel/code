@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/resource_management/anonymous_access_types.rst",
+    "line_start": 939,
+    "line_end": 954,
+    "text": "package Custom_Recs is\n\n   --  Declaring a discriminant with an anonymous\n   --  access type and a default value:\n   type Rec (IA : access Integer :=\n                    new Integer'(0)) is\n   record\n      I : Integer := IA.all;\n   end record;\n\n   procedure Show (R : Rec);\n\nend Custom_Recs;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Resource_Management.Anonymous_Access_Types.Access_Discriminants.Custom_Recs",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [
+        "ada-expect-compile-error"
+    ],
+    "manual_chop": false,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "custom_recs.ads"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "584ee9327243a8a96617087d547d4edcc6ab40be277028fcd6b813c4d32ce29a5e25b8d51192ba493f6912941f598ac2401231dcdbe038a2040f67acf61ee7b4",
+    "text_hash_short": "9269cea113f29443a6d7bb719d0616f1"
+}

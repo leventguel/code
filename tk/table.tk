@@ -1,0 +1,29 @@
+#!/usr/bin/env wish
+package require Tk
+proc table {w content args} {
+    frame $w -bg black
+    set r 0
+    foreach row $content {
+        set fields {}
+        set c 0
+        foreach col $row {
+            lappend fields [label $w.$r/$c -text $col]
+            incr c
+        }
+        eval grid $fields -sticky news -padx 1 -pady 1
+        incr r
+    }
+    set w
+}
+
+#--- Test:
+table .t {
+   {Row Head1 Head2}
+   {1   foo   42}
+   {2   bar   1234}
+   {3   grill testing}
+}
+pack .t
+
+#--- Changing the contents, given row and column number:
+after 2000 .t.3/2 config -text Coucou

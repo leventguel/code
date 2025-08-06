@@ -1,0 +1,263 @@
+V "GNAT Lib v2021"
+A -O2
+A -g
+P ZX
+
+RN
+RV NO_CALENDAR
+RV NO_DELAY
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+
+U sample.header_handler%b  sample-header_handler.adb  17400796 NE OO PK
+W ada%s			ada.ads			ada.ali
+W ada.calendar%s	a-calend.adb		a-calend.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z ada.text_io.generic_aux%s  a-tigeau.adb	a-tigeau.ali
+Z ada.text_io.integer_aux%s
+Z ada.text_io.integer_io%s
+W sample%s		sample.adb		sample.ali
+W sample.manifest%s	sample-manifest.ads	sample-manifest.ali
+W system%s		system.ads		system.ali
+Z system.img_biu%s	s-imgbiu.ads		s-imgbiu.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_llb%s	s-imgllb.ads		s-imgllb.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+Z system.img_lllb%s	s-imglllb.ads		s-imglllb.ali
+Z system.img_llli%s	s-imgllli.ads		s-imgllli.ali
+Z system.img_lllw%s	s-imglllw.ads		s-imglllw.ali
+Z system.img_llw%s	s-imgllw.ads		s-imgllw.ali
+Z system.img_wiu%s	s-imgwiu.ads		s-imgwiu.ali
+Z system.val_int%s	s-valint.ads		s-valint.ali
+Z system.val_lli%s	s-vallli.ads		s-vallli.ali
+Z system.val_llli%s	s-valllli.ads		s-valllli.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+W terminal_interface.curses.text_io%s  terminal_interface-curses-text_io.adb  terminal_interface-curses-text_io.ali
+Z terminal_interface.curses.text_io.aux%s  terminal_interface-curses-text_io-aux.adb  terminal_interface-curses-text_io-aux.ali
+W terminal_interface.curses.text_io.integer_io%s  terminal_interface-curses-text_io-integer_io.adb  terminal_interface-curses-text_io-integer_io.ali  EA
+
+U sample.header_handler%s  sample-header_handler.ads  b317e264 EE NE OO PK
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W sample%s		sample.adb		sample.ali
+W terminal_interface%s	terminal_interface.ads	terminal_interface.ali
+W terminal_interface.curses%s  terminal_interface-curses.adb  terminal_interface-curses.ali
+
+D ada.ads		20231029155739 76789da1 ada%s
+D a-calend.ads		20231029155739 474d9720 ada.calendar%s
+D a-except.ads		20231029155739 946f3014 ada.exceptions%s
+D a-ioexce.ads		20231029155739 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20231029155739 119b8fb3 ada.streams%s
+D a-string.ads		20231029155739 90ac6797 ada.strings%s
+D a-sttebu.ads		20231029155739 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20231029155739 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20231029155739 9eaa38c6 ada.tags%s
+D a-textio.ads		20231029155739 aef4d56d ada.text_io%s
+D a-tigeau.ads		20231029155739 e643cdf3 ada.text_io.generic_aux%s
+D a-tiinau.ads		20231029155739 1c79f78d ada.text_io.integer_aux%s
+D a-tiinau.adb		20231029155739 89004916 ada.text_io.integer_aux%b
+D a-tiinio.ads		20231029155739 390edddb ada.text_io.integer_io%s
+D a-tiinio.adb		20231029155739 b79731f4 ada.text_io.integer_io%b
+D a-unccon.ads		20231029155739 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20231029155739 edec285f interfaces%s
+D i-c.ads		20231029155739 d9beded9 interfaces.c%s
+D i-cstrea.ads		20231029155739 e53d8b8e interfaces.c_streams%s
+D sample.ads		20200202233434 bd2c0779 sample%s
+D sample-header_handler.ads  20200202233434 d9c6a959 sample.header_handler%s
+D sample-header_handler.adb  20200202233434 13e1d983 sample.header_handler%b
+D sample-manifest.ads	20200202233434 54ef9450 sample.manifest%s
+D system.ads		20231029155739 a2da961d system%s
+D s-crtl.ads		20231029155739 0ebbdb71 system.crtl%s
+D s-exctab.ads		20231029155739 54135002 system.exception_table%s
+D s-ficobl.ads		20231029155739 078245e4 system.file_control_block%s
+D s-imageb.ads		20231029155739 3953e0e6 system.image_b%s
+D s-imagei.ads		20231029155739 0d3f86a7 system.image_i%s
+D s-imagew.ads		20231029155739 9d2dd267 system.image_w%s
+D s-imgbiu.ads		20231029155739 0a8e1c41 system.img_biu%s
+D s-imgint.ads		20231029155739 bdb6f5ec system.img_int%s
+D s-imgllb.ads		20231029155739 47d0db9f system.img_llb%s
+D s-imglli.ads		20231029155739 3723d9ff system.img_lli%s
+D s-imglllb.ads		20231029155739 30212eed system.img_lllb%s
+D s-imgllli.ads		20231029155739 5cf3dc07 system.img_llli%s
+D s-imglllw.ads		20231029155739 9e2b0560 system.img_lllw%s
+D s-imgllw.ads		20231029155739 bf9c9c15 system.img_llw%s
+D s-imgwiu.ads		20231029155739 912a95f2 system.img_wiu%s
+D s-parame.ads		20231029155739 4752c4cb system.parameters%s
+D s-putima.ads		20231029155739 4e095881 system.put_images%s
+D s-secsta.ads		20231029155739 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20231029155739 a7318a92 system.soft_links%s
+D s-stache.ads		20231029155739 a37c21ec system.stack_checking%s
+D s-stalib.ads		20231029155739 472fbca8 system.standard_library%s
+D s-stoele.ads		20231029155739 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20231029155739 ed88f8fb system.storage_elements%b
+D s-traent.ads		20231029155739 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20231029155739 2b077493 system.unsigned_types%s
+D s-valint.ads		20231029155739 e7fcadb7 system.val_int%s
+D s-vallli.ads		20231029155739 0767e6f3 system.val_lli%s
+D s-valllli.ads		20231029155739 f758e795 system.val_llli%s
+D s-vallllu.ads		20231029155739 87566fa4 system.val_lllu%s
+D s-valllu.ads		20231029155739 660d930f system.val_llu%s
+D s-valuns.ads		20231029155739 dac7b45d system.val_uns%s
+D s-valuei.ads		20231029155739 978dd0a6 system.value_i%s
+D s-valueu.ads		20231029155739 7b8fccf5 system.value_u%s
+D s-wchcon.ads		20231029155739 1b7d22d2 system.wch_con%s
+D terminal_interface.ads  20200202233434 3a9703dd terminal_interface%s
+D terminal_interface-curses.ads  20240520203433 d7fd4c44 terminal_interface.curses%s
+D terminal_interface-curses-text_io.ads  20200202233434 821d74f8 terminal_interface.curses.text_io%s
+D terminal_interface-curses-text_io-aux.ads  20200202233434 462e84fb terminal_interface.curses.text_io.aux%s
+D terminal_interface-curses-text_io-integer_io.ads  20200202233434 cec5743c terminal_interface.curses.text_io.integer_io%s
+D terminal_interface-curses-text_io-integer_io.adb  20200202233434 3470318a terminal_interface.curses.text_io.integer_io%b
+D terminal_interface-curses_constants.ads  20240520203434 9f1338b8 terminal_interface.curses_constants%s
+D unchconv.ads		20231029155739 ca2f9e18 unchecked_conversion%s
+G a e
+G c b b b [b sample__header_handler 51 1 none]
+G c Z s b [init_header_handler sample__header_handler 48 14 none]
+G c Z s b [update_header_window sample__header_handler 51 14 none]
+G c Z b b [put sample__header_handler__int_io 50 14 53_4]
+G c Z b b [put sample__header_handler__int_io 56 14 53_4]
+G c Z b b [get sample__header_handler__int_io__iio 51 14 48_4_53_4]
+G c Z b b [get sample__header_handler__int_io__iio 59 14 48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio 68 14 48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio 80 14 48_4_53_4]
+G c Z b b [get sample__header_handler__int_io__iio 90 14 48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio 97 14 48_4_53_4]
+G c Z b b [get sample__header_handler__int_io__iio__aux_int 52 14 48_4_48_4_53_4]
+G c Z b b [gets sample__header_handler__int_io__iio__aux_int 57 14 48_4_48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio__aux_int 62 14 48_4_48_4_53_4]
+G c Z b b [puts sample__header_handler__int_io__iio__aux_int 68 14 48_4_48_4_53_4]
+G c Z b b [get sample__header_handler__int_io__iio__aux_lli 52 14 56_4_48_4_53_4]
+G c Z b b [gets sample__header_handler__int_io__iio__aux_lli 57 14 56_4_48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio__aux_lli 62 14 56_4_48_4_53_4]
+G c Z b b [puts sample__header_handler__int_io__iio__aux_lli 68 14 56_4_48_4_53_4]
+G c Z b b [get sample__header_handler__int_io__iio__aux_llli 52 14 64_4_48_4_53_4]
+G c Z b b [gets sample__header_handler__int_io__iio__aux_llli 57 14 64_4_48_4_53_4]
+G c Z b b [put sample__header_handler__int_io__iio__aux_llli 62 14 64_4_48_4_53_4]
+G c Z b b [puts sample__header_handler__int_io__iio__aux_llli 68 14 64_4_48_4_53_4]
+G c Z b b [init_header_window sample__header_handler 67 13 none]
+G c Z b b [internal_update_header_window sample__header_handler 71 14 none]
+G c Z b b [n_out sample__header_handler 81 14 none]
+G r i none [b sample__header_handler 51 1 none] [integer_io terminal_interface__curses__text_io 45 43 none]
+G r c none [init_header_handler sample__header_handler 48 14 none] [rip_off_lines terminal_interface__curses 1960 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [add terminal_interface__curses 699 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [refresh_without_update terminal_interface__curses 1223 14 none]
+G r c none [update_header_window sample__header_handler 51 14 none] [update_screen terminal_interface__curses 1211 14 none]
+G r c none [put sample__header_handler__int_io 50 14 53_4] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [put sample__header_handler__int_io 56 14 53_4] [get_window terminal_interface__curses__text_io 63 13 none]
+G r c none [put sample__header_handler__int_io 56 14 53_4] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [has_colors terminal_interface__curses 1897 13 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [set_background terminal_interface__curses 1279 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [set_character_attributes terminal_interface__curses 988 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [erase terminal_interface__curses 1245 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [leave_cursor_after_update terminal_interface__curses 1173 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [add terminal_interface__curses 833 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [add terminal_interface__curses 699 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [add terminal_interface__curses 824 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [refresh_without_update terminal_interface__curses 1223 14 none]
+G r c none [init_header_window sample__header_handler 67 13 none] [update_screen terminal_interface__curses 1211 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [move_cursor terminal_interface__curses 682 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [add terminal_interface__curses 699 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [add terminal_interface__curses 824 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [refresh_without_update terminal_interface__curses 1223 14 none]
+G r c none [internal_update_header_window sample__header_handler 71 14 none] [update_screen terminal_interface__curses 1211 14 none]
+G r c none [n_out sample__header_handler 81 14 none] [add terminal_interface__curses 699 14 none]
+G r c none [n_out sample__header_handler 81 14 none] [put_buf terminal_interface__curses__text_io__aux 49 14 none]
+X 1 ada.ads
+16K9*Ada 20e8 22|43r6 43r24
+X 2 a-calend.ads
+36K13*Calendar 413e17 22|43w10 43r28
+42I9*Time<226I9> 22|117r25
+49I12*Month_Number{integer} 22|101r17 101r39 121r25
+50I12*Day_Number{integer} 22|122r25
+54O12*Day_Duration{duration}
+56V13*Clock{42I9} 22|117s41
+65V13*Month{49I12} 22|121s41
+66V13*Day{50I12} 22|122s41
+67V13*Seconds{54O12} 22|118s50
+226I9 Time_Rep<long_long_integer>
+X 20 sample.ads
+42K9*Sample 44e11 21|46r9 54r5 22|45r6 45r27 51r14 186r5
+X 21 sample-header_handler.ads
+46K16*Header_Handler 20|42k9 21|54l12 54e26 22|51b21 186l12 186t26
+48U14*Init_Header_Handler 22|75b14 79l8 79t27
+51U14*Update_Header_Window 22|150b14 154l8 154t28
+X 22 sample-header_handler.adb
+53K12 Int_IO[63|45] 55r8
+57m4 Header_Window{60|56M9} 89r15 90r15 92r15 124r10 130r26 131r29 132r18
+. 133r26 134r32 140r37 162m7
+59i4 Display_Hour{integer} 126r28 137m13
+60i4 Display_Min{integer} 125r23 136m13
+61i4 Display_Day{integer} 127r20 139m13
+62i4 Display_Month{integer} 128r20 138m13
+67V13 Init_Header_Window{integer} 67>33 68>33 69r26 78r25 156b13 184l8 184t26
+67m33 Win{60|56M9} 156b33 162r24 163r10 165r36 169r48 172r20 174r37 176r15
+68i33 Columns{60|64I12} 157b33 175r17
+71U14 Internal_Update_Header_Window 71>45 98b14 146l8 146t37 153s7 179s10
+71b45 Do_Update{boolean} 98b45 141r16
+81U14 N_Out 81>21 85b14 94l8 94t13 131s13 134s13 135s13
+81i21 N{integer} 85b21 88r10 90r30 92r30
+100A12 Month_Name_Array(string)<integer> 103r30
+103a7 Month_Names{100A12} 132r33
+117i7 Now{2|42I9} 118r59 121r48 122r46
+118i7 Sec{integer} 119r41 120r42
+119i7 Hour{integer} 120r48 126r20 134r20 137r30
+120i7 Minute{integer} 125r13 135r20 136r30
+121i7 Mon{2|49I12} 128r37 132r46 138r30
+122i7 D{2|50I12} 127r35 131r20 139r30
+159a7 Title{string} 175r44 176r32
+160i7 Pos{60|60I9} 175m10 176r23
+X 23 sample-manifest.ads
+44K16*Manifest 22|45w13 45r34 23|68e20
+66i4*Header_Color{60|412I12} 22|167r46 171r48
+X 46 s-stoele.ads
+104M9*Integer_Address
+X 59 terminal_interface.ads
+43K9*Terminal_Interface 21|42r6 42r37 22|44r6 54r6 59|48e23
+X 60 terminal_interface-curses.ads
+48K28*Curses 21|42w25 42r56 22|44r25 54r25 60|2103e30
+56M9*Window<46|104M9> 22|57r20 67r43 156r43
+57m4*Null_Window{56M9} 22|57r30 124r27 163r17
+60I9*Column_Position<integer> 22|160r16 175r27
+64I12*Column_Count{60I9} 22|68r43 157r43
+410I9*Color_Pair<short_integer>
+412I12*Redefinable_Color_Pair{410I9}
+486r4*Normal_Video{418R9} 22|168r46 170r48
+490r10*Attr{418R9} 22|168m37
+491i10*Color{410I9} 22|167m37
+492e10*Ch{character} 22|166m37
+682U14*Move_Cursor 22|130s13 133s13
+699U14*Add 22|89s10 131s24 134s27
+824U14*Add 22|132s13
+833U14*Add 22|176s10
+988U14*Set_Character_Attributes 22|169s13
+989m7 Win{56M9} 22|169r39
+990r7 Attr{418R9} 22|170r39
+991i7 Color{410I9} 22|171r39
+1173U14*Leave_Cursor_After_Update 22|174s10
+1211U14*Update_Screen 22|142s16
+1223U14*Refresh_Without_Update 22|140s13
+1245U14*Erase 22|172s13
+1279U14*Set_Background 22|165s13
+1280m7 Win{56M9} 22|165r29
+1281r7 Ch{488R9} 22|166r29
+1897V13*Has_Colors{boolean} 22|164s13
+1960U14*Rip_Off_Lines 22|78s7
+X 61 terminal_interface-curses-text_io.ads
+45K35*Text_IO 22|44r32 54r32 61|137e38
+X 63 terminal_interface-curses-text_io-integer_io.ads
+45k43*Integer_IO 22|44w40 47r57 54r40 63|64e49
+50U14 Put 22|90s10[53] 92s10[53]
+

@@ -1,0 +1,30 @@
+1717271704: 3: Dmalloc version '5.5.2' from 'http://dmalloc.com/'
+1717271704: 3: flags = 0x4e48503, logfile 'logfile'
+1717271704: 3: interval = 100, addr = 0, seen # = 0, limit = 0
+1717271704: 3: threads enabled, lock-on = 0, lock-init = 2
+1717271704: 3: starting time = 1717271704
+1717271704: 3: process pid = 104758
+1717271704: 3: Dumping Chunk Statistics:
+1717271704: 3: basic-block 4096 bytes, alignment 8 bytes
+1717271704: 3: heap address range: 0x7f5c7680d000 to 0x7f5c76850000, 274432 bytes
+1717271704: 3:     user blocks: 2 blocks, 7168 bytes (17%)
+1717271704: 3:    admin blocks: 8 blocks, 32768 bytes (80%)
+1717271704: 3:    total blocks: 10 blocks, 40960 bytes
+1717271704: 3: heap checked 1
+1717271704: 3: alloc calls: malloc 2, calloc 0, realloc 0, free 1
+1717271704: 3: alloc calls: recalloc 0, memalign 0, posix_memalign 0, valloc 0
+1717271704: 3: alloc calls: new 0, delete 0
+1717271704: 3:   current memory in use: 1024 bytes (1 pnts)
+1717271704: 3:  total memory allocated: 1044 bytes (2 pnts)
+1717271704: 3:  max in use at one time: 1044 bytes (2 pnts)
+1717271704: 3: max alloced with 1 call: 1024 bytes
+1717271704: 3: max unused memory space: 1036 bytes (49%)
+1717271704: 3: top 10 allocations:
+1717271704: 3:  total-size  count in-use-size  count  source
+1717271704: 3:          20      1           0      0  fam.c:17
+1717271704: 3:          20      1           0      0  Total of 1
+1717271704: 3: Dumping Not-Freed Pointers Changed Since Start:
+1717271704: 3:  not freed: '0x7f5c7680d808|s1' (1024 bytes) from 'unknown'
+1717271704: 3:  total-size  count  source
+1717271704: 3:           0      0  Total of 0
+1717271704: 3: ending time = 1717271704, elapsed since start = 0:00:00

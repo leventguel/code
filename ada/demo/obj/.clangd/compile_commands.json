@@ -1,0 +1,1 @@
+[{"directory":"/home/inline/data/home/inline/code/ada/demo/","command":"/usr/bin/gcc -Icommon -Istruct -Imatrix_handling -g matrix_handling/matrix.c","file":"matrix_handling/matrix.c"},{"directory":"/home/inline/data/home/inline/code/ada/demo/","command":"/usr/bin/gcc -Icommon -Istruct -Imatrix_handling -g matrix_handling/matrix_utils.c","file":"matrix_handling/matrix_utils.c"}]

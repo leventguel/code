@@ -1,0 +1,21 @@
+#!/usr/bin/env wish
+package require Tk
+
+bind . <Motion> {wm title . %X/%Y}
+
+proc tricolore {w {colors {blue white red}}} {
+   set im [image create photo]
+   set fromx 0
+   set dx [expr $w/3]
+   set tox $dx
+   set toy [expr $w*2/3]
+   foreach color $colors {
+       $im put $color -to $fromx 0 $tox $toy
+       incr fromx $dx; incr tox $dx
+   }
+   set im
+}
+
+# Test - display flag on canvas:
+pack [canvas .c -width 200 -height 200 -background grey]
+.c create image 100 100 -image [tricolore 150]

@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/intro-to-ada/chapters/fixed_point_types.rst",
+    "line_start": 146,
+    "line_end": 164,
+    "text": "with Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Normalized_Fixed_Point_Type is\n   D : constant := 2.0 ** (-31);\n   type TQ31 is delta D range -1.0 .. 1.0 - D;\nbegin\n   Put_Line (\"TQ31 requires \"\n             & Integer'Image (TQ31'Size)\n             & \" bits\");\n   Put_Line (\"The delta    value of TQ31 is \"\n             & TQ31'Image (TQ31'Delta));\n   Put_Line (\"The minimum  value of TQ31 is \"\n             & TQ31'Image (TQ31'First));\n   Put_Line (\"The maximum  value of TQ31 is \"\n             & TQ31'Image (TQ31'Last));\nend Normalized_Fixed_Point_Type;\n",
+    "language": "ada",
+    "project": "Courses.Intro_To_Ada.Fixed_Point_Types.Normalized_Fixed_Point_Type",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "normalized_fixed_point_type.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "normalized_fixed_point_type.adb",
+    "text_hash": "ceae4dd602a2c87051a7f6aa2ae6a409c7765513537ff714392a09057db72e8df82bf3bd58f9977d2f51677181afff2638c833eca0b80ec6f095eec57382a5fc",
+    "text_hash_short": "778dde401c7ff3dd42938dccfe6cf9d3"
+}

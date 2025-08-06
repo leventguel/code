@@ -1,0 +1,97 @@
+	.file	"floatcvt-4.2.c"
+	.text
+	.globl	fcvt
+	.type	fcvt, @function
+fcvt:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movss	(%rsi), %xmm0
+	movq	(%rcx), %rax
+	cvttsd2siq	(%rdx), %r8
+	movq	%r8, (%rcx)
+	pxor	%xmm1, %xmm1
+	cvtsi2ssl	%edi, %xmm1
+	movss	%xmm1, (%rsi)
+	pxor	%xmm1, %xmm1
+	cvtsi2sdq	%rax, %xmm1
+	movsd	%xmm1, (%rdx)
+	cvtss2sd	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fcvt, .-fcvt
+	.globl	fcvt2
+	.type	fcvt2, @function
+fcvt2:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	movl	(%rdi), %eax
+	movss	(%rsi), %xmm0
+	cvttsd2sil	(%rdx), %r8d
+	movl	%r8d, (%rdi)
+	pxor	%xmm1, %xmm1
+	cvtsi2ssl	%eax, %xmm1
+	movss	%xmm1, (%rsi)
+	pxor	%xmm1, %xmm1
+	cvtsi2sdq	%rcx, %xmm1
+	movsd	%xmm1, (%rdx)
+	cvtss2sd	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	fcvt2, .-fcvt2
+	.globl	mf2md
+	.type	mf2md, @function
+mf2md:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	pxor	%xmm0, %xmm0
+	cvtss2sd	(%rdi), %xmm0
+	movsd	%xmm0, (%rsi)
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	mf2md, .-mf2md
+	.globl	f2d
+	.type	f2d, @function
+f2d:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	cvtss2sd	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	f2d, .-f2d
+	.globl	d2f
+	.type	d2f, @function
+d2f:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	cvtsd2ss	%xmm0, %xmm0
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	d2f, .-d2f
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

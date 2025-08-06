@@ -1,0 +1,1 @@
+gcc -fopt-info-vec sanity.c -O3 -o sanity3

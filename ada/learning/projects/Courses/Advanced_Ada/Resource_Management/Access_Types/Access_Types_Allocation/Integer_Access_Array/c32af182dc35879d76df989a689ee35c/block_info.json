@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/resource_management/access_types.rst",
+    "line_start": 425,
+    "line_end": 462,
+    "text": "pragma Ada_2022;\n\nwith Ada.Text_IO; use Ada.Text_IO;\n\nprocedure Show_Access_Array_Allocation is\n\n   type Integer_Access is access Integer;\n\n   type Integer_Access_Array is\n     array (Positive range <>) of Integer_Access;\n\n   --  An array of access objects:\n   Arr : Integer_Access_Array (1 .. 10);\n\nbegin\n   --\n   --  Allocating 10 access objects and\n   --  initializing the corresponding designated\n   --  object with zero:\n   --\n   Arr := (others => new Integer'(0));\n\n   --  Same as:\n   for I in Arr'Range loop\n      Arr (I) := new Integer'(0);\n   end loop;\n\n   Put_Line (\"Arr: \" & Arr'Image);\n\n   Put_Line (\"Arr (designated values): \");\n   for E of Arr loop\n      Put (E.all'Image);\n   end loop;\n\nend Show_Access_Array_Allocation;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Resource_Management.Access_Types.Access_Types_Allocation.Integer_Access_Array",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_access_array_allocation.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_access_array_allocation.adb",
+    "text_hash": "3dc356b33d96ff457e3ec14e8b4b8f4138c125910de4d980f33b620f7e6aba75e6f282bdadf0262bac38bdd501c7cbf0afe9e20a60a248b6211466c05278d45a",
+    "text_hash_short": "c32af182dc35879d76df989a689ee35c"
+}

@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 3186,
+    "line_end": 3203,
+    "text": "!activation_states.adb\npackage body Activation_States is\n\n   function Integer_To_Activation_State\n     (S : String)\n      return Activation_State is\n   begin\n      case Integer'Value (S) is\n         when 0      => return Off;\n         when 1      => return On;\n         when others => return Unknown;\n      end case;\n   end Integer_To_Activation_State;\n\nend Activation_States;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.User-Defined_Literals.User_Defined_Literals",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "compile"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": false,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "activation_states.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": null,
+    "text_hash": "f286c1436521e4f26b5a4283d18590b5185380a559bf1491cfec895760ff5af18db76a9d76189c7fe165f37a85fd1e441f0fc9b18ec3547a498abc69ceb72ebc",
+    "text_hash_short": "104a835915b93ea3b860bce03fd709a3"
+}

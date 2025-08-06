@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1397,
+    "line_end": 1408,
+    "text": "pragma Ada_2022;\n\nwith Integer_Arrays; use Integer_Arrays;\n\nprocedure Show_Array_Aggregates is\n   N : constant Integer_Array := [];\nbegin\n   Display (N);\nend Show_Array_Aggregates;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates_2",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_aggregates.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_aggregates.adb",
+    "text_hash": "3c877e3bb6eb60309687b3cdeed0a8538d9acb67a6fc4910519dba0f0b4308befe1ea6163d2ab1d4646f50ad52fdeeb65ae29406bc251748f1cf83130c10761a",
+    "text_hash_short": "8cdb9a004ea16f716bf2e2ad5a65358e"
+}

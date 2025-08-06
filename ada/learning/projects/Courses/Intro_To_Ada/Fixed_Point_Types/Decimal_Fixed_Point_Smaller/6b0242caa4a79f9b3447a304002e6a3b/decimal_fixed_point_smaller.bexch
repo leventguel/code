@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__decimal_fixed_point_smaller.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Smaller/6b0242caa4a79f9b3447a304002e6a3b/main.gpr
+20240225201800 dc399f546c7f3007dcf049f40ea03c6d
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Smaller/6b0242caa4a79f9b3447a304002e6a3b/decimal_fixed_point_smaller.o
+[GENERATED SOURCE FILES]
+b__decimal_fixed_point_smaller.ads
+b__decimal_fixed_point_smaller.adb
+b__decimal_fixed_point_smaller.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Smaller/6b0242caa4a79f9b3447a304002e6a3b/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Fixed_Point_Types/Decimal_Fixed_Point_Smaller/6b0242caa4a79f9b3447a304002e6a3b/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

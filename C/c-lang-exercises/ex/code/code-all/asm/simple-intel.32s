@@ -1,0 +1,18 @@
+	.file	"simple-intel.c"
+	.intel_syntax noprefix
+	.text
+	.globl	simple
+	.type	simple, @function
+simple:
+.LFB0:
+	.cfi_startproc
+	mov	edx, DWORD PTR 4[esp]
+	mov	eax, DWORD PTR [edx]
+	add	eax, DWORD PTR 8[esp]
+	mov	DWORD PTR [edx], eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	simple, .-simple
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

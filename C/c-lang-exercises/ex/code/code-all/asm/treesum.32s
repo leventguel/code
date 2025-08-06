@@ -1,0 +1,93 @@
+	.file	"treesum.c"
+	.text
+	.globl	sum_tree_rec
+	.type	sum_tree_rec, @function
+sum_tree_rec:
+.LFB23:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	subl	$4, %esp
+	.cfi_def_cfa_offset 16
+	movl	16(%esp), %esi
+	movl	$0, %eax
+	testl	%esi, %esi
+	je	.L1
+	subl	$12, %esp
+	.cfi_def_cfa_offset 28
+	pushl	4(%esi)
+	.cfi_def_cfa_offset 32
+	call	sum_tree_rec
+	addl	$4, %esp
+	.cfi_def_cfa_offset 28
+	addl	(%esi), %eax
+	movl	%eax, %ebx
+	pushl	8(%esi)
+	.cfi_def_cfa_offset 32
+	call	sum_tree_rec
+	addl	$16, %esp
+	.cfi_def_cfa_offset 16
+	addl	%ebx, %eax
+.L1:
+	addl	$4, %esp
+	.cfi_def_cfa_offset 12
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE23:
+	.size	sum_tree_rec, .-sum_tree_rec
+	.globl	sum_tree_lrec
+	.type	sum_tree_lrec, @function
+sum_tree_lrec:
+.LFB24:
+	.cfi_startproc
+	pushl	%esi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 6, -8
+	pushl	%ebx
+	.cfi_def_cfa_offset 12
+	.cfi_offset 3, -12
+	subl	$4, %esp
+	.cfi_def_cfa_offset 16
+	movl	16(%esp), %ebx
+	movl	$0, %esi
+	testl	%ebx, %ebx
+	je	.L5
+.L7:
+	subl	$12, %esp
+	.cfi_def_cfa_offset 28
+	pushl	4(%ebx)
+	.cfi_def_cfa_offset 32
+	call	sum_tree_lrec
+	addl	$16, %esp
+	.cfi_def_cfa_offset 16
+	addl	(%ebx), %eax
+	addl	%eax, %esi
+	movl	8(%ebx), %ebx
+	testl	%ebx, %ebx
+	jne	.L7
+.L5:
+	movl	%esi, %eax
+	addl	$4, %esp
+	.cfi_def_cfa_offset 12
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 8
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE24:
+	.size	sum_tree_lrec, .-sum_tree_lrec
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

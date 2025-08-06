@@ -1,0 +1,28 @@
+[GENERATED OBJECT FILE]
+b__sdc.o
+[PROJECT FILES]
+/home/inline/data/home/inline/code/ada/demo/demo.gpr
+20230424081122 f529d826d99c918f69cb61b78ff7ba0a
+[BOUND OBJECT FILES]
+/home/inline/data/home/inline/code/ada/demo/obj/except.o
+/home/inline/data/home/inline/code/ada/demo/obj/input.o
+/home/inline/data/home/inline/code/ada/demo/obj/matrix_binding.o
+/home/inline/data/home/inline/code/ada/demo/obj/screen_output.o
+/home/inline/data/home/inline/code/ada/demo/obj/stack.o
+/home/inline/data/home/inline/code/ada/demo/obj/values.o
+/home/inline/data/home/inline/code/ada/demo/obj/instructions.o
+/home/inline/data/home/inline/code/ada/demo/obj/values-operations.o
+/home/inline/data/home/inline/code/ada/demo/obj/tokens.o
+/home/inline/data/home/inline/code/ada/demo/obj/sdc.o
+[GENERATED SOURCE FILES]
+b__sdc.ads
+b__sdc.adb
+b__sdc.ali
+[RESULTING OPTIONS]
+-L/home/inline/data/home/inline/code/ada/demo/obj/
+-L/home/inline/data/home/inline/code/ada/demo/obj/
+-L/home/inline/data/home/inline/GNAT/2021/lib/gcc/x86_64-pc-linux-gnu/10.3.1/adalib/
+-static
+-static-libgcc
+/home/inline/data/home/inline/GNAT/2021/lib/gcc/x86_64-pc-linux-gnu/10.3.1/adalib/libgnat.a
+-ldl

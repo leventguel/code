@@ -1,0 +1,18 @@
+(gdb) ------------------------------------ 
+display variables 
+
+10	  add rax, [b]
+$1 = 175
+11	  xor rax,rax
+$2 = 4272
+a= 
+0x402000:	175
+b= 
+0x402008:	4097
+a + b = 
+$3 = 4272
+
+ 
+Warning: 'set logging off', an alias for the command 'set logging enabled', is deprecated.
+Use 'set logging enabled off'.
+

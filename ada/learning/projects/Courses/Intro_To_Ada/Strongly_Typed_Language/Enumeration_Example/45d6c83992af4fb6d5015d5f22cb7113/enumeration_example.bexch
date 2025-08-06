@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__enumeration_example.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Enumeration_Example/45d6c83992af4fb6d5015d5f22cb7113/main.gpr
+20240225201803 4ed730e330dec03b21c8ef328c428c47
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Enumeration_Example/45d6c83992af4fb6d5015d5f22cb7113/enumeration_example.o
+[GENERATED SOURCE FILES]
+b__enumeration_example.ads
+b__enumeration_example.adb
+b__enumeration_example.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Enumeration_Example/45d6c83992af4fb6d5015d5f22cb7113/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Enumeration_Example/45d6c83992af4fb6d5015d5f22cb7113/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

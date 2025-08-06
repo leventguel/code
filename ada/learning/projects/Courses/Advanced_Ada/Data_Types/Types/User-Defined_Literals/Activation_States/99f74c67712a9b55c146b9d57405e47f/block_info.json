@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/types.rst",
+    "line_start": 3366,
+    "line_end": 3379,
+    "text": "!misspelling_example.adb\nwith Ada.Text_IO;       use Ada.Text_IO;\nwith Activation_States; use Activation_States;\n\nprocedure Misspelling_Example is\n   S : constant Activation_State :=\n         \"Offf\";\n   --     ^ Error: Off is misspelled.\nbegin\n   Put_Line (Activation_State'Image (S));\nend Misspelling_Example;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Types.User-Defined_Literals.Activation_States",
+    "main_file": "misspelling_example.adb",
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "misspelling_example.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "misspelling_example.adb",
+    "text_hash": "0cb7d160d98d857c9fc8c67128e19ce23e8c549178854902bf81a17830653d85ee8143c8d03de718b32df1557e1b28a45e2f2922e93b320d26999fb27a3d7c6f",
+    "text_hash_short": "99f74c67712a9b55c146b9d57405e47f"
+}

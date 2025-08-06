@@ -1,0 +1,219 @@
+	.file	"cond-cmov.c"
+	.text
+	.globl	max
+	.type	max, @function
+max:
+.LFB0:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	cmpl	%edx, %eax
+	cmovl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	max, .-max
+	.globl	wa_max
+	.type	wa_max, @function
+wa_max:
+.LFB1:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %ecx
+	leal	23(%eax), %edx
+	cmpl	%ecx, %eax
+	jge	.L2
+	leal	17(%ecx), %edx
+.L2:
+	movl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	wa_max, .-wa_max
+	.globl	wm_max
+	.type	wm_max, @function
+wm_max:
+.LFB2:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	8(%esp), %ecx
+	cmpl	%ecx, %edx
+	jge	.L6
+	movl	%ecx, %eax
+	sall	$4, %eax
+	addl	%ecx, %eax
+	ret
+.L6:
+	leal	(%edx,%edx,2), %eax
+	sall	$3, %eax
+	subl	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	wm_max, .-wm_max
+	.globl	wm_max2
+	.type	wm_max2, @function
+wm_max2:
+.LFB3:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	cmpl	%edx, %eax
+	jge	.L9
+	movl	%edx, %eax
+	sall	$4, %eax
+.L9:
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	wm_max2, .-wm_max2
+	.globl	wm_max3
+	.type	wm_max3, @function
+wm_max3:
+.LFB4:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	cmpl	%edx, %eax
+	jge	.L11
+	movl	%edx, %eax
+	sall	$4, %eax
+	addl	%edx, %eax
+.L11:
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	wm_max3, .-wm_max3
+	.globl	abs
+	.type	abs, @function
+abs:
+.LFB5:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	%edx, %eax
+	negl	%eax
+	cmovs	%edx, %eax
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	abs, .-abs
+	.globl	cmul
+	.type	cmul, @function
+cmul:
+.LFB6:
+	.cfi_startproc
+	movl	8(%esp), %eax
+	imull	4(%esp), %eax
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	cmul, .-cmul
+	.globl	cmul2
+	.type	cmul2, @function
+cmul2:
+.LFB7:
+	.cfi_startproc
+	movl	8(%esp), %eax
+	imull	4(%esp), %eax
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	cmul2, .-cmul2
+	.globl	cdiv
+	.type	cdiv, @function
+cdiv:
+.LFB8:
+	.cfi_startproc
+	movl	8(%esp), %ecx
+	testl	%ecx, %ecx
+	je	.L16
+	movl	4(%esp), %eax
+	cltd
+	idivl	%ecx
+	movl	%eax, %ecx
+.L16:
+	movl	%ecx, %eax
+	ret
+	.cfi_endproc
+.LFE8:
+	.size	cdiv, .-cdiv
+	.globl	cdiv2
+	.type	cdiv2, @function
+cdiv2:
+.LFB9:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	cltd
+	idivl	8(%esp)
+	ret
+	.cfi_endproc
+.LFE9:
+	.size	cdiv2, .-cdiv2
+	.globl	cread
+	.type	cread, @function
+cread:
+.LFB10:
+	.cfi_startproc
+	movl	4(%esp), %eax
+	testl	%eax, %eax
+	je	.L20
+	movl	(%eax), %eax
+	ret
+.L20:
+	movl	$0, %eax
+	ret
+	.cfi_endproc
+.LFE10:
+	.size	cread, .-cread
+	.globl	se_max
+	.type	se_max, @function
+se_max:
+.LFB11:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	cmpl	%edx, %eax
+	jge	.L22
+	incl	lcount@GOTOFF(%ecx)
+	movl	%edx, %eax
+.L22:
+	ret
+	.cfi_endproc
+.LFE11:
+	.size	se_max, .-se_max
+	.globl	arith
+	.type	arith, @function
+arith:
+.LFB12:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	leal	3(%edx), %eax
+	testl	%edx, %edx
+	cmovns	%edx, %eax
+	sarl	$2, %eax
+	ret
+	.cfi_endproc
+.LFE12:
+	.size	arith, .-arith
+	.globl	lcount
+	.bss
+	.align 4
+	.type	lcount, @object
+	.size	lcount, 4
+lcount:
+	.zero	4
+	.section	.text.__x86.get_pc_thunk.cx,"axG",@progbits,__x86.get_pc_thunk.cx,comdat
+	.globl	__x86.get_pc_thunk.cx
+	.hidden	__x86.get_pc_thunk.cx
+	.type	__x86.get_pc_thunk.cx, @function
+__x86.get_pc_thunk.cx:
+.LFB13:
+	.cfi_startproc
+	movl	(%esp), %ecx
+	ret
+	.cfi_endproc
+.LFE13:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

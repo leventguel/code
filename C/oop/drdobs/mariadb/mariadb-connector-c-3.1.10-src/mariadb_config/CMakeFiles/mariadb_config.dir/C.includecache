@@ -1,0 +1,40 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/mariadb_config/mariadb_config.c
+ma_config.h
+-
+getopt.h
+-
+stdio.h
+-
+stdlib.h
+-
+mariadb_version.h
+-
+sys/stat.h
+-
+sys/sysctl.h
+-
+sys/types.h
+-
+unistd.h
+-
+linux/limits.h
+-
+string.h
+-
+mach-o/dyld.h
+-
+
+include/ma_config.h
+
+include/mariadb_version.h
+custom_conf.h
+-
+

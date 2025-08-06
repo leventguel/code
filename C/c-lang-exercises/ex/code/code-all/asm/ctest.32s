@@ -1,0 +1,51 @@
+	.file	"ctest.c"
+	.text
+	.globl	ctest
+	.type	ctest, @function
+ctest:
+.LFB0:
+	.cfi_startproc
+	pushl	%edi
+	.cfi_def_cfa_offset 8
+	.cfi_offset 7, -8
+	pushl	%esi
+	.cfi_def_cfa_offset 12
+	.cfi_offset 6, -12
+	pushl	%ebx
+	.cfi_def_cfa_offset 16
+	.cfi_offset 3, -16
+	movl	16(%esp), %edx
+	movl	20(%esp), %ebx
+	movl	24(%esp), %edi
+	cmpl	%ebx, %edx
+	setl	%al
+	testl	%edx, %edx
+	setg	%cl
+	movl	%ecx, %esi
+	addl	%esi, %eax
+	cmpl	%edi, %ebx
+	setl	%cl
+	cmpl	%edx, %ebx
+	adcb	%cl, %al
+	cmpw	%dx, %di
+	setge	%bl
+	addl	%ebx, %eax
+	movl	%edi, %ecx
+	cmpb	%cl, %dl
+	setne	%dl
+	addl	%edx, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 12
+	popl	%esi
+	.cfi_restore 6
+	.cfi_def_cfa_offset 8
+	popl	%edi
+	.cfi_restore 7
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	ctest, .-ctest
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

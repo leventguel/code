@@ -1,0 +1,105 @@
+	.file	"switch.c"
+	.text
+	.globl	switch_eg
+	.type	switch_eg, @function
+switch_eg:
+.LFB0:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	subl	$100, %edx
+	cmpl	$6, %edx
+	ja	.L8
+	addl	.L4@GOTOFF(%ecx,%edx,4), %ecx
+	jmp	*%ecx
+	.section	.rodata
+	.align 4
+	.align 4
+.L4:
+	.long	.L7@GOTOFF
+	.long	.L8@GOTOFF
+	.long	.L6@GOTOFF
+	.long	.L5@GOTOFF
+	.long	.L3@GOTOFF
+	.long	.L8@GOTOFF
+	.long	.L3@GOTOFF
+	.text
+.L7:
+	leal	(%eax,%eax,2), %edx
+	leal	(%eax,%edx,4), %eax
+	ret
+.L6:
+	addl	$10, %eax
+.L5:
+	addl	$11, %eax
+	ret
+.L3:
+	imull	%eax, %eax
+	ret
+.L8:
+	movl	$0, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	switch_eg, .-switch_eg
+	.globl	switch_eg_impl
+	.type	switch_eg_impl, @function
+switch_eg_impl:
+.LFB1:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	4(%esp), %eax
+	movl	8(%esp), %edx
+	subl	$100, %edx
+	cmpl	$6, %edx
+	ja	.L10
+	jmp	*jt.0@GOTOFF(%ecx,%edx,4)
+.L10:
+	movl	$0, %eax
+	ret
+.L12:
+.L13:
+	addl	$11, %eax
+	ret
+.L14:
+	leal	(%eax,%eax,2), %edx
+	leal	(%eax,%edx,4), %eax
+	ret
+.L15:
+	addl	$10, %eax
+	jmp	.L13
+.L16:
+	imull	%eax, %eax
+.L11:
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	switch_eg_impl, .-switch_eg_impl
+	.section	.data.rel.ro.local,"aw"
+	.align 4
+	.type	jt.0, @object
+	.size	jt.0, 28
+jt.0:
+	.long	.L14
+	.long	.L10
+	.long	.L15
+	.long	.L12
+	.long	.L16
+	.long	.L10
+	.long	.L16
+	.section	.text.__x86.get_pc_thunk.cx,"axG",@progbits,__x86.get_pc_thunk.cx,comdat
+	.globl	__x86.get_pc_thunk.cx
+	.hidden	__x86.get_pc_thunk.cx
+	.type	__x86.get_pc_thunk.cx, @function
+__x86.get_pc_thunk.cx:
+.LFB2:
+	.cfi_startproc
+	movl	(%esp), %ecx
+	ret
+	.cfi_endproc
+.LFE2:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

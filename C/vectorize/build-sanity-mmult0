@@ -1,0 +1,1 @@
+gcc -fopt-info-vec sanity2.c -O0 -ftree-vectorize -o mmult0

@@ -1,0 +1,19 @@
+[GENERATED OBJECT FILE]
+b__custom_floating_types.o
+[PROJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Floating_Types/3c23738f13e081038996c533da8fb723/main.gpr
+20240225201803 de88d6b34af497a959e68d22ff12d471
+[BOUND OBJECT FILES]
+/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Floating_Types/3c23738f13e081038996c533da8fb723/custom_floating_types.o
+[GENERATED SOURCE FILES]
+b__custom_floating_types.ads
+b__custom_floating_types.adb
+b__custom_floating_types.ali
+[RESULTING OPTIONS]
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Floating_Types/3c23738f13e081038996c533da8fb723/
+-L/media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Strongly_Typed_Language/Custom_Floating_Types/3c23738f13e081038996c533da8fb723/
+-L/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-pc-linux-gnu/13.2.1/adalib/libgnat.a
+-ldl

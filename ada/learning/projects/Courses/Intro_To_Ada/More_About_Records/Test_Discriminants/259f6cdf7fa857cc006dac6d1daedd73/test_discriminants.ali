@@ -1,0 +1,29 @@
+V "GNAT Lib v13"
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DEFAULT_INITIALIZATION
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U test_discriminants%s	test_discriminants.ads	35131d04 EE OO PK
+
+D system.ads		20240202205717 426dafb8 system%s
+D test_discriminants.ads  20240225201802 35131d04 test_discriminants%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/More_About_Records/Test_Discriminants/259f6cdf7fa857cc006dac6d1daedd73/main.adc  20240225201802 00000000
+G a e
+G c Z s s [pointIP test_discriminants 2 9 none]
+X 2 test_discriminants.ads
+1K9*Test_Discriminants 16l5 16e23
+2R9*Point 2d16 2d19 4e14 6r8 12r9 13r9
+2i16*X{natural}
+2i19*Y{natural}
+6r4*P{2R9}
+12r4*P2{2R9}
+13r4*P3{2R9}
+

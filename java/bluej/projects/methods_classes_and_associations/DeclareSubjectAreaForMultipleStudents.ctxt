@@ -1,0 +1,8 @@
+#BlueJ class context
+comment0.target=DeclareSubjectAreaForMultipleStudents
+comment0.text=\r\n\ Beschreiben\ Sie\ hier\ die\ Klasse\ DeclareSubjectAreaForMultipleStudents.\r\n\ \r\n\ Instead\ of\ duplicating\ code,\ use\ a\ method\ to\r\n\ perform\ the\ same\ action\ three\ times.\r\n\ \r\n\ @author\ (Ihr\ Name)\ \r\n\ @version\ (eine\ Versionsnummer\ oder\ ein\ Datum)\r\n
+comment1.params=args
+comment1.target=void\ main(java.lang.String[])
+comment2.params=s\ m
+comment2.target=void\ declareMajors(Student,\ Subject)
+numComments=3

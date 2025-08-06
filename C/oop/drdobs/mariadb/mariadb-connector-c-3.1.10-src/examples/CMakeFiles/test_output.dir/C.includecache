@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/oleo/source/code/C/oop/drdobs/mariadb/mariadb-connector-c-3.1.10-src/examples/test_output.c
+stdio.h
+-
+stdlib.h
+-
+string.h
+-
+

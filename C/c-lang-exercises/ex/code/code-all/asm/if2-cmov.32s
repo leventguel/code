@@ -1,0 +1,31 @@
+	.file	"if2-cmov.c"
+	.text
+	.globl	test
+	.type	test, @function
+test:
+.LFB0:
+	.cfi_startproc
+	movl	4(%esp), %edx
+	movl	8(%esp), %eax
+	testl	%eax, %eax
+	jle	.L2
+	movl	%edx, %ecx
+	xorl	%eax, %ecx
+	cmpl	%eax, %edx
+	jge	.L1
+	subl	%eax, %edx
+	movl	%edx, %ecx
+.L1:
+	movl	%ecx, %eax
+	ret
+.L2:
+	leal	(%edx,%eax), %ecx
+	cmpl	$-2, %eax
+	jl	.L1
+	leal	0(,%edx,4), %ecx
+	jmp	.L1
+	.cfi_endproc
+.LFE0:
+	.size	test, .-test
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

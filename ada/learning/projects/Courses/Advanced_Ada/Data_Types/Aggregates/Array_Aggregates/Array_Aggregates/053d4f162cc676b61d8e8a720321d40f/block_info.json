@@ -1,0 +1,31 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/aggregates.rst",
+    "line_start": 1420,
+    "line_end": 1449,
+    "text": "pragma Ada_2022;\n\nwith Points; use Points;\n\nprocedure Show_Array_Aggregates is\n   P : Point_3D;\nbegin\n   --  All components have a value of zero.\n   P := [others => 0];\n\n   Display (P);\n\n   --  Both first and second components have\n   --  a value of three.\n   P := [1 | 2 => 3,\n         3     => 4];\n\n   Display (P);\n\n   --  The default value is used for the first\n   --  component, and all other components\n   --  have a value of five.\n   P := [1      => <>,\n         others => 5];\n\n   Display (P);\nend Show_Array_Aggregates;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Aggregates.Array_Aggregates.Array_Aggregates",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_array_aggregates.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_array_aggregates.adb",
+    "text_hash": "62acc032a965f4809dfe77b6dae3c3e95a3aad106e8caf679aea2b510df74b6b2b639a8ca2a2c0fbf49886e6080d3c16000da36312aeea7fb1fecf30035e3924",
+    "text_hash_short": "053d4f162cc676b61d8e8a720321d40f"
+}

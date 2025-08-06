@@ -1,0 +1,175 @@
+	.file	"cc.c"
+	.text
+	.globl	comp
+	.type	comp, @function
+comp:
+.LFB0:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	4(%esp), %edx
+	movl	8(%esp), %eax
+	movl	%edx, x@GOTOFF(%ecx)
+	movl	%eax, y@GOTOFF(%ecx)
+	cmpl	%eax, %edx
+	setl	%al
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	comp, .-comp
+	.globl	ge
+	.type	ge, @function
+ge:
+.LFB1:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	8(%esp), %edx
+	movl	12(%esp), %eax
+	movzbl	%dl, %ebx
+	movl	%ebx, x@GOTOFF(%ecx)
+	movzbl	%al, %ebx
+	movl	%ebx, y@GOTOFF(%ecx)
+	cmpb	%al, %dl
+	setnb	%al
+	movzbl	%al, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	ge, .-ge
+	.globl	ne
+	.type	ne, @function
+ne:
+.LFB2:
+	.cfi_startproc
+	pushl	%ebx
+	.cfi_def_cfa_offset 8
+	.cfi_offset 3, -8
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	8(%esp), %edx
+	movl	12(%esp), %eax
+	movswl	%dx, %ebx
+	movl	%ebx, x@GOTOFF(%ecx)
+	movswl	%ax, %ebx
+	movl	%ebx, y@GOTOFF(%ecx)
+	cmpw	%ax, %dx
+	setne	%al
+	movzbl	%al, %eax
+	popl	%ebx
+	.cfi_restore 3
+	.cfi_def_cfa_offset 4
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	ne, .-ne
+	.globl	eq
+	.type	eq, @function
+eq:
+.LFB3:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.cx
+	addl	$_GLOBAL_OFFSET_TABLE_, %ecx
+	movl	4(%esp), %edx
+	movl	8(%esp), %eax
+	movl	%edx, x@GOTOFF(%ecx)
+	movl	%eax, y@GOTOFF(%ecx)
+	cmpl	%eax, %edx
+	sete	%al
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE3:
+	.size	eq, .-eq
+	.globl	test
+	.type	test, @function
+test:
+.LFB4:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.dx
+	addl	$_GLOBAL_OFFSET_TABLE_, %edx
+	movl	4(%esp), %eax
+	movl	%eax, x@GOTOFF(%edx)
+	testl	%eax, %eax
+	setne	%al
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	test, .-test
+	.globl	test_eq
+	.type	test_eq, @function
+test_eq:
+.LFB5:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.dx
+	addl	$_GLOBAL_OFFSET_TABLE_, %edx
+	movl	4(%esp), %eax
+	movswl	%ax, %ecx
+	movl	%ecx, x@GOTOFF(%edx)
+	testw	%ax, %ax
+	sete	%al
+	movzbl	%al, %eax
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	test_eq, .-test_eq
+	.globl	test_ge
+	.type	test_ge, @function
+test_ge:
+.LFB6:
+	.cfi_startproc
+	call	__x86.get_pc_thunk.dx
+	addl	$_GLOBAL_OFFSET_TABLE_, %edx
+	movsbl	4(%esp), %eax
+	movl	%eax, x@GOTOFF(%edx)
+	notl	%eax
+	shrl	$31, %eax
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	test_ge, .-test_ge
+	.globl	y
+	.bss
+	.align 4
+	.type	y, @object
+	.size	y, 4
+y:
+	.zero	4
+	.globl	x
+	.align 4
+	.type	x, @object
+	.size	x, 4
+x:
+	.zero	4
+	.section	.text.__x86.get_pc_thunk.dx,"axG",@progbits,__x86.get_pc_thunk.dx,comdat
+	.globl	__x86.get_pc_thunk.dx
+	.hidden	__x86.get_pc_thunk.dx
+	.type	__x86.get_pc_thunk.dx, @function
+__x86.get_pc_thunk.dx:
+.LFB7:
+	.cfi_startproc
+	movl	(%esp), %edx
+	ret
+	.cfi_endproc
+.LFE7:
+	.section	.text.__x86.get_pc_thunk.cx,"axG",@progbits,__x86.get_pc_thunk.cx,comdat
+	.globl	__x86.get_pc_thunk.cx
+	.hidden	__x86.get_pc_thunk.cx
+	.type	__x86.get_pc_thunk.cx, @function
+__x86.get_pc_thunk.cx:
+.LFB8:
+	.cfi_startproc
+	movl	(%esp), %ecx
+	ret
+	.cfi_endproc
+.LFE8:
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits

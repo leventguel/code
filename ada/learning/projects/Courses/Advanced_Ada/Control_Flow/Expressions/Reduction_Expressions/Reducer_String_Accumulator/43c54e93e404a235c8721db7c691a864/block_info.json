@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/control_flow/expressions.rst",
+    "line_start": 1236,
+    "line_end": 1269,
+    "text": "!show_reduction_expression.adb\nwith Ada.Text_IO; use Ada.Text_IO;\n\nwith Ada.Strings.Unbounded;\nuse  Ada.Strings.Unbounded;\n\nprocedure Show_Reduction_Expression is\n   type Integer_Array is\n     array (Positive range <>) of Integer;\n\n   A : Integer_Array (1 .. 3);\n\n   function Unbounded_String_List\n     (Accumulator : Unbounded_String;\n      Value       : Integer)\n          return Unbounded_String is\n   begin\n      return Accumulator\n             & \", \" & Value'Image;\n   end Unbounded_String_List;\n\nbegin\n   A := [2, 3, 4];\n\n   Put_Line (\"A = \"\n             & A'Image);\n   Put_Line (\"L = \"\n             & To_String (A'Reduce\n               (Unbounded_String_List,\n                  To_Unbounded_String (\"0\"))));\nend Show_Reduction_Expression;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Control_Flow.Expressions.Reduction_Expressions.Reducer_String_Accumulator",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnatX",
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": true,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "show_reduction_expression.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_reduction_expression.adb",
+    "text_hash": "9aba53bd393c1a5d34a64f01650a01b9a99fc6dc7a578f4f2411932ed685f3e5a29bacd213ad94d60cf46b0773cd8d5cb1a937a69db2c0f12046be0e05a38655",
+    "text_hash_short": "43c54e93e404a235c8721db7c691a864"
+}

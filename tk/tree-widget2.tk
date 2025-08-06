@@ -1,0 +1,24 @@
+#!/usr/bin/env wish
+package require Tk
+package require BWidget
+pack [Tree .t -height 16] -fill both -expand 1
+foreach {from to text} {
+   root S S
+   S   np1  NP
+   S   vp   VP
+   np1 det1 Det:The
+   np1 ap1  AP
+   ap1 adj1 Adj:quick
+   ap1 adj2 Adj:brown
+   ap1 n1   N:fox
+   vp  v    V:jumps
+   vp  pp   PP
+   pp  prep Prep:over
+   pp  np2  NP
+   np2 det2 Det:the
+   np2 ap2  AP
+   ap2 adj3 Adj:lazy
+   ap2 n2   N:dog
+   
+} {.t insert end $from $to -text $text}
+.t opentree S

@@ -1,0 +1,6 @@
+#BlueJ class context
+comment0.target=ShortToInt
+comment0.text=\n\ Write\ a\ description\ of\ class\ ShortToInt\ here.\n\n\ This\ Java\ class\ declares\ a\ short\ variable,\n\ assigns\ it\ a\ value,\ and\ then\ assigns\ the\n\ value\ to\ a\ variable\ of\ type\ int\n\ \n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=args
+comment1.target=void\ main(java.lang.String[])
+numComments=2

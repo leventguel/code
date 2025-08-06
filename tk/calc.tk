@@ -1,0 +1,10 @@
+#!/usr/bin/env wish
+package require Tk
+set f {{Bitstream Cyberbit} 20 bold}
+
+pack [entry .e -textvar e -width 50 -font $f]
+bind .e <Return> {
+   set e  [regsub { *=.*} $e ""] ;# remove evaluation (Chris)
+   catch {expr [string map {/ *1./} $e]} res
+   append e " = $res"
+} 

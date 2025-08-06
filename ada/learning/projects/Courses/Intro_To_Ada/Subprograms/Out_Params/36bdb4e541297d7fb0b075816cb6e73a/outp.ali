@@ -1,0 +1,25 @@
+V "GNAT Lib v13"
+M P W=b
+A -gnatA
+A -g
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U outp%b		outp.adb		307145a2 NE OO SU
+
+D outp.adb		20240225201804 307145a2 outp%b
+D system.ads		20240202205717 426dafb8 system%s
+D /media/inline/sdcard/code/ada/learning/projects/Courses/Intro_To_Ada/Subprograms/Out_Params/36bdb4e541297d7fb0b075816cb6e73a/main.adc  20240225201804 00000000
+G a e
+G c Z b b [outp standard 1 11 none]
+X 1 outp.adb
+1U11*Outp 1b11 11l5 11t9
+2U14 Foo 2b14 2<19 8l8 8t11
+2i19 A{integer} 3r22 7m7
+3i7 B{integer} 7r12
+

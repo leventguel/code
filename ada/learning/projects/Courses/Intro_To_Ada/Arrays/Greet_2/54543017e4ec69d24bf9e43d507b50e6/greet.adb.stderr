@@ -1,0 +1,2 @@
+greet.adb:15:31: error: expected type "My_Index" defined at line 6
+greet.adb:15:31: error: found type "Your_Index" defined at line 7

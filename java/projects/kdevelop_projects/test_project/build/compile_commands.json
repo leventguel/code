@@ -1,0 +1,7 @@
+[
+{
+  "directory": "/mnt/c/Users/Wbooze/Documents/projects/kdevelop_projects/test_project/build",
+  "command": "/usr/bin/cc -g -o CMakeFiles/test_project.dir/main.c.o -c /mnt/c/Users/Wbooze/Documents/projects/kdevelop_projects/test_project/main.c",
+  "file": "/mnt/c/Users/Wbooze/Documents/projects/kdevelop_projects/test_project/main.c"
+}
+]

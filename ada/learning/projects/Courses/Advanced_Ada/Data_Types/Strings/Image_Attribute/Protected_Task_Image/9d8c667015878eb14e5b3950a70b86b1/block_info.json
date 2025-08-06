@@ -1,0 +1,33 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/strings.rst",
+    "line_start": 1204,
+    "line_end": 1260,
+    "text": "package Simple_Tasking is\n\n   protected type Protected_Float (I : Integer) is\n\n   private\n      V : Float := Float (I);\n   end Protected_Float;\n\n   protected type Protected_Null is\n   private\n   end Protected_Null;\n\n   task type T is\n      entry Start;\n   end T;\n\nend Simple_Tasking;\n\npackage body Simple_Tasking is\n\n   protected body Protected_Float is\n\n   end Protected_Float;\n\n   protected body Protected_Null is\n\n   end Protected_Null;\n\n   task body T is\n   begin\n      accept Start;\n   end T;\n\nend Simple_Tasking;\n\npragma Ada_2022;\n\nwith Ada.Text_IO;    use Ada.Text_IO;\n\nwith Simple_Tasking; use Simple_Tasking;\n\nprocedure Show_Protected_Task_Image is\n\n   PF : Protected_Float (0);\n   PN : Protected_Null;\n   T1 : T;\n\nbegin\n   Put_Line (\"PF: \" & PF'Image);\n   Put_Line (\"PN: \" & PN'Image);\n   Put_Line (\"T1: \" & T1'Image);\n\n   T1.Start;\nend Show_Protected_Task_Image;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Strings.Image_Attribute.Protected_Task_Image",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "simple_tasking.ads",
+        "simple_tasking.adb",
+        "show_protected_task_image.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_protected_task_image.adb",
+    "text_hash": "8b33e7c6b8d8f5de4ebdbaa22b26a89bbe73cead0ac6b1997e9ecbf84509d48289f0e117f247b457cbd05028a5aeabc5dd1b9e76328117f4475752a1161c89f9",
+    "text_hash_short": "9d8c667015878eb14e5b3950a70b86b1"
+}

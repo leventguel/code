@@ -1,0 +1,206 @@
+	.file	"loop.c"
+	.text
+	.globl	fact_dw
+	.type	fact_dw, @function
+fact_dw:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	movl	$1, %eax
+.L2:
+	imull	%edi, %eax
+	subl	$1, %edi
+	testl	%edi, %edi
+	jg	.L2
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	fact_dw, .-fact_dw
+	.globl	fact_while
+	.type	fact_while, @function
+fact_while:
+.LFB1:
+	.cfi_startproc
+	endbr64
+	testl	%edi, %edi
+	jle	.L7
+	movl	$1, %eax
+.L6:
+	imull	%edi, %eax
+	subl	$1, %edi
+	jne	.L6
+	ret
+.L7:
+	movl	$1, %eax
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	fact_while, .-fact_while
+	.globl	fact_for1
+	.type	fact_for1, @function
+fact_for1:
+.LFB2:
+	.cfi_startproc
+	endbr64
+	testl	%edi, %edi
+	jle	.L12
+	movl	$1, %eax
+.L11:
+	imull	%edi, %eax
+	subl	$1, %edi
+	jne	.L11
+	ret
+.L12:
+	movl	$1, %eax
+	ret
+	.cfi_endproc
+.LFE2:
+	.size	fact_for1, .-fact_for1
+	.globl	fact_for2
+	.type	fact_for2, @function
+fact_for2:
+.LFB3:
+	.cfi_startproc
+	endbr64
+	cmpl	$1, %edi
+	jle	.L17
+	addl	$1, %edi
+	movl	$2, %eax
+	movl	$1, %edx
+.L16:
+	imull	%eax, %edx
+	addl	$1, %eax
+	cmpl	%edi, %eax
+	jne	.L16
+.L14:
+	movl	%edx, %eax
+	ret
+.L17:
+	movl	$1, %edx
+	jmp	.L14
+	.cfi_endproc
+.LFE3:
+	.size	fact_for2, .-fact_for2
+	.globl	sum_dw
+	.type	sum_dw, @function
+sum_dw:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	movl	$0, %eax
+.L20:
+	addq	(%rdi), %rax
+	movq	8(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L20
+	ret
+	.cfi_endproc
+.LFE4:
+	.size	sum_dw, .-sum_dw
+	.globl	sum_while
+	.type	sum_while, @function
+sum_while:
+.LFB5:
+	.cfi_startproc
+	endbr64
+	testq	%rdi, %rdi
+	je	.L25
+	movl	$0, %eax
+.L24:
+	addq	(%rdi), %rax
+	movq	8(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L24
+	ret
+.L25:
+	movl	$0, %eax
+	ret
+	.cfi_endproc
+.LFE5:
+	.size	sum_while, .-sum_while
+	.globl	sum_for
+	.type	sum_for, @function
+sum_for:
+.LFB6:
+	.cfi_startproc
+	endbr64
+	testq	%rdi, %rdi
+	je	.L30
+	movl	$0, %eax
+.L29:
+	addq	(%rdi), %rax
+	movq	8(%rdi), %rdi
+	testq	%rdi, %rdi
+	jne	.L29
+	ret
+.L30:
+	movl	$0, %eax
+	ret
+	.cfi_endproc
+.LFE6:
+	.size	sum_for, .-sum_for
+	.globl	puzzle
+	.type	puzzle, @function
+puzzle:
+.LFB7:
+	.cfi_startproc
+	endbr64
+	movq	%rdi, %rax
+	andq	%rsi, %rax
+	movl	$1, %esi
+	movl	%edx, %ecx
+	salq	%cl, %rsi
+	movq	%rsi, %rcx
+	cmpq	$-1, %rsi
+	je	.L32
+	movq	$-1, %rdx
+.L34:
+	xorq	%rdx, %rax
+	shrq	$2, %rdx
+	cmpq	%rcx, %rdx
+	ja	.L34
+.L32:
+	ret
+	.cfi_endproc
+.LFE7:
+	.size	puzzle, .-puzzle
+	.globl	sfact_while
+	.type	sfact_while, @function
+sfact_while:
+.LFB8:
+	.cfi_startproc
+	endbr64
+	testl	%edi, %edi
+	jle	.L39
+	movl	$1, %eax
+.L38:
+	imull	%edi, %eax
+	subl	$1, %edi
+	jne	.L38
+.L37:
+	movl	%eax, (%rsi)
+	ret
+.L39:
+	movl	$1, %eax
+	jmp	.L37
+	.cfi_endproc
+.LFE8:
+	.size	sfact_while, .-sfact_while
+	.ident	"GCC: (Ubuntu 11.3.0-1ubuntu1~22.04) 11.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:

@@ -1,0 +1,32 @@
+{
+    "rst_file": "/vagrant/content/courses/advanced-ada/parts/data_types/strings.rst",
+    "line_start": 1143,
+    "line_end": 1191,
+    "text": "package Simple_Records is\n\n   type Rec is tagged limited private;\n\n   function Init return Rec;\n\n   type Rec_Child is new Rec with private;\n\n   overriding function Init return Rec_Child;\n\nprivate\n\n   type Status is (Unknown, Off, On);\n\n   type Rec is tagged limited record\n      F : Float;\n      I : Integer;\n   end record;\n\n   function Init return Rec is\n      ((F => 10.0, I => 4));\n\n   type Rec_Child is new Rec with record\n      Z : Status;\n   end record;\n\n   function Init return Rec_Child is\n      (Rec'(Init) with Z => Off);\n\nend Simple_Records;\n\npragma Ada_2022;\n\nwith Ada.Text_IO;    use Ada.Text_IO;\n\nwith Simple_Records; use Simple_Records;\n\nprocedure Show_Tagged_Image is\n   R       : constant Rec       := Init;\n   R_Class : constant Rec'Class := Rec'(Init);\n   R_C     : constant Rec_Child := Init;\nbegin\n   Put_Line (\"R:       \" & R'Image);\n   Put_Line (\"R_Class: \" & R_Class'Image);\n   Put_Line (\"R_A:     \" & R_C'Image);\nend Show_Tagged_Image;\n",
+    "language": "ada",
+    "project": "Courses.Advanced_Ada.Data_Types.Strings.Image_Attribute.Tagged_Image",
+    "main_file": null,
+    "compiler_switches": [
+        "-gnata"
+    ],
+    "classes": [],
+    "manual_chop": false,
+    "buttons": [
+        "run"
+    ],
+    "active": true,
+    "no_check": false,
+    "syntax_only": false,
+    "run_it": true,
+    "compile_it": true,
+    "prove_it": false,
+    "source_files": [
+        "simple_records.ads",
+        "show_tagged_image.adb"
+    ],
+    "project_filename": "main.gpr",
+    "spark_project_filename": null,
+    "project_main_file": "show_tagged_image.adb",
+    "text_hash": "d31022e3465cd01f21b23e74dce13411ddc2e9c4ff976be913324696709132b41bd58d289d5b39657e4625cca2db1ea02a0a0ef8ff60c0ce90c54b1d42b58eae",
+    "text_hash_short": "164bd17c99115acafb09c99f40c1578c"
+}
